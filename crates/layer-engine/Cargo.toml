@@ -1,0 +1,22 @@
+[package]
+name = "layertrace-layer-engine"
+description = "Bounded recursive layer extraction and decoding for LayerTrace"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+layertrace-core = { workspace = true }
+layertrace-file-intelligence = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+zip = { workspace = true }
+tar = { workspace = true }
+flate2 = { workspace = true }
+base64 = { workspace = true }
+memchr = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

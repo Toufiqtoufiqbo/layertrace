@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    name: Windows 10 x64 (supported)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Dependency audit
+        uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tests
+        run: cargo test --workspace
+      - name: Release build
+        run: cargo build --release
+
+  linux:
+    name: Linux (experimental, untested locally in V0.1)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test --workspace
+
+  fuzz:
+    name: Bounded coverage-guided fuzzing (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: Swatinem/rust-cache@v2
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+      - name: Restore fuzz corpus
+        uses: actions/cache@v4
+        with:
+          path: fuzz/corpus
+          key: fuzz-corpus-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            fuzz-corpus-${{ github.ref_name }}-
+            fuzz-corpus-
+      - name: Seed fuzz corpora with synthetic inputs
+        shell: bash
+        run: |
+          for target in pe elf macho layer-engine zip_consistency report_parsing; do
+            mkdir -p "fuzz/corpus/$target"
+            cp -n "fuzz/seeds/$target/"* "fuzz/corpus/$target/"
+          done
+      - name: Fuzz every target for 60 seconds
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          mkdir -p fuzz/logs
+          for target in pe elf macho layer-engine zip_consistency report_parsing; do
+            echo "::group::fuzzing $target"
+            set +e
+            cargo fuzz run "$target" -- -max_total_time=60 -rss_limit_mb=2048 -seed=1 -print_final_stats=1 2>&1 | tee "fuzz/logs/$target.log"
+            target_status=${PIPESTATUS[0]}
+            set -e
+            if [ "$target_status" -ne 0 ]; then
+              echo "::error::fuzz target $target failed with exit code $target_status (see fuzz/logs/$target.log)"
+              status=1
+            else
+              echo "target $target completed its bounded session"
+            fi
+            echo "::endgroup::"
+          done
+          exit $status
+      - name: Preserve regression corpus and crash artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-corpus-and-artifacts
+          path: |
+            fuzz/corpus
+            fuzz/artifacts
+            fuzz/logs
+          if-no-files-found: ignore

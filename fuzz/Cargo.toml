@@ -1,0 +1,63 @@
+[package]
+name = "layertrace-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+layertrace-analyzer = { path = "../crates/analyzer" }
+layertrace-binary-analysis = { path = "../crates/binary-analysis" }
+layertrace-core = { path = "../crates/core" }
+layertrace-evidence = { path = "../crates/evidence" }
+layertrace-file-intelligence = { path = "../crates/file-intelligence" }
+layertrace-layer-engine = { path = "../crates/layer-engine" }
+layertrace-reporting = { path = "../crates/reporting" }
+
+[[bin]]
+name = "pe"
+path = "fuzz_targets/pe.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "elf"
+path = "fuzz_targets/elf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "macho"
+path = "fuzz_targets/macho.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "layer-engine"
+path = "fuzz_targets/layer_engine.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "zip_consistency"
+path = "fuzz_targets/zip_consistency.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "report_parsing"
+path = "fuzz_targets/report_parsing.rs"
+test = false
+doc = false
+bench = false

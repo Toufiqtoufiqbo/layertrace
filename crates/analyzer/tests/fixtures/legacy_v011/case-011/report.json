@@ -1,0 +1,188 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.1"
+  },
+  "case_id": "case-011",
+  "generated_at": "2026-01-02T03:04:05Z",
+  "input": {
+    "path": "legacy-v011-input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 2,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "legacy-v011-input\\legacy-encoded.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "aec204f4f4e6afd03b38c50d7294db57bdee2b87750422930fc237acbfe08658",
+      "size": 49,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-204662a370cf270b"
+    },
+    {
+      "ordinal": 2,
+      "path": "legacy-v011-input\\legacy-note.txt",
+      "layer_id": "L0003",
+      "artifact_sha256": "9cb36d085f3431f83bbe8c0d0ed8954df2d80fe757ac68abd903c1caff278167",
+      "size": 48,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-63e48178e6994de4"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "aec204f4f4e6afd03b38c50d7294db57bdee2b87750422930fc237acbfe08658",
+      "layer_id": "L0001",
+      "path": "legacy-v011-input\\legacy-encoded.txt",
+      "size": 49,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1700000000,
+      "readonly": false
+    },
+    {
+      "artifact_sha256": "9cb36d085f3431f83bbe8c0d0ed8954df2d80fe757ac68abd903c1caff278167",
+      "layer_id": "L0003",
+      "path": "legacy-v011-input\\legacy-note.txt",
+      "size": 48,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1700000000,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256": "aec204f4f4e6afd03b38c50d7294db57bdee2b87750422930fc237acbfe08658",
+      "size": 49,
+      "display_name": "legacy-v011-input\\legacy-encoded.txt",
+      "virtual_path": "legacy-v011-input\\legacy-encoded.txt",
+      "kind": "UTF8_TEXT"
+    },
+    {
+      "layer_id": "L0002",
+      "parent_layer_id": "L0001",
+      "depth": 1,
+      "artifact_sha256": "7b9d6fec0bd6ce1f71f91f7040ab81c64d3a473c00e8e0aaa0d4d3f2d87c50d5",
+      "size": 34,
+      "display_name": "base64-decoded",
+      "virtual_path": "legacy-v011-input\\legacy-encoded.txt!/base64-decoded",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "BASE64_DECODE",
+        "input_sha256": "aec204f4f4e6afd03b38c50d7294db57bdee2b87750422930fc237acbfe08658",
+        "output_sha256": "7b9d6fec0bd6ce1f71f91f7040ab81c64d3a473c00e8e0aaa0d4d3f2d87c50d5",
+        "input_size": 49,
+        "output_size": 34,
+        "confidence": "PROBABLE",
+        "parent_layer_id": "L0001",
+        "layer_id": "L0002"
+      }
+    },
+    {
+      "layer_id": "L0003",
+      "depth": 0,
+      "artifact_sha256": "9cb36d085f3431f83bbe8c0d0ed8954df2d80fe757ac68abd903c1caff278167",
+      "size": 48,
+      "display_name": "legacy-v011-input\\legacy-note.txt",
+      "virtual_path": "legacy-v011-input\\legacy-note.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.1",
+    "records": [
+      {
+        "evidence_id": "ev-204662a370cf270b",
+        "artifact_sha256": "aec204f4f4e6afd03b38c50d7294db57bdee2b87750422930fc237acbfe08658",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidence": "PROBABLE",
+        "tool_version": "0.1.1"
+      },
+      {
+        "evidence_id": "ev-63e48178e6994de4",
+        "artifact_sha256": "9cb36d085f3431f83bbe8c0d0ed8954df2d80fe757ac68abd903c1caff278167",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidence": "PROBABLE",
+        "tool_version": "0.1.1"
+      },
+      {
+        "evidence_id": "ev-8464022d94f72352",
+        "artifact_sha256": "7b9d6fec0bd6ce1f71f91f7040ab81c64d3a473c00e8e0aaa0d4d3f2d87c50d5",
+        "evidence_type": "LAYER_DECODED",
+        "description": "base64-decoded via base64-decode from L0001 (49 -> 34 bytes, confidence PROBABLE)",
+        "detection_method": "base64-strict-decode",
+        "confidence": "PROBABLE",
+        "parent_evidence_id": "ev-204662a370cf270b",
+        "tool_version": "0.1.1"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "transform": "BASE64_DECODE",
+      "input_sha256": "aec204f4f4e6afd03b38c50d7294db57bdee2b87750422930fc237acbfe08658",
+      "output_sha256": "7b9d6fec0bd6ce1f71f91f7040ab81c64d3a473c00e8e0aaa0d4d3f2d87c50d5",
+      "input_size": 49,
+      "output_size": 34,
+      "confidence": "PROBABLE",
+      "parent_layer_id": "L0001",
+      "layer_id": "L0002"
+    }
+  ],
+  "diagnostics": [],
+  "summary": {
+    "files_analyzed": 2,
+    "layers": 3,
+    "extracted_artifacts": 1,
+    "evidence_records": 3,
+    "confirmed": 0,
+    "probable": 3,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 97,
+    "stored_bytes": 131,
+    "truncated_or_limited": false
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "value": "556576e278b2b7081ab19c4a2be2da18662134f35cc85db9660d0948d73441bd",
+    "covers": "SHA-256 over the UTF-8 JSON serialization of this report with integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,4 @@
+# Keep content-addressed test fixtures and synthetic fuzz seeds byte-exact on
+# every platform; Git must never convert their line endings on checkout.
+crates/analyzer/tests/fixtures/** -text
+fuzz/seeds/** -text

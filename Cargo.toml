@@ -1,0 +1,53 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/evidence",
+    "crates/file-intelligence",
+    "crates/layer-engine",
+    "crates/binary-analysis",
+    "crates/reporting",
+    "crates/analyzer",
+    "apps/layertrace-cli",
+]
+
+[workspace.package]
+version = "0.1.3"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+authors = ["LayerTrace contributors"]
+
+[workspace.dependencies]
+# Internal crates
+layertrace-core = { path = "crates/core" }
+layertrace-evidence = { path = "crates/evidence" }
+layertrace-file-intelligence = { path = "crates/file-intelligence" }
+layertrace-layer-engine = { path = "crates/layer-engine" }
+layertrace-binary-analysis = { path = "crates/binary-analysis" }
+layertrace-reporting = { path = "crates/reporting" }
+layertrace-analyzer = { path = "crates/analyzer" }
+
+# External crates
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+tar = "0.4"
+flate2 = "1.0"
+base64 = "0.22"
+walkdir = "2"
+memchr = "2"
+windows-sys = "0.61"
+ed25519-dalek = "3"
+getrandom = "0.3"
+
+# Dev dependencies
+tempfile = "3"
+proptest = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
