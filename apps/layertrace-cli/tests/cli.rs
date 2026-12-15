@@ -300,19 +300,11 @@ fn corrupted_private_key_storage_fails_without_leaking_material() {
     let mut text = fs::read_to_string(&key_path).unwrap();
     let marker = "data: ";
     let index = text.find(marker).unwrap() + marker.len();
-    let replacement = if text.as_bytes()[index] == b'A' {
-        'B'
-    } else {
-        'A'
-    };
-    text.replace_range(index..index + 1, &replacement.to_string());
+    let payload = text[index..].lines().next().unwrap().to_string();
+    // '!' is invalid in both Base64 (protected) and hex (unprotected) data,
+    // so the corruption is detected on every platform.
+    text.replace_range(index..index + 1, "!");
     fs::write(&key_path, &text).unwrap();
-    let payload = text
-        .lines()
-        .find(|line| line.starts_with(marker))
-        .unwrap()
-        .trim_start_matches(marker)
-        .to_string();
 
     let sign = run(layertrace()
         .args(["sign", "case-key-corrupt", "--key"])
