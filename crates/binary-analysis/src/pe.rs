@@ -473,12 +473,13 @@ fn parse_exports(
             let address = reader
                 .u32_le(functions_offset + ordinal_index as usize * 4)
                 .unwrap_or(0) as u64;
+            let ordinal = base.saturating_add(ordinal_index);
             let name = rva_to_offset(sections, headers_size, name_rva)
                 .and_then(|offset| reader.c_str(offset, MAX_CSTR))
-                .unwrap_or_else(|| format!("#{}", base + ordinal_index));
+                .unwrap_or_else(|| format!("#{ordinal}"));
             analysis.exports.push(ExportSymbol {
                 name,
-                ordinal: base + ordinal_index,
+                ordinal,
                 address,
             });
         }

@@ -176,7 +176,7 @@ ledger and the layer graph. Details: [docs/EVIDENCE.md](docs/EVIDENCE.md),
 
 ## Tests
 
-`cargo test --workspace` runs 250 tests: unit tests, integration tests
+`cargo test --workspace` runs 253 tests: unit tests, integration tests
 (archive nesting, corrupt files, limits, traversal, tamper detection,
 reproducibility, adversarial parser abuse, memory-budget boundaries, watchdog
 termination, signature trust) and property-based tests (Base64/hex roundtrips,

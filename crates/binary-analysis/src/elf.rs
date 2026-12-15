@@ -158,16 +158,28 @@ pub(crate) fn parse(data: &[u8], analysis: &mut BinaryAnalysis) {
                     let entry_size = if is_64 { 16usize } else { 8usize };
                     let count = ((file_size as usize) / entry_size).min(MAX_DYNAMIC_ENTRIES);
                     for entry_index in 0..count {
-                        let entry_base = (offset as usize).saturating_add(entry_index * entry_size);
-                        let tag = if is_64 {
-                            read_u64(&reader, little, entry_base).map(|value| value as i64)
-                        } else {
-                            read_u32(&reader, little, entry_base).map(|value| value as i32 as i64)
+                        let Some(entry_base) =
+                            (offset as usize).checked_add(entry_index * entry_size)
+                        else {
+                            break;
                         };
-                        let value = if is_64 {
-                            read_u64(&reader, little, entry_base + 8)
+                        let (tag, value) = if is_64 {
+                            let Some(value_offset) = entry_base.checked_add(8) else {
+                                break;
+                            };
+                            (
+                                read_u64(&reader, little, entry_base).map(|value| value as i64),
+                                read_u64(&reader, little, value_offset),
+                            )
                         } else {
-                            read_u32(&reader, little, entry_base + 4).map(u64::from)
+                            let Some(value_offset) = entry_base.checked_add(4) else {
+                                break;
+                            };
+                            (
+                                read_u32(&reader, little, entry_base)
+                                    .map(|value| value as i32 as i64),
+                                read_u32(&reader, little, value_offset).map(u64::from),
+                            )
                         };
                         if let (Some(tag), Some(value)) = (tag, value) {
                             if tag == 0 {

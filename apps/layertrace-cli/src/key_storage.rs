@@ -234,12 +234,10 @@ mod tests {
         let mut corrupted = text.clone();
         let marker = "data: ";
         let index = corrupted.find(marker).unwrap() + marker.len();
-        let replacement = if corrupted.as_bytes()[index] == b'A' {
-            'B'
-        } else {
-            'A'
-        };
-        corrupted.replace_range(index..index + 1, &replacement.to_string());
+        // Replace the first encoded byte with a character that is invalid in
+        // both Base64 (DPAPI-protected keys) and hex (unprotected keys), so the
+        // test exercises corruption on every platform.
+        corrupted.replace_range(index..index + 1, "!");
         assert!(parse_key_file(&corrupted).is_err());
 
         let truncated = &text[..text.len() / 2];
@@ -247,6 +245,24 @@ mod tests {
 
         // Interrupted write: header only, no data field.
         assert!(parse_key_file(KEY_FILE_HEADER).is_err());
+    }
+
+    #[test]
+    fn unprotected_key_file_rejects_invalid_hex_data() {
+        let seed = [7u8; 32];
+        let hex_seed = to_hex(&seed);
+        let valid = format!("{KEY_FILE_HEADER}\nprotection: none\ndata: {hex_seed}\n");
+        let parsed = parse_key_file(&valid).unwrap();
+        assert_eq!(
+            verifying_key_of(&parsed),
+            verifying_key_of(&signing_key_from_seed(seed))
+        );
+
+        let corrupted = format!(
+            "{KEY_FILE_HEADER}\nprotection: none\ndata: !{}\n",
+            &hex_seed[1..]
+        );
+        assert!(parse_key_file(&corrupted).is_err());
     }
 
     #[test]
