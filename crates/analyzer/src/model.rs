@@ -6,6 +6,7 @@ use layertrace_binary_analysis::BinaryAnalysis;
 use layertrace_core::{AnalysisLimits, Confidence, Diagnostic, ToolInfo};
 use layertrace_evidence::EvidenceLedger;
 use layertrace_file_intelligence::FileKind;
+use layertrace_investigation_graph::InvestigationGraph;
 use layertrace_layer_engine::{EmbeddedSignature, LayerNode, LayerOperation};
 use layertrace_reporting::{Integrity, ReportError, compute_integrity, verify_integrity};
 use serde::{Deserialize, Serialize};
@@ -176,6 +177,12 @@ pub struct CaseReport {
     /// Live-memory budget and peak (absent in reports before 0.1.2).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub memory: Option<MemoryBudgetRecord>,
+    /// Deterministic evidence graph derived from this report (absent in
+    /// reports before 0.2.0). When present it is covered by the report seal
+    /// and any detached signature, and verification cross-checks it against
+    /// the report content.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub graph: Option<InvestigationGraph>,
     pub integrity: Integrity,
 }
 

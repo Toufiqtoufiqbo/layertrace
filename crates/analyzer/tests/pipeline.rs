@@ -62,7 +62,13 @@ fn scan_file_creates_a_verifiable_case() {
 
     let verification = verify_case(&cases, "case-file").unwrap();
     assert!(verification.valid, "{:#?}", verification.checks);
-    assert_eq!(verification.checks.len(), 7);
+    assert_eq!(verification.checks.len(), 8);
+    assert!(
+        verification
+            .checks
+            .iter()
+            .any(|check| check.name == "evidence-graph" && check.passed)
+    );
     let authenticity = verification
         .checks
         .iter()

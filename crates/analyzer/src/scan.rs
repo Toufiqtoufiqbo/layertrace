@@ -381,8 +381,15 @@ fn analyze_case(
             enforcement: "checked before each extraction/decoding allocation; simultaneous parent and child buffers are counted"
                 .into(),
         }),
+        graph: None,
         integrity: Integrity::empty(),
     };
+    // Build and validate the derived evidence graph before sealing, so the
+    // graph is covered by the report seal (and any detached signature).
+    let evidence_graph = crate::graph_bridge::build_case_graph(&report).map_err(|error| {
+        AnalyzerError::AnalysisFailed(format!("evidence graph construction failed: {error}"))
+    })?;
+    report.graph = Some(evidence_graph);
     report.seal()?;
     layertrace_reporting::write_json_file(&case_dir.join(REPORT_FILE), &report)?;
 

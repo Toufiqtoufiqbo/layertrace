@@ -130,43 +130,55 @@ pub fn record_layers(
             continue;
         };
         let parent = layer_evidence.get(&operation.parent_layer_id).cloned();
-        let (evidence_type, method) = match operation.transform {
-            TransformKind::ZipEntry | TransformKind::TarEntry => {
-                (EvidenceType::LayerExtracted, "archive-entry-extract")
+        if let Some(draft) = layer_evidence_draft(layer, parent.as_deref()) {
+            if let Some(id) = recorder.add(draft) {
+                layer_evidence.insert(layer.layer_id.clone(), id);
             }
-            TransformKind::GzipDecompress => (EvidenceType::LayerExtracted, "gzip-inflate"),
-            TransformKind::EmbeddedContainer => {
-                (EvidenceType::LayerExtracted, "embedded-container-extract")
-            }
-            TransformKind::Base64Decode => (EvidenceType::LayerDecoded, "base64-strict-decode"),
-            TransformKind::HexDecode => (EvidenceType::LayerDecoded, "hex-decode"),
-        };
-        let description = format!(
-            "{} via {} from {} ({} -> {} bytes, confidence {})",
-            layer.display_name,
-            operation.transform.label(),
-            operation.parent_layer_id,
-            operation.input_size,
-            operation.output_size,
-            operation.confidence.as_str()
-        );
-        let mut draft = EvidenceDraft::new(
-            layer.artifact_sha256.clone(),
-            evidence_type,
-            description,
-            method,
-            operation.confidence,
-        );
-        if let Some(offset) = operation.source_offset {
-            draft = draft.with_offset(offset);
-        }
-        if let Some(parent) = parent {
-            draft = draft.with_parent(parent);
-        }
-        if let Some(id) = recorder.add(draft) {
-            layer_evidence.insert(layer.layer_id.clone(), id);
         }
     }
+}
+
+/// Draft recorded for one layer edge; shared with the graph bridge so layer
+/// provenance links to the exact evidence record identifier.
+pub(crate) fn layer_evidence_draft(
+    layer: &LayerNode,
+    parent_evidence_id: Option<&str>,
+) -> Option<EvidenceDraft> {
+    let operation = layer.operation.as_ref()?;
+    let (evidence_type, method) = match operation.transform {
+        TransformKind::ZipEntry | TransformKind::TarEntry => {
+            (EvidenceType::LayerExtracted, "archive-entry-extract")
+        }
+        TransformKind::GzipDecompress => (EvidenceType::LayerExtracted, "gzip-inflate"),
+        TransformKind::EmbeddedContainer => {
+            (EvidenceType::LayerExtracted, "embedded-container-extract")
+        }
+        TransformKind::Base64Decode => (EvidenceType::LayerDecoded, "base64-strict-decode"),
+        TransformKind::HexDecode => (EvidenceType::LayerDecoded, "hex-decode"),
+    };
+    let description = format!(
+        "{} via {} from {} ({} -> {} bytes, confidence {})",
+        layer.display_name,
+        operation.transform.label(),
+        operation.parent_layer_id,
+        operation.input_size,
+        operation.output_size,
+        operation.confidence.as_str()
+    );
+    let mut draft = EvidenceDraft::new(
+        layer.artifact_sha256.clone(),
+        evidence_type,
+        description,
+        method,
+        operation.confidence,
+    );
+    if let Some(offset) = operation.source_offset {
+        draft = draft.with_offset(offset);
+    }
+    if let Some(parent) = parent_evidence_id {
+        draft = draft.with_parent(parent);
+    }
+    Some(draft)
 }
 
 /// Record embedded signatures that were found but not extracted.
@@ -207,13 +219,46 @@ pub fn record_embedded(
     }
 }
 
+/// Which structured binary finding an evidence draft belongs to.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum BinaryEvidenceSlot {
+    Format,
+    Section(usize),
+    Import,
+    Export,
+    Indicator(usize),
+    Strings,
+    Category(String),
+}
+
 /// Record the structured results of a binary analysis.
 pub fn record_binary(
     recorder: &mut EvidenceRecorder<'_>,
     binary: &BinaryAnalysis,
     parent_evidence_id: Option<&str>,
 ) {
-    let parent = parent_evidence_id.map(str::to_string);
+    for (_slot, draft) in binary_evidence_drafts(binary, parent_evidence_id) {
+        recorder.add(draft);
+    }
+}
+
+/// Deterministic evidence drafts for one binary analysis, in recording order.
+///
+/// Shared by `record_binary` and the graph bridge: the bridge recomputes the
+/// content-derived evidence identifiers from the same drafts, so graph
+/// findings link to the exact ledger records (or to none when recording was
+/// limited).
+pub(crate) fn binary_evidence_drafts(
+    binary: &BinaryAnalysis,
+    parent_evidence_id: Option<&str>,
+) -> Vec<(BinaryEvidenceSlot, EvidenceDraft)> {
+    let mut drafts: Vec<(BinaryEvidenceSlot, EvidenceDraft)> = Vec::new();
+    let mut push = |slot: BinaryEvidenceSlot, mut draft: EvidenceDraft| {
+        if let Some(parent) = parent_evidence_id {
+            draft = draft.with_parent(parent);
+        }
+        drafts.push((slot, draft));
+    };
 
     if binary.format != BinaryFormat::None {
         let method = match binary.format {
@@ -222,9 +267,8 @@ pub fn record_binary(
             BinaryFormat::MachO => "macho-header-parse",
             BinaryFormat::None => "header-parse",
         };
-        add_parented(
-            recorder,
-            parent.as_deref(),
+        push(
+            BinaryEvidenceSlot::Format,
             EvidenceDraft::new(
                 binary.artifact_sha256.clone(),
                 EvidenceType::BinaryFormat,
@@ -235,11 +279,10 @@ pub fn record_binary(
         );
     }
 
-    for section in &binary.sections {
+    for (index, section) in binary.sections.iter().enumerate() {
         if section.entropy >= 7.0 && section.file_size > 0 {
-            add_parented(
-                recorder,
-                parent.as_deref(),
+            push(
+                BinaryEvidenceSlot::Section(index),
                 EvidenceDraft::new(
                     binary.artifact_sha256.clone(),
                     EvidenceType::BinarySection,
@@ -282,9 +325,8 @@ pub fn record_binary(
         } else {
             String::new()
         };
-        add_parented(
-            recorder,
-            parent.as_deref(),
+        push(
+            BinaryEvidenceSlot::Import,
             EvidenceDraft::new(
                 binary.artifact_sha256.clone(),
                 EvidenceType::ImportTable,
@@ -308,9 +350,8 @@ pub fn record_binary(
             .map(|symbol| symbol.name.as_str())
             .collect();
         let more = binary.exports.len().saturating_sub(names.len());
-        add_parented(
-            recorder,
-            parent.as_deref(),
+        push(
+            BinaryEvidenceSlot::Export,
             EvidenceDraft::new(
                 binary.artifact_sha256.clone(),
                 EvidenceType::ExportTable,
@@ -329,10 +370,9 @@ pub fn record_binary(
         );
     }
 
-    for indicator in &binary.indicators {
-        add_parented(
-            recorder,
-            parent.as_deref(),
+    for (index, indicator) in binary.indicators.iter().enumerate() {
+        push(
+            BinaryEvidenceSlot::Indicator(index),
             EvidenceDraft::new(
                 binary.artifact_sha256.clone(),
                 EvidenceType::PackingIndicator,
@@ -345,9 +385,8 @@ pub fn record_binary(
 
     let total_strings = binary.strings.ascii_count + binary.strings.utf16le_count;
     if total_strings > 0 {
-        add_parented(
-            recorder,
-            parent.as_deref(),
+        push(
+            BinaryEvidenceSlot::Strings,
             EvidenceDraft::new(
                 binary.artifact_sha256.clone(),
                 EvidenceType::StringsExtracted,
@@ -368,9 +407,8 @@ pub fn record_binary(
         );
     }
     for (category, count) in &binary.strings.categories {
-        add_parented(
-            recorder,
-            parent.as_deref(),
+        push(
+            BinaryEvidenceSlot::Category(category.clone()),
             EvidenceDraft::new(
                 binary.artifact_sha256.clone(),
                 EvidenceType::StringIndicator,
@@ -382,17 +420,8 @@ pub fn record_binary(
             ),
         );
     }
-}
 
-fn add_parented(
-    recorder: &mut EvidenceRecorder<'_>,
-    parent: Option<&str>,
-    mut draft: EvidenceDraft,
-) -> Option<String> {
-    if let Some(parent) = parent {
-        draft = draft.with_parent(parent);
-    }
-    recorder.add(draft)
+    drafts
 }
 
 fn permission_triplet(readable: bool, writable: bool, executable: bool) -> String {

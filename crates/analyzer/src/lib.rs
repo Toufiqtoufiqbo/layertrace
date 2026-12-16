@@ -4,12 +4,15 @@
 pub mod case;
 pub mod error;
 pub mod evidence_bridge;
+pub mod graph_bridge;
 pub mod inspect;
 pub mod model;
 pub mod scan;
 pub mod store;
 pub mod verify;
 pub mod walk;
+
+pub use graph_bridge::{build_case_graph, graph_limits_for_report, source_from_report};
 
 pub use case::{
     create_case_dir, existing_case_dir, failure_path, generate_case_id, load_case, read_failure,

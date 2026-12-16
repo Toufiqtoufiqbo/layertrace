@@ -253,6 +253,27 @@ pub fn verify_case_with_trust_store(
         },
     ));
 
+    // ----------------------------------------------------- evidence graph
+    // Legacy reports (before V0.2) have no graph; their checks stay unchanged.
+    // A report that carries a graph must have one that validates and matches
+    // the report content and artifact store exactly.
+    if let Some(graph) = &report.graph {
+        let graph_problems = verify_evidence_graph(&report, graph, &artifact_hashes);
+        checks.push(VerificationCheck::new(
+            "evidence-graph",
+            graph_problems.is_empty(),
+            if graph_problems.is_empty() {
+                format!(
+                    "{} nodes and {} edges verified against the sealed report, evidence ledger and artifact store",
+                    graph.nodes.len(),
+                    graph.edges.len()
+                )
+            } else {
+                graph_problems.join("; ")
+            },
+        ));
+    }
+
     // -------------------------------------------------------- authenticity
     let signature_path = directory.join(SIGNATURE_FILE);
     let authenticity = if signature_path.is_file() {
@@ -489,6 +510,97 @@ fn verify_layer_graph(report: &crate::model::CaseReport) -> Vec<String> {
                 break;
             }
         }
+    }
+
+    problems
+}
+
+/// Validate an embedded graph and prove it matches the sealed report.
+///
+/// The graph is checked in two independent ways:
+/// 1. structural validation under the report-sized limits;
+/// 2. byte-for-byte semantic comparison against the graph deterministically
+///    derived from the report's own records, plus an artifact-store check for
+///    every artifact node.
+///
+/// A legacy report without a graph skips this check entirely.
+fn verify_evidence_graph(
+    report: &crate::model::CaseReport,
+    graph: &layertrace_investigation_graph::InvestigationGraph,
+    artifact_hashes: &BTreeSet<String>,
+) -> Vec<String> {
+    let mut problems = Vec::new();
+    let limits = crate::graph_bridge::graph_limits_for_report(report);
+    let validation = graph.validate(&limits);
+    if !validation.valid {
+        let sample: Vec<String> = validation
+            .errors
+            .iter()
+            .take(6)
+            .map(|issue| format!("{} ({})", issue.code, issue.message))
+            .collect();
+        problems.push(format!(
+            "embedded graph failed validation with {} error(s): {}",
+            validation.errors.len(),
+            sample.join("; ")
+        ));
+    }
+
+    if graph.case_id != report.case_id {
+        problems.push(format!(
+            "embedded graph case id '{}' does not match report case id '{}'",
+            graph.case_id, report.case_id
+        ));
+    }
+    if graph.report_schema_version != report.schema_version {
+        problems.push(format!(
+            "embedded graph report schema '{}' does not match report schema '{}'",
+            graph.report_schema_version, report.schema_version
+        ));
+    }
+    if graph.tool != report.tool {
+        problems.push("embedded graph tool info does not match the report tool info".into());
+    }
+
+    let evidence_nodes = graph
+        .nodes
+        .iter()
+        .filter(|node| {
+            matches!(
+                node.payload,
+                layertrace_investigation_graph::NodePayload::Evidence(_)
+            )
+        })
+        .count();
+    if evidence_nodes != report.evidence.records.len() {
+        problems.push(format!(
+            "graph has {evidence_nodes} evidence nodes but the ledger has {} records",
+            report.evidence.records.len()
+        ));
+    }
+    for node in &graph.nodes {
+        if let layertrace_investigation_graph::NodePayload::Artifact(artifact) = &node.payload {
+            if !artifact_hashes.contains(&artifact.artifact_sha256) {
+                problems.push(format!(
+                    "graph artifact '{}' is not present and intact in the artifact store",
+                    artifact.artifact_sha256
+                ));
+            }
+        }
+    }
+
+    match crate::graph_bridge::build_case_graph(report) {
+        Ok(expected) => {
+            if graph != &expected {
+                problems.push(
+                    "embedded graph does not match the graph derived from the report content"
+                        .into(),
+                );
+            }
+        }
+        Err(error) => problems.push(format!(
+            "could not derive the expected graph from the report: {error}"
+        )),
     }
 
     problems
