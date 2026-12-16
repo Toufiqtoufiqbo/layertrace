@@ -18,6 +18,7 @@ layertrace-core = { path = "../crates/core" }
 layertrace-evidence = { path = "../crates/evidence" }
 layertrace-file-intelligence = { path = "../crates/file-intelligence" }
 layertrace-layer-engine = { path = "../crates/layer-engine" }
+layertrace-investigation-graph = { path = "../crates/investigation-graph" }
 layertrace-reporting = { path = "../crates/reporting" }
 
 [[bin]]
@@ -58,6 +59,13 @@ bench = false
 [[bin]]
 name = "report_parsing"
 path = "fuzz_targets/report_parsing.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "graph"
+path = "fuzz_targets/graph.rs"
 test = false
 doc = false
 bench = false
