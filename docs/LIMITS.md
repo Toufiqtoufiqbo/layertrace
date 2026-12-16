@@ -52,6 +52,27 @@ A report whose analysis was limited has `summary.truncated_or_limited = true`.
 Absence of a finding in a truncated analysis is not evidence of absence, and the
 report says so explicitly.
 
+## Evidence graph limits (V0.2)
+
+`InvestigationGraph` validation and queries use `GraphLimits`, recorded with no
+runtime-only fields and clamped by `GraphLimits::sanitized()` to hard ceilings:
+
+| Limit | Default | Hard clamp |
+| ----- | ------- | ---------- |
+| `max_nodes` | 200,000 | 2,000,000 |
+| `max_edges` | 500,000 | 5,000,000 |
+| `max_traversal_depth` | 64 | 256 |
+| `max_query_results` | 1,000 | 100,000 |
+| `max_serialized_bytes` | 64 MiB | 512 MiB |
+| `max_provenance_chain` | 64 | 256 |
+| `max_metadata_entries` | 64 | 256 |
+| `max_string_length` | 4,096 bytes | 65,536 bytes |
+
+The analyzer derives limits for a case from its report content
+(`graph_limits_for_report`), never below the defaults and never above the hard
+ceilings. Exceeding a limit during graph validation/CLI queries maps to exit
+code 6. Graphs are immutable per report and do not relax any analysis limit.
+
 ## CLI overrides
 
 `scan` accepts `--max-depth`, `--max-file-size` and `--max-total-extracted`.

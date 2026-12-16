@@ -1,6 +1,14 @@
 # Roadmap
 
-## V0.2
+## V0.2.0 (delivered on `feature/v0.2-evidence-graph`)
+
+- Deterministic, provenance-first **Evidence Graph Intelligence** over sealed
+  `CaseReport` facts: typed nodes/edges, content-derived SHA-256 IDs, clamped
+  limits, bounded validation and queries, versioned JSON export and the
+  `layertrace graph` CLI (`build`, `validate`, `show`, `trace`, `export`).
+  See [V0.2-GRAPH.md](V0.2-GRAPH.md).
+
+## V0.2.x (remaining)
 
 - More container formats: 7-Zip, RAR (via optional pure-Rust parsers), XZ, Zstd,
   Bzip2, and ISO/OVB images.

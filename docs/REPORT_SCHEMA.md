@@ -24,6 +24,7 @@ that were sealed.
 | `diagnostics` | array | non-fatal errors, limits, skipped entries |
 | `summary` | object | counters and `truncated_or_limited` |
 | `memory` | object (optional) | 0.1.2+: `limit_bytes`, `peak_live_bytes`, `enforcement` |
+| `graph` | object (optional) | 0.2.0+: deterministic `InvestigationGraph` (`layertrace.graph.v1`) derived from this report; absent in V0.1.0–V0.1.3 reports |
 | `integrity` | object | `algorithm`, `value`, `covers` |
 
 ## Layer node
@@ -125,10 +126,12 @@ renamed to `report.partial.json`).
 
 ## Independent verification
 
-`layertrace verify <case-id>` performs six checks:
+`layertrace verify <case-id>` performs seven checks for legacy V0.1.0–V0.1.3
+reports:
 
 1. `case-identity` – the report's `case_id` matches the directory name.
-2. `report-integrity` – the seal above.
+2. `report-integrity` – the seal above (which also covers the embedded graph
+   when present).
 3. `artifact-integrity` – each `artifacts/<sha256>` file hashes to its name; every
    referenced digest exists; no unreferenced artifact exists.
 4. `evidence-ledger` – the ledger rules in [EVIDENCE.md](EVIDENCE.md).
@@ -136,7 +139,16 @@ renamed to `report.partial.json`).
    operation input/output digests and sizes match the actual layers, the
    flattened `operations` array equals the layer edges, roots and file records
    point at real layers.
-6. `case-layout` – the case directory contains exactly `report.json` and
-   `artifacts/`.
+6. `authenticity` – signature/trust-store assessment (`UNSIGNED` is reported
+   neutrally).
+7. `case-layout` – the case directory contains exactly `report.json` and
+   `artifacts/` (plus an optional `report.sig.json`).
 
-Exit code is 4 when any check fails, 0 otherwise.
+For V0.2.0 reports carrying an embedded `graph`, an additional `evidence-graph`
+check (between `layer-graph` and `authenticity`, for eight checks total)
+requires the embedded graph to validate under bounded limits, match the case
+ID/schema/tool/evidence count, reference existing artifact digests and exactly
+equal the graph rebuilt from the report.
+
+Exit code is 4 when any check fails, 0 otherwise. Details of the graph schema,
+limits and CLI are in [V0.2-GRAPH.md](V0.2-GRAPH.md).

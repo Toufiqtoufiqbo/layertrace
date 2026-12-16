@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.2.0 - Evidence Graph Intelligence
+
+### Added
+
+- **Standalone `layertrace-investigation-graph` crate** (depends only on
+  `layertrace-core`, `serde`, `serde_json`, `sha2`, `thiserror`; property tests
+  use `proptest`). No analyzer, report or binary-parser types leak in.
+- Typed, provenance-first graph derived entirely from a `CaseReport`:
+  - nodes: `ARTIFACT`, `LAYER`, `OPERATION`, `EVIDENCE`, `BINARY_FINDING`;
+  - edges: `DERIVED_FROM`, `EXTRACTED_FROM`, `DECODED_FROM`, `PRODUCED`,
+    `ANALYZED_BY`, `SUPPORTED_BY`, `LOCATED_IN`, `REFERENCES`, each carrying
+    provenance, supporting evidence IDs, confidence and creation method.
+  - No functions, execution events, malware identities, attribution or
+    inferred relationships; only facts already recorded in the report.
+- Deterministic SHA-256 content-derived IDs (`nd-…`, `ed-…`, `op-…`) over a
+  domain-separated, length-prefixed canonical encoding; `graph_id` binds the
+  sorted graph body. Timestamp-, order- and platform-independent.
+- Strict bounded validation: structural/provenance rules, provenance-hierarchy
+  acyclicity (`DERIVED_FROM`/`EXTRACTED_FROM`/`DECODED_FROM`/`PRODUCED`/
+  `SUPPORTED_BY`), confidence ordering, digest/ID recomputation, evidence
+  references, and resource limits (nodes, edges, depth, query results,
+  serialized size, provenance chain, metadata entries, string length).
+- Bounded queries: evidence per artifact, derived artifacts, operations per
+  artifact, evidence per finding, artifact origin trace, binary findings,
+  ancestors/descendants, connected components and invalid/unreferenced nodes.
+- Versioned, deterministic JSON export (`layertrace.graph.export.v1`) with
+  source case metadata, seal digest and validation outcome.
+- Analyzer integration: new reports embed the graph (`CaseReport.graph`,
+  optional field), built before sealing so seals and Ed25519 signatures cover
+  it. `verify` adds an `evidence-graph` check for reports carrying a graph
+  (8 checks); legacy reports keep their 7 checks and bytes.
+- CLI `layertrace graph build|validate|show|trace|export` with bounded,
+  deterministic output and explicit error codes. Read-only: never modifies a
+  case directory, never executes analyzed content, opens no network.
+- `fuzz/fuzz_targets/graph.rs` (+ synthetic seeds), property-based tests
+  (`proptest`), graph integration tests, analyzer graph integration tests,
+  CLI graph tests (including legacy fixture behavior and tamper rejection),
+  and dependency-free benchmarks (`cargo bench -p layertrace-investigation-graph`).
+
+### Changed
+
+- Workspace version bumped to 0.2.0.
+- Graph validation uses indexed lookups and adjacency maps, so large graphs
+  validate near-linearly.
+
 ## 0.1.3 - OS-level isolation, trust hardening and ZIP64 validation
 
 ### Added
