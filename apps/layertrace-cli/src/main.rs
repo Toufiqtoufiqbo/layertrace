@@ -3,6 +3,7 @@
 #[cfg(windows)]
 mod dpapi;
 mod duration;
+mod graph_cli;
 #[cfg(windows)]
 mod job_object;
 mod key_storage;
@@ -158,6 +159,12 @@ enum Command {
         json: bool,
     },
 
+    /// Build, validate, show, trace and export investigation graphs.
+    Graph {
+        #[command(subcommand)]
+        action: graph_cli::GraphAction,
+    },
+
     /// Manage the local trust store.
     Trust {
         #[command(subcommand)]
@@ -227,6 +234,21 @@ enum CliError {
     #[error("JSON error: {0}")]
     Json(#[from] serde_json::Error),
 
+    #[error("case '{case_id}' has no artifact with digest {artifact_sha256}")]
+    ArtifactNotFound {
+        case_id: String,
+        artifact_sha256: String,
+    },
+
+    #[error("case '{0}' failed report seal verification; refusing to derive a graph from it")]
+    ReportSealInvalid(String),
+
+    #[error("case '{0}': embedded graph does not match the graph derived from the report")]
+    GraphMismatch(String),
+
+    #[error("graph error: {0}")]
+    Graph(#[from] layertrace_investigation_graph::GraphError),
+
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),
 
@@ -277,6 +299,10 @@ fn exit_code(error: &CliError) -> u8 {
         CliError::Analyzer(AnalyzerError::CaseNotFound(_)) => EXIT_CASE_NOT_FOUND,
         CliError::Analyzer(AnalyzerError::AnalysisTimedOut { .. }) => EXIT_TIMEOUT,
         CliError::Analyzer(AnalyzerError::AnalysisAborted { .. }) => EXIT_RESOURCE_LIMIT,
+        CliError::Graph(layertrace_investigation_graph::GraphError::LimitExceeded { .. }) => {
+            EXIT_RESOURCE_LIMIT
+        }
+        CliError::GraphMismatch(_) | CliError::ReportSealInvalid(_) => EXIT_VERIFICATION_FAILED,
         _ => EXIT_ERROR,
     }
 }
@@ -322,6 +348,8 @@ fn run(cli: Cli) -> Result<u8, CliError> {
                 quiet,
             )
         }
+
+        Command::Graph { action } => graph_cli::run(&cases_dir, action),
 
         Command::Inspect {
             file,
