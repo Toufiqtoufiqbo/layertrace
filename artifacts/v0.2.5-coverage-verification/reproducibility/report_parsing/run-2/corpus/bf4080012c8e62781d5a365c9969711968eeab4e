@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrace.re-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_bable": 1,
+    "unverified": 0,
+    "d": 0,
+    "input_bytes": 35,
+    "storebytes": 35,
+    "stored_bytes": ytes": 35,
+ set to the empty string"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_verol": {
+    "name": "LayerTrace",
+    "version": "0.1.3",
+    "max_evidence_records": 200000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256ction_method": "content-heuristic",
+        "confidenc     "m}a
+ x

@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity snapshot: snapshot path exists and is not a directory
+  caused by: invalid similarity snapshot: snapshot path exists and is not a directory

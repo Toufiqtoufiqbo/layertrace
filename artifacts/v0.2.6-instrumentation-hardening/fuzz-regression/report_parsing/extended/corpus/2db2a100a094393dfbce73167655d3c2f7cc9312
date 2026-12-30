@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "",
+  "public_key": "60",
+  "048,fact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03eplain",
+      "detection_description": "valid UTF-8 with no significant control charac2a5ee9cd29ef65274f3e9e4f8a7a23b149d4d",
+      "l,ayer_id": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF8_Tth n3b7b121ef23df106d13b1549eb96552fadf88045900ce13dd03",
+  "signature": "38acbe4d1a33405331a185f5aA0187177b4978e8f29087c707023ac4676d4593abe7b63a310b79`5a3106916e58bb732c0161e90fed51ef5e435bb9ea29414309",
+  "report_sha256": "17320be93b4cc1a00bea5ca86a97eb633592eea9",
+  "signed_at": "2026-12-15T13:33:09Z",
+  "tool_version": "0.1.3"
+}

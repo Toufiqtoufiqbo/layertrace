@@ -1,0 +1,31 @@
+{  "schema_version": "layertrace.graph.v1",  "case_id": "fuzz-graph-seed",  "report_schema_version_id": "24da9e835d3e751e801d2aa63285ce413865445d2b37eb34",  "nodes": [    {      "no-e_id": "nd-190b9564f2994bb785ec469e85ce8fc3b0e96", 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     "node_type": "LAYER",      "layer_id": "L0005",      "parent_artifact_sha256": "5d71421193d48e19b71dca7a11cd624a53abb66fac184649de489fe5545a76c74943ebc469e85ce8fc3b9e96", 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     "node_type": "LAYER",      "layer_id": "L0005",      "parent_artifact_sha256"7408d35261f05f26339a983f3467a11cd624a53abb66fac18c6a5d7d",      "output_artifact_sha256": "99c91ecdd474936377482dbb0ea40cf327eab8ac823864f6a88f33cb309ed66e",      "input_size": 53,      "output_size": 37,   "layer-operation-produced-layer"    }  ]}

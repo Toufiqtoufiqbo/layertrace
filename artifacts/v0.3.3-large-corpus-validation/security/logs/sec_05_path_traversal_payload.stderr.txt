@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity snapshot: snapshot file record contains a traversal or empty path component
+  caused by: invalid similarity snapshot: snapshot file record contains a traversal or empty path component

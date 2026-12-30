@@ -1,0 +1,1 @@
+{"finding_id":"df-b0cce1c417bb6dbd14984c019ee2f54edfb926f6297","result_schema_version":"layertrace.detection.report.v1","engine_version":"layertrace.detection.engine.v1",r":"EQ","expected":{"kind":"SCALAR","vaility":{"state":"PRESEN­Ý,"data":{"kind":"BOOL","value":true}},"result":"TRUE","avRUOUor":null}

@@ -1,0 +1,15 @@
+dependency,kind,declared_in,direct,version_source,used_by_detection_code,justification,allowed_by_phase1
+layertrace-core,normal,workspace,Cargo.toml workspace dependency,path crates/core (workspace 0.2.0),yes,"sha256_hex for deterministic df-<sha256> finding IDs and Confidence evidence_strength type",yes
+layertrace-binary-analysis,normal,workspace,Cargo.toml workspace dependency,path crates/binary-analysis (workspace 0.2.0),yes,"BinaryFormat for rule formats, finding artifact_format and provenance source_format (frozen dependency list)",yes
+serde,normal,workspace,Cargo.toml workspace dependency,workspace serde 1.0 derive,no direct runtime I/O; derive Serialize/Deserialize on models,"Deterministic serialization/deserialization model derives for rule/condition/feature/finding/outcome types",yes
+thiserror,normal,workspace,Cargo.toml workspace dependency,workspace thiserror 2,no I/O; error derives,"Structured DetectionError/MemoryBudgetExceeded error implementation",yes
+serde_json,dev,workspace dev-dependency of layertrace-detection,Cargo.toml workspace dev dependency,workspace serde_json 1.0,tests only,"Serialization round-trip, byte-identical JSON and no-float/forbidden-key determinism tests; not linked into library runtime",yes (dev-only)
+layertrace-analyzer,absent,not declared,no,n/a,no,"Explicitly out of Phase 1 scope / prohibited (no analyzer dependency)",no
+layertrace-evidence,absent,not declared,no,n/a,no,"Explicitly out of Phase 1 scope (no Evidence Ledger/DetectionFeature changes)",no
+layertrace-investigation-graph,absent,not declared,no,n/a,no,"Explicitly out of Phase 1 scope (no graph bridge/schema changes)",no
+layertrace-reporting,absent,not declared,no,n/a,no,"Explicitly out of Phase 1 scope (no report schema/sealing changes)",no
+layertrace-similarity,absent,not declared,no,n/a,no,"Explicitly out of Phase 1 scope (no similarity dependency or verdicts)",no
+layertrace-cli,absent,not declared,no,n/a,no,"No CLI detection command/renderer/exit-code changes in Phase 1",no
+regex,absent,not declared,no,n/a,no,"Regex explicitly excluded from MVP rule/operator model",no
+external rule loader / script engine,absent,not declared,no,n/a,no,"No external/dynamic rules, closures, scripts, network/filesystem/clock access",no
+Cargo.lock,resolution,n/a,n/a,workspace lockfile,no,"Only added [[package]] layertrace-detection 0.2.0 referencing existing resolved packages; no new third-party package version added",yes

@@ -1,0 +1,26 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 536870912,
+    "max_singled": 268435456,
+    "martifact": 2000,
+    "max_string_length"  "path": "input\\note.txt",
+      "si  "max_archive_entries":@iles_per_scan": 2048,
+    "max_embedded_candize": 35,
+      "kind": "UTF8_TEXT",
+      "ezis": "text/plain",{
+    "too
+     /"detection_description": "validrsion    "detection_con":fid	  -5

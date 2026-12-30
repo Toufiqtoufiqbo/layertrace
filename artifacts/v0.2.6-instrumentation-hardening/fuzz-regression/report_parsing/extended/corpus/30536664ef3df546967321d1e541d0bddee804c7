@@ -1,0 +1,5 @@
+{
+  "schema_version": "layertrace.re3:33:09Z",
+  "input": {
+    "path": "input",
+    "kind":{n": "layertrace.reportle_size": 268435

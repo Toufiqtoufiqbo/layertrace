@@ -1,0 +1,14 @@
+{
+    "limits": {
+    "": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max$depth": 8,"max_compresbedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "maal": 50000
+  },
+  "roots": [
+    {
+    "artifact_sha259a6241dd822a5ee9¥›ÍÆef65274f79ddc4{
+ 4fc9b4c03e9 "sc h

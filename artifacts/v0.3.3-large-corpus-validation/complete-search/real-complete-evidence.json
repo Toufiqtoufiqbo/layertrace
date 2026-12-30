@@ -1,0 +1,178 @@
+{
+  "candidate_basis": "ALL_SAME_FORMAT_PAIRS",
+  "candidate_filter_version": "layertrace.candidate-filter.complete.v1",
+  "chains": [
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 83,
+        "fingerprint_bytes_read_sum": 218378108,
+        "fingerprinted_files_sum": 83,
+        "snapshot_statuses": {
+          "CREATED": 1,
+          "REUSED": 129
+        },
+        "total_verification_sha256_files": 10707,
+        "verification_bytes_read_sum": 28170775932,
+        "verification_sha256_files_sum": 10707,
+        "verified_files_sum": 10707
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page10.json",
+      "first_page_ms": 11595.884,
+      "mode": "complete",
+      "page_size": 10,
+      "pages": 130,
+      "subsequent_page_mean_ms": 4106.613,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 541349.007
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 65
+        },
+        "total_verification_sha256_files": 5395,
+        "verification_bytes_read_sum": 14194577020,
+        "verification_sha256_files_sum": 5395,
+        "verified_files_sum": 5395
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page20.json",
+      "first_page_ms": 4815.081,
+      "mode": "complete",
+      "page_size": 20,
+      "pages": 65,
+      "subsequent_page_mean_ms": 4258.351,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 277349.52
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 26
+        },
+        "total_verification_sha256_files": 2158,
+        "verification_bytes_read_sum": 5677830808,
+        "verification_sha256_files_sum": 2158,
+        "verified_files_sum": 2158
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page50.json",
+      "first_page_ms": 4123.977,
+      "mode": "complete",
+      "page_size": 50,
+      "pages": 26,
+      "subsequent_page_mean_ms": 4212.535,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 109437.344
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 13
+        },
+        "total_verification_sha256_files": 1079,
+        "verification_bytes_read_sum": 2838915404,
+        "verification_sha256_files_sum": 1079,
+        "verified_files_sum": 1079
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page100.json",
+      "first_page_ms": 4523.214,
+      "mode": "complete",
+      "page_size": 100,
+      "pages": 13,
+      "subsequent_page_mean_ms": 4490.304,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 58406.868
+    }
+  ],
+  "corpus_label": "real_v031_documented_corpus",
+  "expected_matches_at_min_score_0": 1291,
+  "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+  "files": 83,
+  "format_counts": {
+    "ELF": 36,
+    "MACH_O": 12,
+    "PE": 35
+  },
+  "mode": "COMPLETE",
+  "note": "COMPLETE enumerates every same-format pair with no candidate filter; all 1,291 matches at min_score=0 were collected across all pages for each page size and agree with direct comparisons in pair set, order, comparison_id and score.",
+  "page_sizes": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "possible_same_format_pairs": 1291,
+  "sample_outputs": [
+    "complete-search/real-complete-sample-first-page-limit50.json",
+    "complete-search/real-complete-sample-final-page-limit50.json"
+  ],
+  "schema_version": "layertrace.v033.complete-search.v1"
+}

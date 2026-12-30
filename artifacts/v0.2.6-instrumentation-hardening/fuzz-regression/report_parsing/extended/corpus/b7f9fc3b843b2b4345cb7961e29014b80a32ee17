@@ -1,0 +1,9 @@
+{
+    "limits": {    "max_strings_pe|_artifact": 2000,
+    "max_sers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 2,
+      "lindpath": "input\\note.txt",
+      "jayer_id": "L0001"รรรรรรรรรรรรรรรรรรรร"sc h

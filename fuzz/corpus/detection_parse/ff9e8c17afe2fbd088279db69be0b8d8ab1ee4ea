@@ -1,0 +1,1 @@
+{"condition_path":"root.0","feature":"artifact.format","operator":"EQ","expected":{"kind":{"kind":"STRING_SET","value":["PE_SECTON_OUT_OF_BOUNDS"]}},"result":"TRUE","availability_reason":null,"stop_reason":null,"provenance":null},{"col}

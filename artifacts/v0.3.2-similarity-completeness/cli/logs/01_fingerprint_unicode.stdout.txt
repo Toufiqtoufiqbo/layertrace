@@ -1,0 +1,334 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v2",
+  "input": {
+    "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\copy with spaces & unicode-├ÖΓÇª├ÖΓÇ₧├Ö┬ü.exe",
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "size_bytes": 5120
+  },
+  "exact_identity": {
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "size_bytes": 5120
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 5120,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "overlay_size": 426,
+      "section_count": 5
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 1536,
+        "file_offset": 1024,
+        "file_size": 1536,
+        "entropy_scaled": 45235,
+        "executable": true,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": 8192,
+        "virtual_size": 768,
+        "file_offset": 2560,
+        "file_size": 768,
+        "entropy_scaled": 45234,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": ".data",
+        "virtual_address": 12288,
+        "virtual_size": 512,
+        "file_offset": 3584,
+        "file_size": 512,
+        "entropy_scaled": 45233,
+        "executable": false,
+        "writable": true,
+        "readable": true
+      },
+      {
+        "name": ".idata",
+        "virtual_address": 16384,
+        "virtual_size": 191,
+        "file_offset": 4096,
+        "file_size": 191,
+        "entropy_scaled": 30050,
+        "executable": false,
+        "writable": true,
+        "readable": true
+      },
+      {
+        "name": ".edata",
+        "virtual_address": 20480,
+        "virtual_size": 86,
+        "file_offset": 4608,
+        "file_size": 86,
+        "entropy_scaled": 30436,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      }
+    ],
+    "import_libraries": [
+      "KERNEL32.dll",
+      "USER32.dll"
+    ],
+    "imported_functions": [
+      "KERNEL32.dll!CreateFileA",
+      "KERNEL32.dll!ReadFile",
+      "KERNEL32.dll!CloseHandle",
+      "USER32.dll!MessageBoxA"
+    ],
+    "exports": [
+      {
+        "name": "entry",
+        "ordinal": 1,
+        "address": 4096
+      },
+      {
+        "name": "helper",
+        "ordinal": 2,
+        "address": 4112
+      }
+    ],
+    "content_chunks": [
+      "3bd0a123bb3df00e17a34f98b56dc8d3",
+      "3fbb720d8db6a969a0cb0dbf9a81cb26",
+      "5dd91a85efee07cc450108b16215a2c0",
+      "9e2b94fe5b23753d2941ad25db5787ff",
+      "d46c52c8331117734d39ae68ae7cabeb"
+    ],
+    "content_bytes_sampled": 3093,
+    "content_chunks_total": 5,
+    "content_truncated": false,
+    "content_coverage": {
+      "model_version": "layertrace.content-coverage.v2",
+      "scope": "valid_declared_section_ranges",
+      "status": "FULL",
+      "bytes_available": 3093,
+      "bytes_examined": 3093,
+      "bytes_unexamined": 0,
+      "byte_coverage_micros": 1000000,
+      "chunk_occurrences_total": 5,
+      "chunk_hashes_retained": 5,
+      "chunk_retention_status": "FULL",
+      "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+      "unexamined_ranges": [],
+      "unexamined_ranges_count": 0,
+      "unexamined_ranges_truncated": false,
+      "examined_sections_sha256": "dc86e57a5d2c37353ca7cd77a74d64072feab6a03ddbf28590533c7c003fbe3e"
+    }
+  },
+  "normalized": {
+    "metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 13,
+      "section_count_bucket": 3,
+      "section_alignment": 4096,
+      "file_alignment": 512
+    },
+    "section_order": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".idata",
+      ".edata"
+    ],
+    "sections": [
+      {
+        "name": ".data",
+        "permissions": "rw-",
+        "size_bucket": 10,
+        "relative_size_bucket": 3,
+        "virtual_to_raw": "equal",
+        "entropy_band": 9
+      },
+      {
+        "name": ".edata",
+        "permissions": "r--",
+        "size_bucket": 7,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "equal",
+        "entropy_band": 6
+      },
+      {
+        "name": ".idata",
+        "permissions": "rw-",
+        "size_bucket": 8,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "equal",
+        "entropy_band": 6
+      },
+      {
+        "name": ".rdata",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 5,
+        "virtual_to_raw": "equal",
+        "entropy_band": 9
+      },
+      {
+        "name": ".text",
+        "permissions": "r-x",
+        "size_bucket": 11,
+        "relative_size_bucket": 10,
+        "virtual_to_raw": "equal",
+        "entropy_band": 9
+      }
+    ],
+    "import_libraries": [
+      "kernel32.dll",
+      "user32.dll"
+    ],
+    "imported_functions": [
+      "kernel32.dll!closehandle",
+      "kernel32.dll!createfilea",
+      "kernel32.dll!readfile",
+      "user32.dll!messageboxa"
+    ],
+    "exports": [
+      "entry",
+      "helper"
+    ],
+    "content_chunks": [
+      "3bd0a123bb3df00e17a34f98b56dc8d3",
+      "3fbb720d8db6a969a0cb0dbf9a81cb26",
+      "5dd91a85efee07cc450108b16215a2c0",
+      "9e2b94fe5b23753d2941ad25db5787ff",
+      "d46c52c8331117734d39ae68ae7cabeb"
+    ],
+    "content_bytes_sampled": 3093,
+    "content_chunks_total": 5,
+    "content_truncated": false,
+    "content_coverage": {
+      "model_version": "layertrace.content-coverage.v2",
+      "scope": "valid_declared_section_ranges",
+      "status": "FULL",
+      "bytes_available": 3093,
+      "bytes_examined": 3093,
+      "bytes_unexamined": 0,
+      "byte_coverage_micros": 1000000,
+      "chunk_occurrences_total": 5,
+      "chunk_hashes_retained": 5,
+      "chunk_retention_status": "FULL",
+      "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+      "unexamined_ranges": [],
+      "unexamined_ranges_count": 0,
+      "unexamined_ranges_truncated": false,
+      "examined_sections_sha256": "dc86e57a5d2c37353ca7cd77a74d64072feab6a03ddbf28590533c7c003fbe3e"
+    }
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",
+      "action": "kept separate from structural tokens",
+      "reason": "whole-file hash answers exact byte identity only and must not drive structural similarity"
+    },
+    {
+      "field": "raw.file_metadata.pe_timestamp",
+      "action": "removed from normalized metadata",
+      "reason": "linker build timestamp is build metadata, not executable structure"
+    },
+    {
+      "field": "raw.file_metadata.entry_point",
+      "action": "replaced by entry_point_present and entry_point_section",
+      "reason": "absolute entry address/RVA is relocation and image-base sensitive"
+    },
+    {
+      "field": "raw.sections[].virtual_address",
+      "action": "removed from normalized sections",
+      "reason": "absolute virtual addresses change under rebasing without changing structural shape"
+    },
+    {
+      "field": "raw.sections[].file_offset",
+      "action": "removed from normalized sections",
+      "reason": "file offsets change with layout and alignment padding"
+    },
+    {
+      "field": "raw.sections[].virtual_size,file_size",
+      "action": "reduced to size buckets and virtual-to-raw relation",
+      "reason": "exact sizes include alignment padding while coarse shape is structural"
+    },
+    {
+      "field": "raw.sections[].entropy_scaled",
+      "action": "reduced to 0.5 entropy band",
+      "reason": "minor compression/compiler variation should not erase structural agreement"
+    },
+    {
+      "field": "raw.sections[].name",
+      "action": "NUL/whitespace trimmed and ASCII lowercase",
+      "reason": "case-only decoration is non-semantic"
+    },
+    {
+      "field": "raw.sections order",
+      "action": "order-insensitive descriptor set plus separate order token",
+      "reason": "section reordering preserves structural similarity while the order difference stays visible"
+    },
+    {
+      "field": "raw.import_libraries",
+      "action": "basename extracted and ASCII lowercased, sorted unique",
+      "reason": "filesystem path prefixes and case are non-semantic"
+    },
+    {
+      "field": "raw.imported_functions,exports[].name",
+      "action": "trimmed, ASCII lowercased, sorted unique",
+      "reason": "symbol case and declaration order are non-semantic; no underscore stripping or demangling is assumed"
+    },
+    {
+      "field": "raw.exports[].ordinal,address",
+      "action": "excluded from normalized tokens",
+      "reason": "export ordinals and link-time addresses depend on link layout"
+    },
+    {
+      "field": "raw.file_metadata.size",
+      "action": "reduced to bit-length bucket",
+      "reason": "coarse scale feature; exact size stays in raw and exact identity"
+    },
+    {
+      "field": "raw.content_chunks",
+      "action": "hashed from section slice bytes only; offsets/lengths not hashed",
+      "reason": "content features describe bytes independent of file layout"
+    },
+    {
+      "field": "raw.relocation_sensitive bytes",
+      "action": "retained; not masked",
+      "reason": "currently parsed data does not prove relocation locations, so masking would manufacture false similarity"
+    },
+    {
+      "field": "pe.checksum",
+      "action": "not synthesized",
+      "reason": "current parser does not expose a checksum field; no unproven feature is added"
+    }
+  ],
+  "raw_fingerprint_sha256": "0b58bbc5f54ab3a2fdd72100cc321c054b03b8e055c913de0a607ee4a72653dc",
+  "normalized_fingerprint_sha256": "71bd5e1f886390c853ea44b21c7d0a873320585ad1e36250a330837143f5d3ad"
+}

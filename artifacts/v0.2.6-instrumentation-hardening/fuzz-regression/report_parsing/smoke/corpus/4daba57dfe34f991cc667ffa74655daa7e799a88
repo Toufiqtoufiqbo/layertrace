@@ -1,0 +1,35 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version"
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "in{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name"content (UTF-4 text)",
+      "modified_unix": 1797341588,
+      "rput",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "eadonly": false
+    }
+  ],
+  "layers": [
+    {
+      "lalimits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    yer_id": "L0001",
+      "dept"max_string_lenghth""::

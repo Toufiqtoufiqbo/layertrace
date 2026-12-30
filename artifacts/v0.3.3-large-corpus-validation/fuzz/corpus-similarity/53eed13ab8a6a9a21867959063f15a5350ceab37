@@ -1,0 +1,34 @@
+{
+  "scheersa_vmion": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_sianation_features": 32,
+    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0.99,
+  "entries": [
+    {
+      "path": "a.exe",
+      "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+      "size_bytes"4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "note.txt",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candid!te_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

@@ -1,0 +1,107 @@
+﻿{
+    "schema_version":  "layertrace.v034.independent-review.integrity.v1",
+    "captured":  "2026-12-25T03:41:10.1489503-08:00",
+    "git":  {
+                "head_unchanged":  true,
+                "status_entry_count":  49,
+                "branch":  "feature/v0.2-evidence-graph",
+                "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+                "staged_count":  0,
+                "branch_unchanged":  true,
+                "main":  "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2"
+            },
+    "v033_manifest_reproduction":  {
+                                       "correct_5_file_exclusion":  {
+                                                                        "checked":  3462,
+                                                                        "mismatches":  0,
+                                                                        "missing":  0,
+                                                                        "mismatch_files":  [
+
+                                                                                           ]
+                                                                    },
+                                       "recorded_4_file_exclusion":  {
+                                                                         "checked":  3463,
+                                                                         "mismatches":  1,
+                                                                         "missing":  0,
+                                                                         "mismatch_files":  [
+                                                                                                "apps/layertrace-cli/src/similarity_cli.rs"
+                                                                                            ]
+                                                                     },
+                                       "note":  "Recorded Revision 2 skip list omitted apps/layertrace-cli/src/similarity_cli.rs which was modified after capture; see F-04",
+                                       "v034_expected_source_changes":  [
+                                                                            "apps/layertrace-cli/src/similarity_cli.rs",
+                                                                            "crates/similarity/src/corpus.rs",
+                                                                            "crates/similarity/src/lib.rs",
+                                                                            "crates/similarity/tests/v032_regressions.rs",
+                                                                            "fuzz/fuzz_targets/similarity.rs"
+                                                                        ]
+                                   },
+    "revision2_manifest":  {
+                               "excluded":  [
+                                                "revision2-investigation/scaling-work/** (transient synthetic corpus work)",
+                                                "revision2-investigation/manifest.sha256 (self)"
+                                            ],
+                               "entries":  91,
+                               "mismatches_or_missing":  0
+                           },
+    "external_samples":  {
+                             "mismatches_or_missing":  0,
+                             "bytes":  218378108,
+                             "count":  83
+                         },
+    "preexisting_v034_files":  [
+                                   "artifacts/v0.3.4-similarity-correctness-closure/baseline/baseline-audit-v034.json",
+                                   "artifacts/v0.3.4-similarity-correctness-closure/baseline/baseline-audit-v034.md",
+                                   "artifacts/v0.3.4-similarity-correctness-closure/baseline/git-state-before-v034.txt",
+                                   "artifacts/v0.3.4-similarity-correctness-closure/investigation/analyze.ps1",
+                                   "artifacts/v0.3.4-similarity-correctness-closure/validation/workspace-test-run1.log"
+                               ],
+    "semantic_files_unchanged":  "V0.3.3 manifest check excludes only the 5 V0.3.4 source changes; fingerprint.rs, normalize.rs, compare.rs, similarity.rs, limits.rs, snapshot.rs, memory.rs match V0.3.3 manifest",
+    "tools":  [
+                  {
+                      "tool":  "clang",
+                      "found":  false,
+                      "path":  ""
+                  },
+                  {
+                      "tool":  "clang++",
+                      "found":  false,
+                      "path":  ""
+                  },
+                  {
+                      "tool":  "cl",
+                      "found":  false,
+                      "path":  ""
+                  },
+                  {
+                      "tool":  "zig",
+                      "found":  false,
+                      "path":  ""
+                  },
+                  {
+                      "tool":  "ld.lld",
+                      "found":  false,
+                      "path":  ""
+                  },
+                  {
+                      "tool":  "ld.gold",
+                      "found":  false,
+                      "path":  ""
+                  },
+                  {
+                      "tool":  "gcc",
+                      "found":  true,
+                      "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe"
+                  },
+                  {
+                      "tool":  "g++",
+                      "found":  true,
+                      "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe"
+                  },
+                  {
+                      "tool":  "rustc",
+                      "found":  true,
+                      "path":  "C:\\Users\\Rahim\\.cargo\\bin\\rustc.exe"
+                  }
+              ]
+}

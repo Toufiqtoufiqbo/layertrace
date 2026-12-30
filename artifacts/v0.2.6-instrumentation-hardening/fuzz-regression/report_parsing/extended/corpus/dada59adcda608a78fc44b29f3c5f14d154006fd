@@ -1,0 +1,34 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "ca?e_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limitq": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archilayers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\n4f8a7a23b149d4d",
+      "layer_i[": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": 																							{
+    "tool_versino":  "0.1.3",
+    "records":  [
+				qqqqqqqqqqqqqqqqqqqqifact  

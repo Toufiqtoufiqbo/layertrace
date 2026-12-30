@@ -1,0 +1,16 @@
+{
+  "sat": "2026-12-15T13:33:09Z",
+  "ijput": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1 ,"ev-cn"  : 0  },
+  "limits": {
+    "max_inutp_filedepth":  100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+   "layer_id": "L0001",
+      "artifact_sha256"{
+{ "layertrace.res"  v","tool": {

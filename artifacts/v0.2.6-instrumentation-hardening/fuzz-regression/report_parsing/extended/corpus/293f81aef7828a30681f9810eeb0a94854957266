@@ -1,0 +1,19 @@
+{
+  "schema_version": "layertrace.repor3:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifgct": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_stored_bytmited": false
+  },
+  "memory":          7,
+    "peak_live_bytes"] 70,
+  simultaneous parent and child bu{  "h›hounted": "@l
+ 

@@ -1,0 +1,10 @@
+{
+  "schema_vlimits": {
+    "max_input_file_size": 268435456,
+    "fact": -3554432,
+    "max_total_extracted": 268435476,
+    "max_archivntries": 4097,
+    "max_depth": 6,
+    "-ax_compression_ratio": 331,
+    "max_files_per_scan": 2048,
+   maxn_: fabf11bl

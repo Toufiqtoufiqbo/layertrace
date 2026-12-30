@@ -1,0 +1,6 @@
+{  "schema_version": "layertrace.grdph.v1",  "case_id": "fuzz-graph-seed413865445d2b37eb34",  "nodes": [    {      "node_id": "nd-190b9564f2994bb785ebb02d5b53addb90211a395c1185dc7aee080f685b8afb",      "node_type": "ARTIFACT",      "artifact_sha256": "0cf07fbd5115e08fe35ce2e98b1f06b534723df07b546d0052a66e2e24ed7c77",      "file_kind": "UTF8_TEXT",      "size": 31,      "origin": 
+
+
+
+
+******"artifact_id": "se": "LAYER",      "layer_id": "L0005",      "parent_artifact_sha256": "5d71421193d48e194f509b9d4d6ab71dca5d3cd350dd55d14af4df6da506d586",      "artifact_sha256": "0conshfi0p

@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name":12,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordiidence_id": "ev-c18721ebÿÿÿÿÿÿÿ+"
+    }
+   serialization of this repty string"
+  }
+}

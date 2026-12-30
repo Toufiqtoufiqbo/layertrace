@@ -1,0 +1,448 @@
+{
+  "schema_version": "layertrace.graph.v1",
+  "case_id": "similarity-corpus-8efb64cea57eae6c",
+  "report_schema_version": "layertrace.similarity.corpus.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.2.0"
+  },
+  "graph_id": "26d44e0f6915a0750f1d8fcd74b3f9e3745864635a060f3edbc4e55cdc7188f4",
+  "nodes": [
+    {
+      "node_id": "nd-048bece85fd2bf6f9c863a757e864ab8d70505df05d781f40549e6a7f10b54a8",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "48c25f86dbf013f0c1480aeb8e2d317493c91fe69667ed2e1748942db5b4979c",
+      "file_kind": "PE",
+      "size": 512,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:48c25f86dbf013f0c1480aeb8e2d317493c91fe69667ed2e1748942db5b4979c"
+    },
+    {
+      "node_id": "nd-1a7b7edbe291f100bcfaad20a7f99d3e84efdaa121f84fd888aefaa3be772acc",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "735a940363c1ef0334a2fec5c9206fa51ecdd1e931d3179634fcfde1cc10c433",
+      "file_kind": "MACH_O",
+      "size": 3384,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:735a940363c1ef0334a2fec5c9206fa51ecdd1e931d3179634fcfde1cc10c433"
+    },
+    {
+      "node_id": "nd-3b487decdafbcfd68904a2d33e514941e43e5957118b8b1ad7d1d7f2b1916365",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "7eab8e368faa688bee4a0627eb169ad01154b2d26c700b66cb971f01b1ccda72",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:7eab8e368faa688bee4a0627eb169ad01154b2d26c700b66cb971f01b1ccda72"
+    },
+    {
+      "node_id": "nd-3cd1afeb8f09d5d6469c0a3eece941bb22dd7691f46a4cca1149018b3c17d7a1",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "7235cff3a23ea6e62179d1444ccd1d13ff6f733792ff8b09f333585761a724b8",
+      "file_kind": "PE",
+      "size": 1024,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:7235cff3a23ea6e62179d1444ccd1d13ff6f733792ff8b09f333585761a724b8"
+    },
+    {
+      "node_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+      "file_kind": "ELF",
+      "size": 3424,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234"
+    },
+    {
+      "node_id": "nd-5c79f2792cf61e446c011f48a66958a61bb8a82e3baabf13de4c3afa6a639a0d",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "02b4427ccf4338039046a70639830505ffd79bf0b59c8a7e0c4ce121073d3494",
+      "file_kind": "MACH_O",
+      "size": 3384,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:02b4427ccf4338039046a70639830505ffd79bf0b59c8a7e0c4ce121073d3494"
+    },
+    {
+      "node_id": "nd-5cf1bddd27d91e90aaf9d4bb57351b40c220e65b68f36f5316f8cef9e9366fd0",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "4a9960bbc3337e1901cc1897797186f82bc8c85cd6d4ff0869ba8eee5958d927",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:4a9960bbc3337e1901cc1897797186f82bc8c85cd6d4ff0869ba8eee5958d927"
+    },
+    {
+      "node_id": "nd-626e26bf0bd33fac60e122b90614ae03189635cd5b52bca935362e01f682b35c",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+      "file_kind": "PE",
+      "size": 448,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222"
+    },
+    {
+      "node_id": "nd-7d2656ee090d744b55f77fde7a3ee8498e10797b1d782990f89d5c94a7f6d1ee",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "631157ba8c790634e16c3e17b9ad747a0d4737e93da36ce224c462a9922e5f2a",
+      "file_kind": "MACH_O",
+      "size": 3384,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:631157ba8c790634e16c3e17b9ad747a0d4737e93da36ce224c462a9922e5f2a"
+    },
+    {
+      "node_id": "nd-7ecb0cf06e82415a46db68da726f15f28eb5c71611ce55636858c639524fd31b",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "8f26d4b58c64876df2df07ad9323283aa1a5a4bd679f5e54650beafdb71c0599",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:8f26d4b58c64876df2df07ad9323283aa1a5a4bd679f5e54650beafdb71c0599"
+    },
+    {
+      "node_id": "nd-892c51a13848564dd61de5986122f01d6ee6ae6765eb8d0f70bb34a095cb54e3",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "f79409473ba8c677878488c9ffc6e2c2fc6f1da96b6323a9cf27c589f2b2e6ba",
+      "file_kind": "PE",
+      "size": 310272,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:f79409473ba8c677878488c9ffc6e2c2fc6f1da96b6323a9cf27c589f2b2e6ba"
+    },
+    {
+      "node_id": "nd-9dd464392da0e16387cb0c660af9f3f77b39532d09aab6a46b5cffa3389d417c",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed"
+    },
+    {
+      "node_id": "nd-9ed8796cfeb59a7e4f44f335252561f6d9d027768eae305d759756efccaa8f07",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "0cf21fd934598d3d6d531c2e202041c3b6c5069d399c2d79e958e4ca27039b66",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:0cf21fd934598d3d6d531c2e202041c3b6c5069d399c2d79e958e4ca27039b66"
+    },
+    {
+      "node_id": "nd-a382e27672824e610f783b10885398ef05fec0d1acf699c5681689a52b76cab0",
+      "node_type": "EVIDENCE",
+      "evidence_id": "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0",
+      "evidence_type": "SIMILARITY_COMPARISON",
+      "confidence": "CONFIRMED",
+      "description": "similarity comparison sim-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0: primary=6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1 peer=6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1 status=IDENTICAL_BYTES exact_identity=true score=1.000000 components=[metadata=1.000000 sections=1.000000 imports_exports=1.000000 content=1.000000] algorithm=layertrace.similarity.weighted-jaccard.v1 fingerprint=layertrace.fingerprint.v1 shared_features=32 different_features=0 unavailable_features=0",
+      "source_artifact_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "detection_method": "layertrace.similarity.weighted-jaccard.v1"
+    },
+    {
+      "node_id": "nd-abe44d89f02b8bd826b4bc5950ebb3c45570cf183818955cf86ee2ca4686e843",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "f24975a8950dc65d037ccbb677e7891e5a56d8b820ff0817d8aaadc33341a5bc",
+      "file_kind": "PE",
+      "size": 512,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:f24975a8950dc65d037ccbb677e7891e5a56d8b820ff0817d8aaadc33341a5bc"
+    },
+    {
+      "node_id": "nd-b20966dadd6eaa2a5c56f6c452ca4c87b0fa05f88acb1e77522b29d27dfb469e",
+      "node_type": "BINARY_FINDING",
+      "artifact_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "finding_type": "INDICATOR",
+      "confidence": "CONFIRMED",
+      "metadata": {
+        "architecture": "x86-64",
+        "bits": "64",
+        "content_chunk_count": "5",
+        "endianness": "little",
+        "exact_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "export_count": "2",
+        "finding_subtype": "similarity_fingerprint",
+        "fingerprint_version": "layertrace.fingerprint.v1",
+        "format": "PE",
+        "import_library_count": "2",
+        "imported_function_count": "4",
+        "machine_type": "34404",
+        "normalized_fingerprint_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+        "raw_fingerprint_sha256": "ff466b2e91b01f3b00e74f8f04041a017e7758d19e10d1e1c17edcc1eddd7c3d",
+        "section_count": "5",
+        "size_bytes": "5120"
+      }
+    },
+    {
+      "node_id": "nd-c8781df214b7aead3130f6e6a54d2e46f9d1bf3f7c8048711216c2a3d3d80c22",
+      "node_type": "BINARY_FINDING",
+      "artifact_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "finding_type": "INDICATOR",
+      "confidence": "CONFIRMED",
+      "metadata": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "artifact_peer_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "artifact_primary_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "comparable": "true",
+        "comparison_id": "sim-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0",
+        "component_content": "1.000000",
+        "component_imports_exports": "1.000000",
+        "component_metadata": "1.000000",
+        "component_sections": "1.000000",
+        "different_feature_count": "0",
+        "exact_identity": "true",
+        "finding_subtype": "similarity_comparison",
+        "fingerprint_peer_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+        "fingerprint_primary_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+        "fingerprint_version": "layertrace.fingerprint.v1",
+        "overall_score": "1.000000",
+        "role": "primary",
+        "shared_feature_count": "32",
+        "status": "IDENTICAL_BYTES",
+        "summary": "exact byte identity confirmed (SHA-256 and size match); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s)",
+        "unavailable_feature_count": "0"
+      },
+      "evidence_id": "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0"
+    },
+    {
+      "node_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+      "file_kind": "ELF",
+      "size": 3424,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900"
+    },
+    {
+      "node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1"
+    },
+    {
+      "node_id": "nd-d8105083690248ac4fa5150dfc814d23fcddf50681250922b3f2372b637c8e91",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "d85eb9893c568d72754f8deb2c95532d03770445ecc3d3e74700d3c254d35e8c",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:d85eb9893c568d72754f8deb2c95532d03770445ecc3d3e74700d3c254d35e8c"
+    },
+    {
+      "node_id": "nd-dcc4eeeaa3b0c48f878a686a4877a1176a380596d10888949c3f5b64f422ea1b",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "1ca086fdf4dadd58acf6645ba58982d7d21417cfbff61460d954677a5b1e0d0a",
+      "file_kind": "PE",
+      "size": 512,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:1ca086fdf4dadd58acf6645ba58982d7d21417cfbff61460d954677a5b1e0d0a"
+    },
+    {
+      "node_id": "nd-e32e9be0ea55f491e14e736323439eb25719c4806f67c4b10c74a66be881ee70",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc"
+    },
+    {
+      "node_id": "nd-e6e76c07047522633d1a4d4084be057fa45e5f11dc449cc404a30015692468dd",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "e56f0aa33d77325d031261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+      "file_kind": "ELF",
+      "size": 3424,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:e56f0aa33d77325d031261e45979a41797980ea27c643deaa3c0bb332a8eb75f"
+    },
+    {
+      "node_id": "nd-e9bdc345ca16ccb14e6b543b266a4585fb3575c57b01cabca384d1b61ad8e5f4",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441",
+      "file_kind": "PE",
+      "size": 5120,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441"
+    },
+    {
+      "node_id": "nd-ef53b9b47cbef7a77b3f16144a5209fa35b1d01ef466a23c7ccae8cdf7f6db12",
+      "node_type": "BINARY_FINDING",
+      "artifact_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "finding_type": "INDICATOR",
+      "confidence": "CONFIRMED",
+      "metadata": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "artifact_peer_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "artifact_primary_sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "comparable": "true",
+        "comparison_id": "sim-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0",
+        "component_content": "1.000000",
+        "component_imports_exports": "1.000000",
+        "component_metadata": "1.000000",
+        "component_sections": "1.000000",
+        "different_feature_count": "0",
+        "exact_identity": "true",
+        "finding_subtype": "similarity_comparison",
+        "fingerprint_peer_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+        "fingerprint_primary_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+        "fingerprint_version": "layertrace.fingerprint.v1",
+        "overall_score": "1.000000",
+        "role": "peer",
+        "shared_feature_count": "32",
+        "status": "IDENTICAL_BYTES",
+        "summary": "exact byte identity confirmed (SHA-256 and size match); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s)",
+        "unavailable_feature_count": "0"
+      },
+      "evidence_id": "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0"
+    },
+    {
+      "node_id": "nd-f6e60ec3906160fd61f89c6d92f027be9da4538cfdf86312e7b51b70b20cd6c9",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "a94ee55e85c7f21c0b72631e3535d469080702c7a359ec7321f7a87ba7cbb8aa",
+      "file_kind": "PE",
+      "size": 512,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:a94ee55e85c7f21c0b72631e3535d469080702c7a359ec7321f7a87ba7cbb8aa"
+    },
+    {
+      "node_id": "nd-fc6b9728b1388eaf8be8bf673103a05e54c487add1baed49cf0bb0b6bebd8db7",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "80c1de10d81e5e1cebe0cf25b7058831e026a9c5e4a87e3d3706cf857a441eb0",
+      "file_kind": "PE",
+      "size": 5632,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:80c1de10d81e5e1cebe0cf25b7058831e026a9c5e4a87e3d3706cf857a441eb0"
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "ed-0024f51af5bb649f45673af4cfc25c6ee5c40603905fe3681e13dbbe8f2df145",
+      "source_node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "destination_node_id": "nd-c8781df214b7aead3130f6e6a54d2e46f9d1bf3f7c8048711216c2a3d3d80c22",
+      "relationship": "ANALYZED_BY",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "detail": "artifact '6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1' analyzed by similarity finding 'similarity_comparison'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-1ac33e88366419dcea8d81be2949358e927e87aa3218a794965e1975c8d4f69a",
+      "source_node_id": "nd-c8781df214b7aead3130f6e6a54d2e46f9d1bf3f7c8048711216c2a3d3d80c22",
+      "destination_node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "relationship": "LOCATED_IN",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+        "detail": "binary finding 'nd-c8781df214b7aead3130f6e6a54d2e46f9d1bf3f7c8048711216c2a3d3d80c22' located in 'nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-35983f518e2473465c6b195d2f38bfdf90edaa457ffa510ca9215b7a0c78426e",
+      "source_node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "destination_node_id": "nd-b20966dadd6eaa2a5c56f6c452ca4c87b0fa05f88acb1e77522b29d27dfb469e",
+      "relationship": "ANALYZED_BY",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "detail": "artifact '6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1' analyzed by similarity finding 'similarity_fingerprint'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-4aeb5d72b3c47dd68db2f69cfc1020ec73763906cd346844f834725f6d41649f",
+      "source_node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "destination_node_id": "nd-ef53b9b47cbef7a77b3f16144a5209fa35b1d01ef466a23c7ccae8cdf7f6db12",
+      "relationship": "ANALYZED_BY",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "detail": "artifact '6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1' analyzed by similarity finding 'similarity_comparison'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-5e25ddd9fbe7655675de79639512323a8bec46422f6608d32043d7ec017cc65e",
+      "source_node_id": "nd-ef53b9b47cbef7a77b3f16144a5209fa35b1d01ef466a23c7ccae8cdf7f6db12",
+      "destination_node_id": "nd-a382e27672824e610f783b10885398ef05fec0d1acf699c5681689a52b76cab0",
+      "relationship": "SUPPORTED_BY",
+      "provenance": {
+        "origin": "EVIDENCE_RECORD",
+        "record_id": "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0",
+        "detail": "binary finding 'nd-ef53b9b47cbef7a77b3f16144a5209fa35b1d01ef466a23c7ccae8cdf7f6db12' matches evidence 'sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0'"
+      },
+      "supporting_evidence_ids": [
+        "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0"
+      ],
+      "confidence": "CONFIRMED",
+      "creation_method": "binary-finding-evidence-match"
+    },
+    {
+      "edge_id": "ed-6d41eca168fd54925a6fcf0c94e874edc295c185b09682fde1453dc07115a6ad",
+      "source_node_id": "nd-b20966dadd6eaa2a5c56f6c452ca4c87b0fa05f88acb1e77522b29d27dfb469e",
+      "destination_node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "relationship": "LOCATED_IN",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+        "detail": "binary finding 'nd-b20966dadd6eaa2a5c56f6c452ca4c87b0fa05f88acb1e77522b29d27dfb469e' located in 'nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-b1782652c07c0fb2608243184ab79f3aa6aece9e315a29c72305dfc111d5d3a8",
+      "source_node_id": "nd-c8781df214b7aead3130f6e6a54d2e46f9d1bf3f7c8048711216c2a3d3d80c22",
+      "destination_node_id": "nd-a382e27672824e610f783b10885398ef05fec0d1acf699c5681689a52b76cab0",
+      "relationship": "SUPPORTED_BY",
+      "provenance": {
+        "origin": "EVIDENCE_RECORD",
+        "record_id": "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0",
+        "detail": "binary finding 'nd-c8781df214b7aead3130f6e6a54d2e46f9d1bf3f7c8048711216c2a3d3d80c22' matches evidence 'sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0'"
+      },
+      "supporting_evidence_ids": [
+        "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0"
+      ],
+      "confidence": "CONFIRMED",
+      "creation_method": "binary-finding-evidence-match"
+    },
+    {
+      "edge_id": "ed-b5453e7e17abc1c764696ef31d5e79ac5d22ef0b31ca1772020832fc41f028c7",
+      "source_node_id": "nd-ef53b9b47cbef7a77b3f16144a5209fa35b1d01ef466a23c7ccae8cdf7f6db12",
+      "destination_node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "relationship": "LOCATED_IN",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+        "detail": "binary finding 'nd-ef53b9b47cbef7a77b3f16144a5209fa35b1d01ef466a23c7ccae8cdf7f6db12' located in 'nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-d6f68d9ad79ed462bffe00c803fe8fa9cc04df120c0c0776696d8792fe224ed9",
+      "source_node_id": "nd-a382e27672824e610f783b10885398ef05fec0d1acf699c5681689a52b76cab0",
+      "destination_node_id": "nd-d0166fbbc71639337ac2a3acb1357431e71ca6977b145cd4957c2ccb5a3ea3d0",
+      "relationship": "REFERENCES",
+      "provenance": {
+        "origin": "EVIDENCE_RECORD",
+        "record_id": "sim-evidence-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0",
+        "detail": "evidence 'SIMILARITY_COMPARISON' references an artifact"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "evidence-artifact-reference"
+    }
+  ]
+}

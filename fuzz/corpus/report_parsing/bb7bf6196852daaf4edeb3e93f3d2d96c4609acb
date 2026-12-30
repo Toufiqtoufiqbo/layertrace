@@ -1,0 +1,36 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-1(T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entrie false
+    }
+  ],
+  "layers": [
+    {
+     ual_path": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records": [
+      {
+        "eviden   "algorithm": "sha256",
+    "value": "c0a4bf86b1663832c3 this report with integrity.value set to the emp    "virtual_pat

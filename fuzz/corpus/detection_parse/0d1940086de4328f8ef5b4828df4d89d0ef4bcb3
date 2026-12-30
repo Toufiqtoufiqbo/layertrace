@@ -1,0 +1,3 @@
+{"result_schema_version":"layertrace.detectior.report.v1","engine_version":"layertr0123456789abcdef","artifact_format":"PE","rule_id":"LT-INTEGRITY-9900","rule_version":1,"rule_name":"Stion.engine.v1","rule_set_version":"layertrace.custom.ruleset.5db6c65610123456789abcdef0123456789abcdef","artifact_rity":"INFO","status":"MATCH","status_reason":null,"evidence_strength":"CONFIRMED","analysis_completeness":"COMPLETE","condition_results"
+condition_p≈aIRMED","analysis_completeness":"COMPLETE","conditi"value":{"kindGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG012584G_Sror":null}
+3,"memory_budget_bytes":134217728}

@@ -1,0 +1,1 @@
+{"kind":"ALL","value":[{"kind":"PREDICATE","value":{"feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kiON_OUT_OF_BOUNDS"}}}},{"kind":"PREDICATE","value":{"feature":"bikind":"COUNT","value":0}}}]}

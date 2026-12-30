@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "namd": "LayerTract",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_sizeÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄrtifact":-3355443{
+  "schema_versid13afdf9097098b1549eb962,
+    "max_552fadtot

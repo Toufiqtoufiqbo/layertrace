@@ -1,0 +1,8 @@
+{
+    "rizetool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidence_id"    {
+  "schelayertrace.report.v1",
+  "tool": {
+                    "evidence_type":   "FILE

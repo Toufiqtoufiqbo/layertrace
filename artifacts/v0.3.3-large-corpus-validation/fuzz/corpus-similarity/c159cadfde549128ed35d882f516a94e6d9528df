@@ -1,0 +1,31 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\?tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": ianness": "little",
+      "bits": 64,
+  timestamp": ,
+        "entropy_scaled": 0,
+        "executable": true,
+        "writable": false,
+       "readable": true
+      }
+    ],
+    "import_librar

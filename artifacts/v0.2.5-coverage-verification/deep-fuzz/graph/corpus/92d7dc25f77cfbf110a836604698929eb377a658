@@ -1,0 +1,4 @@
+
+{  "schema_version": "layer-trace.graph.export.v1",  "source": {    "case_id": "fu2b37eb34",    "nodes": [      {        "node_id": "nd-190b9564f2994bb785ebb02d5b53addb90211a395c1185dc115e08fe35ce2e98b1f06b534723df0Éž546d0052a66e57c1abe153f4612eb6056aade58e2fb6",        "node_type": "LAYER",        "layer_id": "L0001",        "artifact_sha256": "d264157408d6f35261f05f26339a9ø3f3467a11c0de5fb5b18a",        "node_type": "ARTIFACT",  
+
+      "artinact_sha256": "f70b58ceda2542ad6af2f519EXT",        "size"

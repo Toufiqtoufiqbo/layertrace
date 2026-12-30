@@ -1,0 +1,18 @@
+{
+  "schema_ut": {
+    "path": "input",
+    "kind":  3052,
+    "max_depth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 0,
+    "evidence_r“œords": 1,
+    "confirmed": 0,
+    "probablied": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory":${
+    "limit_bytes":
+}

@@ -1,0 +1,173 @@
+﻿{
+    "schema_version":  "layertrace.v032.cli-reliability.v1",
+    "executable":  "D:\\v30target\\release\\layertrace.exe",
+    "executable_sha256":  "a537d8b1e4bfd77ac7b4215f64f665550edc19782a3e0fe8a7e8b4d06f09ac7c",
+    "case_count":  22,
+    "passed_count":  22,
+    "failed_count":  0,
+    "all_passed":  true,
+    "exit_code_policy":  {
+                             "6":  "resource limit or timeout error",
+                             "4":  "invalid or stale cursor / invalid saved result",
+                             "7":  "unsupported or malformed input",
+                             "0":  "success (complete search or explicit display page of a complete search; user-requested display pagination has next_cursor)",
+                             "2":  "valid partial search result with unexamined candidate pairs or time budget; next_cursor or partial status always explicit",
+                             "1":  "general error / I/O / overwrite refusal"
+                         },
+    "cases":  [
+                  {
+                      "name":  "fingerprint_unicode_space_path_json",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "version=layertrace.fingerprint.v2 coverage=FULL"
+                  },
+                  {
+                      "name":  "compare_json_explanation_truncation",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "score=1.0 coverage=FULL feature_lists_truncated=True"
+                  },
+                  {
+                      "name":  "corpus_complete_page1_unicode_space",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "candidates=28 shown=2 page=1 action=NEXT_PAGE"
+                  },
+                  {
+                      "name":  "corpus_complete_cursor_all_pages",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "unique_pairs=28 pages=14 err="
+                  },
+                  {
+                      "name":  "corpus_default_indexed_accounting",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "candidates=28/28 reduction=0.0 status=COMPLETE"
+                  },
+                  {
+                      "name":  "corpus_bounded_cap_continuation_exit_codes",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "pairs=28 pages=3 exits=2,2,0 err="
+                  },
+                  {
+                      "name":  "corpus_human_partial_visibility",
+                      "passed":  true,
+                      "exit_code":  2,
+                      "expected_exit_code":  2,
+                      "note":  "human shows partial/accounting/first_unexamined_pair/next_cursor"
+                  },
+                  {
+                      "name":  "invalid_cursor_exit_4",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "note":  "layertrace.exe : error: similarity error: invalid similarity cursor: cursor is not in ltc1.\u003cpayload\u003e.\u003cchecksum\u003e format\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...hecksum\u003e format:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: invalid similarity cursor: cursor is not in ltc1.\u003cpayload\u003e.\u003cchecksum\u003e format"
+                  },
+                  {
+                      "name":  "cursor_wrong_mode_exit_4",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "note":  "layertrace.exe : error: similarity error: invalid similarity cursor: cursor is bound to a different search mode, \r\nthreshold, filter version or limits\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...rsion or limits:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits"
+                  },
+                  {
+                      "name":  "stale_cursor_after_modification_exit_4",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "note":  "layertrace.exe : error: similarity error: stale similarity cursor: cursor was issued for a different corpus snapshot \r\n(files changed, deleted or added)\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...leted or added):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: stale similarity cursor: cursor was issued for a different corpus snapshot (files changed, deleted or \r\nadded)"
+                  },
+                  {
+                      "name":  "stale_cursor_after_deletion_exit_4",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "note":  "layertrace.exe : error: similarity error: stale similarity cursor: cursor was issued for a different corpus snapshot \r\n(files changed, deleted or added)\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...leted or added):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: stale similarity cursor: cursor was issued for a different corpus snapshot (files changed, deleted or \r\nadded)"
+                  },
+                  {
+                      "name":  "empty_corpus_complete_exit_0",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "entries=0 status=COMPLETE"
+                  },
+                  {
+                      "name":  "unsupported_input_exit_7",
+                      "passed":  true,
+                      "exit_code":  7,
+                      "expected_exit_code":  7,
+                      "note":  "layertrace.exe : error: similarity error: unsupported input \r\n\u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\notes.txt\u0027: no PE/ELF/Mach-O header recognized\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...ader recognized:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: unsupported input \u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\notes.txt\u0027: no PE/ELF/Mach-O \r\nheader recognized"
+                  },
+                  {
+                      "name":  "corrupt_input_exit_7",
+                      "passed":  true,
+                      "exit_code":  7,
+                      "expected_exit_code":  7,
+                      "note":  "layertrace.exe : error: similarity error: malformed PE input \r\n\u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\corrupt.exe\u0027: parser diagnostics: PE_BAD_OPTIONAL_HEADER\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...OPTIONAL_HEADER:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: malformed PE input \u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\corrupt.exe\u0027: parser \r\ndiagnostics: PE_BAD_OPTIONAL_HEADER"
+                  },
+                  {
+                      "name":  "max_file_size_exit_6",
+                      "passed":  true,
+                      "exit_code":  6,
+                      "expected_exit_code":  6,
+                      "note":  "layertrace.exe : error: similarity error: input \u0027C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\identical-a.exe\u0027 is 5120 bytes, over the 64 \r\nbyte limit\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...e 64 byte limit:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: input \u0027C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\identical-a.exe\u0027 is 5120 bytes, over the 64 \r\nbyte limit"
+                  },
+                  {
+                      "name":  "corpus_max_files_exit_6",
+                      "passed":  true,
+                      "exit_code":  6,
+                      "expected_exit_code":  6,
+                      "note":  "layertrace.exe : error: similarity error: similarity limit exceeded: max_files (2 \u003e 1)\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...x_files (2 \u003e 1):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: similarity limit exceeded: max_files (2 \u003e 1)"
+                  },
+                  {
+                      "name":  "corpus_timeout_exit_6",
+                      "passed":  true,
+                      "exit_code":  6,
+                      "expected_exit_code":  6,
+                      "note":  "layertrace.exe : error: similarity error: similarity operation timed out after 1 ms (limit 1 ms)\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...ms (limit 1 ms):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: similarity operation timed out after 1 ms (limit 1 ms)"
+                  },
+                  {
+                      "name":  "locked_input_io_error_exit_1",
+                      "passed":  true,
+                      "exit_code":  1,
+                      "expected_exit_code":  1,
+                      "note":  "layertrace.exe : error: similarity error: I/O error reading \r\n\u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\corpus with space \u0026 unicode-├ÖΓÇª├ÖΓÇ₧├Ö┬ü\\identical-a.exe\u0027: \r\nThe process cannot access the file because it is being used by another process. (os error 32)\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.2-similarity-completeness\\scripts\\run-cli-v032.ps1:19 char:20\r\n+ ... doutLines = \u0026 $Exe @CliArgs 2\u003e (Join-Path $logDir \"$Name.stderr.txt\") ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari.... (os error 32):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: I/O error reading \u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\corpus with space \u0026 \r\nunicode-├ÖΓÇª├ÖΓÇ₧├Ö┬ü\\identical-a.exe\u0027: The process cannot access the file because it is being used by another \r\nprocess. (os error 32)\r\n  caused by: The process cannot access the file because it is being used by another process. (os error 32)"
+                  },
+                  {
+                      "name":  "report_partial_exit_2",
+                      "passed":  true,
+                      "exit_code":  2,
+                      "expected_exit_code":  2,
+                      "note":  "saved partial report preserves exit 2 and cursor visibility"
+                  },
+                  {
+                      "name":  "legacy_v030_corpus_report_verifiable_exit_0",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "legacy result readable; graph emitted"
+                  },
+                  {
+                      "name":  "real_large_file_partial_budget_cli_disclosure",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "status=PARTIAL examined=1048576/19567104 unexamined_ranges=5"
+                  },
+                  {
+                      "name":  "real_large_self_compare_partial_coverage_not_full",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "note":  "coverage=PARTIAL fully_examined=False content_score=1.0"
+                  }
+              ]
+}

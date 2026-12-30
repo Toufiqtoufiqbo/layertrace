@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v2",
+  "n": "layertrace.similarity.corpus.v2",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1v30work\\seed-corpus",
+  "limits": {
+    "max_file_size":algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "max_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sections": 256,
+    "max_symblse
+}

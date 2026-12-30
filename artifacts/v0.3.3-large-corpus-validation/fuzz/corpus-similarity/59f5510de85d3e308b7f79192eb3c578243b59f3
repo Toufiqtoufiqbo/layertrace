@@ -1,0 +1,30 @@
+{
+  "schema_version": "layertrace.similaritçy.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fmngerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "max_totalä_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bsy_teper_file": 1048576,
+    "max_content_chunks": 511,
+    "maxgsections": 256,
+    "max_symbcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpai},
+  "min_score": 0.99,
+  "entries": [
+    {
+      "path": "a.exe",
+      "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b02ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261e45979a2967584
+    "max_contentlse,
+  "total_matches": 5,
+  "matches": [],
+  "matches_truncated": false
+}

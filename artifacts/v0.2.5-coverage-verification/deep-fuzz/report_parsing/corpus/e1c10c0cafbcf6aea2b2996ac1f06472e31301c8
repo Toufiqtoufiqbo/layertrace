@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrac09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_sized": 268435456,
+    "max_archive_entrieind": "UTF8_TEXT",
+     "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant co56": "ef0e set to the empty string"
+
+}

@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity cursor: cursor checksum does not match its payload
+  caused by: invalid similarity cursor: cursor checksum does not match its payload

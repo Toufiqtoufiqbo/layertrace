@@ -1,0 +1,141 @@
+﻿{
+    "captured":  "2026-12-19T08:27:37.0650221-08:00",
+    "overall_pass":  true,
+    "total_mismatches":  0,
+    "total_missing":  0,
+    "total_malformed":  0,
+    "v031_deliverables_manifest_entries":  2021,
+    "report_hashes":  {
+                          "evaluation":  "76917f70f22f9cfce262cba8a702d67bac97a16860dbb8a4b97dfeb5f2150cef",
+                          "robustness":  "ce001128c4cf6a2cacd209f3ab49693ce7503e208a028e052ce8df846e201916"
+                      },
+    "expected_source_changes":  {
+                                    "schema_version":  "layertrace.v031.expected-source-changes.v1",
+                                    "reason":  "V0.3.1 evaluation fixes: empty-surface candidate-token fallback, pure candidate selection helper, fuzz candidate coverage and seed docs. No V0.3.0 artifacts/docs/tests/fixtures were changed.",
+                                    "expected_change_count":  5,
+                                    "all_expected_files_changed":  true,
+                                    "files":  [
+                                                  {
+                                                      "file":  "crates/similarity/src/corpus.rs",
+                                                      "baseline_sha256":  "4424363ee83d10976b64aa2415a595c314d991538042d76cf0d4f3a60cac3f2a",
+                                                      "current_sha256":  "7a2bb3e94e11634978b71eede033b933487cf1d7374422a4c1cc220b5b28f933",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/lib.rs",
+                                                      "baseline_sha256":  "5a607340577a1a5f7084c1c97a9afa125b09df2ea508e4df04968d2e83c5bed8",
+                                                      "current_sha256":  "ebaf1a7f935b0841aa4204a4ba5ddbd03117e767ff4cb8fab3d6b5756a8e4d63",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/similarity.rs",
+                                                      "baseline_sha256":  "ad1ee5d70e0a7393ddd54db9ec6a89d9d4d6f52ad76c033422697d374de8e6c7",
+                                                      "current_sha256":  "a4591a3554f7215120b1eca96038df541097d3d165781696db98e7bc168036cb",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "fuzz/fuzz_targets/similarity.rs",
+                                                      "baseline_sha256":  "f716d643a96724d394ac6447ac2b2bcfc286da8a9255a86df9043f9494012726",
+                                                      "current_sha256":  "9efa882fc837a43a9d569cc2411bb40efc1fb24dd75bf6b1dc0d144dafcfa54c",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "fuzz/README.md",
+                                                      "baseline_sha256":  "ad62939a7282124af4ac6dbd729a61fd959f27e000c42a463d01fd2ca9c4ba2a",
+                                                      "current_sha256":  "0abc2f2e1cd20e906c3c170d1fa6536df0a80234fa86c87bf6554e94a0425ee6",
+                                                      "changed":  true
+                                                  }
+                                              ]
+                                },
+    "v030_manifest_changed_entries":  [
+                                          "crates/similarity/src/corpus.rs",
+                                          "crates/similarity/src/lib.rs",
+                                          "crates/similarity/src/similarity.rs",
+                                          "fuzz/fuzz_targets/similarity.rs",
+                                          "fuzz/README.md"
+                                      ],
+    "manifests":  [
+                      {
+                          "name":  "v031_deliverables",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\v031-deliverables.sha256",
+                          "entries":  2021,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "baseline_protected_excluding_expected_source_fixes",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\v031-baseline-protected.sha256",
+                          "entries":  1318,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v030_docs_and_artifacts_protected",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\v031-v030-docs-and-artifacts-protected.sha256",
+                          "entries":  1281,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v030_deliverables_protected_excluding_expected_source_fixes",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\v031-v030-deliverables-protected.sha256",
+                          "entries":  1297,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "prior_docs_and_fuzz_binaries_v030",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\prior-docs-and-fuzz-binaries-before.sha256",
+                          "entries":  20,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "prior_fuzz_seeds_v026",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\prior-fuzz-seeds-v026.sha256",
+                          "entries":  22,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "prior_fuzz_target_sources",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\checksums\\fuzz-targets-before.sha256",
+                          "entries":  7,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "legacy_fixture_v011",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\legacy-fixture-before.sha256",
+                          "entries":  4,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "pre_fix_results_snapshot",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\checksums\\pre-fix-results.sha256",
+                          "entries":  21,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      }
+                  ],
+    "git":  {
+                "branch_unchanged":  true,
+                "head_unchanged":  true,
+                "main_unchanged":  true,
+                "no_staged_changes":  true,
+                "v031_evaluation_present":  true,
+                "v031_robustness_present":  true,
+                "baseline_manifest_present":  true,
+                "no_external_sample_binaries_in_artifacts":  true
+            }
+}

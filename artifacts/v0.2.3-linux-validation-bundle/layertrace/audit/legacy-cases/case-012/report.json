@@ -1,0 +1,707 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.2"
+  },
+  "case_id": "case-012",
+  "generated_at": "2026-12-14T21:13:56Z",
+  "input": {
+    "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence",
+    "kind": "DIRECTORY",
+    "files_seen": 5,
+    "files_analyzed": 5,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip",
+      "layer_id": "L0001",
+      "artifact_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+      "size": 654,
+      "kind": "ZIP",
+      "evidence_id": "ev-fe816030591e9a93"
+    },
+    {
+      "ordinal": 2,
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\disguised.exe",
+      "layer_id": "L0009",
+      "artifact_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "size": 255,
+      "kind": "ZIP",
+      "evidence_id": "ev-f4c3d1d4fc227add"
+    },
+    {
+      "ordinal": 3,
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\encoded.txt",
+      "layer_id": "L0012",
+      "artifact_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+      "size": 56,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-37d68a31882e4577"
+    },
+    {
+      "ordinal": 4,
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\hello.txt",
+      "layer_id": "L0014",
+      "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "size": 23,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-20b2c0ecb0e8a7b6"
+    },
+    {
+      "ordinal": 5,
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\notes.md",
+      "layer_id": "L0015",
+      "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "size": 20,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-e4860a887eb83cc7"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+      "layer_id": "L0001",
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip",
+      "size": 654,
+      "kind": "ZIP",
+      "mime": "application/zip",
+      "signature": "ZIP local header",
+      "detection_description": "ZIP local header signature matched at offset 0",
+      "detection_confidence": "CONFIRMED",
+      "extension": "zip",
+      "extension_mismatch": false,
+      "extension_note": "extension '.zip' matches detected content (ZIP)",
+      "modified_unix": 1797269536,
+      "readonly": false
+    },
+    {
+      "artifact_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "layer_id": "L0009",
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\disguised.exe",
+      "size": 255,
+      "kind": "ZIP",
+      "mime": "application/zip",
+      "signature": "ZIP local header",
+      "detection_description": "ZIP local header signature matched at offset 0",
+      "detection_confidence": "CONFIRMED",
+      "extension": "exe",
+      "extension_mismatch": true,
+      "extension_note": "extension '.exe' suggests a different type, but content is ZIP",
+      "modified_unix": 1797269536,
+      "readonly": false
+    },
+    {
+      "artifact_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+      "layer_id": "L0012",
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\encoded.txt",
+      "size": 56,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797269535,
+      "readonly": false
+    },
+    {
+      "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "layer_id": "L0014",
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\hello.txt",
+      "size": 23,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797269535,
+      "readonly": false
+    },
+    {
+      "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "layer_id": "L0015",
+      "path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\notes.md",
+      "size": 20,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "md",
+      "extension_mismatch": false,
+      "extension_note": "extension '.md' matches detected content (UTF-8 text)",
+      "modified_unix": 1797269535,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+      "size": 654,
+      "display_name": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip",
+      "kind": "ZIP"
+    },
+    {
+      "layer_id": "L0002",
+      "parent_layer_id": "L0001",
+      "depth": 1,
+      "artifact_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "size": 255,
+      "display_name": "disguised.exe",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip!/disguised.exe",
+      "kind": "ZIP",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+        "output_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "input_size": 654,
+        "output_size": 255,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0001",
+        "layer_id": "L0002",
+        "entry_name": "disguised.exe"
+      }
+    },
+    {
+      "layer_id": "L0003",
+      "parent_layer_id": "L0002",
+      "depth": 2,
+      "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "size": 23,
+      "display_name": "hello.txt",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip!/disguised.exe!/hello.txt",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "output_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+        "input_size": 255,
+        "output_size": 23,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0002",
+        "layer_id": "L0003",
+        "entry_name": "hello.txt"
+      }
+    },
+    {
+      "layer_id": "L0004",
+      "parent_layer_id": "L0002",
+      "depth": 2,
+      "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "size": 20,
+      "display_name": "notes.md",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip!/disguised.exe!/notes.md",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "output_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+        "input_size": 255,
+        "output_size": 20,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0002",
+        "layer_id": "L0004",
+        "entry_name": "notes.md"
+      }
+    },
+    {
+      "layer_id": "L0005",
+      "parent_layer_id": "L0001",
+      "depth": 1,
+      "artifact_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+      "size": 56,
+      "display_name": "encoded.txt",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip!/encoded.txt",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+        "output_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+        "input_size": 654,
+        "output_size": 56,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0001",
+        "layer_id": "L0005",
+        "entry_name": "encoded.txt"
+      }
+    },
+    {
+      "layer_id": "L0006",
+      "parent_layer_id": "L0005",
+      "depth": 2,
+      "artifact_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+      "size": 40,
+      "display_name": "base64-decoded",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip!/encoded.txt!/base64-decoded",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "BASE64_DECODE",
+        "input_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+        "output_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+        "input_size": 56,
+        "output_size": 40,
+        "confidence": "PROBABLE",
+        "parent_layer_id": "L0005",
+        "layer_id": "L0006"
+      }
+    },
+    {
+      "layer_id": "L0007",
+      "parent_layer_id": "L0001",
+      "depth": 1,
+      "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "size": 23,
+      "display_name": "hello.txt",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip!/hello.txt",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+        "output_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+        "input_size": 654,
+        "output_size": 23,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0001",
+        "layer_id": "L0007",
+        "entry_name": "hello.txt"
+      }
+    },
+    {
+      "layer_id": "L0008",
+      "parent_layer_id": "L0001",
+      "depth": 1,
+      "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "size": 20,
+      "display_name": "notes.md",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\bundle.zip!/notes.md",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+        "output_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+        "input_size": 654,
+        "output_size": 20,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0001",
+        "layer_id": "L0008",
+        "entry_name": "notes.md"
+      }
+    },
+    {
+      "layer_id": "L0009",
+      "depth": 0,
+      "artifact_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "size": 255,
+      "display_name": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\disguised.exe",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\disguised.exe",
+      "kind": "ZIP"
+    },
+    {
+      "layer_id": "L0010",
+      "parent_layer_id": "L0009",
+      "depth": 1,
+      "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "size": 23,
+      "display_name": "hello.txt",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\disguised.exe!/hello.txt",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "output_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+        "input_size": 255,
+        "output_size": 23,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0009",
+        "layer_id": "L0010",
+        "entry_name": "hello.txt"
+      }
+    },
+    {
+      "layer_id": "L0011",
+      "parent_layer_id": "L0009",
+      "depth": 1,
+      "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "size": 20,
+      "display_name": "notes.md",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\disguised.exe!/notes.md",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "ZIP_ENTRY",
+        "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "output_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+        "input_size": 255,
+        "output_size": 20,
+        "confidence": "CONFIRMED",
+        "parent_layer_id": "L0009",
+        "layer_id": "L0011",
+        "entry_name": "notes.md"
+      }
+    },
+    {
+      "layer_id": "L0012",
+      "depth": 0,
+      "artifact_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+      "size": 56,
+      "display_name": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\encoded.txt",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\encoded.txt",
+      "kind": "UTF8_TEXT"
+    },
+    {
+      "layer_id": "L0013",
+      "parent_layer_id": "L0012",
+      "depth": 1,
+      "artifact_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+      "size": 40,
+      "display_name": "base64-decoded",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\encoded.txt!/base64-decoded",
+      "kind": "UTF8_TEXT",
+      "operation": {
+        "transform": "BASE64_DECODE",
+        "input_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+        "output_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+        "input_size": 56,
+        "output_size": 40,
+        "confidence": "PROBABLE",
+        "parent_layer_id": "L0012",
+        "layer_id": "L0013"
+      }
+    },
+    {
+      "layer_id": "L0014",
+      "depth": 0,
+      "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "size": 23,
+      "display_name": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\hello.txt",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\hello.txt",
+      "kind": "UTF8_TEXT"
+    },
+    {
+      "layer_id": "L0015",
+      "depth": 0,
+      "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "size": 20,
+      "display_name": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\notes.md",
+      "virtual_path": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-demo\\evidence\\notes.md",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.2",
+    "records": [
+      {
+        "evidence_id": "ev-fe816030591e9a93",
+        "artifact_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected ZIP: ZIP local header signature matched at offset 0",
+        "detection_method": "magic-signature",
+        "confidence": "CONFIRMED",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-f4c3d1d4fc227add",
+        "artifact_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected ZIP: ZIP local header signature matched at offset 0",
+        "detection_method": "magic-signature",
+        "confidence": "CONFIRMED",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-43dc14690a800d65",
+        "artifact_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "evidence_type": "EXTENSION_MISMATCH",
+        "description": "Extension mismatch: extension '.exe' suggests a different type, but content is ZIP",
+        "detection_method": "extension-cross-check",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-f4c3d1d4fc227add",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-37d68a31882e4577",
+        "artifact_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidence": "PROBABLE",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-20b2c0ecb0e8a7b6",
+        "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidence": "PROBABLE",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-e4860a887eb83cc7",
+        "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidence": "PROBABLE",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-8f3ff18437c5d470",
+        "artifact_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "disguised.exe via zip-entry from L0001 (654 -> 255 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-fe816030591e9a93",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-0bac04747a5138be",
+        "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "hello.txt via zip-entry from L0002 (255 -> 23 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-8f3ff18437c5d470",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-65d8398946af78e7",
+        "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "notes.md via zip-entry from L0002 (255 -> 20 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-8f3ff18437c5d470",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-2c937385824a665a",
+        "artifact_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "encoded.txt via zip-entry from L0001 (654 -> 56 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-fe816030591e9a93",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-4248ee36f590d107",
+        "artifact_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+        "evidence_type": "LAYER_DECODED",
+        "description": "base64-decoded via base64-decode from L0005 (56 -> 40 bytes, confidence PROBABLE)",
+        "detection_method": "base64-strict-decode",
+        "confidence": "PROBABLE",
+        "parent_evidence_id": "ev-2c937385824a665a",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-7eb7598c8bcf0cd1",
+        "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "hello.txt via zip-entry from L0001 (654 -> 23 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-fe816030591e9a93",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-8bf493e0ce4e9670",
+        "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "notes.md via zip-entry from L0001 (654 -> 20 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-fe816030591e9a93",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-66e753c49917d6fb",
+        "artifact_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "hello.txt via zip-entry from L0009 (255 -> 23 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-f4c3d1d4fc227add",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-2e6a4dea59e6128b",
+        "artifact_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+        "evidence_type": "LAYER_EXTRACTED",
+        "description": "notes.md via zip-entry from L0009 (255 -> 20 bytes, confidence CONFIRMED)",
+        "detection_method": "archive-entry-extract",
+        "confidence": "CONFIRMED",
+        "parent_evidence_id": "ev-f4c3d1d4fc227add",
+        "tool_version": "0.1.2"
+      },
+      {
+        "evidence_id": "ev-eaff09b86872ceae",
+        "artifact_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+        "evidence_type": "LAYER_DECODED",
+        "description": "base64-decoded via base64-decode from L0012 (56 -> 40 bytes, confidence PROBABLE)",
+        "detection_method": "base64-strict-decode",
+        "confidence": "PROBABLE",
+        "parent_evidence_id": "ev-37d68a31882e4577",
+        "tool_version": "0.1.2"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+      "output_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "input_size": 654,
+      "output_size": 255,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0001",
+      "layer_id": "L0002",
+      "entry_name": "disguised.exe"
+    },
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "output_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "input_size": 255,
+      "output_size": 23,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0002",
+      "layer_id": "L0003",
+      "entry_name": "hello.txt"
+    },
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "output_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "input_size": 255,
+      "output_size": 20,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0002",
+      "layer_id": "L0004",
+      "entry_name": "notes.md"
+    },
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+      "output_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+      "input_size": 654,
+      "output_size": 56,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0001",
+      "layer_id": "L0005",
+      "entry_name": "encoded.txt"
+    },
+    {
+      "transform": "BASE64_DECODE",
+      "input_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+      "output_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+      "input_size": 56,
+      "output_size": 40,
+      "confidence": "PROBABLE",
+      "parent_layer_id": "L0005",
+      "layer_id": "L0006"
+    },
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+      "output_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "input_size": 654,
+      "output_size": 23,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0001",
+      "layer_id": "L0007",
+      "entry_name": "hello.txt"
+    },
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "86acc167adf083c5d26184ab20e699302e6b92ed7b4bca991cbf1d2a61dc4581",
+      "output_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "input_size": 654,
+      "output_size": 20,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0001",
+      "layer_id": "L0008",
+      "entry_name": "notes.md"
+    },
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "output_sha256": "029010737b95c5b29648d16e7dcd6ebd0b5556641a4c832c09e53b20e54ff725",
+      "input_size": 255,
+      "output_size": 23,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0009",
+      "layer_id": "L0010",
+      "entry_name": "hello.txt"
+    },
+    {
+      "transform": "ZIP_ENTRY",
+      "input_sha256": "998a5f0529375944ce19160469c3ff393986ec7fed2dd082937368696a6fc549",
+      "output_sha256": "45c354a2a5c075fee3ebe4bfd0058bee3643bf5c1c506c31767f20ace8ce9407",
+      "input_size": 255,
+      "output_size": 20,
+      "confidence": "CONFIRMED",
+      "parent_layer_id": "L0009",
+      "layer_id": "L0011",
+      "entry_name": "notes.md"
+    },
+    {
+      "transform": "BASE64_DECODE",
+      "input_sha256": "4a00de2ffde0d4ddd61529f25585ea3a4f42db7d455ebbd6a02e8b64b0b4ef8e",
+      "output_sha256": "6859c4f8c3cc6c455e3044c2316dc763c229be48206fc7ba76bc0f8ef4c07b3d",
+      "input_size": 56,
+      "output_size": 40,
+      "confidence": "PROBABLE",
+      "parent_layer_id": "L0012",
+      "layer_id": "L0013"
+    }
+  ],
+  "diagnostics": [],
+  "summary": {
+    "files_analyzed": 5,
+    "layers": 15,
+    "extracted_artifacts": 10,
+    "evidence_records": 16,
+    "confirmed": 11,
+    "probable": 5,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 1008,
+    "stored_bytes": 1048,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_live_bytes": 932,
+    "enforcement": "checked before each extraction/decoding allocation; simultaneous parent and child buffers are counted"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "value": "a8198147358602a10eef36e866c4b4f0823f2171d7b1f5a6af10ccc427275111",
+    "covers": "SHA-256 over the UTF-8 JSON serialization of this report with integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "versiind": "DIR»¼«ªRY",
+    "files_seen": 1,
+    "filesbanalyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file
+}string_

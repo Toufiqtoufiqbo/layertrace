@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrase",
+  "generated_atmits": {
+    "max_input_file_size": 268435456,
+    "max_si": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "inputcd29ef65274149d4d",
+      "size"
+    "max_arfiles_skipped": 0
+  },
+  "limits": {
+    "max_   input "

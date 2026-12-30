@@ -1,0 +1,18 @@
+{"condition_path":"root.0","feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}},"availability":{"state":"PRESENT","data" benchmark rule","description":"Synthetic deterministic benchmark rule; not a production rule.","category":"FORMAT_INTEGRITY","supported_formats":["PE"],"required_features":["arti{"vefact.format","pe.alignment_relatiostic_codes","binary.sections
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ž.rwx_descriptors"],"c}
+ondition":{"kind":"ALL","valve"

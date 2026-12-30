@@ -1,0 +1,30 @@
+﻿=== V0.2.5 TracePC Original Runtime (unpatched FuzzerTracePC.cpp) ===
+captured=2026-12-18T08:10:19.6025849-08:00
+exe=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.5-coverage-verification\instrumentation\tracepc\original-build\tracepc_original_test.exe sha256=dc0c491d5356a78645147ec0b34530a099019b2d71b689f23962025beb989403
+original source=artifacts/v0.2.3-windows-validation/tools/patches/FuzzerTracePC.cpp.orig compiled into a copied archive; original archive not modified
+
+CASE diff0_all                  exit=   0 timeout=False cov=  4 ft=  4 | modules=1 counters=4 ranges=4 [00007ff726347900, 00007ff726347904), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=
+CASE diff0_none                 exit=   0 timeout=False cov=    ft=    | modules=1 counters=4 ranges=4 [00007ff726347900, 00007ff726347904), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=
+CASE diff1_first                exit=   1 timeout=False cov=    ft=    | modules=1 counters=5 ranges=5 [00007ff726347900, 00007ff726347905), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE diff1_tail                 exit=   1 timeout=False cov=    ft=    | modules=1 counters=5 ranges=5 [00007ff726347900, 00007ff726347905), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE diff1_all                  exit=   1 timeout=False cov=    ft=    | modules=1 counters=5 ranges=5 [00007ff726347900, 00007ff726347905), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE diff2_first                exit=   1 timeout=False cov=    ft=    | modules=1 counters=6 ranges=6 [00007ff726347900, 00007ff726347906), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE diff2_tail                 exit=   1 timeout=False cov=    ft=    | modules=1 counters=6 ranges=6 [00007ff726347900, 00007ff726347906), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE diff3_first                exit=   1 timeout=False cov=    ft=    | modules=1 counters=7 ranges=7 [00007ff726347900, 00007ff726347907), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE diff3_tail                 exit=   1 timeout=False cov=    ft=    | modules=1 counters=7 ranges=7 [00007ff726347900, 00007ff726347907), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE diff4_all                  exit=   1 timeout=False cov=    ft=    | modules=1 counters=8 ranges=8 [00007ff726347900, 00007ff726347908), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE deficit1_all               exit=   1 timeout=False cov=    ft=    | modules=1 counters=3 ranges=3 [00007ff726347900, 00007ff726347903), | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=PC_TABLE_SIZE_MISMATCH
+CASE two_modules_exact_all      exit=   0 timeout=False cov=  6 ft=  6 | modules=2 counters=6 ranges=4 [00007ff726347900, 00007ff726347904), 2 [00007ff7263478c0, 00007ff7263478c2), | tables=2 pcs=6 ranges=4 [00007ff7263474c0,00007ff726347500), 2 [00007ff7263470c0,00007ff7263470e0), | err=
+CASE two_modules_excess1_all    exit=   1 timeout=False cov=    ft=    | modules=2 counters=6 ranges=4 [00007ff726347900, 00007ff726347904), 2 [00007ff7263478c0, 00007ff7263478c2), | tables=2 pcs=5 ranges=4 [00007ff7263474c0,00007ff726347500), 1 [00007ff7263470c0,00007ff7263470d0), | err=PC_TABLE_SIZE_MISMATCH
+CASE two_modules_one_table_all  exit=  77 timeout=False cov=    ft=    | modules=2 counters=6 ranges=3 [00007ff726347900, 00007ff726347903), 3 [00007ff7263478c0, 00007ff7263478c3), | tables=1 pcs=6 ranges=6 [00007ff7263474c0,00007ff726347520), | err=ASSERT
+CASE two_tables_one_module_all  exit=  77 timeout=False cov=    ft=    | modules=1 counters=6 ranges=6 [00007ff726347900, 00007ff726347906), | tables=2 pcs=6 ranges=3 [00007ff7263474c0,00007ff7263474f0), 3 [00007ff7263470c0,00007ff7263470f0), | err=ASSERT
+CASE pcs_only                   exit=   0 timeout=False cov=    ft=    |  | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=
+CASE counters_only_all          exit=   0 timeout=False cov=    ft=    | modules=1 counters=4 ranges=4 [00007ff726347900, 00007ff726347904), |  | err=
+CASE unaligned_all              exit=   0 timeout=False cov=  5 ft=  5 | modules=1 counters=5 ranges=5 [000001ca77570001, 000001ca77570006), | tables=1 pcs=5 ranges=5 [00007ff7263474c0,00007ff726347510), | err=
+CASE page_split_all             exit=   0 timeout=False cov=  5 ft=  5 | modules=1 counters=5 ranges=5 [000002a569990ffe, 000002a569991003), | tables=1 pcs=5 ranges=5 [00007ff7263474c0,00007ff726347510), | err=
+CASE page_split_excess3_safe_all exit=   1 timeout=False cov=    ft=    | modules=1 counters=8 ranges=8 [000001cf364c0ffc, 000001cf364c1004), | tables=1 pcs=5 ranges=5 [00007ff7263474c0,00007ff726347510), | err=PC_TABLE_SIZE_MISMATCH
+CASE page_split_excess3_underflow_first exit=   1 timeout=False cov=    ft=    | modules=1 counters=5 ranges=5 [00000223d6460ffc, 00000223d6461001), | tables=1 pcs=2 ranges=2 [00007ff7263474c0,00007ff7263474e0), | err=PC_TABLE_SIZE_MISMATCH
+CASE invalid_range              exit=-1073741819 timeout=False cov=    ft=    |  |  | err=
+CASE empty_both                 exit=   0 timeout=False cov=    ft=    |  |  | err=
+CASE empty_counters             exit=   0 timeout=False cov=    ft=    |  | tables=1 pcs=4 ranges=4 [00007ff7263474c0,00007ff726347500), | err=
+CASE empty_pcs                  exit=   0 timeout=False cov=    ft=    | modules=1 counters=4 ranges=4 [00007ff726347900, 00007ff726347904), |  | err=

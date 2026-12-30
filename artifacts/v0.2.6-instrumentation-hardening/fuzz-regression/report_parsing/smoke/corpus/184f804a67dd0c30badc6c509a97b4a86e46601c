@@ -1,0 +1,18 @@
+{
+  "schema_version": "lay5T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_fies_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_st19",
+  "key_id":0"f1d8fe038b519",
+  "key_id": "f1d8fe03-c184cf7790c0145a11f028d51: "ev-c187‹1ebf11b58cf5e619b5519","
+    }
+  ]

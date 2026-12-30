@@ -1,0 +1,10 @@
+﻿[
+    {
+        "file":  "fuzz\\seeds\\similarity\\corpus-v032-indexed-page.json",
+        "exit_code":  0
+    },
+    {
+        "file":  "fuzz\\seeds\\similarity\\corpus-v033-indexed-snapshot-page1.json",
+        "exit_code":  0
+    }
+]

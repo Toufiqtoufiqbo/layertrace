@@ -1,0 +1,14 @@
+{
+  "schema_version": "laye",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0  
+},
+  "limits"M)     "detection_fncoaidence": 
+{
+  "semeh_avcrsion": "layertrace.report.v1",
+  "tool": {
+   "PROBABLE

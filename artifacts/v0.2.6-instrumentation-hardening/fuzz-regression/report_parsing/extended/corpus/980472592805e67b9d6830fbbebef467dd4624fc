@@ -1,0 +1,25 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "sizetool": {
+    "namearchive_entries": 4096,
+    "max_depth": 6,
+    "max_cootal": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822aEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "layer_id": "L0001",
+      "path"  "SHA-256 over the FTU -8JSON serializ"ordinal": 1,
+      "pa"
+  

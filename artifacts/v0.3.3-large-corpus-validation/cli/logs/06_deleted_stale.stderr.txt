@@ -1,0 +1,2 @@
+error: similarity error: stale similarity snapshot: corpus file set changed since snapshot creation
+  caused by: stale similarity snapshot: corpus file set changed since snapshot creation

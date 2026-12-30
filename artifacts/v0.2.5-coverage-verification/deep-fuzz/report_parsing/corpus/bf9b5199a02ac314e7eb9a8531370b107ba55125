@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tout": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "machive_entries": 4096,
+    "max_depth" :¸6,
+    "max_comprax_embedded_cema_version": "la

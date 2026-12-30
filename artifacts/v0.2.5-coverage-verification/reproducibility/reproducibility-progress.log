@@ -1,0 +1,72 @@
+﻿[2026-12-18T07:40:04.5911415-08:00] START reproducibility duration=60s reps=3 targets=pe,elf,macho,layer-engine,zip_consistency,report_parsing,graph
+[2026-12-18T07:40:05.3562143-08:00] TARGET pe baseline_corpus=4158 files/2120155 bytes binary_sha256=349d27e354451ab3b52173e7aec95bbeaa91a0e2d25e5046c0777bc3b0aeb0b9
+[2026-12-18T07:40:09.1110178-08:00] RUN start target=pe rep=1 duration=60s
+[2026-12-18T07:41:11.3875970-08:00] RUN done target=pe rep=1 exit=0 dur=61.86s cov=765 ft=3638 exec=162731 exec/s=2667 files=4485 bytes=2329429 peakWS=35.6MB status=EXECUTED AND PASSED
+[2026-12-18T07:41:15.2415231-08:00] RUN start target=pe rep=2 duration=60s
+[2026-12-18T07:42:17.3689239-08:00] RUN done target=pe rep=2 exit=0 dur=61.89s cov=768 ft=3639 exec=150220 exec/s=2462 files=4500 bytes=2331612 peakWS=36.8MB status=EXECUTED AND PASSED
+[2026-12-18T07:42:20.9506150-08:00] RUN start target=pe rep=3 duration=60s
+[2026-12-18T07:43:23.0252082-08:00] RUN done target=pe rep=3 exit=0 dur=61.86s cov=765 ft=3629 exec=150310 exec/s=2464 files=4509 bytes=2340263 peakWS=39.5MB status=EXECUTED AND PASSED
+[2026-12-18T07:43:48.4801820-08:00] REPLAY target=pe probe=1 exit=0 cov=765 ft=3624 init_cov=765 init_ft=3624
+[2026-12-18T07:44:14.6391883-08:00] REPLAY target=pe probe=2 exit=0 cov=765 ft=3624 init_cov=765 init_ft=3624
+[2026-12-18T07:44:14.8996282-08:00] TARGET done pe cov=[765..768] ft=[3629..3639] exec=[150220..162731] exec/s=[2462..2667] files=[4485..4509] replay_cov_same=True replay_ft_same=True
+[2026-12-18T07:44:15.2604105-08:00] TARGET elf baseline_corpus=4136 files/857542 bytes binary_sha256=a0f66873b890f2ec6fc7954f674fe49cf6213cb116d925fdfca688138e37518c
+[2026-12-18T07:44:19.3800155-08:00] RUN start target=elf rep=1 duration=60s
+[2026-12-18T07:45:21.6831722-08:00] RUN done target=elf rep=1 exit=0 dur=62.09s cov=645 ft=3201 exec=213146 exec/s=3494 files=4490 bytes=956839 peakWS=51.5MB status=EXECUTED AND PASSED
+[2026-12-18T07:45:25.3678339-08:00] RUN start target=elf rep=2 duration=60s
+[2026-12-18T07:46:27.6313016-08:00] RUN done target=elf rep=2 exit=0 dur=62.06s cov=648 ft=3211 exec=246606 exec/s=4042 files=4545 bytes=961615 peakWS=33.6MB status=EXECUTED AND PASSED
+[2026-12-18T07:46:31.4932506-08:00] RUN start target=elf rep=3 duration=60s
+[2026-12-18T07:47:33.2613635-08:00] RUN done target=elf rep=3 exit=0 dur=61.54s cov=645 ft=3207 exec=244141 exec/s=4002 files=4519 bytes=972118 peakWS=35.4MB status=EXECUTED AND PASSED
+[2026-12-18T07:47:58.5324273-08:00] REPLAY target=elf probe=1 exit=0 cov=645 ft=3196 init_cov=645 init_ft=3196
+[2026-12-18T07:48:23.5130080-08:00] REPLAY target=elf probe=2 exit=0 cov=645 ft=3196 init_cov=645 init_ft=3196
+[2026-12-18T07:48:23.7847181-08:00] TARGET done elf cov=[645..648] ft=[3201..3211] exec=[213146..246606] exec/s=[3494..4042] files=[4490..4545] replay_cov_same=True replay_ft_same=True
+[2026-12-18T07:48:24.1071680-08:00] TARGET macho baseline_corpus=3588 files/527090 bytes binary_sha256=247a3d4a98106461f157f57d5ea6bc36799953accd8bb3168f08456df77462cb
+[2026-12-18T07:48:28.2818565-08:00] RUN start target=macho rep=1 duration=60s
+[2026-12-18T07:49:30.7340100-08:00] RUN done target=macho rep=1 exit=0 dur=62.25s cov=481 ft=2143 exec=395532 exec/s=6484 files=3920 bytes=614632 peakWS=51.1MB status=EXECUTED AND PASSED
+[2026-12-18T07:49:34.2842613-08:00] RUN start target=macho rep=2 duration=60s
+[2026-12-18T07:50:36.2232673-08:00] RUN done target=macho rep=2 exit=0 dur=61.75s cov=479 ft=2142 exec=269698 exec/s=4421 files=3852 bytes=637156 peakWS=33.6MB status=EXECUTED AND PASSED
+[2026-12-18T07:50:39.7565872-08:00] RUN start target=macho rep=3 duration=60s
+[2026-12-18T07:51:41.7259371-08:00] RUN done target=macho rep=3 exit=0 dur=61.76s cov=479 ft=2146 exec=454934 exec/s=7457 files=3976 bytes=649968 peakWS=34.5MB status=EXECUTED AND PASSED
+[2026-12-18T07:52:02.2990294-08:00] REPLAY target=macho probe=1 exit=0 cov=476 ft=2129 init_cov=476 init_ft=2129
+[2026-12-18T07:52:20.9275275-08:00] REPLAY target=macho probe=2 exit=0 cov=476 ft=2129 init_cov=476 init_ft=2129
+[2026-12-18T07:52:21.1175484-08:00] TARGET done macho cov=[479..481] ft=[2142..2146] exec=[269698..454934] exec/s=[4421..7457] files=[3852..3976] replay_cov_same=True replay_ft_same=True
+[2026-12-18T07:52:21.4964900-08:00] TARGET layer-engine baseline_corpus=4236 files/784207 bytes binary_sha256=bdba76970caf6b424d2a2b4bbd3747afef25473789a517b028d91e1fc9ef1444
+[2026-12-18T07:52:25.9078588-08:00] RUN start target=layer-engine rep=1 duration=60s
+[2026-12-18T07:53:28.2112113-08:00] RUN done target=layer-engine rep=1 exit=0 dur=62.06s cov=2210 ft=11661 exec=169830 exec/s=2784 files=4629 bytes=918064 peakWS=54.1MB status=EXECUTED AND PASSED
+[2026-12-18T07:53:32.1980925-08:00] RUN start target=layer-engine rep=2 duration=60s
+[2026-12-18T07:54:34.1015719-08:00] RUN done target=layer-engine rep=2 exit=0 dur=61.69s cov=2197 ft=11688 exec=191986 exec/s=3147 files=4658 bytes=938380 peakWS=38.8MB status=EXECUTED AND PASSED
+[2026-12-18T07:54:38.3279277-08:00] RUN start target=layer-engine rep=3 duration=60s
+[2026-12-18T07:55:40.5013366-08:00] RUN done target=layer-engine rep=3 exit=0 dur=61.92s cov=2198 ft=11695 exec=198363 exec/s=3251 files=4735 bytes=959339 peakWS=39.7MB status=EXECUTED AND PASSED
+[2026-12-18T07:56:07.0782591-08:00] REPLAY target=layer-engine probe=1 exit=0 cov=2190 ft=11589 init_cov=2190 init_ft=11589
+[2026-12-18T07:56:31.4614159-08:00] REPLAY target=layer-engine probe=2 exit=0 cov=2190 ft=11593 init_cov=2190 init_ft=11593
+[2026-12-18T07:56:31.7111253-08:00] TARGET done layer-engine cov=[2197..2210] ft=[11661..11695] exec=[169830..198363] exec/s=[2784..3251] files=[4629..4735] replay_cov_same=True replay_ft_same=False
+[2026-12-18T07:56:31.8991017-08:00] TARGET zip_consistency baseline_corpus=1107 files/1027971 bytes binary_sha256=5c91a1279e5ee6af97b128bd70e688de3390c21cb1242a70f6918c83703ab5f7
+[2026-12-18T07:56:33.0571242-08:00] RUN start target=zip_consistency rep=1 duration=60s
+[2026-12-18T07:57:35.4634426-08:00] RUN done target=zip_consistency rep=1 exit=0 dur=62.33s cov=434 ft=2052 exec=1333526 exec/s=21861 files=1230 bytes=1130898 peakWS=48.4MB status=EXECUTED AND PASSED
+[2026-12-18T07:57:36.5095261-08:00] RUN start target=zip_consistency rep=2 duration=60s
+[2026-12-18T07:58:38.2706171-08:00] RUN done target=zip_consistency rep=2 exit=0 dur=61.69s cov=434 ft=2061 exec=1496182 exec/s=24527 files=1239 bytes=1164194 peakWS=32.8MB status=EXECUTED AND PASSED
+[2026-12-18T07:58:39.3350249-08:00] RUN start target=zip_consistency rep=3 duration=60s
+[2026-12-18T07:59:41.1663343-08:00] RUN done target=zip_consistency rep=3 exit=0 dur=61.74s cov=435 ft=2060 exec=1283313 exec/s=21037 files=1247 bytes=1202559 peakWS=32.9MB status=EXECUTED AND PASSED
+[2026-12-18T07:59:46.7755121-08:00] REPLAY target=zip_consistency probe=1 exit=0 cov=434 ft=2051 init_cov=434 init_ft=2051
+[2026-12-18T07:59:52.0812209-08:00] REPLAY target=zip_consistency probe=2 exit=0 cov=434 ft=2051 init_cov=434 init_ft=2051
+[2026-12-18T07:59:52.1678513-08:00] TARGET done zip_consistency cov=[434..435] ft=[2052..2061] exec=[1283313..1496182] exec/s=[21037..24527] files=[1230..1247] replay_cov_same=True replay_ft_same=True
+[2026-12-18T07:59:52.7445573-08:00] TARGET report_parsing baseline_corpus=6003 files/3287847 bytes binary_sha256=44502f1cf357944f58fa8ebd60fcdb48073293aef24a38e38a30b7cd888b8c6f
+[2026-12-18T07:59:59.4046874-08:00] RUN start target=report_parsing rep=1 duration=60s
+[2026-12-18T08:01:01.7818345-08:00] RUN done target=report_parsing rep=1 exit=0 dur=62.08s cov=3569 ft=7076 exec=112556 exec/s=1845 files=6612 bytes=3545435 peakWS=52.2MB status=EXECUTED AND PASSED
+[2026-12-18T08:01:07.7849427-08:00] RUN start target=report_parsing rep=2 duration=60s
+[2026-12-18T08:02:10.1649907-08:00] RUN done target=report_parsing rep=2 exit=0 dur=62s cov=3586 ft=7088 exec=155998 exec/s=2557 files=6767 bytes=3599839 peakWS=37.9MB status=EXECUTED AND PASSED
+[2026-12-18T08:02:15.6778996-08:00] RUN start target=report_parsing rep=3 duration=60s
+[2026-12-18T08:03:18.2941281-08:00] RUN done target=report_parsing rep=3 exit=0 dur=62.29s cov=3583 ft=7124 exec=148410 exec/s=2432 files=6717 bytes=3595166 peakWS=38.1MB status=EXECUTED AND PASSED
+[2026-12-18T08:03:57.1898461-08:00] REPLAY target=report_parsing probe=1 exit=0 cov=3530 ft=6940 init_cov=3530 init_ft=6940
+[2026-12-18T08:04:34.6770034-08:00] REPLAY target=report_parsing probe=2 exit=0 cov=3530 ft=6940 init_cov=3530 init_ft=6940
+[2026-12-18T08:04:35.0042115-08:00] TARGET done report_parsing cov=[3569..3586] ft=[7076..7124] exec=[112556..155998] exec/s=[1845..2557] files=[6612..6767] replay_cov_same=True replay_ft_same=True
+[2026-12-18T08:04:35.4902474-08:00] TARGET graph baseline_corpus=5541 files/32209086 bytes binary_sha256=79a452a17360bfe75e8177a88a2e1da6d64853020ac07b8359641b40dc481121
+[2026-12-18T08:04:41.2682217-08:00] RUN start target=graph rep=1 duration=60s
+[2026-12-18T08:05:43.6289026-08:00] RUN done target=graph rep=1 exit=0 dur=62.1s cov=6575 ft=19609 exec=44608 exec/s=731 files=5920 bytes=33387148 peakWS=68.9MB status=EXECUTED AND PASSED
+[2026-12-18T08:05:49.0571063-08:00] RUN start target=graph rep=2 duration=60s
+[2026-12-18T08:06:51.1348917-08:00] RUN done target=graph rep=2 exit=0 dur=61.8s cov=6571 ft=19710 exec=59917 exec/s=982 files=6023 bytes=33658180 peakWS=55.6MB status=EXECUTED AND PASSED
+[2026-12-18T08:06:56.6306259-08:00] RUN start target=graph rep=3 duration=60s
+[2026-12-18T08:07:59.3751443-08:00] RUN done target=graph rep=3 exit=0 dur=62.1s cov=6577 ft=19777 exec=67973 exec/s=1114 files=6089 bytes=33823093 peakWS=56MB status=EXECUTED AND PASSED
+[2026-12-18T08:08:38.4243760-08:00] REPLAY target=graph probe=1 exit=0 cov=6520 ft=19400 init_cov=6520 init_ft=19400
+[2026-12-18T08:09:18.2747442-08:00] REPLAY target=graph probe=2 exit=0 cov=6520 ft=19403 init_cov=6520 init_ft=19403
+[2026-12-18T08:09:18.5879228-08:00] TARGET done graph cov=[6571..6577] ft=[19609..19777] exec=[44608..67973] exec/s=[731..1114] files=[5920..6089] replay_cov_same=True replay_ft_same=False
+[2026-12-18T08:09:18.6058730-08:00] ALL DONE targets=7

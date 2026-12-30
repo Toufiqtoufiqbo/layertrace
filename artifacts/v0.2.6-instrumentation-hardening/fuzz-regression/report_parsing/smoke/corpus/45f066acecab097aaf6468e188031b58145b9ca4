@@ -1,0 +1,28 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "La}erTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435448,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total"    "kiŽ›ÝÅßÝª«F8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTB-8 with no significant connametrol characters",
+      "deures": [],
+  "SHAs report with integrity.value set to the empty string"
+  }
+}

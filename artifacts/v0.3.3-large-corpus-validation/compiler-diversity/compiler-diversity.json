@@ -1,0 +1,738 @@
+﻿{
+    "schema_version":  "layertrace.v033.compiler-diversity.v1",
+    "captured":  "2026-12-24T12:33:56.7923923-08:00",
+    "executable":  "D:\\v30target\\release\\layertrace.exe",
+    "executable_sha256":  "50d7ef64c1e4290720c20019fc161334dcecb20506bdf456cd8ba76d6e3d216b",
+    "tool_discovery":  {
+                           "schema_version":  "layertrace.v033.compiler-tool-discovery.v1",
+                           "discovery_rule":  "Only tools already installed and discoverable on PATH via Get-Command were used. No tools were installed, downloaded or invoked via network.",
+                           "tools":  {
+                                         "gcc":  {
+                                                     "found":  true,
+                                                     "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe",
+                                                     "version":  {
+                                                                     "exit":  0,
+                                                                     "first_line":  "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+                                                                     "elapsed_ms":  42.552
+                                                                 }
+                                                 },
+                                         "g++":  {
+                                                     "found":  true,
+                                                     "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+                                                     "version":  {
+                                                                     "exit":  0,
+                                                                     "first_line":  "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+                                                                     "elapsed_ms":  36.975
+                                                                 }
+                                                 },
+                                         "clang":  {
+                                                       "found":  false,
+                                                       "path":  null,
+                                                       "version":  null
+                                                   },
+                                         "clang++":  {
+                                                         "found":  false,
+                                                         "path":  null,
+                                                         "version":  null
+                                                     },
+                                         "cl":  {
+                                                    "found":  false,
+                                                    "path":  null,
+                                                    "version":  null
+                                                },
+                                         "zig":  {
+                                                     "found":  false,
+                                                     "path":  null,
+                                                     "version":  null
+                                                 },
+                                         "ld":  {
+                                                    "found":  true,
+                                                    "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\ld.exe",
+                                                    "version":  {
+                                                                    "exit":  0,
+                                                                    "first_line":  "GNU ld (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                                                    "elapsed_ms":  57.508
+                                                                }
+                                                },
+                                         "ld.lld":  {
+                                                        "found":  false,
+                                                        "path":  null,
+                                                        "version":  null
+                                                    },
+                                         "ld.gold":  {
+                                                         "found":  false,
+                                                         "path":  null,
+                                                         "version":  null
+                                                     },
+                                         "strip":  {
+                                                       "found":  true,
+                                                       "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\strip.exe",
+                                                       "version":  {
+                                                                       "exit":  0,
+                                                                       "first_line":  "GNU strip (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                                                       "elapsed_ms":  66.002
+                                                                   }
+                                                   },
+                                         "objcopy":  {
+                                                         "found":  true,
+                                                         "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\objcopy.exe",
+                                                         "version":  {
+                                                                         "exit":  0,
+                                                                         "first_line":  "GNU objcopy (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                                                         "elapsed_ms":  60.174
+                                                                     }
+                                                     },
+                                         "ar":  {
+                                                    "found":  true,
+                                                    "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\ar.exe",
+                                                    "version":  {
+                                                                    "exit":  0,
+                                                                    "first_line":  "GNU ar (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                                                    "elapsed_ms":  61.481
+                                                                }
+                                                },
+                                         "rustc":  {
+                                                       "found":  true,
+                                                       "path":  "C:\\Users\\Rahim\\.cargo\\bin\\rustc.exe",
+                                                       "version":  {
+                                                                       "exit":  0,
+                                                                       "first_line":  "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                                                                       "elapsed_ms":  73.827
+                                                                   }
+                                                   },
+                                         "cargo":  {
+                                                       "found":  true,
+                                                       "path":  "C:\\Users\\Rahim\\.cargo\\bin\\cargo.exe",
+                                                       "version":  {
+                                                                       "exit":  0,
+                                                                       "first_line":  "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+                                                                       "elapsed_ms":  71.15
+                                                                   }
+                                                   }
+                                     },
+                           "compiler_families_available":  [
+                                                               "GCC (gcc/g++ 16.2.0, MinGW-w64 UCRT)"
+                                                           ],
+                           "linkers_available":  {
+                                                     "gnu_ld_default":  true,
+                                                     "bfd_via_gcc_default":  true,
+                                                     "lld":  false,
+                                                     "gold":  false
+                                                 },
+                           "second_compiler_family_available":  false,
+                           "second_compiler_family_note":  "clang/clang++/cl (MSVC)/zig were not found. Only GCC 16.2.0 is installed. Compiler-family/version diversity is therefore an open gap and is not fabricated."
+                       },
+    "source":  {
+                   "directory":  "compiler-diversity/source",
+                   "license":  "MIT (SPDX-License-Identifier: MIT; LICENSE-MIT.txt)",
+                   "files":  [
+                                 "controlled_program.c",
+                                 "controlled_util.c",
+                                 "LICENSE-MIT.txt"
+                             ],
+                   "origin":  "Project-authored controlled test source created for this validation; no third-party or external corpus source is included."
+               },
+    "builds":  [
+                   {
+                       "label":  "gcc_o0_debug_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_debug_variant",
+                       "description":  "GCC -O0 with debug info, unstripped",
+                       "flags":  [
+                                     "-O0",
+                                     "-g"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  394.14,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o0_debug_unstripped -O0 -g -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o0_debug_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o0_debug_unstripped.exe",
+                       "bytes":  70470,
+                       "sha256":  "e9500f0122ec96adf0cf0ce1d900f51f8c1e7af8b29f43b0fd9ad12fe3880bde",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o0_release_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_release_variant",
+                       "description":  "GCC -O0 without debug info, unstripped",
+                       "flags":  [
+                                     "-O0"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  386.287,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o0_release_unstripped -O0 -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o0_release_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o0_release_unstripped.exe",
+                       "bytes":  64918,
+                       "sha256":  "c267d519d5b01f2980b090def9d8ccc32743e8c3c2633b2e3110bd2cd98d1efc",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o1_debug_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_debug_variant",
+                       "description":  "GCC -O1 with debug info, unstripped",
+                       "flags":  [
+                                     "-O1",
+                                     "-g"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  435.761,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o1_debug_unstripped -O1 -g -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o1_debug_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o1_debug_unstripped.exe",
+                       "bytes":  71989,
+                       "sha256":  "280f9c9c7e3ed0e6ce5dbd4aee30ef57193d78933d0bf44f690b77ad7bc25033",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o1_release_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_release_variant",
+                       "description":  "GCC -O1 without debug info, unstripped",
+                       "flags":  [
+                                     "-O1"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  425.356,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o1_release_unstripped -O1 -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o1_release_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o1_release_unstripped.exe",
+                       "bytes":  63705,
+                       "sha256":  "1851ae1b61f22daf9201be81896d4fb298dd18223723a5fb982e5290ffa69396",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o2_debug_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_debug_variant",
+                       "description":  "GCC -O2 with debug info, unstripped",
+                       "flags":  [
+                                     "-O2",
+                                     "-g"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  517.006,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o2_debug_unstripped -O2 -g -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o2_debug_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o2_debug_unstripped.exe",
+                       "bytes":  73640,
+                       "sha256":  "92fdd049dc31069053184c8f1d720a5038c0dc74ba3360e86b6e79d2dbcad0fb",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o2_release_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_release_variant",
+                       "description":  "GCC -O2 without debug info, unstripped",
+                       "flags":  [
+                                     "-O2"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  474.339,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o2_release_unstripped -O2 -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o2_release_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o2_release_unstripped.exe",
+                       "bytes":  64844,
+                       "sha256":  "79a907c16bf74c778f7b9e27ce1544848650d097fa31b6f3fc1258761f5b49f8",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_os_debug_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_debug_variant",
+                       "description":  "GCC -Os with debug info, unstripped",
+                       "flags":  [
+                                     "-Os",
+                                     "-g"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  453.175,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_os_debug_unstripped -Os -g -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_os_debug_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_os_debug_unstripped.exe",
+                       "bytes":  71592,
+                       "sha256":  "31e1f496a30ce385a5c548f405b8eac6b838652737026d3d929cebf5e1f4e770",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_os_release_unstripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "flag_release_variant",
+                       "description":  "GCC -Os without debug info, unstripped",
+                       "flags":  [
+                                     "-Os"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  461.751,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_os_release_unstripped -Os -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_os_release_unstripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_os_release_unstripped.exe",
+                       "bytes":  63308,
+                       "sha256":  "1c672e83dfa3063da926bf6f90021772c62ce5699064a5b0bf3e0f27c36d3e93",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o2_release_stripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "strip_variant",
+                       "description":  "GCC -O2 release stripped with strip --strip-all",
+                       "flags":  [
+                                     "-O2"
+                                 ],
+                       "stripped":  true,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  456.427,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o2_release_stripped -O2 -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o2_release_stripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o2_release_stripped.exe",
+                       "bytes":  23054,
+                       "sha256":  "6c43051afb81b48fe0a3058042a2fd65c01fb495ecda6b8edcf3b6cc00375c73",
+                       "strip_command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\strip.exe --strip-all \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\binaries\\gcc_o2_release_stripped.exe\"",
+                       "strip_exit_code":  0
+                   },
+                   {
+                       "label":  "gcc_os_release_stripped",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "strip_variant",
+                       "description":  "GCC -Os release stripped with strip --strip-all",
+                       "flags":  [
+                                     "-Os"
+                                 ],
+                       "stripped":  true,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  419.381,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_os_release_stripped -Os -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_os_release_stripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_os_release_stripped.exe",
+                       "bytes":  21518,
+                       "sha256":  "1e8aebaa1d10d22076a5b74a78259019c76e13eb8abeaa6b1aded853bc3eab59",
+                       "strip_command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\strip.exe --strip-all \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\binaries\\gcc_os_release_stripped.exe\"",
+                       "strip_exit_code":  0
+                   },
+                   {
+                       "label":  "gcc_o2_release_gc_sections",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "linker_option_variant",
+                       "description":  "GCC -O2 with section GC and GNU ld --gc-sections",
+                       "flags":  [
+                                     "-O2",
+                                     "-ffunction-sections",
+                                     "-fdata-sections",
+                                     "-Wl,--gc-sections"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  477.929,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o2_release_gc_sections -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o2_release_gc_sections.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o2_release_gc_sections.exe",
+                       "bytes":  59630,
+                       "sha256":  "f8ce02d4f7b33d7a0ad10a886c5a87981c7443b085cf33ac1e4e31b6b7123e14",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o2_release_no_pie",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "linker_option_variant",
+                       "description":  "GCC -O2 non-PIE link variant if supported",
+                       "flags":  [
+                                     "-O2",
+                                     "-fno-pie",
+                                     "-no-pie"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  472.148,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o2_release_no_pie -O2 -fno-pie -no-pie -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o2_release_no_pie.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o2_release_no_pie.exe",
+                       "bytes":  64844,
+                       "sha256":  "9ff4c965798064fcab925728d72b7fb755d546164b1fa136c035928308e36df4",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o2_release_lto",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "linker_option_variant",
+                       "description":  "GCC -O2 LTO link variant if supported",
+                       "flags":  [
+                                     "-O2",
+                                     "-flto"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  633.616,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o2_release_lto -O2 -flto -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o2_release_lto.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o2_release_lto.exe",
+                       "bytes":  63987,
+                       "sha256":  "79a9456da0ac8825db8a24532beca7e90a0f114ccaeafaf4796abeb0d51e2d39",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gcc_o2_release_static",
+                       "compiler_driver":  "gcc",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "linker_option_variant",
+                       "description":  "GCC -O2 static link variant if supported",
+                       "flags":  [
+                                     "-O2",
+                                     "-static"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  443.483,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gcc_o2_release_static -O2 -static -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gcc_o2_release_static.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gcc_o2_release_static.exe",
+                       "bytes":  64844,
+                       "sha256":  "cb9b996520601a03cf71925f2f3a6ac0c064c02cda5cdc2095f181f0af072d85",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gxx_o2_release_cpp_driver",
+                       "compiler_driver":  "g++",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "driver_language_variant",
+                       "description":  "g++ driver compiling the same C-compatible source as C++ (same GCC family/version, not family diversity)",
+                       "flags":  [
+                                     "-O2"
+                                 ],
+                       "stripped":  false,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  498.195,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gxx_o2_release_cpp_driver -O2 -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gxx_o2_release_cpp_driver.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gxx_o2_release_cpp_driver.exe",
+                       "bytes":  64891,
+                       "sha256":  "2f53035b83d9b467e41a3a8453b3b2fbe0b160cf49657c45fa0f1fe520cf1b5d",
+                       "strip_command":  null,
+                       "strip_exit_code":  null
+                   },
+                   {
+                       "label":  "gxx_os_release_cpp_driver_stripped",
+                       "compiler_driver":  "g++",
+                       "compiler_family":  "GCC",
+                       "compiler_version":  "16.2.0",
+                       "variant_kind":  "driver_language_variant",
+                       "description":  "g++ driver -Os release stripped (same GCC family/version, not family diversity)",
+                       "flags":  [
+                                     "-Os"
+                                 ],
+                       "stripped":  true,
+                       "status":  "built",
+                       "exit_code":  0,
+                       "elapsed_ms":  478.928,
+                       "command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_program.c\" \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\source\\controlled_util.c\" -DVARIANT_NAME=gxx_os_release_cpp_driver_stripped -Os -o \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-compiler-diversity\\gxx_os_release_cpp_driver_stripped.raw.exe\"",
+                       "stderr":  null,
+                       "file":  "compiler-diversity/binaries/gxx_os_release_cpp_driver_stripped.exe",
+                       "bytes":  21518,
+                       "sha256":  "27b278a5d31fb32769475d2b789444db226cfe9cd3f71efba99b430f4b10afcf",
+                       "strip_command":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\strip.exe --strip-all \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\binaries\\gxx_os_release_cpp_driver_stripped.exe\"",
+                       "strip_exit_code":  0
+                   }
+               ],
+    "build_summary":  {
+                          "attempted":  16,
+                          "built":  16,
+                          "build_failed_or_skipped":  0,
+                          "failed_or_skipped_labels":  [
+
+                                                       ],
+                          "optimization_levels":  [
+                                                      "O0",
+                                                      "O1",
+                                                      "O2",
+                                                      "Os"
+                                                  ],
+                          "debug_and_release":  true,
+                          "stripped_and_unstripped":  true,
+                          "separated_categories":  {
+                                                       "flag_debug_variants":  [
+                                                                                   "gcc_o0_debug_unstripped",
+                                                                                   "gcc_o1_debug_unstripped",
+                                                                                   "gcc_o2_debug_unstripped",
+                                                                                   "gcc_os_debug_unstripped"
+                                                                               ],
+                                                       "flag_release_variants":  [
+                                                                                     "gcc_o0_release_unstripped",
+                                                                                     "gcc_o1_release_unstripped",
+                                                                                     "gcc_o2_release_unstripped",
+                                                                                     "gcc_os_release_unstripped"
+                                                                                 ],
+                                                       "strip_variants":  [
+                                                                              "gcc_o2_release_stripped",
+                                                                              "gcc_os_release_stripped"
+                                                                          ],
+                                                       "linker_option_variants":  [
+                                                                                      "gcc_o2_release_gc_sections",
+                                                                                      "gcc_o2_release_no_pie",
+                                                                                      "gcc_o2_release_lto",
+                                                                                      "gcc_o2_release_static"
+                                                                                  ],
+                                                       "driver_language_variants_same_family":  [
+                                                                                                    "gxx_o2_release_cpp_driver",
+                                                                                                    "gxx_os_release_cpp_driver_stripped"
+                                                                                                ]
+                                                   }
+                      },
+    "ground_truth":  {
+                         "file":  "compiler-diversity/ground-truth.json",
+                         "origin_group_count":  1,
+                         "variant_count":  16,
+                         "pair_count":  120
+                     },
+    "evaluation":  {
+                       "complete_exit_code":  0,
+                       "complete_elapsed_ms":  148.399,
+                       "indexed_exit_code":  0,
+                       "indexed_elapsed_ms":  109.581,
+                       "complete_result_file":  "compiler-diversity/complete-result.json",
+                       "indexed_result_file":  "compiler-diversity/indexed-result.json",
+                       "note":  "Existing engine CLI invoked on project-authored controlled builds. No binary under test was executed by the harness.",
+                       "complete":  {
+                                        "entries":  16,
+                                        "possible_comparable_pairs":  120,
+                                        "candidate_pairs_available":  120,
+                                        "pairs_evaluated_in_batch":  120,
+                                        "total_matches":  120,
+                                        "matches_returned":  120,
+                                        "complete_search":  true,
+                                        "search_status":  "COMPLETE"
+                                    },
+                       "indexed":  {
+                                       "entries":  16,
+                                       "possible_comparable_pairs":  120,
+                                       "candidate_pairs_available":  27,
+                                       "pairs_evaluated_in_batch":  27,
+                                       "pairs_skipped_by_candidate_filter":  93,
+                                       "candidate_filter_reduction":  0.775,
+                                       "matching_pairs":  27,
+                                       "matches_returned":  27,
+                                       "complete_search":  true,
+                                       "search_status":  "COMPLETE",
+                                       "candidate_filter_version":  "layertrace.candidate-filter.v2"
+                                   },
+                       "same_origin_recall":  {
+                                                  "complete_pair_count":  120,
+                                                  "indexed_candidate_pair_count":  27,
+                                                  "candidate_pair_recall":  0.225,
+                                                  "positive_ge_0_50_total":  91,
+                                                  "positive_ge_0_50_candidates":  27,
+                                                  "positive_ge_0_50_recall":  0.296703,
+                                                  "high_ge_0_75_total":  38,
+                                                  "high_ge_0_75_candidates":  12,
+                                                  "high_ge_0_75_recall":  0.315789,
+                                                  "skipped_pairs":  93,
+                                                  "skipped_positive_ge_0_50":  64,
+                                                  "skipped_high_ge_0_75":  26,
+                                                  "max_skipped_score":  0.789937,
+                                                  "note":  "All built variants are same_origin_variant members of one origin group; recall is computed over every possible built pair and over score thresholds descriptively (candidate-filter v2 is not a \u003e=0.50 guarantee)."
+                                              },
+                       "score_distribution":  {
+                                                  "min":  0.455157,
+                                                  "max":  0.985294,
+                                                  "mean":  0.641615,
+                                                  "exact_identical_pairs":  0,
+                                                  "below_0_50_pairs":  29,
+                                                  "at_least_0_50_pairs":  91,
+                                                  "at_least_0_75_pairs":  38
+                                              },
+                       "lowest_scoring_pairs":  [
+                                                    {
+                                                        "pair":  "gcc_o2_release_stripped.exe|gcc_os_debug_unstripped.exe",
+                                                        "overall_score":  0.455157,
+                                                        "comparison_id":  "sim-a8ec33d741da54b50f140acc391c0198e5a551531b54f6e2ee07ec6ab9060191",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_debug_unstripped.exe|gcc_os_release_stripped.exe",
+                                                        "overall_score":  0.455991,
+                                                        "comparison_id":  "sim-4212f98c0c571a5c9c5f375b1a348e7025e0df358132eb38ab072d5c2838fe51",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_debug_unstripped.exe|gxx_os_release_cpp_driver_stripped.exe",
+                                                        "overall_score":  0.455991,
+                                                        "comparison_id":  "sim-c40a5f932b878025852f5350331c6716000f2536f25ccfd1b6ad17322e6737ed",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o1_debug_unstripped.exe|gcc_o2_release_stripped.exe",
+                                                        "overall_score":  0.456883,
+                                                        "comparison_id":  "sim-a8ad6399269cee64fe70ca687552253700197c5d58d805b09b3c68649daae664",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o0_debug_unstripped.exe|gcc_os_release_stripped.exe",
+                                                        "overall_score":  0.464304,
+                                                        "comparison_id":  "sim-c4a346483692b9a05deb27cc3612b0204ea514badfe2555141db72e6b4576b48",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o0_debug_unstripped.exe|gxx_os_release_cpp_driver_stripped.exe",
+                                                        "overall_score":  0.464304,
+                                                        "comparison_id":  "sim-25cc79db0908f0b129e0a6297b5a9e8c80cb3fe2036af533fdb04233bb0e1eca",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o0_debug_unstripped.exe|gcc_o2_release_stripped.exe",
+                                                        "overall_score":  0.464791,
+                                                        "comparison_id":  "sim-3d2294b03d6dc6254f5b8fd6563a3df0efc7a2c5739cdaab239583f00e6eda38",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o1_debug_unstripped.exe|gcc_os_release_stripped.exe",
+                                                        "overall_score":  0.466281,
+                                                        "comparison_id":  "sim-476457ae929ecf6aa9975a425c8f657c2ce3607b0595f94215525da771c831ff",
+                                                        "exact_identical":  false
+                                                    }
+                                                ],
+                       "skipped_pairs_detail":  [
+                                                    {
+                                                        "pair":  "gcc_o2_release_gc_sections.exe|gcc_o2_release_unstripped.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-261285d85f6c00bfe779c764c45549dcc6ce3857a2eba7c26651729b8ba9d4ff",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_release_gc_sections.exe|gxx_o2_release_cpp_driver.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-3a5c4bced3840cd37da988a8d25cc2d10d9fa0ca48a4ad4fb5ce128a96fde4fe",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_release_gc_sections.exe|gcc_o2_release_static.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-2f1fb59b84eab5cf497d6f46122f146540c1b4f9e99af5eda0e157af8fd84219",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_release_gc_sections.exe|gcc_o2_release_no_pie.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-132fcf17a9ddf5ced974ba46dd8f0d42c5600e664c78d4749f99069c9daf8aed",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_release_lto.exe|gcc_o2_release_unstripped.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-45cfc9b9a7419d3d80a29b9a54f861e216d80d95cbc13de6df33680143927963",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_release_lto.exe|gxx_o2_release_cpp_driver.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-8d4b5462df5ecdfddfca8c303ac4acd151d435d2b89bba448ee6941ac9d25b9b",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_release_lto.exe|gcc_o2_release_static.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-f72a64c6e30497d76e23c074d9642d5954ca1015bf7201420577229ef13dbdba",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o2_release_lto.exe|gcc_o2_release_no_pie.exe",
+                                                        "overall_score":  0.789937,
+                                                        "comparison_id":  "sim-b049b1852fbe44be933336ac183b16217f208ce7025f6e63f121f15305876c93",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o0_release_unstripped.exe|gcc_o2_release_no_pie.exe",
+                                                        "overall_score":  0.775134,
+                                                        "comparison_id":  "sim-9c96747534a9d303810e5c5e677106b58747eaabc75555a69cf323249ee8a15d",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o0_release_unstripped.exe|gcc_o2_release_static.exe",
+                                                        "overall_score":  0.775134,
+                                                        "comparison_id":  "sim-b8d6bce7277d6da8eb5f7f2270f597073611108f67b84220786b33356f4c00af",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o0_release_unstripped.exe|gcc_o2_release_unstripped.exe",
+                                                        "overall_score":  0.775134,
+                                                        "comparison_id":  "sim-ea479d122305054e7b94388cd62429b850886513ceed369e5e6d3d1bc816cb85",
+                                                        "exact_identical":  false
+                                                    },
+                                                    {
+                                                        "pair":  "gcc_o1_release_unstripped.exe|gcc_o2_release_lto.exe",
+                                                        "overall_score":  0.775134,
+                                                        "comparison_id":  "sim-e208340b37bb7eff1eed26899ab7dda9da2bd877852804e27b9bd78a9a5eacbd",
+                                                        "exact_identical":  false
+                                                    }
+                                                ]
+                   },
+    "limitations":  [
+                        "No second compiler family/version or alternative linker is installed; cross-compiler-family/version diversity is NOT VERIFIED.",
+                        "All variants originate from one project-authored source and belong to a single origin group; flag/strip/driver/linker-option variants are not compiler-family diversity.",
+                        "Built binaries are controlled synthetic test fixtures, not real-corpus samples and not an evaluation of real-world compiler diversity.",
+                        "Engine thresholds/ranking are descriptive on one Windows host; timings include process startup and filesystem cache effects."
+                    ],
+    "verdict":  "COMPILER FLAG/DIVERSITY HARNESS COMPLETED WITH RECORDED COMPILER-FAMILY GAP"
+}

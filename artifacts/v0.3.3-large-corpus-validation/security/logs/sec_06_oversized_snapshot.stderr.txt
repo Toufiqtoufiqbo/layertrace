@@ -1,0 +1,2 @@
+error: similarity error: similarity limit exceeded: snapshot_max_bytes (72274 > 1024)
+  caused by: similarity limit exceeded: snapshot_max_bytes (72274 > 1024)

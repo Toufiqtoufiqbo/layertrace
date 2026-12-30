@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrac6-12-15T13:33:09Z",
+  "input": {
+    "path": "iutpn",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limims": {
+    "max_input_file_shive_entries": 4096,
+    "mZx_depth": 6,
+    "maxax_layers_total": 50000
+  },
+  "roots"
+: [    {
+     d "size

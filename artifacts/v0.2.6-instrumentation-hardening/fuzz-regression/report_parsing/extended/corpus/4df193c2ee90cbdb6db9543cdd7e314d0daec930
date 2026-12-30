@@ -1,0 +1,13 @@
+{
+  "schema_version": "la[yertrace.signature(v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe738b145a119b9193666a8810d9916603a2c2",
+  "public_key": "603b7b121ef23df106\\\\\\d13afdf;097r098bdd03",
+  "signature": "19acbe4d1a33405331a185f309",
+  "report_sha256"            {
+                     3  "eviden-e_cty": false
+    }
+  ],
+ : "99355beÍ3b4cc1a00bea5ca86a97e9b0814c46833ned_at": "2026-12-15T13:33:09Z",
+  "tool_version": "0.1.3"
+}

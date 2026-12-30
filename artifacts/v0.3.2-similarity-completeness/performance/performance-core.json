@@ -1,0 +1,13 @@
+{
+  "real_candidate_filter_pure_ms": 287.2539,
+  "real_candidate_reduction": 0.36483346243222303,
+  "real_comparable_pairs": 1291,
+  "real_complete_search_pages": 2,
+  "real_complete_search_pages_ms": 23824.343500000003,
+  "real_exhaustive_reference_1291_pairs_ms": 2844.9151,
+  "real_exhaustive_reference_per_pair_ms": 2.2036522850503486,
+  "real_fingerprint_load_ms": 17985.983799999998,
+  "real_indexed_candidate_pairs": 820,
+  "real_indexed_search_ms": 11553.6032,
+  "schema_version": "layertrace.v032.performance-core.v1"
+}

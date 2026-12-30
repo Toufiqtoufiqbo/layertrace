@@ -1,0 +1,9 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "to": "seed-case",
+  "generatepecords":  [
+                    {
+                        "evidence_id":  "&v-c18721ebf11bcf5e",
+                        "artifact_sha256":  "ef09a6241dd822a5ee9cd29ef6e set to the empty string"
+  }
+}

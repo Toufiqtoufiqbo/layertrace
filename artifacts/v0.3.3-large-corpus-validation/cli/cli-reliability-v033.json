@@ -1,0 +1,354 @@
+﻿{
+    "schema_version":  "layertrace.v033.cli-reliability.v1",
+    "captured":  "2026-12-24T12:31:44.1514676-08:00",
+    "executable":  "D:\\v30target\\release\\layertrace.exe",
+    "executable_sha256":  "50d7ef64c1e4290720c20019fc161334dcecb20506bdf456cd8ba76d6e3d216b",
+    "case_count":  26,
+    "passed_count":  26,
+    "failed_count":  0,
+    "all_passed":  true,
+    "exit_code_policy":  {
+                             "0":  "success: complete search (possibly display page of a complete search)",
+                             "1":  "general/internal error, I/O or permission/sharing failure",
+                             "2":  "valid partial search result/report with unexamined candidate pairs and explicit continuation",
+                             "3":  "case not found (non-similarity commands)",
+                             "4":  "verification failed: invalid/stale cursor, invalid/stale/expired snapshot, invalid saved result",
+                             "5":  "analyzer analysis timeout (non-similarity command)",
+                             "6":  "resource limit, accounted memory budget, snapshot size limit, or similarity wall-clock timeout",
+                             "7":  "unsupported or malformed input"
+                         },
+    "cursor_and_snapshot_semantics":  {
+                                          "new_cursor_binds_corpus_root":  true,
+                                          "legacy_v032_cursor_without_corpus_key":  "accepted when snapshot/query identities match (compatibility limitation documented)",
+                                          "page_size_change_across_cursor":  "allowed; display max_results excluded from query identity",
+                                          "mode_or_min_score_change_across_cursor":  "rejected as INVALID_CURSOR (query identity mismatch)",
+                                          "corrupt_or_incompatible_snapshot":  "rejected as INVALID_SNAPSHOT; never overwritten even with --snapshot-refresh",
+                                          "stale_snapshot":  "rejected as STALE_SNAPSHOT; repaired only with explicit --snapshot-refresh",
+                                          "expired_snapshot":  "rejected as SNAPSHOT_EXPIRED after validated removal"
+                                      },
+    "cases":  [
+                  {
+                      "name":  "snapshot_create_saved_cursor_full_pagination",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "page1":  "exit=0 status=CREATED matches=7 snapshot_files=1",
+                                      "chain":  "pages=4 unique=28 statuses=CREATED,REUSED,REUSED,REUSED error=",
+                                      "exit_sequence":  "0,0,0,0"
+                                  }
+                  },
+                  {
+                      "name":  "legacy_v032_cursor_without_corpus_key_resumes",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "note":  "exit=0 page=2 matches=7 overlap=0 status=REUSED",
+                                      "legacy_token_has_corpus_key":  false
+                                  }
+                  },
+                  {
+                      "name":  "cross_root_cursor_binding_new_rejected_legacy_caveat",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  4,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "new_cursor_cross_root":  "exit=4 class=STALE_CURSOR",
+                                      "legacy_cursor_cross_root":  "exit=0 class=OTHER note=legacy-cursor-root-relocation-limitation"
+                                  }
+                  },
+                  {
+                      "name":  "repeat_page_deterministic_reused",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "note":  "seq_equal=True cursor_equal=True"
+                                  }
+                  },
+                  {
+                      "name":  "cursor_page_size_change_allowed",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "note":  "page=2 matches=5"
+                                  }
+                  },
+                  {
+                      "name":  "cursor_wrong_mode_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_CURSOR",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits |   caused by: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits",
+                      "details":  {
+                                      "class":  "INVALID_CURSOR"
+                                  }
+                  },
+                  {
+                      "name":  "cursor_changed_min_score_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_CURSOR",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits |   caused by: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits",
+                      "details":  {
+                                      "class":  "INVALID_CURSOR"
+                                  }
+                  },
+                  {
+                      "name":  "cursor_tamper_empty_malformed_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_CURSOR",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity cursor: cursor checksum does not match its payload |   caused by: invalid similarity cursor: cursor checksum does not match its payload",
+                      "details":  {
+                                      "note":  "tampered_exit=4 empty_exit=4 malformed_exit=4"
+                                  }
+                  },
+                  {
+                      "name":  "changed_corpus_snapshot_stale_refresh_reused",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "STALE_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: stale similarity snapshot: corpus file \u0027metadata-only-a.exe\u0027 size changed since snapshot creation |   caused by: stale similarity snapshot: corpus file \u0027metadata-only-a.exe\u0027 size changed since snapshot creation",
+                      "details":  {
+                                      "stale_snapshot_exit":  4,
+                                      "old_cursor_exit":  4,
+                                      "old_cursor_class":  "STALE_SNAPSHOT",
+                                      "refresh_exit":  0,
+                                      "refresh_status":  "REFRESHED",
+                                      "reused_status":  "REUSED",
+                                      "stale_snapshot_not_modified":  true
+                                  }
+                  },
+                  {
+                      "name":  "stale_cursor_after_corpus_change_exit_4",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "STALE_CURSOR",
+                      "stderr_excerpt":  "error: similarity error: stale similarity cursor: cursor was issued for a different corpus snapshot (files changed, deleted or added) |   caused by: stale similarity cursor: cursor was issued for a different corpus snapshot (files changed, deleted or added)",
+                      "details":  {
+                                      "class":  "STALE_CURSOR"
+                                  }
+                  },
+                  {
+                      "name":  "added_or_deleted_file_makes_snapshot_stale",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "STALE_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: stale similarity snapshot: corpus file set changed since snapshot creation |   caused by: stale similarity snapshot: corpus file set changed since snapshot creation",
+                      "details":  {
+                                      "added_exit":  4,
+                                      "deleted_exit":  4,
+                                      "deleted_stderr":  "error: similarity error: stale similarity snapshot: corpus file set changed since snapshot creation"
+                                  }
+                  },
+                  {
+                      "name":  "corrupt_snapshot_rejected_never_overwritten",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot payload SHA-256 does not match the fixed header |   caused by: invalid similarity snapshot: snapshot payload SHA-256 does not match the fixed header",
+                      "details":  {
+                                      "refresh_exit":  4,
+                                      "unchanged":  true,
+                                      "error_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "corrupt_header_and_truncated_snapshot_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot header does not match layertrace.similarity.snapshot-file.v1 |   caused by: invalid similarity snapshot: snapshot header does not match layertrace.similarity.snapshot-file.v1",
+                      "details":  {
+                                      "header_exit":  4,
+                                      "truncated_exit":  4,
+                                      "header_class":  "INVALID_SNAPSHOT",
+                                      "truncated_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "incompatible_snapshot_schema_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot header terminator is missing |   caused by: invalid similarity snapshot: snapshot header terminator is missing",
+                      "details":  {
+                                      "note":  "exit=4 refresh_exit=4 unchanged=True",
+                                      "error_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "snapshot_expiry_rejected_and_removed",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "SNAPSHOT_EXPIRED",
+                      "stderr_excerpt":  "error: similarity error: similarity snapshot expired: snapshot age 2471 ms exceeds max age 15 ms; expired snapshot removed; rerun the search to create a fresh snapshot |   caused by: similarity snapshot expired: snapshot age 2471 ms exceeds max age 15 ms; expired snapshot removed; rerun the search to create a fresh snapshot",
+                      "details":  {
+                                      "remaining_snapshot_files":  0,
+                                      "error_class":  "SNAPSHOT_EXPIRED"
+                                  }
+                  },
+                  {
+                      "name":  "snapshot_location_inside_corpus_and_file_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot directory must not be inside the corpus root (recursive cache feedback) |   caused by: invalid similarity snapshot: snapshot directory must not be inside the corpus root (recursive cache feedback)",
+                      "details":  {
+                                      "inside_exit":  4,
+                                      "file_exit":  4,
+                                      "inside_class":  "INVALID_SNAPSHOT",
+                                      "file_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "low_memory_budget_rejected_and_releases",
+                      "passed":  true,
+                      "exit_code":  6,
+                      "expected_exit_code":  6,
+                      "error_class":  "MEMORY_BUDGET_EXCEEDED",
+                      "stderr_excerpt":  "error: similarity error: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: used 0 + requested 2524 = 2524 \u003e limit 1024 |   caused by: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: used 0 + requested 2524 = 2524 \u003e limit 1024",
+                      "details":  {
+                                      "low_memory_exit":  6,
+                                      "snapshot_files":  0,
+                                      "temp_files":  0,
+                                      "recovery_exit":  0,
+                                      "recovery_status":  "CREATED",
+                                      "error_class":  "MEMORY_BUDGET_EXCEEDED"
+                                  }
+                  },
+                  {
+                      "name":  "snapshot_max_bytes_limit_explicit",
+                      "passed":  true,
+                      "exit_code":  6,
+                      "expected_exit_code":  6,
+                      "error_class":  "LIMIT_EXCEEDED",
+                      "stderr_excerpt":  "error: similarity error: similarity limit exceeded: snapshot_max_bytes (989 \u003e 1024) |   caused by: similarity limit exceeded: snapshot_max_bytes (989 \u003e 1024)",
+                      "details":  {
+                                      "files_left":  0,
+                                      "error_class":  "LIMIT_EXCEEDED"
+                                  }
+                  },
+                  {
+                      "name":  "timeout_exit_6_explicit",
+                      "passed":  true,
+                      "exit_code":  6,
+                      "expected_exit_code":  6,
+                      "error_class":  "TIMEOUT",
+                      "stderr_excerpt":  "error: similarity error: similarity operation timed out after 1 ms (limit 1 ms) |   caused by: similarity operation timed out after 1 ms (limit 1 ms)",
+                      "details":  {
+                                      "error_class":  "TIMEOUT"
+                                  }
+                  },
+                  {
+                      "name":  "partial_bounded_exit_2_with_continuation",
+                      "passed":  true,
+                      "exit_code":  2,
+                      "expected_exit_code":  2,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "note: partial search (CANDIDATE_PAIR_BUDGET): unexamined_pairs=23 continuation=true action=NEXT_PAGE | next_cursor: ltc1.7b22637572736f725f76657273696f6e223a226c6179657274726163652e73696d696c61726974792e637572736f722e7631222c22736e617073686f745f6964223a2230653335653739383730626564353966393661353064343432303566616330373434626662643966623039313632306563656134313861316564653963616137222c2271756572795f6964223a2234363261646564653636633661643532663334636562376239366136656231653562643436636564626564343831613036643339396433386530363333346438222c22636f727075735f6b6579223a2264376433353933336264623639343464643533366437336463653062663863343062356364306664303862613362366230643639653463363833626163336161222c2263616e6469646174655f636f756e74223a32382c2263616e6469646174655f656e756d65726174696f6e5f7472756e6361746564223a66616c73652c2262617463685f7374617274223a302c2262617463685f656e64223a352c226d617463685f6f6666736574223a322c2270616765735f656d6974746564223a312c226d6174636865735f656d6974746564223a327d.71deffc305deff8a7ac04ed3367e106594c57a6ae8f04c21e11a53e61d4daba1",
+                      "details":  {
+                                      "status":  "PARTIAL",
+                                      "complete":  false,
+                                      "pairs_unexamined":  23,
+                                      "has_first_unexamined":  true,
+                                      "has_next_cursor":  true,
+                                      "error_class":  "OTHER"
+                                  }
+                  },
+                  {
+                      "name":  "saved_partial_report_exit_2",
+                      "passed":  true,
+                      "exit_code":  2,
+                      "expected_exit_code":  2,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "report_has_partial":  true,
+                                      "report_has_cursor":  true
+                                  }
+                  },
+                  {
+                      "name":  "display_truncation_complete_search_exit_0",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "complete_search":  true,
+                                      "display_truncated":  true,
+                                      "matches":  2,
+                                      "next_cursor_present":  true
+                                  }
+                  },
+                  {
+                      "name":  "unsupported_input_exit_7",
+                      "passed":  true,
+                      "exit_code":  7,
+                      "expected_exit_code":  7,
+                      "error_class":  "UNSUPPORTED_FORMAT",
+                      "stderr_excerpt":  "error: similarity error: unsupported input \u0027C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\notes.txt\u0027: no PE/ELF/Mach-O header recognized |   caused by: unsupported input \u0027C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\notes.txt\u0027: no PE/ELF/Mach-O header recognized",
+                      "details":  {
+                                      "error_class":  "UNSUPPORTED_FORMAT"
+                                  }
+                  },
+                  {
+                      "name":  "malformed_input_exit_7",
+                      "passed":  true,
+                      "exit_code":  7,
+                      "expected_exit_code":  7,
+                      "error_class":  "MALFORMED_BINARY",
+                      "stderr_excerpt":  "error: similarity error: malformed PE input \u0027C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\corrupt.exe\u0027: parser diagnostics: PE_BAD_OPTIONAL_HEADER |   caused by: malformed PE input \u0027C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\corrupt.exe\u0027: parser diagnostics: PE_BAD_OPTIONAL_HEADER",
+                      "details":  {
+                                      "error_class":  "MALFORMED_BINARY"
+                                  }
+                  },
+                  {
+                      "name":  "permissions_locked_input_exit_1",
+                      "passed":  true,
+                      "exit_code":  1,
+                      "expected_exit_code":  1,
+                      "error_class":  "IO_ERROR",
+                      "stderr_excerpt":  "error: similarity error: I/O error reading \u0027C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\corpus with space \u0026 unicode-├ÖΓÇª├ÖΓÇ₧├Ö┬ü\\identical-a.exe\u0027: The process cannot access the file because it is being used by another process. (os error 32) |   caused by: I/O error reading \u0027C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\corpus with space \u0026 unicode-├ÖΓÇª├ÖΓÇ₧├Ö┬ü\\identical-a.exe\u0027: The process cannot access the file because it is being used by another process. (os error 32)",
+                      "details":  {
+                                      "error_class":  "IO_ERROR"
+                                  }
+                  },
+                  {
+                      "name":  "permissions_locked_snapshot_exit_1",
+                      "passed":  true,
+                      "exit_code":  1,
+                      "expected_exit_code":  1,
+                      "error_class":  "IO_ERROR",
+                      "stderr_excerpt":  "error: similarity error: I/O error reading \u0027\\\\?\\C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\snap-locked\\layertrace-snapshot-v1-d7d35933bdb6944dd536d73dce0bf8c40b5cd0fd08ba3b6b0d69e4c683bac3aa.ltsnap\u0027: The process cannot access the file because it is being used by another process. (os error 32) |   caused by: I/O error reading \u0027\\\\?\\C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-cli\\snap-locked\\layertrace-snapshot-v1-d7d35933bdb6944dd536d73dce0bf8c40b5cd0fd08ba3b6b0d69e4c683bac3aa.ltsnap\u0027: The process cannot access the file because it is being used by another process. (os error 32)",
+                      "details":  {
+                                      "error_class":  "IO_ERROR"
+                                  }
+                  }
+              ]
+}

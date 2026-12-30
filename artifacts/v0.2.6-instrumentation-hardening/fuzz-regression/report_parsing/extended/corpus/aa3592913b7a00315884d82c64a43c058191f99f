@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTce",
+    "version": "ECTORY",
+    "files_seen": 1,
+       "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_siarchive_entries": 5096,
+    "max_depth"   "layers": 1,
+    "extracted_artifaE"m"or

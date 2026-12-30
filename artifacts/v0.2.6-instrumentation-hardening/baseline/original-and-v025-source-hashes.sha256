@@ -1,0 +1,9 @@
+b94c403248c5033f6202c547d77cc40ebc0a7d3bf0ac67029e8a1fce5d1bb549  artifacts\v0.2.3-windows-validation\tools\libfuzzer\FuzzerTracePC.cpp
+f076d558a97ff07e9f782ea3b74d7b1f8e4c944155b55ea5465cf24bf6a95bd1  artifacts\v0.2.3-windows-validation\tools\libfuzzer\FuzzerTracePC.h
+3e3fd7d23d6cdd657cc8c31c3c2d690f6ce1e89fee16aef7a66201a69360198c  artifacts\v0.2.3-windows-validation\tools\libfuzzer\FuzzerExtraCountersWindows.cpp
+2117821633a53c435a40aad1b4fb13598b3c755b2cd34f1eef8b3529d551aab8  artifacts\v0.2.3-windows-validation\tools\libfuzzer\FuzzerDefs.h
+f3abc3f125c01dd93f7a542bb3d87657a5622efef021577499b3125d6431bed6  artifacts\v0.2.3-windows-validation\tools\libfuzzer\libfuzzer.a
+04d0f8adddac269564d91ba155964bfcc0dd232b617e3f7235a01fe86593618e  artifacts\v0.2.3-windows-validation\tools\patches\FuzzerTracePC.cpp.orig
+e4e6bca52b76046676f0d8db6305f649a525cc3812bfb0fcf1410d5b837f801c  artifacts\v0.2.3-windows-validation\tools\patches\FuzzerExtraCountersWindows.cpp.orig
+54f737f086f9a206771fa09b0d1c529064e5b6728dcca429cc88d3139d8e4fe3  artifacts\v0.2.3-windows-validation\tools\patches\FuzzerTracePC.patch
+21094da21629be0dc6a7427a39ee18380d12cbde363a4ba18512055a6ec87af2  artifacts\v0.2.3-windows-validation\tools\patches\FuzzerExtraCountersWindows.patch

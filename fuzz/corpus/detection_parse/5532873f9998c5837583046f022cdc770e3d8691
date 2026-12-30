@@ -1,0 +1,1 @@
+{"finding_id":"df-2418fd0951e8e81dca275b0cce1c417bb6dbd14984c019ee2f54edfb926f6297","result_schema_version":"layertrace.detection.report.v1","engine_version":"lay\rtrace.detection.engine.v1","rule_set_versionRESENT","data":{"kind":"ENUM","value":"PE"}},"result":"TRUE","availability_reason":null,"stop_reason":null,"prodition_path":"root.1","feature":"pe.alignerror":null}

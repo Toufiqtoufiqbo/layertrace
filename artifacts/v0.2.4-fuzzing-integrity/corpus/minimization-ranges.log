@@ -1,0 +1,16 @@
+﻿=== 5-repetition corpus coverage ranges (before input-copy vs after minimized copy) ===
+captured=2026-12-17T08:59:52.7701457-08:00
+pe: before cov 765-765 ft 3624-3624 | minimized cov 765-765 ft 3624-3624 | all_exit0=True
+  before_cov=[765,765,765,765,765] before_ft=[3624,3624,3624,3624,3624] after_cov=[765,765,765,765,765] after_ft=[3624,3624,3624,3624,3624]
+elf: before cov 645-645 ft 3196-3196 | minimized cov 645-645 ft 3196-3196 | all_exit0=True
+  before_cov=[645,645,645,645,645] before_ft=[3196,3196,3196,3196,3196] after_cov=[645,645,645,645,645] after_ft=[3196,3196,3196,3196,3196]
+macho: before cov 476-476 ft 2129-2129 | minimized cov 476-476 ft 2129-2129 | all_exit0=True
+  before_cov=[476,476,476,476,476] before_ft=[2129,2129,2129,2129,2129] after_cov=[476,476,476,476,476] after_ft=[2129,2129,2129,2129,2129]
+layer-engine: before cov 2188-2191 ft 11584-11594 | minimized cov 2187-2190 ft 11580-11590 | all_exit0=True
+  before_cov=[2190,2188,2189,2191,2188] before_ft=[11591,11588,11589,11594,11584] after_cov=[2187,2188,2188,2189,2190] after_ft=[11584,11589,11580,11589,11590]
+zip_consistency: before cov 434-434 ft 2051-2051 | minimized cov 434-434 ft 2051-2051 | all_exit0=True
+  before_cov=[434,434,434,434,434] before_ft=[2051,2051,2051,2051,2051] after_cov=[434,434,434,434,434] after_ft=[2051,2051,2051,2051,2051]
+report_parsing: before cov 3530-3530 ft 6942-6943 | minimized cov 3530-3530 ft 6940-6942 | all_exit0=True
+  before_cov=[3530,3530,3530,3530,3530] before_ft=[6943,6942,6943,6943,6942] after_cov=[3530,3530,3530,3530,3530] after_ft=[6940,6941,6940,6942,6942]
+graph: before cov 6520-6520 ft 19397-19401 | minimized cov 6520-6520 ft 19389-19394 | all_exit0=True
+  before_cov=[6520,6520,6520,6520,6520] before_ft=[19401,19401,19397,19398,19400] after_cov=[6520,6520,6520,6520,6520] after_ft=[19394,19393,19394,19389,19392]

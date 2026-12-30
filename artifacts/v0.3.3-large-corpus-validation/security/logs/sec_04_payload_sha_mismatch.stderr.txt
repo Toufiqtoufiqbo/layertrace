@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity snapshot: snapshot payload SHA-256 does not match the fixed header
+  caused by: invalid similarity snapshot: snapshot payload SHA-256 does not match the fixed header

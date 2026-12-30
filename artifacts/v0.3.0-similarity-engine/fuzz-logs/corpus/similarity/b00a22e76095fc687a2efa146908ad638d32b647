@@ -1,0 +1,47 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha25&": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_typ2e": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+   ": 1694498816,
+      "section_alignment": 1,
+      "file_alignment": 1,
+      "overlay_size": 1,
+      "section_count": 1
+    },
+    "sections": [
+   $   {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtualELemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbes_sampled": 16  
+,  "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalized": {
+et":

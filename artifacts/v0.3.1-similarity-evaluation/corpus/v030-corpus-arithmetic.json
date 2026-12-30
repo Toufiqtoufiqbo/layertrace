@@ -1,0 +1,112 @@
+{
+  "baseline_artifact_counts_ok": true,
+  "candidate_pairs": 195,
+  "candidate_ratio_using_all_input_pairs_630": 0.30952380952380953,
+  "candidate_ratio_using_comparable_same_format_282": 0.6914893617021277,
+  "candidate_ratio_using_indexed_unordered_435": 0.4482758620689655,
+  "displayed_ratio_of_matched": 0.14388489208633093,
+  "displayed_results_v030_explicit_limit_20": 20,
+  "evaluated_pairs": 195,
+  "excluded_detail": [
+    [
+      "tiny-invalid.bin",
+      "UNSUPPORTED_FORMAT"
+    ],
+    [
+      "corrupt-truncated.exe",
+      "MALFORMED_BINARY"
+    ],
+    [
+      "corrupt-bad-magic.exe",
+      "MALFORMED_BINARY"
+    ],
+    [
+      "corrupt-truncated.elf",
+      "MALFORMED_BINARY"
+    ],
+    [
+      "corrupt-truncated.macho",
+      "MALFORMED_BINARY"
+    ],
+    [
+      "random.bin",
+      "UNSUPPORTED_FORMAT"
+    ]
+  ],
+  "excluded_files": 6,
+  "exhaustive_high_score_ge_0_75_pairs": 107,
+  "high_score_candidates_post_fix": 107,
+  "high_score_recall_post_fix": 1.0,
+  "input_files": 36,
+  "matched_pairs_at_min_score_0_5": 139,
+  "matched_ratio_of_candidates": 0.7128205128205128,
+  "matches_truncated": true,
+  "missed_empty_or_zero_section_pairs": [],
+  "missed_high_score_pairs": [],
+  "pairs_truncated": false,
+  "possible_comparable_same_format_pairs_indexed": 282,
+  "possible_pairs_all_indexed_ignoring_format": 435,
+  "possible_pairs_all_input_files": 630,
+  "post_fix_candidate_ratio_using_comparable_same_format_282": 0.6950354609929078,
+  "post_fix_counts_ok": true,
+  "post_fix_engine_counts": {
+    "candidate_pairs": 196,
+    "displayed_results_default_limit_50": 50,
+    "evaluated_pairs": 196,
+    "matches_truncated": true,
+    "pairs_truncated": false,
+    "skipped_by_candidate_filter": 86,
+    "total_matches_at_min_score_0_5": 140
+  },
+  "replicated_candidates_equal_engine": true,
+  "schema_version": "layertrace.v031.corpus-arithmetic.v1",
+  "skipped_by_candidate_filter": 87,
+  "source_artifacts": [
+    "artifacts/v0.3.0-similarity-engine/fingerprint-fixtures",
+    "artifacts/v0.3.0-similarity-engine/corpus-manifests/corpus-search-result.json",
+    "artifacts/v0.3.0-similarity-engine/corpus-manifests/corpus-search-summary.json"
+  ],
+  "v030_artifact_counts": {
+    "candidate_pairs": 195,
+    "display_limit_used_by_generator": 20,
+    "displayed_results_explicit_limit_20": 20,
+    "entries": 30,
+    "matches_truncated": true,
+    "pairs_truncated": false,
+    "skipped": 6,
+    "total_matches_at_min_score_0_5": 139
+  },
+  "v030_report_claim_check": {
+    "post_fix_recovered_zero_section_pair": true,
+    "v030_artifact_counts_match_reported_values": true,
+    "v030_displayed_20_was_explicit_limit_not_default": true,
+    "v030_missed_zero_section_pair_in_candidate_filter": true,
+    "v030_report_stated_630_possible_pairs": "630 is C(36,2) over all input files; it is not the comparable indexed denominator. The engine only creates pairs among the 30 indexed files and only across same formats, so the correct same-format denominator is C(24,2)+C(3,2)+C(3,2)=282 (C(30,2)=435 includes cross-format pairs that are never scored)."
+  },
+  "valid_indexed_files": 30,
+  "zero_section_candidate_tokens": [
+    {
+      "candidate_tokens": [
+        "empty_surface:arch=x86-64",
+        "empty_surface:bits=64",
+        "empty_surface:endian=little",
+        "empty_surface:entry_present=false",
+        "empty_surface:format=PE",
+        "empty_surface=1"
+      ],
+      "sample": "zero-sections-a.exe"
+    },
+    {
+      "candidate_tokens": [
+        "empty_surface:arch=x86-64",
+        "empty_surface:bits=64",
+        "empty_surface:endian=little",
+        "empty_surface:entry_present=false",
+        "empty_surface:format=PE",
+        "empty_surface=1"
+      ],
+      "sample": "zero-sections-b.exe"
+    }
+  ],
+  "zero_section_pair_is_candidate_after_fix": true
+}

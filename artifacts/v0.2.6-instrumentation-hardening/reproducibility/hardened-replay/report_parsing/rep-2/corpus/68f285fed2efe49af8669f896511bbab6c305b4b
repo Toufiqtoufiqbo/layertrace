@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": ""
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡‡
+    "confirmed": 0,
+    "probable": 1,ion of this report with integrity.value set to the empty string"
+  }
+}

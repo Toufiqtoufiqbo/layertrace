@@ -1,0 +1,88 @@
+{
+  "schema_version": "layertrace.report.vPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+    "path": "input",
+    "kind": "DIRECTORY",
+Â   "files_seeracters",
+      "detectionreport with integrity.value set to the empty string" 
+ }
+}

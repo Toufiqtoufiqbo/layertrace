@@ -1,0 +1,22 @@
+diff --git a/artifacts/v0.2.3-windows-validation/tools/patches/FuzzerTracePC.cpp.orig b/artifacts/v0.2.3-windows-validation/tools/libfuzzer/FuzzerTracePC.cpp
+index 7bd1a08..f961a3d 100644
+--- a/artifacts/v0.2.3-windows-validation/tools/patches/FuzzerTracePC.cpp.orig
++++ b/artifacts/v0.2.3-windows-validation/tools/libfuzzer/FuzzerTracePC.cpp
+@@ -98,6 +98,17 @@ void TracePC::PrintModuleInfo() {
+     }
+     Printf("\n");
+ 
++    // MinGW/COFF portability patch (V0.2.3 Windows validation): GNU ld aligns
++    // the .SCOV$CZ end marker to a 4-byte boundary, so up to 3 padding bytes
++    // after the last counter are included in the counters section. Trim them
++    // when they exactly account for the size difference with the PC table.
++    if (NumPCTables == 1 && NumModules == 1 &&
++        NumInline8bitCounters > NumPCsInPCTables &&
++        NumInline8bitCounters - NumPCsInPCTables <= 3) {
++      size_t Excess = NumInline8bitCounters - NumPCsInPCTables;
++      Modules[0].Regions[Modules[0].NumRegions - 1].Stop -= Excess;
++      NumInline8bitCounters -= Excess;
++    }
+     if (NumInline8bitCounters && NumInline8bitCounters != NumPCsInPCTables) {
+       Printf("ERROR: The size of coverage PC tables does not match the\n"
+              "number of instrumented PCs. This might be a compiler bug,\n"

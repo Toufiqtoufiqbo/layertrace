@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity snapshot: snapshot header does not match layertrace.similarity.snapshot-file.v1
+  caused by: invalid similarity snapshot: snapshot header does not match layertrace.similarity.snapshot-file.v1

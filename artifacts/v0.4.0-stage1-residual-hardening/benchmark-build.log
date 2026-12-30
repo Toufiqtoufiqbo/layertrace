@@ -1,0 +1,8 @@
+COMMAND=cargo build --release -p layertrace-detection --example bench_detection
+TIMESTAMP_UTC=2026-12-28T23:06:43Z
+RUSTC=rustc 1.100.1 (20ddd0171 2026-11-25)
+CARGO=cargo 1.100.1 (3acc79c0c 2026-11-05)
+PROFILE=release (workspace profile: lto=thin, codegen-units=1)
+   Compiling layertrace-detection v0.2.0 (D:\layertrace\crates\detection)
+    Finished `release` profile [optimized] target(s) in 36.91s
+EXIT_CODE=0 DURATION_SECONDS=37.184

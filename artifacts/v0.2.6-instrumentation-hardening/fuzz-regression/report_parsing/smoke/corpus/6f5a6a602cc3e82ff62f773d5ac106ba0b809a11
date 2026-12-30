@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrace.13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 604966,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+     "max_strings_per_artifact": 2000,
+    "max_string_length": 92,
+   `"max_evidence_records": 100000,
+   x,

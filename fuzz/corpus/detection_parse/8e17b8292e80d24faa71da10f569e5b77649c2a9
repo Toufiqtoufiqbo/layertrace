@@ -1,0 +1,1 @@
+{"rule_id":"LD-INTEGRITY-9900","rule_version":1,"rule_set_version":"layertrace.custom.ruleset.5db6c65617dcb48c","rule_set_provenance":"c","rulSCALAR","value":{"condition_path":"root.1","feature":"pe.alignmÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿent_relation_incult":"TRUE","availability_reason":nu":null,"evaluation_error":null}

@@ -1,0 +1,291 @@
+{
+    "schema_version":  "layertrace.v040.phase1.2.integrity.v1",
+    "phase":  "V0.4.0 Phase 1.2 - Detection Core Authorization, Registry Integrity \u0026 Adversarial Correctness Repair",
+    "generated_utc":  "2026-12-27T16:16:00Z",
+    "repository":  "D:\\layertrace",
+    "final_verdict":  "REPAIR PASSED WITH LIMITATIONS",
+    "baseline_git":  {
+                         "branch":  "feature/v0.2-evidence-graph",
+                         "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+                         "main":  "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+                         "staged_count":  0,
+                         "tracked_modified_count":  17,
+                         "status_entry_count":  55
+                     },
+    "final_git":  {
+                      "branch":  "feature/v0.2-evidence-graph",
+                      "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+                      "main":  "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+                      "staged_count":  "0",
+                      "tracked_modified_count":  "17",
+                      "status_entry_count":  "56"
+                  },
+    "prohibited_git_operations_performed":  "none; no commit/push/merge/rebase/reset/clean/checkout/stash/branch change; no old/evidence/cache deletion; no historical artifact overwrite",
+    "phase2_started":  false,
+    "official_ruleset":  {
+                             "status":  "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+                             "active_rule_count":  0,
+                             "rules_count":  5,
+                             "sha256":  "26f4d9b12fc1cb0475eafc0988922d932261e1ca4ea87ba8bddf74837ed51973"
+                         },
+    "baseline_hashes":  {
+                            "file":  "artifacts\\v0.4.0-phase1.2/baseline-source-hashes.txt",
+                            "entries":  142,
+                            "expected_changed_count":  16,
+                            "unchanged_count":  126,
+                            "missing_count":  0,
+                            "changed_files":  [
+                                                  "crates/detection/src/error.rs",
+                                                  "crates/detection/src/evaluate.rs",
+                                                  "crates/detection/src/feature.rs",
+                                                  "crates/detection/src/lib.rs",
+                                                  "crates/detection/src/limits.rs",
+                                                  "crates/detection/src/model.rs",
+                                                  "crates/detection/src/rule.rs",
+                                                  "crates/detection/tests/common/mod.rs",
+                                                  "crates/detection/tests/determinism_tests.rs",
+                                                  "crates/detection/tests/feature_availability_tests.rs",
+                                                  "crates/detection/tests/initial_rule_registry.rs",
+                                                  "crates/detection/tests/operator_tests.rs",
+                                                  "crates/detection/tests/resource_limit_tests.rs",
+                                                  "crates/detection/tests/rule_model_validation.rs",
+                                                  "crates/detection/tests/three_valued_logic.rs",
+                                                  "docs/V0.4.0_PHASE1_IMPLEMENTATION.md"
+                                              ],
+                            "expected_changed_files":  [
+                                                           "crates/detection/src/error.rs",
+                                                           "crates/detection/src/evaluate.rs",
+                                                           "crates/detection/src/feature.rs",
+                                                           "crates/detection/src/lib.rs",
+                                                           "crates/detection/src/limits.rs",
+                                                           "crates/detection/src/model.rs",
+                                                           "crates/detection/src/rule.rs",
+                                                           "crates/detection/tests/common/mod.rs",
+                                                           "crates/detection/tests/determinism_tests.rs",
+                                                           "crates/detection/tests/feature_availability_tests.rs",
+                                                           "crates/detection/tests/initial_rule_registry.rs",
+                                                           "crates/detection/tests/operator_tests.rs",
+                                                           "crates/detection/tests/resource_limit_tests.rs",
+                                                           "crates/detection/tests/rule_model_validation.rs",
+                                                           "crates/detection/tests/three_valued_logic.rs",
+                                                           "docs/V0.4.0_PHASE1_IMPLEMENTATION.md"
+                                                       ],
+                            "unexpected_changed_files":  [
+
+                                                         ],
+                            "missing_files":  [
+
+                                              ]
+                        },
+    "final_source_hashes":  {
+                                "file":  "artifacts\\v0.4.0-phase1.2/final-source-hashes.txt",
+                                "entries":  162,
+                                "includes":  "all baseline paths + new phase1.2 regression test + repair report + all Phase 1.2 evidence files present at generation except final-source-hashes.txt and manifest.sha256 (manifest is generated afterwards and covers this file)"
+                            },
+    "new_phase1_2_paths":  [
+                               "artifacts/v0.4.0-phase1.2/api-authorization-and-registry-evidence.md",
+                               "artifacts/v0.4.0-phase1.2/baseline-git-state.txt",
+                               "artifacts/v0.4.0-phase1.2/baseline-source-hashes.txt",
+                               "artifacts/v0.4.0-phase1.2/detection-full-tests.log",
+                               "artifacts/v0.4.0-phase1.2/final-git-state.txt",
+                               "artifacts/v0.4.0-phase1.2/finding-to-fix-mapping.csv",
+                               "artifacts/v0.4.0-phase1.2/fuzzing-and-benchmark-plan.md",
+                               "artifacts/v0.4.0-phase1.2/implementation-change-summary.md",
+                               "artifacts/v0.4.0-phase1.2/known-limitations.md",
+                               "artifacts/v0.4.0-phase1.2/phase1_2-regression-tests.log",
+                               "artifacts/v0.4.0-phase1.2/README.md",
+                               "artifacts/v0.4.0-phase1.2/resource-state-and-deadline-evidence.md",
+                               "artifacts/v0.4.0-phase1.2/serialization-and-provenance-evidence.md",
+                               "artifacts/v0.4.0-phase1.2/similarity-tests.log",
+                               "artifacts/v0.4.0-phase1.2/test-results.log",
+                               "artifacts/v0.4.0-phase1.2/tests-added-and-updated.md",
+                               "artifacts/v0.4.0-phase1.2/workspace-tests.log",
+                               "artifacts\\v0.4.0-phase1.2/final-source-hashes.txt",
+                               "artifacts\\v0.4.0-phase1.2/integrity-report.json",
+                               "artifacts\\v0.4.0-phase1.2/manifest.sha256",
+                               "crates/detection/tests/phase1_2_regression.rs",
+                               "docs/V0.4.0_PHASE1.2_REPAIR_REPORT.md"
+                           ],
+    "historical_and_frozen_manifest_files":  [
+                                                 {
+                                                     "path":  "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/manifest.sha256",
+                                                     "sha256":  "bd0066b0801975a21198421e4f85c4e95ae60a7ff8c78eeb72fe3b6ef0d7ed57",
+                                                     "recorded_baseline_sha256":  "bd0066b0801975a21198421e4f85c4e95ae60a7ff8c78eeb72fe3b6ef0d7ed57",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.3.4-similarity-correctness-closure/independent-review-v0341-r1/manifest.sha256",
+                                                     "sha256":  "b585dc163cdc1ccd8872a6190565a26aa34e90d1858be9ab6466de5d551e97e1",
+                                                     "recorded_baseline_sha256":  "b585dc163cdc1ccd8872a6190565a26aa34e90d1858be9ab6466de5d551e97e1",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.3.4-similarity-correctness-closure/residual-closure-r1/manifest.sha256",
+                                                     "sha256":  "7575712c774e295ae521a0f4a321b6448c43d9eef0ec62f18a675e2cc670c057",
+                                                     "recorded_baseline_sha256":  "7575712c774e295ae521a0f4a321b6448c43d9eef0ec62f18a675e2cc670c057",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/manifest.sha256",
+                                                     "sha256":  "66c0dda681d8ca87584e3b9a47c95cf178ab49acb16de4439644290ace23947b",
+                                                     "recorded_baseline_sha256":  "66c0dda681d8ca87584e3b9a47c95cf178ab49acb16de4439644290ace23947b",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/manifest.sha256",
+                                                     "sha256":  "6eb354cbe70074569166afcdc5434775d9d0b9ec731275ea166e2ddce85eab45",
+                                                     "recorded_baseline_sha256":  "6eb354cbe70074569166afcdc5434775d9d0b9ec731275ea166e2ddce85eab45",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.4.0-architecture/decision-closure-r1/manifest.sha256",
+                                                     "sha256":  "ce380b6cc1838b2357710098f6332819ea7e0f48b01ceba1c01f323165953c79",
+                                                     "recorded_baseline_sha256":  "ce380b6cc1838b2357710098f6332819ea7e0f48b01ceba1c01f323165953c79",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.4.0-architecture/decision-closure-r2/manifest.sha256",
+                                                     "sha256":  "8cf6827c257548c2e473274efd156038887a2d3633c53840db815ee936c3f7c6",
+                                                     "recorded_baseline_sha256":  "8cf6827c257548c2e473274efd156038887a2d3633c53840db815ee936c3f7c6",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.4.0-architecture/manifest.sha256",
+                                                     "sha256":  "89ae168ad20044aa3370e4098ab50927bf746d16ff6bc1dbf64b98ceef5d2ac9",
+                                                     "recorded_baseline_sha256":  "89ae168ad20044aa3370e4098ab50927bf746d16ff6bc1dbf64b98ceef5d2ac9",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.4.0-phase1/independent-review-r1/manifest.sha256",
+                                                     "sha256":  "20d2b47aa26ad3ab9b17741e55517265ac50d65e73b2626083bb2b800023d5c9",
+                                                     "recorded_baseline_sha256":  "20d2b47aa26ad3ab9b17741e55517265ac50d65e73b2626083bb2b800023d5c9",
+                                                     "unchanged_vs_baseline":  true
+                                                 },
+                                                 {
+                                                     "path":  "artifacts/v0.4.0-phase1/manifest.sha256",
+                                                     "sha256":  "ebd536d4639a2424fbbc5c5c2149baa74bde666811da99d508ba8abf0b769ccf",
+                                                     "recorded_baseline_sha256":  "ebd536d4639a2424fbbc5c5c2149baa74bde666811da99d508ba8abf0b769ccf",
+                                                     "unchanged_vs_baseline":  true
+                                                 }
+                                             ],
+    "historical_and_frozen_manifest_entry_verification":  [
+                                                              {
+                                                                  "path":  "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/manifest.sha256",
+                                                                  "entries":  34,
+                                                                  "matched":  34,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.3.4-similarity-correctness-closure/independent-review-v0341-r1/manifest.sha256",
+                                                                  "entries":  69,
+                                                                  "matched":  69,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.3.4-similarity-correctness-closure/residual-closure-r1/manifest.sha256",
+                                                                  "entries":  39,
+                                                                  "matched":  39,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/manifest.sha256",
+                                                                  "entries":  91,
+                                                                  "matched":  85,
+                                                                  "mismatched":  6,
+                                                                  "missing":  0,
+                                                                  "note":  "6 mismatches are pre-existing later V0.3.4 source updates; manifest file itself is unchanged vs Phase 1.2 baseline and no Phase 1.2 file is among those entries."
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/manifest.sha256",
+                                                                  "entries":  66,
+                                                                  "matched":  66,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.4.0-architecture/decision-closure-r1/manifest.sha256",
+                                                                  "entries":  15,
+                                                                  "matched":  15,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.4.0-architecture/decision-closure-r2/manifest.sha256",
+                                                                  "entries":  15,
+                                                                  "matched":  15,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.4.0-architecture/manifest.sha256",
+                                                                  "entries":  28,
+                                                                  "matched":  28,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.4.0-phase1/independent-review-r1/manifest.sha256",
+                                                                  "entries":  27,
+                                                                  "matched":  27,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              },
+                                                              {
+                                                                  "path":  "artifacts/v0.4.0-phase1/manifest.sha256",
+                                                                  "entries":  18,
+                                                                  "matched":  18,
+                                                                  "mismatched":  0,
+                                                                  "missing":  0,
+                                                                  "note":  ""
+                                                              }
+                                                          ],
+    "historical_manifest_note":  "All 10 baseline-tracked manifest files are byte-identical to baseline. Entry verification passes for frozen architecture (28/28, 15/15, 15/15), Phase 1 (18/18), Phase 1.1 review r1 (27/27), and 4/5 v0.3.4 closure manifests; only revision2-investigation has 6 pre-existing mismatches from later V0.3.4 updates (manifest hash unchanged, no Phase 1.2 involvement).",
+    "tests":  {
+                  "detection":  {
+                                    "command":  "cargo test -p layertrace-detection",
+                                    "exit_code":  0,
+                                    "passed":  102,
+                                    "failed":  0,
+                                    "ignored":  0,
+                                    "suites":  10
+                                },
+                  "phase1_2_regression":  {
+                                              "command":  "cargo test -p layertrace-detection --test phase1_2_regression",
+                                              "exit_code":  0,
+                                              "passed":  13,
+                                              "failed":  0,
+                                              "ignored":  0
+                                          },
+                  "similarity":  {
+                                     "command":  "cargo test -p layertrace-similarity",
+                                     "exit_code":  0,
+                                     "passed":  82,
+                                     "failed":  0,
+                                     "ignored":  0,
+                                     "suites":  11
+                                 },
+                  "workspace":  {
+                                    "command":  "cargo test --workspace",
+                                    "exit_code":  0,
+                                    "passed":  525,
+                                    "failed":  0,
+                                    "ignored":  3,
+                                    "suites":  60
+                                },
+                  "log":  "artifacts\\v0.4.0-phase1.2/test-results.log"
+              },
+    "fuzz_benchmark_status":  "PLAN_ONLY: no fuzz target/campaign or benchmark harness/measurement executed in Phase 1.2; no fabricated results; see fuzzing-and-benchmark-plan.md",
+    "known_limitations_file":  "artifacts\\v0.4.0-phase1.2/known-limitations.md",
+    "repair_report_file":  "docs/V0.4.0_PHASE1.2_REPAIR_REPORT.md"
+}

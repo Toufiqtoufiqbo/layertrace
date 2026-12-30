@@ -1,0 +1,119 @@
+﻿{
+    "schema_version":  "layertrace.v033.compiler-tool-discovery.v1",
+    "discovery_rule":  "Only tools already installed and discoverable on PATH via Get-Command were used. No tools were installed, downloaded or invoked via network.",
+    "tools":  {
+                  "gcc":  {
+                              "found":  true,
+                              "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\gcc.exe",
+                              "version":  {
+                                              "exit":  0,
+                                              "first_line":  "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+                                              "elapsed_ms":  42.552
+                                          }
+                          },
+                  "g++":  {
+                              "found":  true,
+                              "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\g++.exe",
+                              "version":  {
+                                              "exit":  0,
+                                              "first_line":  "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+                                              "elapsed_ms":  36.975
+                                          }
+                          },
+                  "clang":  {
+                                "found":  false,
+                                "path":  null,
+                                "version":  null
+                            },
+                  "clang++":  {
+                                  "found":  false,
+                                  "path":  null,
+                                  "version":  null
+                              },
+                  "cl":  {
+                             "found":  false,
+                             "path":  null,
+                             "version":  null
+                         },
+                  "zig":  {
+                              "found":  false,
+                              "path":  null,
+                              "version":  null
+                          },
+                  "ld":  {
+                             "found":  true,
+                             "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\ld.exe",
+                             "version":  {
+                                             "exit":  0,
+                                             "first_line":  "GNU ld (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                             "elapsed_ms":  57.508
+                                         }
+                         },
+                  "ld.lld":  {
+                                 "found":  false,
+                                 "path":  null,
+                                 "version":  null
+                             },
+                  "ld.gold":  {
+                                  "found":  false,
+                                  "path":  null,
+                                  "version":  null
+                              },
+                  "strip":  {
+                                "found":  true,
+                                "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\strip.exe",
+                                "version":  {
+                                                "exit":  0,
+                                                "first_line":  "GNU strip (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                                "elapsed_ms":  66.002
+                                            }
+                            },
+                  "objcopy":  {
+                                  "found":  true,
+                                  "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\objcopy.exe",
+                                  "version":  {
+                                                  "exit":  0,
+                                                  "first_line":  "GNU objcopy (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                                  "elapsed_ms":  60.174
+                                              }
+                              },
+                  "ar":  {
+                             "found":  true,
+                             "path":  "C:\\Users\\Rahim\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin\\ar.exe",
+                             "version":  {
+                                             "exit":  0,
+                                             "first_line":  "GNU ar (Binutils for MinGW-W64 x86_64, built by Brecht Sanders, r3) 2.47.20260726",
+                                             "elapsed_ms":  61.481
+                                         }
+                         },
+                  "rustc":  {
+                                "found":  true,
+                                "path":  "C:\\Users\\Rahim\\.cargo\\bin\\rustc.exe",
+                                "version":  {
+                                                "exit":  0,
+                                                "first_line":  "rustc 1.100.1 (20ddd0171 2026-11-25)",
+                                                "elapsed_ms":  73.827
+                                            }
+                            },
+                  "cargo":  {
+                                "found":  true,
+                                "path":  "C:\\Users\\Rahim\\.cargo\\bin\\cargo.exe",
+                                "version":  {
+                                                "exit":  0,
+                                                "first_line":  "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+                                                "elapsed_ms":  71.15
+                                            }
+                            }
+              },
+    "compiler_families_available":  [
+                                        "GCC (gcc/g++ 16.2.0, MinGW-w64 UCRT)"
+                                    ],
+    "linkers_available":  {
+                              "gnu_ld_default":  true,
+                              "bfd_via_gcc_default":  true,
+                              "lld":  false,
+                              "gold":  false
+                          },
+    "second_compiler_family_available":  false,
+    "second_compiler_family_note":  "clang/clang++/cl (MSVC)/zig were not found. Only GCC 16.2.0 is installed. Compiler-family/version diversity is therefore an open gap and is not fabricated."
+}

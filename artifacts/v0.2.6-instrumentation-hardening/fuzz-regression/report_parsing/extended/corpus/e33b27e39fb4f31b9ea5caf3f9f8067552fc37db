@@ -1,0 +1,36 @@
+{
+    "rizetool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidened_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0002",
+      "depth": 0,
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<4f8a7a23b149d4d",
+      "size": 35,
+      "display_name": "input\\noEte.txt",
+      "virtual_path": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_ures": [],
+  "binaries": [{
+  "schel": {
+    "name": "Layeÿ1rTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "sT13:0393:Z",
+  "inpath": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dT13:33:input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef03:09Z",
+  "inpu": 35,
+  port.v1",
+ "input\\note.txt",
+ el": ersion":put":  ]
+}

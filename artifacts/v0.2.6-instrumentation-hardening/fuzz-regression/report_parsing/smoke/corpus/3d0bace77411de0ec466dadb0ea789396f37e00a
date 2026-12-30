@@ -1,0 +1,9 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+             "evidence_type":  "FILE_TYPE_DETECTED",
+                        "description":  "D",
+                                 "detection_method":  "content-TF-8 text: valid UTF-8 with no significant control cLaracters",
+                       "detection_method":  "con                   }
+                ]}

@@ -1,0 +1,475 @@
+{
+  "cases": [
+    {
+      "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+      "availability_signature": "metadata:1.000000|sections:1.000000|imports_exports:1.000000|content:1.000000",
+      "case": "identical_pe_all_four_components",
+      "comparable": true,
+      "comparison_id": "sim-e242bc204024586ad274097f3b7c9fd9db3cf0dd6f20b2050299b5b2b490f3cb",
+      "components": [
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.2,
+          "feature_lists_truncated": false,
+          "name": "metadata",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 11,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.35,
+          "feature_lists_truncated": false,
+          "name": "sections",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 15,
+          "unavailable_reason": null,
+          "weight": 0.35
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.2,
+          "feature_lists_truncated": false,
+          "name": "imports_exports",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 8,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.25,
+          "feature_lists_truncated": false,
+          "name": "content",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 5,
+          "unavailable_reason": null,
+          "weight": 0.25
+        }
+      ],
+      "effective_weight_sum": 1.0,
+      "exact_identical": true,
+      "fingerprint_version": "layertrace.fingerprint.v1",
+      "overall_score": 1.0,
+      "overall_score_is_null": false,
+      "parser_notes_a": [],
+      "parser_notes_b": [],
+      "status": "IDENTICAL_BYTES",
+      "summary": "exact byte identity confirmed (SHA-256 and size match); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s)",
+      "unavailable_features": []
+    },
+    {
+      "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+      "availability_signature": "metadata:1.000000|sections:1.000000|imports_exports:1.000000|content:unavailable",
+      "case": "zero_sections_content_unavailable",
+      "comparable": true,
+      "comparison_id": "sim-0306de278d3b15e59019a9db47f7ce1de0439368af5ff214205adfb4ace5363a",
+      "components": [
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.266667,
+          "feature_lists_truncated": false,
+          "name": "metadata",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 11,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.466667,
+          "feature_lists_truncated": false,
+          "name": "sections",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 2,
+          "unavailable_reason": null,
+          "weight": 0.35
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.266667,
+          "feature_lists_truncated": false,
+          "name": "imports_exports",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": false,
+          "different_count": 0,
+          "effective_weight": 0.0,
+          "feature_lists_truncated": false,
+          "name": "content",
+          "score": null,
+          "score_is_null": true,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": "no section content chunks on either input",
+          "weight": 0.25
+        }
+      ],
+      "effective_weight_sum": 1.000001,
+      "exact_identical": false,
+      "fingerprint_version": "layertrace.fingerprint.v1",
+      "overall_score": 1.0,
+      "overall_score_is_null": false,
+      "parser_notes_a": [],
+      "parser_notes_b": [],
+      "status": "STRUCTURALLY_COMPARED",
+      "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 3 available component(s); 13 shared, 0 different, 1 unavailable feature group(s); 1 raw field difference(s) listed",
+      "unavailable_features": [
+        "content: no section content chunks on either input"
+      ]
+    },
+    {
+      "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+      "availability_signature": "metadata:1.000000|sections:1.000000|imports_exports:1.000000|content:unavailable",
+      "case": "empty_section_content_unavailable",
+      "comparable": true,
+      "comparison_id": "sim-c2183ded445f10089b955a71c747e117dc0cd41810b5349f376c667c654149e9",
+      "components": [
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.266667,
+          "feature_lists_truncated": false,
+          "name": "metadata",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 11,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.466667,
+          "feature_lists_truncated": false,
+          "name": "sections",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 5,
+          "unavailable_reason": null,
+          "weight": 0.35
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.266667,
+          "feature_lists_truncated": false,
+          "name": "imports_exports",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": false,
+          "different_count": 0,
+          "effective_weight": 0.0,
+          "feature_lists_truncated": false,
+          "name": "content",
+          "score": null,
+          "score_is_null": true,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": "no section content chunks on either input",
+          "weight": 0.25
+        }
+      ],
+      "effective_weight_sum": 1.000001,
+      "exact_identical": true,
+      "fingerprint_version": "layertrace.fingerprint.v1",
+      "overall_score": 1.0,
+      "overall_score_is_null": false,
+      "parser_notes_a": [],
+      "parser_notes_b": [],
+      "status": "IDENTICAL_BYTES",
+      "summary": "exact byte identity confirmed (SHA-256 and size match); structural similarity = 1.000000 across 3 available component(s); 16 shared, 0 different, 1 unavailable feature group(s)",
+      "unavailable_features": [
+        "content: no section content chunks on either input"
+      ]
+    },
+    {
+      "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+      "availability_signature": "metadata:1.000000|sections:1.000000|imports_exports:1.000000|content:0.000000",
+      "case": "short_section_content_zero",
+      "comparable": true,
+      "comparison_id": "sim-638fdf9121aa95f76e62e5383984603092618c542d71f6acd338fdbcfe9323a7",
+      "components": [
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.2,
+          "feature_lists_truncated": false,
+          "name": "metadata",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 11,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.35,
+          "feature_lists_truncated": false,
+          "name": "sections",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 5,
+          "unavailable_reason": null,
+          "weight": 0.35
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.2,
+          "feature_lists_truncated": false,
+          "name": "imports_exports",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 2,
+          "effective_weight": 0.25,
+          "feature_lists_truncated": false,
+          "name": "content",
+          "score": 0.0,
+          "score_is_null": false,
+          "score_is_zero": true,
+          "shared_count": 0,
+          "unavailable_reason": null,
+          "weight": 0.25
+        }
+      ],
+      "effective_weight_sum": 1.0,
+      "exact_identical": false,
+      "fingerprint_version": "layertrace.fingerprint.v1",
+      "overall_score": 0.75,
+      "overall_score_is_null": false,
+      "parser_notes_a": [],
+      "parser_notes_b": [],
+      "status": "STRUCTURALLY_COMPARED",
+      "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.750000 across 4 available component(s); 16 shared, 2 different, 0 unavailable feature group(s); 1 raw field difference(s) listed",
+      "unavailable_features": []
+    },
+    {
+      "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+      "availability_signature": "metadata:1.000000|sections:1.000000|imports_exports:1.000000|content:1.000000",
+      "case": "macho_parser_notes_self",
+      "comparable": true,
+      "comparison_id": "sim-66faf8743377a15aea5bfeaac54e21461e8eec7255baf69ffd5ecc96be3dc7e2",
+      "components": [
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.2,
+          "feature_lists_truncated": false,
+          "name": "metadata",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 11,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.35,
+          "feature_lists_truncated": false,
+          "name": "sections",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 11,
+          "unavailable_reason": null,
+          "weight": 0.35
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.2,
+          "feature_lists_truncated": false,
+          "name": "imports_exports",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 1,
+          "unavailable_reason": null,
+          "weight": 0.2
+        },
+        {
+          "available": true,
+          "different_count": 0,
+          "effective_weight": 0.25,
+          "feature_lists_truncated": false,
+          "name": "content",
+          "score": 1.0,
+          "score_is_null": false,
+          "score_is_zero": false,
+          "shared_count": 3,
+          "unavailable_reason": null,
+          "weight": 0.25
+        }
+      ],
+      "effective_weight_sum": 1.0,
+      "exact_identical": true,
+      "fingerprint_version": "layertrace.fingerprint.v1",
+      "overall_score": 1.0,
+      "overall_score_is_null": false,
+      "parser_notes_a": [
+        "mach_o_exports_not_parsed",
+        "mach_o_import_functions_not_parsed"
+      ],
+      "parser_notes_b": [
+        "mach_o_exports_not_parsed",
+        "mach_o_import_functions_not_parsed"
+      ],
+      "status": "IDENTICAL_BYTES",
+      "summary": "exact byte identity confirmed (SHA-256 and size match); structural similarity = 1.000000 across 4 available component(s); 26 shared, 0 different, 2 unavailable feature group(s)",
+      "unavailable_features": [
+        "parser: mach_o_exports_not_parsed",
+        "parser: mach_o_import_functions_not_parsed"
+      ]
+    },
+    {
+      "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+      "availability_signature": "metadata:unavailable|sections:unavailable|imports_exports:unavailable|content:unavailable",
+      "case": "pe_vs_elf_format_mismatch",
+      "comparable": false,
+      "comparison_id": "sim-443c07af78d2ce8e1c89660d130df78526d3b4c74fce173a497c5270b77828e4",
+      "components": [
+        {
+          "available": false,
+          "different_count": 0,
+          "effective_weight": 0.0,
+          "feature_lists_truncated": false,
+          "name": "metadata",
+          "score": null,
+          "score_is_null": true,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": "not evaluated: format mismatch (ELF vs PE)",
+          "weight": 0.2
+        },
+        {
+          "available": false,
+          "different_count": 0,
+          "effective_weight": 0.0,
+          "feature_lists_truncated": false,
+          "name": "sections",
+          "score": null,
+          "score_is_null": true,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": "not evaluated: format mismatch (ELF vs PE)",
+          "weight": 0.35
+        },
+        {
+          "available": false,
+          "different_count": 0,
+          "effective_weight": 0.0,
+          "feature_lists_truncated": false,
+          "name": "imports_exports",
+          "score": null,
+          "score_is_null": true,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": "not evaluated: format mismatch (ELF vs PE)",
+          "weight": 0.2
+        },
+        {
+          "available": false,
+          "different_count": 0,
+          "effective_weight": 0.0,
+          "feature_lists_truncated": false,
+          "name": "content",
+          "score": null,
+          "score_is_null": true,
+          "score_is_zero": false,
+          "shared_count": 0,
+          "unavailable_reason": "not evaluated: format mismatch (ELF vs PE)",
+          "weight": 0.25
+        }
+      ],
+      "effective_weight_sum": 0.0,
+      "exact_identical": false,
+      "fingerprint_version": "layertrace.fingerprint.v1",
+      "overall_score": null,
+      "overall_score_is_null": true,
+      "parser_notes_a": [],
+      "parser_notes_b": [],
+      "status": "FORMAT_MISMATCH",
+      "summary": "not comparable: format mismatch (ELF vs PE); no structural score was produced",
+      "unavailable_features": [
+        "all components: not evaluated due to format mismatch (ELF vs PE)"
+      ]
+    }
+  ],
+  "checks": {
+    "all_effective_weight_sums_are_1_when_comparable": true,
+    "format_mismatch_components_all_unavailable": true,
+    "format_mismatch_overall_is_null": true,
+    "macho_parser_notes_visible": true,
+    "null_not_equal_zero_for_missing_content": true,
+    "zero_sections_content_unavailable_visible": true
+  },
+  "equal_overall_score_different_signature": [
+    {
+      "case_a": "identical_pe_all_four_components",
+      "case_b": "zero_sections_content_unavailable",
+      "overall_score": 1.0,
+      "signature_a": "metadata:1.000000|sections:1.000000|imports_exports:1.000000|content:1.000000",
+      "signature_b": "metadata:1.000000|sections:1.000000|imports_exports:1.000000|content:unavailable",
+      "signatures_differ": true
+    }
+  ],
+  "note": "Existing pairwise result exposes per-component available flags, effective weights, unavailable_reason, unavailable_features and parser notes. These tests verify whether that interface is sufficient to distinguish equal numeric scores with different evidence composition. No new schema field was added in V0.3.1; a derived availability signature is documented as the recommended consumer check and a future additive score_comparability field is recommended only if multiple consumers aggregate scores without inspecting components.",
+  "null_vs_zero": {
+    "content_absent_case": "zero_sections_content_unavailable",
+    "content_absent_score_is_null": true,
+    "content_zero_case": "short_section_content_zero",
+    "content_zero_score": 0.0,
+    "content_zero_score_is_zero": true,
+    "json_absence_distinct_from_zero": true,
+    "overall_absent_case": 1.0,
+    "overall_zero_content_case": 0.75
+  },
+  "schema_version": "layertrace.v031.score-comparability.v1"
+}

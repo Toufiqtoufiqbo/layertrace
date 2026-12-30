@@ -1,0 +1,15 @@
+7414bc9057381cf49363bfbf8837a41922245d42c9c3835ea8296e8d3fc42ba0  artifacts/v0.4.0-architecture/decision-closure-r1/ADR-012-MVP-RULE-APPROVAL.md
+18c092ba6e2170548a3c487611541859793b19ff3a6f8a470a4fe0a4d3a09521  artifacts/v0.4.0-architecture/decision-closure-r1/ADR-013-REPORT-EVIDENCE-COMPATIBILITY.md
+b0e299d18cb336834cea7212f869ca96fbe0d6160d8f5130898074871b5aa154  artifacts/v0.4.0-architecture/decision-closure-r1/ADR-014-PARSER-PROVENANCE.md
+696b71801432741ef8b017b6d01668436b8d4850c9ae4a8c1e6e334e9b0c64f2  artifacts/v0.4.0-architecture/decision-closure-r1/ADR-015-MVP-GROUND-TRUTH.md
+ee72ab704e70ab90fb9f9c5032124ea6605f408149a09d25f14a5af9d8a24c92  artifacts/v0.4.0-architecture/decision-closure-r1/baseline-git-state.txt
+ee72ab704e70ab90fb9f9c5032124ea6605f408149a09d25f14a5af9d8a24c92  artifacts/v0.4.0-architecture/decision-closure-r1/final-git-state.txt
+5194dbab3ad16fbad85c1d3581031710483471a544361fd42751e21ce23de643  artifacts/v0.4.0-architecture/decision-closure-r1/V040_APPROVED_RULE_SET.csv
+7e4b546eb46e3d603fdff0edcf8fdb5a9ed579900642f3bf5e7f12d1d0a40d31  artifacts/v0.4.0-architecture/decision-closure-r1/V040_DECISION_CLOSURE_REPORT.md
+d75ac19d73f6ea0d0a9c2de0bb820cd5af012e38055f2528626b6e1340818288  artifacts/v0.4.0-architecture/decision-closure-r1/V040_EVIDENCE_COMPATIBILITY.md
+9e9cf731d8c0bff2f88f427fe556ccd3fef8e6266e12533dcbe16ce5f1b745d7  artifacts/v0.4.0-architecture/decision-closure-r1/V040_FEATURE_CONTRACT.csv
+fb74455dd9aaa4264d776bb55b8546488b2e62215f8ebe0287e4b52ff01f568e  artifacts/v0.4.0-architecture/decision-closure-r1/V040_FINAL_MVP_SPECIFICATION.md
+c049b6d42487aaf363e2a51a4faa2fd73538435f6bf0250534d6cb3107ba5452  artifacts/v0.4.0-architecture/decision-closure-r1/V040_LIMITS_AND_BENCHMARK_PLAN.md
+611630f6f1ab03ce56763d21b2b48061f1a9da1cde8966c5dc199de8571b8b21  artifacts/v0.4.0-architecture/decision-closure-r1/V040_OPEN_RISKS.csv
+949ab00ab40b4218ef827960a755dede15942df035cbd90b719cb56a862b08ec  artifacts/v0.4.0-architecture/decision-closure-r1/V040_PHASE1_IMPLEMENTATION_PLAN.md
+4ea180b8982f1e760babaa166805508d7adf352b827a3a0ba8c34817dd1fc25b  artifacts/v0.4.0-architecture/decision-closure-r1/V040_SCHEMA_DECISIONS.md

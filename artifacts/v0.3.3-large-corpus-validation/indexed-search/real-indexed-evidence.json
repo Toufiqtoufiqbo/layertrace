@@ -1,0 +1,189 @@
+{
+  "candidate_basis": "INDEXED_V2_EVIDENCE_BLOCKS",
+  "candidate_enumeration_truncated": false,
+  "candidate_filter_version": "layertrace.candidate-filter.v2",
+  "candidate_pairs": 820,
+  "chains": [
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 82
+        },
+        "total_verification_sha256_files": 6806,
+        "verification_bytes_read_sum": 17907004856,
+        "verification_sha256_files_sum": 6806,
+        "verified_files_sum": 6806
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page10.json",
+      "first_page_ms": 3514.105,
+      "mode": "indexed",
+      "page_size": 10,
+      "pages": 82,
+      "subsequent_page_mean_ms": 3744.574,
+      "total_matches_collected": 820,
+      "total_wall_ms": 306824.58
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 41
+        },
+        "total_verification_sha256_files": 3403,
+        "verification_bytes_read_sum": 8953502428,
+        "verification_sha256_files_sum": 3403,
+        "verified_files_sum": 3403
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page20.json",
+      "first_page_ms": 3539.912,
+      "mode": "indexed",
+      "page_size": 20,
+      "pages": 41,
+      "subsequent_page_mean_ms": 3610.826,
+      "total_matches_collected": 820,
+      "total_wall_ms": 147972.936
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 17
+        },
+        "total_verification_sha256_files": 1411,
+        "verification_bytes_read_sum": 3712427836,
+        "verification_sha256_files_sum": 1411,
+        "verified_files_sum": 1411
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page50.json",
+      "first_page_ms": 3493.375,
+      "mode": "indexed",
+      "page_size": 50,
+      "pages": 17,
+      "subsequent_page_mean_ms": 3566.696,
+      "total_matches_collected": 820,
+      "total_wall_ms": 60560.518
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 9
+        },
+        "total_verification_sha256_files": 747,
+        "verification_bytes_read_sum": 1965402972,
+        "verification_sha256_files_sum": 747,
+        "verified_files_sum": 747
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page100.json",
+      "first_page_ms": 3829.992,
+      "mode": "indexed",
+      "page_size": 100,
+      "pages": 9,
+      "subsequent_page_mean_ms": 3546.66,
+      "total_matches_collected": 820,
+      "total_wall_ms": 32203.27
+    }
+  ],
+  "corpus_label": "real_v031_documented_corpus",
+  "expected_matches_at_min_score_0": 820,
+  "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+  "files": 83,
+  "format_counts": {
+    "ELF": 36,
+    "MACH_O": 12,
+    "PE": 35
+  },
+  "mode": "INDEXED",
+  "note": "INDEXED evaluates only candidate-filter v2 pairs and returns all matching candidate pairs across pages; every chain collected the same 820 pair set at min_score=0 and reproduced the candidate-ranked sequence.",
+  "page_sizes": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "positive_pair_recall": {
+    "candidate_high_score_pairs": 7,
+    "candidate_positive_pairs": 137,
+    "high_score_threshold": 0.75,
+    "positive_threshold": 0.5,
+    "total_high_score_pairs": 7,
+    "total_positive_pairs": 137
+  },
+  "possible_same_format_pairs": 1291,
+  "reduction": 0.36483346243222303,
+  "sample_outputs": [
+    "indexed-search/real-indexed-sample-first-page-limit50.json",
+    "indexed-search/real-indexed-sample-final-page-limit50.json"
+  ],
+  "schema_version": "layertrace.v033.indexed-search.v1",
+  "skipped_pairs": 471
+}

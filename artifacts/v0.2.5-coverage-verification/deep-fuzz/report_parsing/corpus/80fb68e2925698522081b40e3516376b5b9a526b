@@ -1,0 +1,30 @@
+{
+  "schema_version": "2026-12-15T13:633:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+  "files_skipped": 0
+  },
+  "limi:ts": {
+    "maFFFFFFFFFFFFFFFFFFFinnce_records": 1,
+    "confirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+   
+    "peak_live_bytes": 35,
+    "enforcement": "checked before each extractication; simultaneous parent and child buffers are counted"
+  },
+  "integrity": {
+    "asion": "layertrZ",
+  "input": {
+    "path": "inpu|",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+  "files_skipped": 0
+  },
+  "l "enforcement": "checked before ng"
+  }
+}

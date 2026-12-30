@@ -1,0 +1,38 @@
+﻿{
+    "schema_version":  "layertrace.v031.expected-source-changes.v1",
+    "reason":  "V0.3.1 evaluation fixes: empty-surface candidate-token fallback, pure candidate selection helper, fuzz candidate coverage and seed docs. No V0.3.0 artifacts/docs/tests/fixtures were changed.",
+    "expected_change_count":  5,
+    "all_expected_files_changed":  true,
+    "files":  [
+                  {
+                      "file":  "crates/similarity/src/corpus.rs",
+                      "baseline_sha256":  "4424363ee83d10976b64aa2415a595c314d991538042d76cf0d4f3a60cac3f2a",
+                      "current_sha256":  "7a2bb3e94e11634978b71eede033b933487cf1d7374422a4c1cc220b5b28f933",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "crates/similarity/src/lib.rs",
+                      "baseline_sha256":  "5a607340577a1a5f7084c1c97a9afa125b09df2ea508e4df04968d2e83c5bed8",
+                      "current_sha256":  "ebaf1a7f935b0841aa4204a4ba5ddbd03117e767ff4cb8fab3d6b5756a8e4d63",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "crates/similarity/src/similarity.rs",
+                      "baseline_sha256":  "ad1ee5d70e0a7393ddd54db9ec6a89d9d4d6f52ad76c033422697d374de8e6c7",
+                      "current_sha256":  "a4591a3554f7215120b1eca96038df541097d3d165781696db98e7bc168036cb",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "fuzz/fuzz_targets/similarity.rs",
+                      "baseline_sha256":  "f716d643a96724d394ac6447ac2b2bcfc286da8a9255a86df9043f9494012726",
+                      "current_sha256":  "9efa882fc837a43a9d569cc2411bb40efc1fb24dd75bf6b1dc0d144dafcfa54c",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "fuzz/README.md",
+                      "baseline_sha256":  "ad62939a7282124af4ac6dbd729a61fd959f27e000c42a463d01fd2ca9c4ba2a",
+                      "current_sha256":  "0abc2f2e1cd20e906c3c170d1fa6536df0a80234fa86c87bf6554e94a0425ee6",
+                      "changed":  true
+                  }
+              ]
+}

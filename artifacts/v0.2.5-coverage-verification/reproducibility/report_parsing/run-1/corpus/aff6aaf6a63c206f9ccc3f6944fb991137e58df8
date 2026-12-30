@@ -1,0 +1,15 @@
+{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ed251",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f028d5158619b5519",
+  "key_id": "f1d8fe038b519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f028d5158619b5519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f7b121ef23df106d13afdf9097098b11",
+  "algorithm": "ed251",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f028d5158619b5519",
+  "key_id": "f0d8fe038b519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f028d5158619b5519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f2026-12-15T13:333"
+}

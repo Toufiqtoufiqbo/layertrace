@@ -1,0 +1,233 @@
+schema=layertrace.v0342.r03-portable-script-tests.v1
+captured=2026-12-25T12:40:59.3955240-08:00
+repo_root=D:\layertrace
+space_path_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+temp_working_dir=C:\Users\Rahim\AppData\Local\Temp\
+integrity_output=D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-integrity-inside
+f07_output=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction
+manifest_output=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-manifest-external-junction
+=== CASE integrity_dryrun_inside_repo ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-DryRun -OutputDir artifacts\v0342-r03-autotest-20261225-124059-dryrun-should-not-exist
+DRY_RUN repo_root=D:\layertrace
+DRY_RUN output_dir=D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-dryrun-should-not-exist
+DRY_RUN read=D:\layertrace\artifacts\v0.3.3-large-corpus-validation\checksums\v033-deliverables.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\revision2-investigation\manifest.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\independent-review-r1\manifest.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\v0341-repair\manifest.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.1-similarity-evaluation\dataset\dataset-manifest.json
+DRY_RUN write=D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-dryrun-should-not-exist\integrity-verification.json
+DRY_RUN write=D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-dryrun-should-not-exist\manifest.sha256
+exit_code=0
+=== CASE f07_whatif_outside_repo_space_path ===
+script=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\recompute-f07-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\
+args=-WhatIf -OutputDir C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-whatif-should-not-exist
+DRY_RUN repo_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+DRY_RUN output_dir=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-whatif-should-not-exist
+DRY_RUN read=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\revision2-investigation\filter-v2-rootcause.json
+DRY_RUN write=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-whatif-should-not-exist\f07-recomputed-values.json
+DRY_RUN write=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-whatif-should-not-exist\f07-documentation-corrections.csv
+DRY_RUN write=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-whatif-should-not-exist\manifest.sha256
+exit_code=0
+=== CASE integrity_actual_inside_repo ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\v0342-r03-autotest-20261225-124059-integrity-inside
+repo_root=D:\layertrace
+output_dir=D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-integrity-inside
+v033 checked=3462 mismatches=0 missing=0 unreadable=0 excluded_in_manifest=4 absent_expected=1
+revision2 checked=85 mismatches=0 missing=0
+review_r1 checked=34 mismatches=0
+repair checked=66 mismatches=0
+external samples=83 bytes=218378108 mismatches=0 missing=0
+output_manifest=D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-integrity-inside\manifest.sha256
+overall=PASS
+exit_code=0
+=== CASE f07_actual_outside_repo_space_path ===
+script=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\recompute-f07-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\
+args=-OutputDir C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction
+repo_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+output_dir=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction
+skipped=93 kept=27
+chunks min=6 max=23 mean=9.8
+descJ50 min=0.16 max=0.8947 n=64
+descJ75 min=0.7143 max=0.8947 n=26
+kept_kinds chunk_only=13 chunk_desc=8 desc_only=6
+output_manifest=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction\manifest.sha256
+overall=PASS
+exit_code=0
+=== CASE manifest_actual_outside_repo_space_path ===
+script=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-manifest-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\
+args=-Manifest C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction\manifest.sha256 -BaseRoot C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction -OutputDir C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-manifest-external-junction
+repo_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+manifest=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction\manifest.sha256
+checked=2 mismatches=0 missing=0 unreadable=0 malformed=0
+output_dir=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-manifest-external-junction
+output_manifest=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-manifest-external-junction\manifest.sha256
+overall=PASS
+exit_code=0
+=== CASE reject_existing_output_dir ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\v0342-r03-autotest-20261225-124059-integrity-inside
+Refusing OutputDir 'D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-integrity-inside': artifacts entry 
+'v0342-r03-autotest-20261225-124059-integrity-inside' already exists (historical evidence or prior output). Use a new 
+top-level output directory under artifacts/.
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-
+v2.ps1:47 char:9
++         throw "Refusing OutputDir '$full': artifacts entry '$($parts[ ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Refusing OutputDir 'D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-integrity 
+   -inside': artifacts entry 'v0342-r03-autotest-20261225-124059-integrity-inside' already exists (historical evidenc  
+  e or prior output). Use a new top-level output directory under artifacts/.
+ 
+exit_code=1
+=== CASE reject_historical_residual_dir ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1
+Refusing OutputDir 'D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1': artifacts 
+entry 'v0.3.4-similarity-correctness-closure' already exists (historical evidence or prior output). Use a new 
+top-level output directory under artifacts/.
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-
+v2.ps1:47 char:9
++         throw "Refusing OutputDir '$full': artifacts entry '$($parts[ ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Refusing OutputDir 'D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residu 
+   al-closure-r1': artifacts entry 'v0.3.4-similarity-correctness-closure' already exists (historical evidence or pri  
+  or output). Use a new top-level output directory under artifacts/.
+ 
+exit_code=1
+=== CASE reject_historical_repair_dir_f07 ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\recompute-f07-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\v0.3.4-similarity-correctness-closure\v0341-repair
+Refusing OutputDir 'D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\v0341-repair': artifacts entry 
+'v0.3.4-similarity-correctness-closure' already exists (historical evidence or prior output). Use a new top-level 
+output directory under artifacts/.
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\recompute-f07-portable-v2.
+ps1:44 char:9
++         throw "Refusing OutputDir '$full': artifacts entry '$($parts[ ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Refusing OutputDir 'D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\v0341- 
+   repair': artifacts entry 'v0.3.4-similarity-correctness-closure' already exists (historical evidence or prior outp  
+  ut). Use a new top-level output directory under artifacts/.
+ 
+exit_code=1
+=== CASE reject_existing_manifest_output_dir ===
+script=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-manifest-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\
+args=-Manifest C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction\manifest.sha256 -BaseRoot C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-f07-external-junction -OutputDir C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-124059-manifest-external-junction
+Refusing OutputDir 'C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace 
+space\artifacts\v0342-r03-autotest-20261225-124059-manifest-external-junction': artifacts entry 
+'v0342-r03-autotest-20261225-124059-manifest-external-junction' already exists (historical evidence or prior output). 
+Use a new top-level output directory under artifacts/.
+At C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace 
+space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-manifest-portable-v2.ps1:47 
+char:9
++         throw "Refusing OutputDir '$full': artifacts entry '$($parts[ ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Refusing OutputDir 'C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifact 
+   s\v0342-r03-autotest-20261225-124059-manifest-external-junction': artifacts entry 'v0342-r03-autotest-20261225-124  
+  059-manifest-external-junction' already exists (historical evidence or prior output). Use a new top-level output d   
+ irectory under artifacts/.
+ 
+exit_code=1
+=== CASE reject_outside_artifacts ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir D:\layertrace\docs\v0342-r03-autotest-20261225-124059-outside
+Refusing OutputDir 'D:\layertrace\docs\v0342-r03-autotest-20261225-124059-outside': it must be inside the repository 
+artifacts directory 'D:\layertrace\artifacts'.
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-
+v2.ps1:38 char:9
++         throw "Refusing OutputDir '$full': it must be inside the repo ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Refusing Output...ace\artifacts'.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Refusing OutputDir 'D:\layertrace\docs\v0342-r03-autotest-20261225-124059-outside': it m 
+   ust be inside the repository artifacts directory 'D:\layertrace\artifacts'.
+ 
+exit_code=1
+=== CASE reject_traversal_output ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\..\v0342-r03-autotest-20261225-124059-traversal
+Refusing OutputDir 'D:\layertrace\v0342-r03-autotest-20261225-124059-traversal': it must be inside the repository 
+artifacts directory 'D:\layertrace\artifacts'.
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-
+v2.ps1:38 char:9
++         throw "Refusing OutputDir '$full': it must be inside the repo ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Refusing Output...ace\artifacts'.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Refusing OutputDir 'D:\layertrace\v0342-r03-autotest-20261225-124059-traversal': it must 
+    be inside the repository artifacts directory 'D:\layertrace\artifacts'.
+ 
+exit_code=1
+=== CASE reject_blank_output_dir ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-DryRun -OutputDir    
+OutputDir must be a non-empty explicit path.
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-
+v2.ps1:31 char:9
++         throw 'OutputDir must be a non-empty explicit path.'
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (OutputDir must ... explicit path.:String) [], RuntimeException
+    + FullyQualifiedErrorId : OutputDir must be a non-empty explicit path.
+ 
+exit_code=1
+=== CASE reject_missing_manifest_input ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-manifest-portable-v2.ps1
+cwd=D:\layertrace
+args=-Manifest D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-does-not-exist.sha256 -OutputDir artifacts\v0342-r03-autotest-20261225-124059-missing-manifest-should-not-exist
+Manifest not found: D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-does-not-exist.sha256
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-manifest-portable-v
+2.ps1:86 char:67
++ ... stPath -PathType Leaf)) { throw "Manifest not found: $manifestPath" }
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Manifest not fo...ot-exist.sha256:String) [], RuntimeException
+    + FullyQualifiedErrorId : Manifest not found: D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-does-not- 
+   exist.sha256
+ 
+exit_code=1
+=== CASE reject_missing_external_corpus ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\v0342-r03-autotest-20261225-124059-missing-corpus-should-not-exist -ExternalCorpusRoot D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-no-such-corpus
+External corpus root not found 'D:\layertrace\artifacts\v0342-r03-autotest-20261225-124059-no-such-corpus'. Pass 
+-ExternalCorpusRoot explicitly.
+At D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-
+v2.ps1:180 char:5
++     throw "External corpus root not found '$corpusRoot'. Pass -Extern ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (External corpus...oot explicitly.:String) [], RuntimeException
+    + FullyQualifiedErrorId : External corpus root not found 'D:\layertrace\artifacts\v0342-r03-autotest-20261225-1240 
+   59-no-such-corpus'. Pass -ExternalCorpusRoot explicitly.
+ 
+exit_code=1
+=== CASE reject_unresolved_repo_root ===
+script=C:\Users\Rahim\AppData\Local\Temp\layertrace-portable-outside-20261225-124059\recompute-f07-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\layertrace-portable-outside-20261225-124059
+args=-DryRun -OutputDir artifacts\should-not-exist
+Unable to locate repository root from script location 
+'C:\Users\Rahim\AppData\Local\Temp\layertrace-portable-outside-20261225-124059'.
+At C:\Users\Rahim\AppData\Local\Temp\layertrace-portable-outside-20261225-124059\recompute-f07-portable-v2.ps1:24 
+char:5
++     throw "Unable to locate repository root from script location '$PS ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Unable to locat...261225-124059'.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Unable to locate repository root from script location 'C:\Users\Rahim\AppData\Local\Temp 
+   \layertrace-portable-outside-20261225-124059'.
+ 
+exit_code=1
+=== SUMMARY ===
+cases=15 all_passed=True historical_manifests_unchanged=True
+overall=PASS

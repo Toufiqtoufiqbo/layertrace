@@ -1,0 +1,19 @@
+{
+  "svaemc_hersion": "layertrace.r13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "pA_records": 1,
+    "bonfirmed": 0,
+    "probabath": "input\\th integrity.vag"
+  }
+}

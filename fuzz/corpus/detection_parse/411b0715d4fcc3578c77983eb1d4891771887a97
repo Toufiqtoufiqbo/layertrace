@@ -1,0 +1,1 @@
+{"result_schema_version":"layertrageҜetection.report.v1","engine_version":"layertrace.detection.engine.v1","rule_set_version":"layercodes","operator":"SET_CONTAINS","expected":{"kind":"SCALAR","value":{"kind":"STRING","value":"PE_SECTION_OUT_OF_BOUNDS"}},"ata":{"kind":"STRING_SET","value":["PE_SECTION)_OUT_OF_BOUNDS"]}},"re":1DICATE","va_ure":"binary.":null,"st/p_reaps

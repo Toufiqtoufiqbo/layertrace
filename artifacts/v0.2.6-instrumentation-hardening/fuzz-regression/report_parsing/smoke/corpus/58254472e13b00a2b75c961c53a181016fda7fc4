@@ -1,0 +1,29 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "Lsignificant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers":",
+      "artifact_sha256": "ef09": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records":}}nal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9241dd822a     "evidenceﬂid":  5ee9cd29ef65274f"7e9d

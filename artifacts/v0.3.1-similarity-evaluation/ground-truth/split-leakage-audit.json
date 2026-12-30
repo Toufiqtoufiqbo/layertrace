@@ -1,0 +1,106 @@
+﻿{
+    "schema_version":  "layertrace.v031.split-leakage-audit.v1",
+    "total_files":  83,
+    "total_bytes":  218378108,
+    "unique_sha256_hashes":  83,
+    "duplicate_hashes":  [
+
+                         ],
+    "origin_groups_crossing_splits":  [
+
+                                      ],
+    "split_assignment_rule":  "Every sample inherits its split from its upstream project; pairs are evaluated only within a split; no project appears in more than one split.",
+    "all_projects_confined_to_one_split":  true,
+    "no_duplicate_sample_hashes":  true,
+    "splits":  [
+                   {
+                       "split":  "calibration",
+                       "files":  22,
+                       "projects":  [
+                                        "bash",
+                                        "fd",
+                                        "findutils",
+                                        "gawk",
+                                        "grep",
+                                        "tar",
+                                        "zoxide"
+                                    ],
+                       "formats":  [
+                                       {
+                                           "format":  "ELF",
+                                           "count":  10
+                                       },
+                                       {
+                                           "format":  "MACH_O",
+                                           "count":  4
+                                       },
+                                       {
+                                           "format":  "PE",
+                                           "count":  8
+                                       }
+                                   ],
+                       "bytes":  36829739
+                   },
+                   {
+                       "split":  "development",
+                       "files":  34,
+                       "projects":  [
+                                        "controlled-build",
+                                        "coreutils",
+                                        "gzip",
+                                        "hyperfine",
+                                        "ripgrep",
+                                        "sed"
+                                    ],
+                       "formats":  [
+                                       {
+                                           "format":  "ELF",
+                                           "count":  16
+                                       },
+                                       {
+                                           "format":  "MACH_O",
+                                           "count":  4
+                                       },
+                                       {
+                                           "format":  "PE",
+                                           "count":  14
+                                       }
+                                   ],
+                       "bytes":  38613385
+                   },
+                   {
+                       "split":  "test",
+                       "files":  27,
+                       "projects":  [
+                                        "bat",
+                                        "binutils",
+                                        "delta",
+                                        "gcc",
+                                        "git",
+                                        "jq"
+                                    ],
+                       "formats":  [
+                                       {
+                                           "format":  "ELF",
+                                           "count":  10
+                                       },
+                                       {
+                                           "format":  "MACH_O",
+                                           "count":  4
+                                       },
+                                       {
+                                           "format":  "PE",
+                                           "count":  13
+                                       }
+                                   ],
+                       "bytes":  142934984
+                   }
+               ],
+    "pair_policy":  {
+                        "ground_truth_pairs":  "same-format pairs within one split only; cross-split pairs never scored in evaluation",
+                        "development_use":  "normalization/content diagnostics and weight sensitivity",
+                        "calibration_use":  "weight sensitivity and threshold sweep diagnostics; no test tuning",
+                        "test_use":  "held-out per-format metrics only; weights remain fixed from V0.3.0 declaration"
+                    },
+    "status":  "VERIFIED"
+}

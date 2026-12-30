@@ -1,0 +1,113 @@
+{
+  "candidate_pairs": 50,
+  "displayed_matches": 5,
+  "engine_result_flags_verified": true,
+  "evaluated_pairs": 50,
+  "full_candidate_pairs": 1291,
+  "lost_high_score_examples": [
+    {
+      "format": "ELF",
+      "relation": "same_origin_variant",
+      "sample_a": "github_fd_v10_5_1_elf",
+      "sample_b": "github_fd_v10_5_2_elf",
+      "score": 0.752466
+    },
+    {
+      "format": "PE",
+      "relation": "same_origin_variant",
+      "sample_a": "controlled_o2",
+      "sample_b": "controlled_o2_gc",
+      "score": 0.813384
+    },
+    {
+      "format": "PE",
+      "relation": "same_origin_variant",
+      "sample_a": "controlled_o2",
+      "sample_b": "controlled_os",
+      "score": 0.81
+    },
+    {
+      "format": "PE",
+      "relation": "same_origin_variant",
+      "sample_a": "controlled_o2_gc",
+      "sample_b": "controlled_os",
+      "score": 0.755157
+    }
+  ],
+  "lost_high_score_pairs": 4,
+  "lost_pairs_due_to_cap": 1241,
+  "lost_same_origin_examples": [
+    {
+      "format": "ELF",
+      "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+      "sample_b": "debian_coreutils_bullseye_8_32_4_b1_cat",
+      "score": 0.674357
+    },
+    {
+      "format": "ELF",
+      "sample_a": "debian_coreutils_bookworm_9_1_1_ls",
+      "sample_b": "debian_coreutils_bullseye_8_32_4_b1_ls",
+      "score": 0.669495
+    },
+    {
+      "format": "ELF",
+      "sample_a": "debian_grep_bookworm_3_8_5_grep",
+      "sample_b": "debian_grep_bullseye_3_6_1_deb11u1_grep",
+      "score": 0.623059
+    },
+    {
+      "format": "ELF",
+      "sample_a": "debian_gzip_bookworm_1_12_1_gzip",
+      "sample_b": "debian_gzip_bullseye_1_10_4_deb11u1_gzip",
+      "score": 0.682146
+    },
+    {
+      "format": "ELF",
+      "sample_a": "debian_sed_bookworm_4_9_1_deb12u1_sed",
+      "sample_b": "debian_sed_bullseye_4_7_1_sed",
+      "score": 0.662136
+    },
+    {
+      "format": "ELF",
+      "sample_a": "debian_tar_bookworm_1_34_dfsg_1_2_deb12u1_tar",
+      "sample_b": "debian_tar_bullseye_1_34_dfsg_1_deb11u1_tar",
+      "score": 0.700386
+    },
+    {
+      "format": "ELF",
+      "sample_a": "github_bat_v0_26_1_elf",
+      "sample_b": "github_bat_v0_27_0_elf",
+      "score": 0.683485
+    },
+    {
+      "format": "ELF",
+      "sample_a": "github_delta_0_24_0_elf",
+      "sample_b": "github_delta_0_25_0_elf",
+      "score": 0.73944
+    },
+    {
+      "format": "ELF",
+      "sample_a": "github_fd_v10_5_1_elf",
+      "sample_b": "github_fd_v10_5_2_elf",
+      "score": 0.752466
+    },
+    {
+      "format": "ELF",
+      "sample_a": "github_hyperfine_v1_21_0_elf",
+      "sample_b": "github_hyperfine_v2_0_0_elf",
+      "score": 0.741436
+    }
+  ],
+  "lost_same_origin_variants": 36,
+  "matches_truncated": true,
+  "max_candidate_pairs_configured": 50,
+  "max_results_requested": 5,
+  "note": "Cap truncation is reported explicitly in JSON fields and in human output; lost pairs are not listed by the engine, only counts/flags.",
+  "pairs_truncated": true,
+  "schema_version": "layertrace.v031.candidate-cap.v1",
+  "total_matches": 50,
+  "user_visible_truncation_flags": [
+    "pairs_truncated",
+    "matches_truncated"
+  ]
+}

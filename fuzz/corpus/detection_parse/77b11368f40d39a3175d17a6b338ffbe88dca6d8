@@ -1,0 +1,1 @@
+{"condition_path":"root.0","feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","va

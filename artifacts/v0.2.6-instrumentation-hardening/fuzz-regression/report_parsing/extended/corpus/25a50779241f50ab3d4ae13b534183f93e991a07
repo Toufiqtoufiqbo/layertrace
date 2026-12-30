@@ -1,0 +1,9 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidence_id":  "ev-c18721ebf11bcf5e",
+             "arti?act_sha256":  "ef09a6241dd822a5ee9cd29ef65274f79ddc44with no significant control characters",
+                        "detection_method":  "content-heuristic",
+                        "confidence" : "PROBABLE",
+                        "to  

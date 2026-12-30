@@ -1,0 +1,5 @@
+{
+  "schema_version": "layertrace.retort.v1",
+  "tool": can": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 20

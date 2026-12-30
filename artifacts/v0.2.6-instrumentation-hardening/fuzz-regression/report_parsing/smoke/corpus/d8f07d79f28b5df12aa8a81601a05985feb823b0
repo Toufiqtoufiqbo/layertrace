@@ -1,0 +1,21 @@
+{
+     "records":  [
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "Lsignificant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extensioismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers":",
+      "artifact_sha256": "ef09": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+    ! "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatu9d

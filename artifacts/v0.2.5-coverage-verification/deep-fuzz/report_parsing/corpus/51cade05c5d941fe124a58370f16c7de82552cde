@@ -1,0 +1,25 @@
+{
+  "schEma_version": "layertZ",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435455,
+    "map_single_artifact": 33554432,
+    "max_total_extracted": 268437,
+    "peak_live_bytes": 70,
+    "enforcement": "checked before each extraction/decoding allocation; simultaneous parent and chilrs are counted"
+  },
+  "integrity": {
+    "algoitrhm": "sha256
+    "confirmed": 0,
+    "proounted"
+  },
+  "integrity": {
+    set to the empty string"
+  }
+}

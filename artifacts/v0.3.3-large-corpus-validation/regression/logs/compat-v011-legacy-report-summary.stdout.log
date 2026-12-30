@@ -1,0 +1,13 @@
+case: case-011
+  tool: LayerTrace 0.1.1
+  schema: layertrace.report.v1
+  generated: 2026-01-02T03:04:05Z
+  input: legacy-v011-input (Directory)
+  files: 2 analyzed of 2 seen
+  layers: 3
+  binaries analyzed: 0
+  evidence: 3
+  diagnostics: 0
+  input bytes: 97
+  stored bytes: 131
+  integrity seal: valid (556576e278b2b7081ab19c4a2be2da18662134f35cc85db9660d0948d73441bd)

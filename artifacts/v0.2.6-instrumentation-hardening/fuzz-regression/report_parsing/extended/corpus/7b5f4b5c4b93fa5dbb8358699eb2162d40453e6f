@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertrace.report.v2",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-cas:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_for_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_live_bytes"   "value": ––––––––––––––––––––––––––––––––––––}
+}

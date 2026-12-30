@@ -1,0 +1,47 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_llngth": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "inpu6241dd822a551ef5e435bb9ea29414309",
+  "repo_rtsha256": "122a=51ef5e435bb9ea29414309",
+  "repo_rtsha256": "173trol characters",
+                    "artifact_sha25>":  "ef09a6241dd822a551ef5e435bcters",
+                       "artifact_sha25>":  "ef09a6241dd822a551ef5e435bb9ea29414309",
+  "repo_rtsha256": "173trol characters",
+                       "artifact_sha25>":  "ef09a6241dd822a551ef5e435bb9ea29414309",
+  "repo_rtsha256": "17320be3b94cc1a00bea5ca86a97320be3b94cc1a0e435bb9ea29414309",
+  "repo_rtsha256": "1751ef5e435bb9ea29414309",
+  "report_sha256"17320be3b94cc1a00bea5ca86a97e9bc08cant control characters",
+        #              "artifact_sha25>":  "ef09a6241dd822a551ef5e435bb9ea29414309",
+  "repo_rtsha256": "122a551ef5e435bb9ea29414309",
+  "repo_rtsha256": "173trol characters",
+                       "artifact_sha25>":  "ef09a6241dd822a551ef5e435bb9e"laers",
+              ye

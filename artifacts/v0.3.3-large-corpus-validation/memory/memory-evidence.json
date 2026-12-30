@@ -1,0 +1,306 @@
+﻿{
+    "schema_version":  "layertrace.v033.memory-evidence.v1",
+    "captured":  "2026-12-24T13:02:08.0300806-08:00",
+    "accounting_model_version":  "layertrace.similarity.memory-accounting.v1",
+    "layers":  {
+                   "L1":  "accounted per-operation memory enforced by MemoryBudget and reported in execution.memory_peak_accounted_bytes",
+                   "L2":  "unaccounted in-process memory (parser internals, serde_json temporaries beyond payload reserve, allocator slack, stack/static, OS page cache) bounded indirectly but not exactly accounted",
+                   "L3":  "process-level memory: each operation owns an independent budget; callers enforce separate OS/job/process limits; validation polls WorkingSet64/PrivateMemorySize64 every 50 ms with a 1 GiB external stop limit"
+               },
+    "budget":  {
+                   "default_bytes":  536870912,
+                   "default_mib":  512,
+                   "hard_max_bytes":  2147483648,
+                   "hard_max_gib":  2,
+                   "clamp":  "MemoryBudget::new clamps to [1, 2147483648]; 0 -\u003e 1; greater than 2 GiB capped",
+                   "snapshot_default_max_bytes":  134217728,
+                   "snapshot_hard_max_bytes":  268435456,
+                   "snapshot_default_max_age_ms":  86400000,
+                   "snapshot_hard_max_age_ms":  2592000000,
+                   "production_defaults_raised":  false
+               },
+    "allocation_audit":  {
+                             "file":  "memory/allocation-audit.json",
+                             "accounting_model_version":  "layertrace.similarity.memory-accounting.v1",
+                             "path_count":  14,
+                             "path_ids":  [
+                                              "M01_walk_entries",
+                                              "M02_input_file_buffer",
+                                              "M03_parser_and_normalization",
+                                              "M04_retained_indexed_fingerprints",
+                                              "M05_candidate_filter_work",
+                                              "M06_candidate_pairs_basis",
+                                              "M07_formats_vector",
+                                              "M08_pair_comparison_temporaries",
+                                              "M09_retained_batch_matches",
+                                              "M10_corpus_observations",
+                                              "M11_snapshot_file_records",
+                                              "M12_snapshot_payload_parse",
+                                              "M13_snapshot_serialization",
+                                              "M14_cursor_and_result_serialization"
+                                          ]
+                         },
+    "measured_accounted":  {
+                               "corpus":  "D:\\v031-corpus\\samples",
+                               "files":  83,
+                               "bytes":  218378108,
+                               "budget_bytes":  536870912,
+                               "real_complete_page1_snapshot_created_bytes":  41659279,
+                               "real_complete_page1_snapshot_created_pct_of_budget":  7.7596,
+                               "real_complete_page2_snapshot_reused_bytes":  41661611,
+                               "real_complete_page2_snapshot_reused_pct_of_budget":  7.7601,
+                               "snapshot_create_page1_limit50_bytes":  50699952,
+                               "snapshot_create_pct_of_budget":  9.4436,
+                               "snapshot_reuse_and_full_indexed_limit1000_bytes":  50702284,
+                               "snapshot_reuse_pct_of_budget":  9.444,
+                               "snapshot_file_bytes":  15545916,
+                               "snapshot_file_sha256":  "13493b84eaeef8629e571a7922063c92a3925f4812f9583bbfcbe32da555673e",
+                               "snapshot_stores_executable_bytes":  false,
+                               "sources":  [
+                                               "pagination/real-complete-page10.json",
+                                               "pagination/real-indexed-page10.json",
+                                               "snapshots/real-snapshot-costs.json",
+                                               "performance/stage-timings-v033.json"
+                                           ]
+                           },
+    "stage_timings_ms":  {
+                             "walk":  [
+                                          0.713,
+                                          0.743,
+                                          0.794
+                                      ],
+                             "file_read_for_verification":  [
+                                                                113.352,
+                                                                114.63,
+                                                                116.799
+                                                            ],
+                             "sha256_standalone_for_verification":  [
+                                                                        1066.85,
+                                                                        1068.982,
+                                                                        1073.074
+                                                                    ],
+                             "snapshot_file_load_and_validation":  [
+                                                                       330.269,
+                                                                       341.579,
+                                                                       348.007
+                                                                   ],
+                             "fingerprinting":  [
+                                                    8256.917,
+                                                    8257.164,
+                                                    8618.048
+                                                ],
+                             "feature_tokens":  [
+                                                    53.109,
+                                                    54.509,
+                                                    63.56
+                                                ],
+                             "candidate_tokens_v2_and_profile":  [
+                                                                     38.223,
+                                                                     42.204,
+                                                                     52.819
+                                                                 ],
+                             "candidate_generation":  [
+                                                          167.479,
+                                                          171.122,
+                                                          198.088
+                                                      ],
+                             "pair_comparison_complete":  [
+                                                              2391.407,
+                                                              2398.513,
+                                                              2448.248
+                                                          ],
+                             "pair_comparison_indexed_candidates":  [
+                                                                        1730.156,
+                                                                        1737.326,
+                                                                        1744.719
+                                                                    ],
+                             "serialization_compact":  [
+                                                           23.539,
+                                                           23.704,
+                                                           25.072
+                                                       ],
+                             "serialization_pretty":  [
+                                                          34.341,
+                                                          34.941,
+                                                          35.114
+                                                      ]
+                         },
+    "external_process":  {
+                             "sampler":  "WorkingSet64 and PrivateMemorySize64 sampled every 50 ms per CLI process; peaks can miss shorter spikes",
+                             "external_stop_limit_bytes":  1073741824,
+                             "external_stop_limit_mib":  1024,
+                             "external_stop_limit_exceeded_any":  false,
+                             "any_nonzero_exit":  false,
+                             "measured_run_count":  34,
+                             "max_peak_working_set_bytes":  166010880,
+                             "max_peak_working_set_mib":  158.32,
+                             "max_peak_private_bytes":  166174720,
+                             "max_peak_private_mib":  158.477,
+                             "total_memory_samples":  2780,
+                             "scenarios":  [
+                                               {
+                                                   "scenario":  "indexed_no_snapshot_page1_limit20",
+                                                   "runs":  5,
+                                                   "max_peak_working_set_bytes":  128286720,
+                                                   "max_peak_working_set_mib":  122.344,
+                                                   "max_peak_private_bytes":  127053824,
+                                                   "max_peak_private_mib":  121.168,
+                                                   "memory_samples":  876
+                                               },
+                                               {
+                                                   "scenario":  "complete_no_snapshot_page1_limit1000",
+                                                   "runs":  5,
+                                                   "max_peak_working_set_bytes":  166010880,
+                                                   "max_peak_working_set_mib":  158.32,
+                                                   "max_peak_private_bytes":  166174720,
+                                                   "max_peak_private_mib":  158.477,
+                                                   "memory_samples":  915
+                                               },
+                                               {
+                                                   "scenario":  "snapshot_create_and_reuse_page1_limit20",
+                                                   "runs":  5,
+                                                   "max_peak_working_set_bytes":  129331200,
+                                                   "max_peak_working_set_mib":  123.34,
+                                                   "max_peak_private_bytes":  128512000,
+                                                   "max_peak_private_mib":  122.559,
+                                                   "memory_samples":  396
+                                               },
+                                               {
+                                                   "scenario":  "fingerprint_real_sample",
+                                                   "runs":  5,
+                                                   "max_peak_working_set_bytes":  38772736,
+                                                   "max_peak_working_set_mib":  36.977,
+                                                   "max_peak_private_bytes":  35553280,
+                                                   "max_peak_private_mib":  33.906,
+                                                   "memory_samples":  72
+                                               },
+                                               {
+                                                   "scenario":  "compare_real_pe_pair",
+                                                   "runs":  5,
+                                                   "max_peak_working_set_bytes":  1884160,
+                                                   "max_peak_working_set_mib":  1.797,
+                                                   "max_peak_private_bytes":  409600,
+                                                   "max_peak_private_mib":  0.391,
+                                                   "memory_samples":  5
+                                               },
+                                               {
+                                                   "scenario":  "pagination_snapshot_reuse_limit10",
+                                                   "runs":  5,
+                                                   "max_peak_working_set_bytes":  129515520,
+                                                   "max_peak_working_set_mib":  123.516,
+                                                   "max_peak_private_bytes":  129138688,
+                                                   "max_peak_private_mib":  123.156,
+                                                   "memory_samples":  278
+                                               },
+                                               {
+                                                   "scenario":  "full_indexed_snapshot_reuse_limit1000",
+                                                   "runs":  4,
+                                                   "max_peak_working_set_bytes":  129327104,
+                                                   "max_peak_working_set_mib":  123.336,
+                                                   "max_peak_private_bytes":  128950272,
+                                                   "max_peak_private_mib":  122.977,
+                                                   "memory_samples":  238
+                                               }
+                                           ],
+                             "source":  "performance/performance-v033.json"
+                         },
+    "enforcement_and_release":  {
+                                    "unit_budget_arithmetic":  {
+                                                                   "test":  "memory::tests::charge_and_release_are_exact_and_rejection_does_not_charge",
+                                                                   "result":  "rejection leaves used/peak untouched, rejected_charges increments, release and re-charge exact"
+                                                               },
+                                    "clamp_and_overflow":  {
+                                                               "test":  "v033_snapshot::memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded",
+                                                               "result":  "u64::MAX budget clamps to 2 GiB; 0 clamps to 1; overflow maps to MemoryBudgetExceeded with projected_bytes=u64::MAX and no partial charge"
+                                                           },
+                                    "snapshot_load_under_budget":  {
+                                                                       "test":  "v033_snapshot::memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded",
+                                                                       "result":  "budget below snapshot payload/file size rejects before deserialization; snapshot SHA-256 unchanged; later run REUSED"
+                                                                   },
+                                    "fresh_index_1_byte_budget":  {
+                                                                      "test":  "v033_snapshot::memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded",
+                                                                      "result":  "explicit MemoryBudgetExceeded; no snapshot/temp files left; plain search and larger-budget run succeed afterwards"
+                                                                  },
+                                    "cli_low_memory":  {
+                                                           "case":  "low_memory_budget_rejected_and_releases",
+                                                           "exit_code":  6,
+                                                           "error_class":  "MEMORY_BUDGET_EXCEEDED",
+                                                           "snapshot_files":  0,
+                                                           "temp_files":  0,
+                                                           "recovery_exit":  0,
+                                                           "recovery_status":  "CREATED",
+                                                           "stderr_excerpt":  "error: similarity error: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: used 0 + requested 2524 = 2524 \u003e limit 1024 |   caused by: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: used 0 + requested 2524 = 2524 \u003e limit 1024",
+                                                           "source":  "cli/cli-reliability-v033.json"
+                                                       },
+                                    "security_oversized_snapshot":  {
+                                                                        "case":  "oversized_snapshot_rejected_before_payload_read",
+                                                                        "exit_code":  6,
+                                                                        "error_class":  "LIMIT_EXCEEDED",
+                                                                        "configured_max_bytes":  1024,
+                                                                        "snapshot_file_bytes":  72274,
+                                                                        "elapsed_ms":  34.541,
+                                                                        "stderr_excerpt":  "error: similarity error: similarity limit exceeded: snapshot_max_bytes (72274 \u003e 1024) |   caused by: similarity limit exceeded: snapshot_max_bytes (72274 \u003e 1024)",
+                                                                        "source":  "security/security-v033.json"
+                                                                    },
+                                    "snapshot_integrity_failures":  {
+                                                                        "tests":  "v033_snapshot::snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_overwrite; security/security-v033.json 10/10",
+                                                                        "result":  "InvalidSnapshot exit 4 (oversized exit 6); files never overwritten; budget reservations released on every validation error path"
+                                                                    },
+                                    "expiry":  {
+                                                   "tests":  "v033_snapshot::snapshot_expiry_removes_valid_snapshot_and_requires_explicit_rebuild",
+                                                   "snapshots":  "snapshots/real-snapshot-costs.json expiry_probe",
+                                                   "result":  "SnapshotExpired exit 4; validated expired file removed; fresh run recreates CREATED"
+                                               },
+                                    "fuzz_coverage":  {
+                                                          "sections":  [
+                                                                           "2e snapshot validation and budget",
+                                                                           "2f budget exhaustion/release/overflow"
+                                                                       ],
+                                                          "status":  "PASSED",
+                                                          "executions":  42874,
+                                                          "crashes":  0,
+                                                          "timeouts":  0,
+                                                          "oom":  0,
+                                                          "source":  "fuzz/similarity-fuzz-results.json"
+                                                      }
+                                },
+    "fuzz_coverage":  {
+                          "status":  "PASSED",
+                          "target":  "similarity",
+                          "platform_note":  "Windows x86-64 GNU/libFuzzer with the verified V0.2.6 hardened local archive; no Linux/sanitizer/ASan/MSVC validation is claimed.",
+                          "libfuzzer_archive_sha256":  "b9b23edfc2ab8dbcb240b7aa863bf863a1869a65a5390471c5d386a8d7e3c72b",
+                          "binary_sha256":  "74b7dc3b54bc7820db8c0c678309bf6547fd2c5633f139d8a293425b0712108e",
+                          "campaign_seconds":  300,
+                          "duration_s":  301.19,
+                          "executions":  42874,
+                          "average_exec_per_sec":  142,
+                          "new_units_added":  1370,
+                          "number_of_pcs":  75806,
+                          "coverage_cov":  7594,
+                          "coverage_ft":  15029,
+                          "peak_rss_mb":  53,
+                          "external_peak_working_set_mb":  53.586,
+                          "crashes":  0,
+                          "timeouts":  0,
+                          "oom":  0,
+                          "artifact_files":  0,
+                          "tracked_seeds_applied":  23,
+                          "new_v033_seeds_applied":  8,
+                          "sections":  [
+                                           "2e snapshot validation and budget",
+                                           "2f budget exhaustion/release/overflow"
+                                       ],
+                          "smoke_status":  "PASSED",
+                          "smoke_exit_code":  0,
+                          "smoke_duration_s":  4.57,
+                          "source":  "fuzz/similarity-fuzz-results.json"
+                      },
+    "residual_limitations":  [
+                                 "Parser-internal allocations, serde_json parse temporaries beyond the payload_len reserve, allocator capacity slack, stack usage, code/static data and OS page cache are not exactly accounted.",
+                                 "input_file_bytes is charged from metadata before read; a file that grows between stat and read has its extra bytes charged after the buffer was already allocated (bounded by max_file_size and rejected if budget rejects the extra charge).",
+                                 "retained matches are charged after the comparison object exists and before pushing into the batch Vec; comparison temporaries are unaccounted.",
+                                 "Caller-side CLI JSON serialization and output-string copies are outside the engine budget.",
+                                 "Process-wide memory across concurrent operations/processes is not bounded by the engine\u0027s per-operation budget; the validation harness enforces a separate 1 GiB external stop limit.",
+                                 "External peak sampling at 50 ms may miss sub-50 ms spikes."
+                             ]
+}

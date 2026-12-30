@@ -1,0 +1,1 @@
+{"result_schtus":"MATCH","status_reason":null,"analysis_completeness":"COMPLETE","condition_results":[{"condition_path":"root.0","feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}},"availability":{"state":{ul"er_id":"LT-INTEGRITY-9900",_lr"veuersion":1,"rule_sion":"layertrace.custom.rulese.dett.5db6c656e17cd

@@ -1,0 +1,12 @@
+{
+  "schema_v\rsion": "layertrace.report.v1",
+  "tool": {
+    "nameq: "Lvidence_records": 100000,
+    "max_layers_>total": 50000
+  },
+  "roots": [
+    {
+      "ordinal",
+      "artifact_sha256": "eg"
+  }
+}

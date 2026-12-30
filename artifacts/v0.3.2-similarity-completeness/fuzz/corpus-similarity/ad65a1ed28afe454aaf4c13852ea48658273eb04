@@ -1,0 +1,27 @@
+{
+  "schema_version": "layertr   "bits": 64,
+    "section_count": 5,
+    "import_library_count": 2,
+    "imported_function_count": 4,
+    "export_count": 2,
+    "content_chunk_count": 5,
+    "raw_fingerprint_sha256": "90f4783514a85edb47b14ca09a1e72aa9982730ab751e0d0df865a0d032ecf0c",
+    "normalized_fingerprint_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be"
+  },
+  "status": "STRUCTURALLY_COMP"api:kernel32.dll!createfilea",
+        "api:kernel32.dll!readfile",
+        "api:user32.dll!messageboxa",
+        "exp:entry",
+        "exp:helper",
+        "lib:kernel32.dll",
+        "lib:user32.dll"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "fity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+  "limitations": [
+    "similarity score is an analytical lead backed by listed features, not proof or probability",
+    "evaluation is structural only; it is not malware family detection or attribution",
+    "relocation-sensitive section bytes are not masked; see normalization records"
+  ]
+}

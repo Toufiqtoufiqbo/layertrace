@@ -1,0 +1,19 @@
+{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ed255þþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþþORY",
+    "files_seen": 1,
+    "files_anaze": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_exinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a3b149d4d",
+      "side": 35,
+      "kind": "UTF: 3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "inpu35456,
+  e.txt",Y
+   "

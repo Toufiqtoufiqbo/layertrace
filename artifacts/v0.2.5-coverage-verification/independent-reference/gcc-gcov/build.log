@@ -1,0 +1,8 @@
+﻿gcc: gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+gcov: gcov (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+command: gcc --coverage -O0 -g -fno-inline -c reference_logic.c -o reference_logic.o
+compile_logic_exit=0
+command: gcc --coverage -O0 -g -fno-inline -c driver.c -o driver.o
+compile_driver_exit=0
+command: gcc --coverage reference_logic.o driver.o -o reference_driver.exe
+link_exit=0

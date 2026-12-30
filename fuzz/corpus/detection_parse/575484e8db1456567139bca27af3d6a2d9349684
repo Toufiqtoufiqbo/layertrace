@@ -1,0 +1,6 @@
+[[{"rule_id":"LT-INTEGRITY-9900","rule_version":1,"name":"Synthetic deterministic enb)chmark rule","description":"Synthetic deterministic benchmark rule; not a production rule.","category":"FORMAT_INTEGRITY","supported_formats":["PE"],"required_features":["artidmanfact.format","pe.alignment_relation_inconsistent","binary.parser_diagnostic_codes","binary.sect[ions.rwx_descriptors"],"condition":{"kind":"ALL","value":[{"kind
+
+
+
+
+at","oinistic ngine_version":"layertrace.detection.engine.v1","min_feature_model_version":"layertrace.detection.features&.v1"},"status":"ACTIVE"}

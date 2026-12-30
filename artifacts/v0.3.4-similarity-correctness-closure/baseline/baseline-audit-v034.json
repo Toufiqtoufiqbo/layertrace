@@ -1,0 +1,231 @@
+﻿{
+    "schema_version":  "layertrace.v034.baseline.v1",
+    "captured":  "2026-12-24T13:49:01.2143037-08:00",
+    "git":  {
+                "branch":  "feature/v0.2-evidence-graph",
+                "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+                "main":  "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+                "staged_count":  0,
+                "status_entry_count":  48
+            },
+    "prior_v033_deliverables":  {
+                                    "manifest":  "artifacts/v0.3.3-large-corpus-validation/checksums/v033-deliverables.sha256",
+                                    "entries":  3466,
+                                    "mismatches":  0,
+                                    "missing":  0,
+                                    "malformed":  0
+                                },
+    "prior_v032_deliverables_raw":  {
+                                        "manifest":  "artifacts/v0.3.2-similarity-completeness/checksums/v032-deliverables.sha256",
+                                        "entries":  3453,
+                                        "mismatches":  6,
+                                        "missing":  0,
+                                        "note":  "Raw v032 manifest includes V0.3.3 expected changed source files; V0.3.3 final-integrity-v033.json reported 0 mismatches for protected scopes."
+                                    },
+    "external_corpus":  {
+                            "root":  "D:\\v031-corpus",
+                            "manifest":  "artifacts\\v0.3.1-similarity-evaluation\\dataset\\dataset-manifest.json",
+                            "files":  83,
+                            "bytes":  218378108,
+                            "mismatches":  0,
+                            "missing":  0
+                        },
+    "docs":  [
+                 {
+                     "file":  "docs/ARCHITECTURE.md",
+                     "bytes":  7137,
+                     "sha256":  "a034a82a0f18aef01ba7fc7d7be83cdf4280be6a0e49c9d89a5b1399362a39c5"
+                 },
+                 {
+                     "file":  "docs/EVIDENCE.md",
+                     "bytes":  4062,
+                     "sha256":  "e02ab18085c9414475778f65deef03764bf0d02ad6b2ca9d86e4d9e849a0bc8b"
+                 },
+                 {
+                     "file":  "docs/LIMITS.md",
+                     "bytes":  5709,
+                     "sha256":  "1d88b42f84201e8cb86bca894df1c953339066f4ddeb37aa2625c1632df2e668"
+                 },
+                 {
+                     "file":  "docs/REPORT_SCHEMA.md",
+                     "bytes":  6603,
+                     "sha256":  "000665113f1682a65ac3b43a0470e3c937eff6b90e53eae13fb0d6494caa3b9c"
+                 },
+                 {
+                     "file":  "docs/ROADMAP.md",
+                     "bytes":  1481,
+                     "sha256":  "285c6c1c8b229d8fb41e27ee782554392055f73b387c2cebd5955a1bb02ce570"
+                 },
+                 {
+                     "file":  "docs/V0.2.1_SECURITY_VALIDATION.md",
+                     "bytes":  21801,
+                     "sha256":  "3ee1c5bfe98c25971567d5f6b03d63d3055bb7320dd5c328315770fd5abc8947"
+                 },
+                 {
+                     "file":  "docs/V0.2.2_VALIDATION_CLOSURE.md",
+                     "bytes":  23883,
+                     "sha256":  "0dce1eebc7cc8ee603a7ad04d1aea6045825c7c603ba8b072dff6ee1e5a3613a"
+                 },
+                 {
+                     "file":  "docs/V0.2.3_LINUX_FUZZ_VALIDATION.md",
+                     "bytes":  12453,
+                     "sha256":  "b230aecc0a458c13201940ae0f154f3b07034dc947e6c53cd098142941a019e8"
+                 },
+                 {
+                     "file":  "docs/V0.2.3_WINDOWS_VALIDATION.md",
+                     "bytes":  34999,
+                     "sha256":  "8789868745af138f47258f17b662cc344fa11688fd3f9de17974ee6fb35b27ba"
+                 },
+                 {
+                     "file":  "docs/V0.2.4_FUZZING_INTEGRITY_AND_EXTENDED_CAMPAIGN.md",
+                     "bytes":  37397,
+                     "sha256":  "e4f2f66fc2bca3593e27293ae77a6ae760535c86a4352627331f1fa4286b2901"
+                 },
+                 {
+                     "file":  "docs/V0.2.5_INDEPENDENT_COVERAGE_AND_DEEP_FUZZING.md",
+                     "bytes":  59765,
+                     "sha256":  "f4b4d835cddadc90f02cf0c9e3f48dc412153c3d47d4a6828dabd7ddb969abde"
+                 },
+                 {
+                     "file":  "docs/V0.2.6_INSTRUMENTATION_HARDENING.md",
+                     "bytes":  44138,
+                     "sha256":  "fd8237edaf9a14afe83333fff5bbaf08f90c54a2f1c164f5727e56fd76de56d2"
+                 },
+                 {
+                     "file":  "docs/V0.2-GRAPH.md",
+                     "bytes":  19353,
+                     "sha256":  "f5848cbb5ad28e0d11baafe267a8103bbf13782e6591704cd3c7bc6ffdd754bc"
+                 },
+                 {
+                     "file":  "docs/V0.3.0_SIMILARITY_DESIGN.md",
+                     "bytes":  19999,
+                     "sha256":  "d8684284f90805546335cac54a33ed5e249f3823b61df25749b45432d84a1fb0"
+                 },
+                 {
+                     "file":  "docs/V0.3.0_SIMILARITY_ENGINE.md",
+                     "bytes":  35971,
+                     "sha256":  "c27d77da6731c0c197adab0cc573a08ef37d5e48f0df48ce8ef540aef4cf9f20"
+                 },
+                 {
+                     "file":  "docs/V0.3.0_SIMILARITY_EVALUATION.md",
+                     "bytes":  14035,
+                     "sha256":  "0cf6978cb78e7844a6242ab267e471d9f21f1425819b48f9bb085a74dfedff23"
+                 },
+                 {
+                     "file":  "docs/V0.3.1_SIMILARITY_EVALUATION.md",
+                     "bytes":  41234,
+                     "sha256":  "76917f70f22f9cfce262cba8a702d67bac97a16860dbb8a4b97dfeb5f2150cef"
+                 },
+                 {
+                     "file":  "docs/V0.3.1_SIMILARITY_ROBUSTNESS.md",
+                     "bytes":  17847,
+                     "sha256":  "ce001128c4cf6a2cacd209f3ab49693ce7503e208a028e052ce8df846e201916"
+                 },
+                 {
+                     "file":  "docs/V0.3.2_CONTENT_COVERAGE.md",
+                     "bytes":  18502,
+                     "sha256":  "2f3546c030245818f31813b61c220f9b2aed4b8e0616a2cef69181769a6b2479"
+                 },
+                 {
+                     "file":  "docs/V0.3.2_SIMILARITY_COMPLETENESS.md",
+                     "bytes":  29158,
+                     "sha256":  "300a7c8f2ffe7b4be5d2cb7c578809dea6a5b64ca6c50f0bab31323df8d64dbb"
+                 },
+                 {
+                     "file":  "docs/V0.3.3_LARGE_CORPUS_VALIDATION.md",
+                     "bytes":  44442,
+                     "sha256":  "3831e981da4973e392c9a98e077f65e7dcc8577d8116b15650ae0fbfb3e03b21"
+                 },
+                 {
+                     "file":  "docs/V0.3.3_MEMORY_ENGINEERING.md",
+                     "bytes":  21615,
+                     "sha256":  "b18e820d1a8c1e163ca353428822e93cccef71d15d7d5e92ef50853b3979b766"
+                 }
+             ],
+    "key_sources":  [
+                        {
+                            "file":  "crates/similarity/src/corpus.rs",
+                            "bytes":  104021,
+                            "sha256":  "939fa61eab63ad43bf612946ccb094db2c3ad6d6d222f3598a209c87c4e2c9ee",
+                            "last_write":  "2026-12-20T08:20:51.0896020-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/fingerprint.rs",
+                            "bytes":  43017,
+                            "sha256":  "b82d4cef3b29cee250d7e0bab1b09ac57ca216a1a47ca8d46af9cf59d1480ba1",
+                            "last_write":  "2026-12-19T13:52:51.8940064-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/compare.rs",
+                            "bytes":  41357,
+                            "sha256":  "0dfa6d6d42c1e4d9e080c93c0b900b70e8dcd5c4c1b1719f28b221499982295d",
+                            "last_write":  "2026-12-19T14:14:23.9079962-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/similarity.rs",
+                            "bytes":  17540,
+                            "sha256":  "1f18454dc4f9a9fd3100d9c2e0b806db98a03653a55b5f49a88275f98dd03413",
+                            "last_write":  "2026-12-19T13:53:22.5175970-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/graph.rs",
+                            "bytes":  21046,
+                            "sha256":  "1a4d4f28a421cc6cc2c40b8614bffaa47db2016e4dc358a4df4884d30b189846",
+                            "last_write":  "2026-12-19T14:05:53.4337225-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/snapshot.rs",
+                            "bytes":  59006,
+                            "sha256":  "e059579468f8c1588d9208db3a53ccbc8f20116d4eb6bbd6b6990c9326d58999",
+                            "last_write":  "2026-12-20T08:25:24.1248352-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/memory.rs",
+                            "bytes":  6660,
+                            "sha256":  "88446e1a1b2ef6c50c4fa952918206009ea96ff99908fdc146c866f31a9f61de",
+                            "last_write":  "2026-12-20T08:02:39.6277268-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/error.rs",
+                            "bytes":  4314,
+                            "sha256":  "0dafee47d8371686691a78ca8dba1d8cb19704b808630b0dcd08dc38796a13f6",
+                            "last_write":  "2026-12-20T08:02:39.6636221-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/lib.rs",
+                            "bytes":  5219,
+                            "sha256":  "983c94d59bc69c9d2c1310144f96ca490895f2e6898837f9ef14a99d16231764",
+                            "last_write":  "2026-12-20T08:50:45.9988683-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/limits.rs",
+                            "bytes":  8192,
+                            "sha256":  "ab40c784de42da0393ce4008f17796318bef6cdfb3ca523415edbc9945dde6e7",
+                            "last_write":  "2026-12-19T13:50:14.7161743-08:00"
+                        },
+                        {
+                            "file":  "crates/similarity/src/normalize.rs",
+                            "bytes":  8327,
+                            "sha256":  "16eed0d2d11788b45a054db45703439295ece1b4a71ad0ac087cf3b2ae756ed6",
+                            "last_write":  "2026-12-20T08:02:39.6327051-08:00"
+                        },
+                        {
+                            "file":  "apps/layertrace-cli/src/main.rs",
+                            "bytes":  29776,
+                            "sha256":  "d5455dc9e0fbe161ae5dca55f97c4d906ddfdd5fca2f6727f2607db82975fa6a",
+                            "last_write":  "2026-12-20T08:17:12.7850138-08:00"
+                        },
+                        {
+                            "file":  "apps/layertrace-cli/src/similarity_cli.rs",
+                            "bytes":  38687,
+                            "sha256":  "ed1a7eef5e0afceaf00e1432519c8c9148872a3e0e21b3768d523b6499f45291",
+                            "last_write":  "2026-12-20T08:17:12.8439011-08:00"
+                        },
+                        {
+                            "file":  "fuzz/fuzz_targets/similarity.rs",
+                            "bytes":  33501,
+                            "sha256":  "8d745b1d57480f9a7af5fad59094257c9d4900b67a92005f8db07e0d5d63ebb1",
+                            "last_write":  "2026-12-24T12:20:27.2495694-08:00"
+                        }
+                    ]
+}

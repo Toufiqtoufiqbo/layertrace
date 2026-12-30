@@ -1,0 +1,8 @@
+{
+  "schema_version": "layert.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf7790c014566a8810d9916603a2c2",
+  "public_key": "603b7b121ef23df106d13afdf909709*b1549eb96552fadf8804590ce13d3",
+  "signature": "19acbe4d1a33405331a3:33:09Z",
+  "tool_version": "0.1.3"
+}

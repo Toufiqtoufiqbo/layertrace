@@ -1,0 +1,220 @@
+{
+  "schema_version": "layertrace.v033.memory-allocation-audit.v1",
+  "captured": "2026-12-24T12:42:00-08:00",
+  "accounting_model_version": "layertrace.similarity.memory-accounting.v1",
+  "implementation": {
+    "budget_module": "crates/similarity/src/memory.rs",
+    "snapshot_module": "crates/similarity/src/snapshot.rs",
+    "corpus_module": "crates/similarity/src/corpus.rs",
+    "default_budget_bytes": 536870912,
+    "hard_max_budget_bytes": 2147483648,
+    "budget_clamp": "[1, HARD_MAX_CORPUS_MEMORY_BUDGET_BYTES]; CLI --memory-budget 0 clamps to 1 byte; values above 2 GiB clamp to 2 GiB; used_bytes + requested uses checked_add and maps overflow to projected_bytes = u64::MAX and explicit MemoryBudgetExceeded",
+    "charge_semantics": "charge(what, bytes) rejects explicitly without altering used/peak when projected > limit, increments rejected_charges; release(bytes) saturates at 0",
+    "accounting_layers": [
+      "L1 operation-accounted memory: explicit deterministic charges listed below, reported as execution.memory_budget_bytes and execution.memory_peak_accounted_bytes.",
+      "L2 unaccounted in-process memory: parser-internal allocations, allocator overhead/capacity slack, stack, code/static data, OS page cache. Bounded indirectly by parser limits and max_file_size but NOT exactly accounted.",
+      "L3 external process memory: OS WorkingSet64/PrivateMemorySize64 measured externally every 50 ms, with a separate 1 GiB external stop limit in validation scripts; not enforced by the engine."
+    ]
+  },
+  "allocation_paths": [
+    {
+      "id": "M01_walk_entries",
+      "path": "corpus file-walk results (relative path + PathBuf per regular file, skipped sample)",
+      "code": "crates/similarity/src/corpus.rs:1615-1619",
+      "budget_charge": "walk_corpus_entries",
+      "estimator": "256 + sum(relative.len + path.len + 96) + sum(skipped.path.len + skipped.reason.len + 96); saturating",
+      "charged_when": "after collect_corpus_files returns, before snapshot preparation/indexing",
+      "released_when": "dropped with the operation's MemoryBudget at operation end (retained for the whole operation)",
+      "exact_or_estimate": "conservative estimate",
+      "pre_allocation_enforcement": false,
+      "notes": "Walk itself happens before the charge; entry count is bounded by walk entry_budget and depth/dir limits. Under a tiny budget (e.g. 1024 B) this charge is typically the first explicit rejection."
+    },
+    {
+      "id": "M02_input_file_buffer",
+      "path": "whole-file input buffer for fingerprinting (read_bounded_bytes)",
+      "code": "crates/similarity/src/corpus.rs:1254-1323; crates/similarity/src/fingerprint.rs:284-318",
+      "budget_charge": "input_file_bytes (metadata.len before read) + input_file_bytes_actual (extra len read beyond metadata)",
+      "estimator": "exact metadata length before read; read_to_end Vec grows with allocator geometric capacity (up to ~2x transient capacity not charged)",
+      "charged_when": "metadata length charged before read_bounded_bytes; extra actual bytes charged after read if actual > metadata",
+      "released_when": "budget.release(charged) immediately after the per-file closure returns (both success and error paths)",
+      "exact_or_estimate": "exact logical byte length; capacity slack estimated as unaccounted",
+      "pre_allocation_enforcement": "partial: metadata length charged before Vec allocation; if file grows between stat and read, extra bytes are charged after allocation and failure returns before fingerprinting",
+      "notes": "read_to_end(Vec) holds the entire file up to max_file_size; no streaming parser path exists in fingerprint_bytes. Concurrent file growth is bounded by take(limit+1) and rejected as InputTooLarge."
+    },
+    {
+      "id": "M03_parser_and_normalization",
+      "path": "binary-analysis parser structures, normalized fingerprint maps/vectors/strings, content-model chunk arrays and examined digests",
+      "code": "crates/similarity/src/fingerprint.rs; crates/binary-analysis parsers; content model (Design C)",
+      "budget_charge": null,
+      "estimator": "bounded by SimilarityLimits max_file_size, section/import/export/symbol caps and bottom-k chunk cap 4096; not individually charged",
+      "charged_when": null,
+      "released_when": "per-file temporaries dropped at end of fingerprinting iteration",
+      "exact_or_estimate": "not exactly accounted (residual)",
+      "pre_allocation_enforcement": false,
+      "notes": "Declared residual limitation: parser-internal allocations and allocator overhead are not exactly charged to MemoryBudget. They are mitigated by input size and parser limits and observed only via external WorkingSet/PrivateMemorySize64 sampling."
+    },
+    {
+      "id": "M04_retained_indexed_fingerprints",
+      "path": "indexed corpus entries retained for pair comparison (fingerprint + derived tokens_v2/profile_key/incomplete flag)",
+      "code": "crates/similarity/src/corpus.rs:1316-1317; crates/similarity/src/snapshot.rs:781-791",
+      "budget_charge": "indexed_fingerprint_estimate",
+      "estimator": "serialized_size_bytes(fingerprint) + serialized_size_bytes(entry) + token_set_estimate_bytes(tokens_v2) + profile_key.len + 512, measured with a counting writer (no serialization allocation); saturating",
+      "charged_when": "per file, before pushing the Indexed item into the retained vector",
+      "released_when": "retained for the operation; dropped with the operation budget at end (and while the whole operation fails/returns)",
+      "exact_or_estimate": "conservative retained-size estimate (JSON serialized length + per-token/String overhead)",
+      "pre_allocation_enforcement": "partial: charged before vector push, after fingerprint construction; derived tokens_v2/profile strings are built before the entry charge (bounded per file)",
+      "notes": "On snapshot reuse the same accounting is applied to the parsed retained payload via estimate_payload_retained_bytes."
+    },
+    {
+      "id": "M05_candidate_filter_work",
+      "path": "candidate-filter v2 working maps (rare-token index, profile/format buckets, pair set)",
+      "code": "crates/similarity/src/corpus.rs:1117-1143",
+      "budget_charge": "candidate_filter_work",
+      "estimator": "(sum(token_set_estimate_bytes(tokens_v2) + profile.len + 128) + format_total + 1024 + min(n, HARD_MAX_CANDIDATE_PAIRS)*64) * 2 + format_total, saturating",
+      "charged_when": "before select_candidate_pairs_v2_impl for INDEXED/BOUNDED modes",
+      "released_when": "immediately after candidate selection returns, before retaining the sorted pair basis (also on selection error)",
+      "exact_or_estimate": "conservative estimate (~2x per-entry token/profile storage plus bucket overhead)",
+      "pre_allocation_enforcement": true,
+      "notes": "Borrows cached token sets/profile keys; no token clones for the candidate arrays. COMPLETE mode performs no candidate filtering work and incurs no charge."
+    },
+    {
+      "id": "M06_candidate_pairs_basis",
+      "path": "sorted candidate pair basis retained for batch/pagination evaluation",
+      "code": "crates/similarity/src/corpus.rs:1146-1149",
+      "budget_charge": "candidate_pairs_basis",
+      "estimator": "pair_count * 16 + 64, saturating",
+      "charged_when": "after candidate selection, before storing CandidateBasis::Indexed(pairs)",
+      "released_when": "retained for the operation; dropped at end",
+      "exact_or_estimate": "exact-adjacent (2 x usize per pair + Vec header; 16 B on 64-bit targets)",
+      "pre_allocation_enforcement": "charge applied after selection has already produced the Vec (selection is bounded by HARD_MAX_CANDIDATE_PAIRS=500000 and charged under candidate_filter_work)",
+      "notes": "pairs are never more than the hard enumeration cap; candidate enumeration truncation flag is reported explicitly when cap is hit."
+    },
+    {
+      "id": "M07_formats_vector",
+      "path": "format string vector used for pair keying and same-format enumeration",
+      "code": "crates/similarity/src/corpus.rs:1793",
+      "budget_charge": "indexed_formats",
+      "estimator": "64 + sum(format.len + 48), saturating",
+      "charged_when": "after indexing/reuse, before constructing formats vector for matching",
+      "released_when": "retained for the operation; dropped at end",
+      "exact_or_estimate": "conservative estimate",
+      "pre_allocation_enforcement": "charge applied before building the formats Vec from indexed entries",
+      "notes": "Small fixed set of format names (PE/ELF/Mach-O)."
+    },
+    {
+      "id": "M08_pair_comparison_temporaries",
+      "path": "compare_fingerprints working sets, explanations and per-pair temporary allocations",
+      "code": "crates/similarity/src/corpus.rs:1564-1573; crates/similarity/src/similarity.rs compare_fingerprints",
+      "budget_charge": null,
+      "estimator": "bounded by retained fingerprints; not individually charged",
+      "charged_when": null,
+      "released_when": "per-pair temporaries dropped after each comparison; retained matches stay charged via M09",
+      "exact_or_estimate": "not exactly accounted (residual)",
+      "pre_allocation_enforcement": false,
+      "notes": "Comparison works on already-retained fingerprints; explanations/serialized evidence are bounded by fingerprint sizes. Residual temporarily unaccounted."
+    },
+    {
+      "id": "M09_retained_batch_matches",
+      "path": "retained CorpusMatch entries (full comparison + evidence/explanation) for the evaluated batch",
+      "code": "crates/similarity/src/corpus.rs:1572-1578 (estimate_match_bytes at 1008-1015)",
+      "budget_charge": "retained_batch_match",
+      "estimator": "serialized_size_bytes(comparison) + 256 per included match, saturating",
+      "charged_when": "per included match (exact identity or score >= min_score) before Vec push; on charge failure the evaluated batch fails explicitly",
+      "released_when": "released on next-batch replacement/cursor transition (previous_charge release at corpus.rs:1911) or dropped at operation end; on error the local budget is dropped",
+      "exact_or_estimate": "conservative serialized-size proxy for retained heap objects",
+      "pre_allocation_enforcement": "partial: charged before pushing the match, while the Comparison value already exists on the stack",
+      "notes": "This is the dominant accounted growth for full-limit evaluation of large candidate sets; pages cap retained matches to limit by emitting only the requested page slice but the batch retains evaluated matches for matching_pairs_in_batch accounting."
+    },
+    {
+      "id": "M10_corpus_observations",
+      "path": "per-file (relative path, size) observations used for snapshot_id and accounting",
+      "code": "crates/similarity/src/corpus.rs:1405-1408 (reuse), 1720-1723 (fresh)",
+      "budget_charge": "corpus_observations",
+      "estimator": "256 + sum(relative.len + 48) + skipped sample fields + min(skipped,32)*96, saturating",
+      "charged_when": "before building observations in fresh indexing or snapshot reuse",
+      "released_when": "retained for the operation; on reuse error released explicitly together with retained snapshot charge (corpus.rs:1513-1516); dropped at end",
+      "exact_or_estimate": "conservative estimate",
+      "pre_allocation_enforcement": true,
+      "notes": "On reuse verification failure (stale snapshot, timeout, hash mismatch) both observation and retained snapshot reservations are released."
+    },
+    {
+      "id": "M11_snapshot_file_records",
+      "path": "per-file snapshot records (path, size, sha256, skip reason, indexed index) built during fresh indexing when a snapshot will be written",
+      "code": "crates/similarity/src/corpus.rs:1724-1730 (estimate at 1050-1058)",
+      "budget_charge": "snapshot_file_records",
+      "estimator": "128 + sum(relative.len + 256), saturating",
+      "charged_when": "only when snapshot_context.is_some(), before fresh indexing starts",
+      "released_when": "retained for the operation; dropped after snapshot write/operation end",
+      "exact_or_estimate": "conservative estimate",
+      "pre_allocation_enforcement": true,
+      "notes": "Skipped when no snapshot directory is configured."
+    },
+    {
+      "id": "M12_snapshot_payload_parse",
+      "path": "snapshot file payload buffer + deserialized SnapshotPayload",
+      "code": "crates/similarity/src/snapshot.rs:1061-1122",
+      "budget_charge": "snapshot_payload_bytes + snapshot_parsed_estimate (both = payload_len reserved before allocation/deserialization); raw released after parse; then adjusted to snapshot_retained_index or partial release to estimate_payload_retained_bytes",
+      "estimator": "payload_len twice during parse (conservative parsed-representation reserve); retained adjusted to 1024 + sum(serialized file record + 128) + skipped records + sum(estimate_snapshot_index_entry_bytes)",
+      "charged_when": "after fixed header/length/max_bytes validation and before Vec::try_reserve_exact(payload_len), SHA-256, JSON parse and semantic validation",
+      "released_when": "snapshot_payload_bytes released after parse; snapshot_parsed_estimate released on parse error or adjusted to retained charge; retained charge released on any validation failure (invalid/stale/expired), on refresh replacement (corpus.rs:1663) and on reuse failure (corpus.rs:1514-1515); operation end drops budget",
+      "exact_or_estimate": "conservative estimate (2x payload during parse; retained-size estimate after parse)",
+      "pre_allocation_enforcement": true,
+      "notes": "Header, declared length, file length, max_bytes and payload SHA-256 are validated before JSON deserialization; known/foreign schema and unsupported versions are rejected before deserialization. serde_json internal parse temporaries are covered by the payload_len parsed reserve rather than exact per-field accounting."
+    },
+    {
+      "id": "M13_snapshot_serialization",
+      "path": "fixed 64 KiB BufWriter and streaming JSON serialization for snapshot write",
+      "code": "crates/similarity/src/snapshot.rs:1335-1505",
+      "budget_charge": "snapshot_serialization_buffer",
+      "estimator": "SERIALIZE_BUFFER_BYTES = 65536",
+      "charged_when": "before creating temp file/BufWriter; payload written streamingly while hashing (no full payload buffer in memory)",
+      "released_when": "immediately after write closure returns on success or error (snapshot.rs:1503); temp file removed by TempFileGuard on error",
+      "exact_or_estimate": "exact fixed buffer size",
+      "pre_allocation_enforcement": true,
+      "notes": "The snapshot payload is streamed to the temp file with a fixed 64 KiB buffer; serialization does not allocate the whole payload."
+    },
+    {
+      "id": "M14_cursor_and_result_serialization",
+      "path": "cursor JSON/hex token serialization and decoding; CLI result JSON serialization",
+      "code": "crates/similarity/src/corpus.rs cursor encode/decode/validate; apps/layertrace-cli/src/similarity_cli.rs",
+      "budget_charge": null,
+      "estimator": "cursor token bounded by fixed-length hex encoding of a bounded struct (snapshot_id/query_id/corpus_key 64 hex chars, counters, optional samples); result JSON serialization handled outside the engine operation budget",
+      "charged_when": null,
+      "released_when": "cursor buffers dropped after use; CLI output buffers owned by caller process",
+      "exact_or_estimate": "not charged to MemoryBudget (residual caller-side serialization)",
+      "pre_allocation_enforcement": false,
+      "notes": "Cursor token length and field bounds validated on decode before allocation; CLI --out serialization can temporarily hold the pretty JSON text (observed via external process peaks)."
+    }
+  ],
+  "cloning_audit": [
+    "Candidate filter borrows &BTreeSet tokens and &str profiles; no per-token cloning for candidate arrays. Candidate pair Vec is retained once and converted to CandidateBasis::Indexed.",
+    "Snapshot payload owns deserialized files/indexed vectors; validation revalidates cached fingerprints and re-derives tokens_v2/profile_key/incomplete_surface, comparing against stored values, then retains payload.indexed directly into the search (no duplicate index vector).",
+    "Snapshot write payload borrows the fresh indexed slice (serialize-only struct), no clone of fingerprints.",
+    "Reuse observations and skipped samples clone paths/reasons bounded by MAX_SKIPPED_SAMPLE=32.",
+    "Per-file input buffer is owned only during fingerprinting and released before next file; parsed fingerprints are retained once in Indexed.",
+    "CLI output: --out writes pretty JSON from an in-memory String constructed by the CLI; this caller-side copy is outside engine MemoryBudget and reflected only in external process peaks."
+  ],
+  "overflow_and_bounds": {
+    "charge_overflow": "used_bytes.checked_add(bytes): overflow yields explicit MemoryBudgetExceeded with projected_bytes=u64::MAX, never wraps",
+    "release_underflow": "saturating_sub(0)",
+    "estimators": "all estimator arithmetic uses saturating_add/saturating_mul",
+    "budget_clamp": "[1, 2 GiB]; default 512 MiB unchanged in V0.3.3",
+    "snapshot_size_bounds": "DEFAULT_SNAPSHOT_MAX_BYTES=128 MiB, HARD_MAX_SNAPSHOT_BYTES=256 MiB; declared payload length, actual file length, max_bytes and header canonical form validated before payload allocation",
+    "pair_enumeration_cap": 500000,
+    "max_file_size": "existing SimilarityLimits default/hard bounds; input buffer bounded by read_bounded_bytes take(limit+1)"
+  },
+  "external_limits": {
+    "process_limit_note": "Each operation owns an independent MemoryBudget. Retries, parallel pages or multiple processes each get a fresh budget; the engine does not enforce a process-wide or system-wide cap. Callers must enforce a separate process limit.",
+    "validation_external_stop_limit_bytes": 1073741824,
+    "validation_polling_interval_ms": 50,
+    "sampling_caveat": "External WorkingSet64/PrivateMemorySize64 peaks are 50 ms samples and can miss short allocation spikes; they are not allocator-exact measurements."
+  },
+  "residual_limitations": [
+    "Parser-internal allocations, serde_json parse temporaries beyond the payload_len reserve, allocator capacity slack, stack usage, code/static data and OS page cache are not exactly accounted.",
+    "input_file_bytes is charged from metadata before read; a file that grows between stat and read has its extra bytes charged after the buffer was already allocated (bounded by max_file_size and rejected if budget rejects the extra charge).",
+    "retained matches are charged after the comparison object exists and before pushing into the batch Vec; comparison temporaries are unaccounted.",
+    "Caller-side CLI JSON serialization and output-string copies are outside the engine budget.",
+    "Process-wide memory across concurrent operations/processes is not bounded by the engine's per-operation budget; the validation harness enforces a separate 1 GiB external stop limit.",
+    "External peak sampling at 50 ms may miss sub-50 ms spikes."
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "corpus_root": "D:\\v031-corpus\\samples",
+  "files": 83,
+  "memory_accounting": {
+    "memory_budget_bytes": 536870912,
+    "memory_peak_accounted_bytes_reported": 50702284,
+    "note": "Accounted operation memory as reported by engine execution metadata; excludes parser-internal allocations, stack, allocator overhead and OS cache. External process peaks are measured separately."
+  },
+  "method": "In-process wall-clock timings on the release evaluation binary, Windows single host, warm filesystem cache after the first pass; sequential only. Cold/warm process-level CLI measurements with external WorkingSet/PrivateMemorySize64 polling are recorded separately in performance/performance-v033.json.",
+  "schema_version": "layertrace.v033.perf-stage-timings.v1",
+  "stages": {
+    "candidate_generation": {
+      "candidate_pairs": 820,
+      "enumeration_truncated": false,
+      "possible_comparable_pairs": 1291,
+      "repeats": {
+        "count": 3,
+        "max_ms": 198.088,
+        "mean_ms": 178.896,
+        "median_ms": 171.122,
+        "min_ms": 167.479,
+        "samples_ms": [
+          167.479,
+          171.122,
+          198.088
+        ]
+      }
+    },
+    "candidate_tokens_v2_and_profile": {
+      "repeats": {
+        "count": 3,
+        "max_ms": 52.819,
+        "mean_ms": 44.415,
+        "median_ms": 42.204,
+        "min_ms": 38.223,
+        "samples_ms": [
+          38.223,
+          42.204,
+          52.819
+        ]
+      }
+    },
+    "feature_tokens": {
+      "repeats": {
+        "count": 3,
+        "max_ms": 63.56,
+        "mean_ms": 57.059,
+        "median_ms": 54.509,
+        "min_ms": 53.109,
+        "samples_ms": [
+          53.109,
+          54.509,
+          63.56
+        ]
+      }
+    },
+    "file_read_for_verification": {
+      "bytes_per_repeat": [
+        218378108,
+        218378108,
+        218378108
+      ],
+      "note": "fs::read of every file; 3 repeats; read and SHA timed separately.",
+      "repeats": {
+        "count": 3,
+        "max_ms": 116.799,
+        "mean_ms": 114.927,
+        "median_ms": 114.63,
+        "min_ms": 113.352,
+        "samples_ms": [
+          113.352,
+          114.63,
+          116.799
+        ]
+      }
+    },
+    "fingerprinting": {
+      "note": "fingerprint_bytes includes internal SHA-256, parser work, normalization and bounded content model; file read excluded from timer.",
+      "repeats": {
+        "count": 3,
+        "max_ms": 8618.048,
+        "mean_ms": 8377.376,
+        "median_ms": 8257.164,
+        "min_ms": 8256.917,
+        "samples_ms": [
+          8256.917,
+          8257.164,
+          8618.048
+        ]
+      }
+    },
+    "full_result_reuse_limit_1000": {
+      "elapsed_ms": 3479.096,
+      "execution": {
+        "candidate_filter_rebuilt": true,
+        "candidate_tokens_computed_files": 0,
+        "fingerprint_attempts": 0,
+        "fingerprint_bytes_read": 0,
+        "fingerprinted_files": 0,
+        "memory_budget_bytes": 536870912,
+        "memory_peak_accounted_bytes": 50702284,
+        "reused_indexed_files": 83,
+        "snapshot_status": "REUSED",
+        "verification_bytes_read": 218378108,
+        "verification_sha256_files": 83,
+        "verified_files": 83
+      },
+      "matches_returned": 820
+    },
+    "pagination_snapshot_reuse_page_size_10": {
+      "pages": [
+        {
+          "complete_search": true,
+          "continuation_available": true,
+          "elapsed_ms": 4054.473,
+          "execution": {
+            "candidate_filter_rebuilt": true,
+            "candidate_tokens_computed_files": 0,
+            "fingerprint_attempts": 0,
+            "fingerprint_bytes_read": 0,
+            "fingerprinted_files": 0,
+            "memory_budget_bytes": 536870912,
+            "memory_peak_accounted_bytes": 50702284,
+            "reused_indexed_files": 83,
+            "snapshot_status": "REUSED",
+            "verification_bytes_read": 218378108,
+            "verification_sha256_files": 83,
+            "verified_files": 83
+          },
+          "matches_emitted_before_page": 0,
+          "next_cursor_present": true,
+          "page_number": 1,
+          "pairs_evaluated_in_batch": 820,
+          "pairs_evaluated_in_session": 820,
+          "pairs_unexamined": 0,
+          "returned_matches": 10
+        },
+        {
+          "complete_search": true,
+          "continuation_available": true,
+          "elapsed_ms": 3583.573,
+          "execution": {
+            "candidate_filter_rebuilt": true,
+            "candidate_tokens_computed_files": 0,
+            "fingerprint_attempts": 0,
+            "fingerprint_bytes_read": 0,
+            "fingerprinted_files": 0,
+            "memory_budget_bytes": 536870912,
+            "memory_peak_accounted_bytes": 50702284,
+            "reused_indexed_files": 83,
+            "snapshot_status": "REUSED",
+            "verification_bytes_read": 218378108,
+            "verification_sha256_files": 83,
+            "verified_files": 83
+          },
+          "matches_emitted_before_page": 10,
+          "next_cursor_present": true,
+          "page_number": 2,
+          "pairs_evaluated_in_batch": 820,
+          "pairs_evaluated_in_session": 820,
+          "pairs_unexamined": 0,
+          "returned_matches": 10
+        },
+        {
+          "complete_search": true,
+          "continuation_available": true,
+          "elapsed_ms": 3575.21,
+          "execution": {
+            "candidate_filter_rebuilt": true,
+            "candidate_tokens_computed_files": 0,
+            "fingerprint_attempts": 0,
+            "fingerprint_bytes_read": 0,
+            "fingerprinted_files": 0,
+            "memory_budget_bytes": 536870912,
+            "memory_peak_accounted_bytes": 50702284,
+            "reused_indexed_files": 83,
+            "snapshot_status": "REUSED",
+            "verification_bytes_read": 218378108,
+            "verification_sha256_files": 83,
+            "verified_files": 83
+          },
+          "matches_emitted_before_page": 20,
+          "next_cursor_present": true,
+          "page_number": 3,
+          "pairs_evaluated_in_batch": 820,
+          "pairs_evaluated_in_session": 820,
+          "pairs_unexamined": 0,
+          "returned_matches": 10
+        },
+        {
+          "complete_search": true,
+          "continuation_available": true,
+          "elapsed_ms": 3593.799,
+          "execution": {
+            "candidate_filter_rebuilt": true,
+            "candidate_tokens_computed_files": 0,
+            "fingerprint_attempts": 0,
+            "fingerprint_bytes_read": 0,
+            "fingerprinted_files": 0,
+            "memory_budget_bytes": 536870912,
+            "memory_peak_accounted_bytes": 50702284,
+            "reused_indexed_files": 83,
+            "snapshot_status": "REUSED",
+            "verification_bytes_read": 218378108,
+            "verification_sha256_files": 83,
+            "verified_files": 83
+          },
+          "matches_emitted_before_page": 30,
+          "next_cursor_present": true,
+          "page_number": 4,
+          "pairs_evaluated_in_batch": 820,
+          "pairs_evaluated_in_session": 820,
+          "pairs_unexamined": 0,
+          "returned_matches": 10
+        },
+        {
+          "complete_search": true,
+          "continuation_available": true,
+          "elapsed_ms": 3499.762,
+          "execution": {
+            "candidate_filter_rebuilt": true,
+            "candidate_tokens_computed_files": 0,
+            "fingerprint_attempts": 0,
+            "fingerprint_bytes_read": 0,
+            "fingerprinted_files": 0,
+            "memory_budget_bytes": 536870912,
+            "memory_peak_accounted_bytes": 50702284,
+            "reused_indexed_files": 83,
+            "snapshot_status": "REUSED",
+            "verification_bytes_read": 218378108,
+            "verification_sha256_files": 83,
+            "verified_files": 83
+          },
+          "matches_emitted_before_page": 40,
+          "next_cursor_present": true,
+          "page_number": 5,
+          "pairs_evaluated_in_batch": 820,
+          "pairs_evaluated_in_session": 820,
+          "pairs_unexamined": 0,
+          "returned_matches": 10
+        }
+      ],
+      "unique_pairs_across_5_pages": 50
+    },
+    "pair_comparison_complete": {
+      "pairs": 1291,
+      "repeats": {
+        "count": 3,
+        "max_ms": 2448.248,
+        "mean_ms": 2412.723,
+        "median_ms": 2398.513,
+        "min_ms": 2391.407,
+        "samples_ms": [
+          2391.407,
+          2398.513,
+          2448.248
+        ]
+      }
+    },
+    "pair_comparison_indexed_candidates": {
+      "pairs": 820,
+      "repeats": {
+        "count": 3,
+        "max_ms": 1744.719,
+        "mean_ms": 1737.4,
+        "median_ms": 1737.326,
+        "min_ms": 1730.156,
+        "samples_ms": [
+          1730.156,
+          1737.326,
+          1744.719
+        ]
+      }
+    },
+    "serialization_compact": {
+      "bytes": 11458445,
+      "repeats": {
+        "count": 3,
+        "max_ms": 25.072,
+        "mean_ms": 24.105,
+        "median_ms": 23.704,
+        "min_ms": 23.539,
+        "samples_ms": [
+          23.539,
+          23.704,
+          25.072
+        ]
+      }
+    },
+    "serialization_pretty": {
+      "bytes": 15832762,
+      "repeats": {
+        "count": 3,
+        "max_ms": 35.114,
+        "mean_ms": 34.799,
+        "median_ms": 34.941,
+        "min_ms": 34.341,
+        "samples_ms": [
+          34.341,
+          34.941,
+          35.114
+        ]
+      }
+    },
+    "sha256_standalone_for_verification": {
+      "repeats": {
+        "count": 3,
+        "max_ms": 1073.074,
+        "mean_ms": 1069.635,
+        "median_ms": 1068.982,
+        "min_ms": 1066.85,
+        "samples_ms": [
+          1066.85,
+          1068.982,
+          1073.074
+        ]
+      }
+    },
+    "snapshot_create": {
+      "candidate_pairs_available": 820,
+      "elapsed_ms": 11411.476,
+      "execution": {
+        "candidate_filter_rebuilt": true,
+        "candidate_tokens_computed_files": 83,
+        "fingerprint_attempts": 83,
+        "fingerprint_bytes_read": 218378108,
+        "fingerprinted_files": 83,
+        "memory_budget_bytes": 536870912,
+        "memory_peak_accounted_bytes": 50699952,
+        "reused_indexed_files": 0,
+        "snapshot_status": "CREATED",
+        "verification_bytes_read": 0,
+        "verification_sha256_files": 0,
+        "verified_files": 0
+      },
+      "matches": 20
+    },
+    "snapshot_file_load_and_validation": {
+      "file_bytes": 15545916,
+      "file_sha256": "d73b4b76386d90e280a2549a2eb85b6afbc120bbeb7ec1d95fa851f28d9b8795",
+      "note": "validate_snapshot_file_bytes over file bytes read outside the timer; includes fixed-header validation, payload SHA-256, JSON parse, semantic validation and cached fingerprint revalidation/derived metadata check.",
+      "repeats": {
+        "count": 3,
+        "max_ms": 348.007,
+        "mean_ms": 339.952,
+        "median_ms": 341.579,
+        "min_ms": 330.269,
+        "samples_ms": [
+          330.269,
+          341.579,
+          348.007
+        ]
+      }
+    },
+    "snapshot_reuse": {
+      "execution": {
+        "candidate_filter_rebuilt": true,
+        "candidate_tokens_computed_files": 0,
+        "fingerprint_attempts": 0,
+        "fingerprint_bytes_read": 0,
+        "fingerprinted_files": 0,
+        "memory_budget_bytes": 536870912,
+        "memory_peak_accounted_bytes": 50702284,
+        "reused_indexed_files": 83,
+        "snapshot_status": "REUSED",
+        "verification_bytes_read": 218378108,
+        "verification_sha256_files": 83,
+        "verified_files": 83
+      },
+      "matches_per_run": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "note": "First sample is reuse warm-up; remaining three are repeated runs. Reuse re-verifies all files each page.",
+      "statuses": [
+        "REUSED",
+        "REUSED",
+        "REUSED",
+        "REUSED"
+      ],
+      "warmup_plus_repeats": {
+        "count": 4,
+        "max_ms": 3973.484,
+        "mean_ms": 3758.532,
+        "median_ms": 3742.918,
+        "min_ms": 3574.809,
+        "samples_ms": [
+          3574.809,
+          3585.22,
+          3900.616,
+          3973.484
+        ]
+      }
+    },
+    "walk": {
+      "repeats": {
+        "count": 3,
+        "max_ms": 0.794,
+        "mean_ms": 0.75,
+        "median_ms": 0.743,
+        "min_ms": 0.713,
+        "samples_ms": [
+          0.713,
+          0.743,
+          0.794
+        ]
+      }
+    }
+  },
+  "total_bytes": 218378108
+}

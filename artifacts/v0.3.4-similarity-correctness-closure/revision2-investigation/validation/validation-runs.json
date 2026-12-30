@@ -1,0 +1,12 @@
+﻿[
+    {
+        "case":  "old_v2_snapshot_rejected",
+        "expected_exit":  4,
+        "stderr":  "layertrace.exe : error: similarity error: invalid similarity snapshot: snapshot \r\nengine/fingerprint/normalization/filter/query binding version mismatch\r\nAt line:1 char:453\r\n+ ... 1]; $outArg=@(\u0027--out\u0027,$out); \u0026 $exe @pre @outArg $dir 2\u003e $err | Out-N ...\r\n+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...ersion mismatch:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: invalid similarity snapshot: snapshot engine/fingerprint/normalization/filter/query binding version \r\nmismatch"
+    },
+    {
+        "case":  "memory_budget_1_rejected",
+        "expected_exit":  6,
+        "stderr":  "layertrace.exe : error: similarity error: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: \r\nused 0 + requested 16021 = 16021 \u003e limit 1\r\nAt line:1 char:453\r\n+ ... 1]; $outArg=@(\u0027--out\u0027,$out); \u0026 $exe @pre @outArg $dir 2\u003e $err | Out-N ...\r\n+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...16021 \u003e limit 1:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: used 0 + requested 16021 = \r\n16021 \u003e limit 1"
+    }
+]

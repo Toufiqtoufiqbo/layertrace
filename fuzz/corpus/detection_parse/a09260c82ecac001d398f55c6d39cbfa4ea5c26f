@@ -1,0 +1,1 @@
+{"artifact_sha256":"0123456789abcd0","rude_version":1,"rule_de_version":1,"rule_set_version":"layertrace.custom.ruleset.48c","rule_set_provenance":"CUSTOM","artifact_sha256":"0123456789abcdef0123456789abcdef0123456789abcdef01EQ","expected":{"kind":"SCALAR","value":{"k:nd":"ENUM","value":"PE"}},"a":

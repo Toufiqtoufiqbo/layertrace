@@ -1,0 +1,1 @@
+C:\Users\Rahim\Documents\Default\ Project\layertrace\artifacts\v0.2.5-coverage-verification\independent-reference\harness\fuzz\target\x86_64-pc-windows-gnu\release\synth.exe: C:\Users\Rahim\Documents\Default\ Project\layertrace\artifacts\v0.2.5-coverage-verification\independent-reference\harness\fuzz\fuzz_targets\synth.rs

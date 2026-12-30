@@ -1,0 +1,30 @@
+﻿=== V0.2.5 Initial Corpus Replay Probe ===
+target=graph probe=2
+command="C:\Users\Rahim\Documents\Default Project\layertrace\fuzz\target\x86_64-pc-windows-gnu\release\graph.exe" -runs=0 -seed=1 -shuffle=0 -print_final_stats=1 -rss_limit_mb=2048 -timeout=25 -artifact_prefix="C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.5-coverage-verification\reproducibility\graph\replay-2\artifacts\graph-" "C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.5-coverage-verification\reproducibility\graph\replay-2\corpus"
+--- begin libFuzzer output ---
+
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff733278008, 00007ff73327ea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff7332ca008,00007ff733334818), 
+INFO:     5541 files found in C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.5-coverage-verification\reproducibility\graph\replay-2\corpus
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 20920 bytes
+INFO: seed corpus: files: 5541 min: 1b max: 20920b total: 32209086b rss: 30Mb
+#512	pulse  cov: 2403 ft: 4776 corp: 251/3530b exec/s: 256 rss: 31Mb
+#1024	pulse  cov: 2760 ft: 5903 corp: 464/17Kb exec/s: 256 rss: 31Mb
+#2048	pulse  cov: 3739 ft: 8153 corp: 846/178Kb exec/s: 227 rss: 32Mb
+#4096	pulse  cov: 5793 ft: 15132 corp: 1413/2519Kb exec/s: 204 rss: 36Mb
+#5542	INITED cov: 6520 ft: 19403 corp: 1966/10809Kb exec/s: 167 rss: 48Mb
+#5542	DONE   cov: 6520 ft: 19403 corp: 1966/10809Kb lim: 20920 exec/s: 167 rss: 48Mb
+Done 5542 runs in 33 second(s)
+stat::number_of_executed_units: 5542
+stat::average_exec_per_sec:     167
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              48
+
+--- end libFuzzer output ---
+

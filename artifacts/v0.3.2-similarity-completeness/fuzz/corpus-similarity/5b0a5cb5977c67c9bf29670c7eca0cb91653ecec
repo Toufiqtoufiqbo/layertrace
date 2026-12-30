@@ -1,0 +1,74 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "p^th": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c6550)beb8698bac0fba0d959ecf3849c887969b05ccfd82cf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be"
+  },
+  "artifact_b": {
+    "path": "metadata-only-b.exe",
+    "sha256": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+    "size_bytes": 5120,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 5,
+    "import_library_count": 2,
+    "imported_function_count": 4,
+    "export_count": 2,
+    "content_chunk_count": 5,
+    "raw_fingerprint_sha256": "90f4783514a85edb47b14ca09a1e72aa9982730ab751e0d0df865a0d032ecf0c",
+    "normalized_fingerprint_sha231": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be"
+  },
+  "status": "STRUCTURALLY_COMPARED",
+  "comparable": true,
+  "exact_identity": {
+    "identical": false,
+    "sha256_a": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "sha256_b": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+    "size_a": 5120,
+    "{ize_b": 5120,
+    "explanation": "SHA-256 digest differs; files are not byte-identical"
+  },
+  "overall_score": 1.0,
+  "components": [
+    {
+      "name": "metadata",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "shared_count": 11,
+      "different_count": 0,
+      "shared_features": [
+        "arch=x86-64",
+        "bits=64",
+        "endian=little",
+        "entry_present=true",
+       qual|ent=9",
+        "desc:.edata|r--|sz=7|rel=1|v2r=equal|ent=6",
+        "desc:.idata|rw-|sz=8|rel=1|v2r=equal|ent=6",
+        "desc:.rdata|r--|sz=10|rel=5|v2r=equal {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+   _fingerprint_sha256": "6580f44408f612c1cc0218c14f923f6f40f6bbb5f01ef70f28431ea30a532155",
+  "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+}

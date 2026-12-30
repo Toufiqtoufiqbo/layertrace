@@ -1,4 +1,4 @@
-[workspace]
+﻿[workspace]
 resolver = "3"
 members = [
     "crates/core",
@@ -7,7 +7,9 @@ members = [
     "crates/layer-engine",
     "crates/binary-analysis",
     "crates/investigation-graph",
+    "crates/similarity",
     "crates/reporting",
+    "crates/detection",
     "crates/analyzer",
     "apps/layertrace-cli",
 ]
@@ -27,6 +29,7 @@ layertrace-file-intelligence = { path = "crates/file-intelligence" }
 layertrace-layer-engine = { path = "crates/layer-engine" }
 layertrace-binary-analysis = { path = "crates/binary-analysis" }
 layertrace-investigation-graph = { path = "crates/investigation-graph" }
+layertrace-similarity = { path = "crates/similarity" }
 layertrace-reporting = { path = "crates/reporting" }
 layertrace-analyzer = { path = "crates/analyzer" }
 
@@ -53,3 +56,4 @@ proptest = "1"
 [profile.release]
 lto = "thin"
 codegen-units = 1
+

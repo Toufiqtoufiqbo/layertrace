@@ -1,0 +1,18 @@
+﻿PHASE1_COMMAND_LOG
+COMMAND: cargo test -p layertrace-detection --test initial_rule_registry
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running tests\initial_rule_registry.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/fb1cc91d2a416cc7\out\initial_rule_registry-fb1cc91d2a416cc7.exe)
+
+running 7 tests
+test approved_rule_set_metadata_is_frozen_and_valid ... ok
+test approved_registry_has_zero_active_rules_and_emits_no_findings ... ok
+test rule2_condition_semantics_when_active_for_test ... ok
+test rule1_condition_semantics_when_active_for_test ... ok
+test rule4_condition_semantics_when_active_for_test ... ok
+test rule3_condition_semantics_when_active_for_test ... ok
+test rule5_condition_semantics_when_active_for_test ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+EXIT_CODE=0

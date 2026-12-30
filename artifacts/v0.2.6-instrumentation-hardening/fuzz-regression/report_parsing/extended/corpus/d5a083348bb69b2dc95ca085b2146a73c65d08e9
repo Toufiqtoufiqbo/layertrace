@@ -1,0 +1,21 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "eviden-e_ie":  "ev-cF8_TEXT",
+      "mime": "text/plain",
+      "detecty": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "afact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+       "eviden-e_id":  "ev-cF8_TEXT",
+      "mime": "text/plain",
+      "detection[description": "valid UTF-8 with no significant conrol characters",
+      "detectioidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": fa    }

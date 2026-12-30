@@ -1,0 +1,15 @@
+[package]
+name = "v26-product-determinism"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+layertrace-core = { path = "../../../../crates/core" }
+layertrace-file-intelligence = { path = "../../../../crates/file-intelligence" }
+layertrace-layer-engine = { path = "../../../../crates/layer-engine" }
+layertrace-investigation-graph = { path = "../../../../crates/investigation-graph" }
+serde_json = "1.0"
+
+[workspace]
+

@@ -1,0 +1,278 @@
+{
+  "all_checks_passed": true,
+  "results": [
+    {
+      "artifact_nodes": 2,
+      "checks": {
+        "artifact_references_match_result": true,
+        "canonical_ids": true,
+        "comparison_metadata_matches_engine_result": true,
+        "evidence_anchor_canonical_primary": true,
+        "evidence_confidence_rule": true,
+        "evidence_id_derived_from_comparison_id": true,
+        "export_roundtrip_revalidates": true,
+        "finding_supported_by_comparison_evidence": true,
+        "no_attribution_family_claims": true,
+        "only_existing_node_types": true,
+        "only_existing_relationship_types": true,
+        "primary_peer_roles_present": true,
+        "query_evidence_for_finding_works": true,
+        "validation_valid": true
+      },
+      "comparison_findings": 2,
+      "edges": 11,
+      "errors": [],
+      "evidence_nodes": 1,
+      "fingerprint_findings": 2,
+      "label": "real_same_origin_controlled_o2_vs_os",
+      "nodes": 7,
+      "passed": true,
+      "relationship_counts": {
+        "ANALYZED_BY": 4,
+        "LOCATED_IN": 4,
+        "REFERENCES": 1,
+        "SUPPORTED_BY": 2
+      },
+      "valid": true
+    },
+    {
+      "comparison_id_equal_on_swap": true,
+      "graph_equal_on_swap": true,
+      "graph_id_equal_on_swap": true,
+      "label": "real_same_origin_controlled_o2_vs_os",
+      "repeat_graph_equal": true
+    },
+    {
+      "artifact_nodes": 2,
+      "checks": {
+        "artifact_references_match_result": true,
+        "canonical_ids": true,
+        "comparison_metadata_matches_engine_result": true,
+        "evidence_anchor_canonical_primary": true,
+        "evidence_confidence_rule": true,
+        "evidence_id_derived_from_comparison_id": true,
+        "export_roundtrip_revalidates": true,
+        "finding_supported_by_comparison_evidence": true,
+        "no_attribution_family_claims": true,
+        "only_existing_node_types": true,
+        "only_existing_relationship_types": true,
+        "primary_peer_roles_present": true,
+        "query_evidence_for_finding_works": true,
+        "validation_valid": true
+      },
+      "comparison_findings": 2,
+      "edges": 11,
+      "errors": [],
+      "evidence_nodes": 1,
+      "fingerprint_findings": 2,
+      "label": "real_same_origin_fd_cross_version_pe",
+      "nodes": 7,
+      "passed": true,
+      "relationship_counts": {
+        "ANALYZED_BY": 4,
+        "LOCATED_IN": 4,
+        "REFERENCES": 1,
+        "SUPPORTED_BY": 2
+      },
+      "valid": true
+    },
+    {
+      "comparison_id_equal_on_swap": true,
+      "graph_equal_on_swap": true,
+      "graph_id_equal_on_swap": true,
+      "label": "real_same_origin_fd_cross_version_pe",
+      "repeat_graph_equal": true
+    },
+    {
+      "artifact_nodes": 2,
+      "checks": {
+        "artifact_references_match_result": true,
+        "canonical_ids": true,
+        "comparison_metadata_matches_engine_result": true,
+        "evidence_anchor_canonical_primary": true,
+        "evidence_confidence_rule": true,
+        "evidence_id_derived_from_comparison_id": true,
+        "export_roundtrip_revalidates": true,
+        "finding_supported_by_comparison_evidence": true,
+        "no_attribution_family_claims": true,
+        "only_existing_node_types": true,
+        "only_existing_relationship_types": true,
+        "primary_peer_roles_present": true,
+        "query_evidence_for_finding_works": true,
+        "validation_valid": true
+      },
+      "comparison_findings": 2,
+      "edges": 11,
+      "errors": [],
+      "evidence_nodes": 1,
+      "fingerprint_findings": 2,
+      "label": "real_similar_toolchain_confounder_pe",
+      "nodes": 7,
+      "passed": true,
+      "relationship_counts": {
+        "ANALYZED_BY": 4,
+        "LOCATED_IN": 4,
+        "REFERENCES": 1,
+        "SUPPORTED_BY": 2
+      },
+      "valid": true
+    },
+    {
+      "comparison_id_equal_on_swap": true,
+      "graph_equal_on_swap": true,
+      "graph_id_equal_on_swap": true,
+      "label": "real_similar_toolchain_confounder_pe",
+      "repeat_graph_equal": true
+    },
+    {
+      "artifact_nodes": 2,
+      "checks": {
+        "artifact_references_match_result": true,
+        "canonical_ids": true,
+        "comparison_metadata_matches_engine_result": true,
+        "evidence_anchor_canonical_primary": true,
+        "evidence_confidence_rule": true,
+        "evidence_id_derived_from_comparison_id": true,
+        "export_roundtrip_revalidates": true,
+        "finding_supported_by_comparison_evidence": true,
+        "no_attribution_family_claims": true,
+        "only_existing_node_types": true,
+        "only_existing_relationship_types": true,
+        "primary_peer_roles_present": true,
+        "query_evidence_for_finding_works": true,
+        "validation_valid": true
+      },
+      "comparison_findings": 2,
+      "edges": 11,
+      "errors": [],
+      "evidence_nodes": 1,
+      "fingerprint_findings": 2,
+      "label": "real_different_toolchain_pe",
+      "nodes": 7,
+      "passed": true,
+      "relationship_counts": {
+        "ANALYZED_BY": 4,
+        "LOCATED_IN": 4,
+        "REFERENCES": 1,
+        "SUPPORTED_BY": 2
+      },
+      "valid": true
+    },
+    {
+      "comparison_id_equal_on_swap": true,
+      "graph_equal_on_swap": true,
+      "graph_id_equal_on_swap": true,
+      "label": "real_different_toolchain_pe",
+      "repeat_graph_equal": true
+    },
+    {
+      "artifact_nodes": 2,
+      "checks": {
+        "artifact_references_match_result": true,
+        "canonical_ids": true,
+        "comparison_metadata_matches_engine_result": true,
+        "evidence_anchor_canonical_primary": true,
+        "evidence_confidence_rule": true,
+        "evidence_id_derived_from_comparison_id": true,
+        "export_roundtrip_revalidates": true,
+        "finding_supported_by_comparison_evidence": true,
+        "no_attribution_family_claims": true,
+        "only_existing_node_types": true,
+        "only_existing_relationship_types": true,
+        "primary_peer_roles_present": true,
+        "query_evidence_for_finding_works": true,
+        "validation_valid": true
+      },
+      "comparison_findings": 2,
+      "edges": 11,
+      "errors": [],
+      "evidence_nodes": 1,
+      "fingerprint_findings": 2,
+      "label": "format_mismatch_pe_elf",
+      "nodes": 7,
+      "passed": true,
+      "relationship_counts": {
+        "ANALYZED_BY": 4,
+        "LOCATED_IN": 4,
+        "REFERENCES": 1,
+        "SUPPORTED_BY": 2
+      },
+      "valid": true
+    },
+    {
+      "comparison_finding_metadata": [
+        {
+          "comparable": "false",
+          "overall_score": "not_comparable",
+          "status": "FORMAT_MISMATCH"
+        },
+        {
+          "comparable": "false",
+          "overall_score": "not_comparable",
+          "status": "FORMAT_MISMATCH"
+        }
+      ],
+      "label": "format_mismatch_semantics",
+      "overall_score_is_null": true
+    },
+    {
+      "artifact_nodes": 1,
+      "checks": {
+        "artifact_references_match_result": true,
+        "canonical_ids": true,
+        "comparison_metadata_matches_engine_result": true,
+        "evidence_anchor_canonical_primary": true,
+        "evidence_confidence_rule": true,
+        "evidence_id_derived_from_comparison_id": true,
+        "export_roundtrip_revalidates": true,
+        "finding_supported_by_comparison_evidence": true,
+        "no_attribution_family_claims": true,
+        "only_existing_node_types": true,
+        "only_existing_relationship_types": true,
+        "primary_peer_roles_present": true,
+        "query_evidence_for_finding_works": true,
+        "validation_valid": true
+      },
+      "comparison_findings": 2,
+      "edges": 9,
+      "errors": [],
+      "evidence_nodes": 1,
+      "fingerprint_findings": 1,
+      "label": "exact_identity_copy",
+      "nodes": 5,
+      "passed": true,
+      "relationship_counts": {
+        "ANALYZED_BY": 3,
+        "LOCATED_IN": 3,
+        "REFERENCES": 1,
+        "SUPPORTED_BY": 2
+      },
+      "valid": true
+    },
+    {
+      "comparison_findings": 18,
+      "deterministic": true,
+      "edges": 89,
+      "evidence_nodes": 9,
+      "label": "corpus_graph_current_fixture_result",
+      "matches": 50,
+      "no_attribution_fields": true,
+      "no_layer_or_operation_nodes": true,
+      "nodes": 63,
+      "passed": true,
+      "semantic_dedup_ok": true,
+      "unique_comparison_ids_semantic_matches": 9,
+      "unique_evidence_ids": 9,
+      "valid": true
+    },
+    {
+      "evidence_node_count": 1,
+      "graph_id": "0b455204c6c0093ca8331f67e803b182d95a5da93666f4bc13d0e1610ca24f24",
+      "graphs_identical": true,
+      "label": "semantic_duplication_check",
+      "passed": true,
+      "same_comparison_id": true
+    }
+  ],
+  "schema_version": "layertrace.v031.graph-integration.v1"
+}

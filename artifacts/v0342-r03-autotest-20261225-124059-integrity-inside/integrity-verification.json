@@ -1,0 +1,122 @@
+﻿{
+    "schema_version":  "layertrace.v0342.portable-integrity-verification.v1",
+    "captured":  "2026-12-25T12:41:13.0485665-08:00",
+    "script":  "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-integrity-portable-v2.ps1",
+    "repo_root":  "D:\\layertrace",
+    "method":  "Independent SHA-256 file verification against preserved manifests; read-only for all inputs; writes only to a new safe OutputDir.",
+    "note_v033":  "V0.3.3 manifest has 3466 entries; expected V0.3.4 source change list has 5 paths, but only 4 are present in the manifest (v032_regressions.rs is absent), so 3462 entries are checked. excluded_in_manifest lists the 4 present exclusions; expected_changes_absent_from_manifest lists the absent path.",
+    "v033_deliverables":  {
+                              "manifest":  "D:\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\checksums\\v033-deliverables.sha256",
+                              "checked":  3462,
+                              "mismatches":  0,
+                              "missing":  0,
+                              "unreadable":  0,
+                              "excluded_in_manifest":  [
+                                                           {
+                                                               "path":  "apps/layertrace-cli/src/similarity_cli.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change: v4 CLI help/output"
+                                                           },
+                                                           {
+                                                               "path":  "crates/similarity/src/corpus.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change: candidate filter v3/v4, resource control, metadata"
+                                                           },
+                                                           {
+                                                               "path":  "crates/similarity/src/lib.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change: public exports"
+                                                           },
+                                                           {
+                                                               "path":  "fuzz/fuzz_targets/similarity.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change: fuzz target v4"
+                                                           }
+                                                       ],
+                              "expected_changes_absent_from_manifest":  [
+                                                                            {
+                                                                                "path":  "crates/similarity/tests/v032_regressions.rs",
+                                                                                "reason":  "V0.3.4/V0.3.4.1 expected source change (not present in V0.3.3 manifest)",
+                                                                                "present_in_manifest":  false
+                                                                            }
+                                                                        ],
+                              "mismatch_details":  [
+
+                                                   ]
+                          },
+    "revision2_preserved":  {
+                                "manifest":  "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\manifest.sha256",
+                                "checked":  85,
+                                "mismatches":  0,
+                                "missing":  0,
+                                "unreadable":  0,
+                                "excluded_in_manifest":  [
+                                                             {
+                                                                 "path":  "apps/layertrace-cli/src/similarity_cli.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/src/corpus.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/src/lib.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/tests/v032_regressions.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/tests/v034_filter_v3.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "fuzz/fuzz_targets/similarity.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             }
+                                                         ],
+                                "expected_changes_absent_from_manifest":  [
+
+                                                                          ],
+                                "mismatch_details":  [
+
+                                                     ]
+                            },
+    "independent_review_r1_preserved":  {
+                                            "manifest":  "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-r1\\manifest.sha256",
+                                            "checked":  34,
+                                            "mismatches":  0,
+                                            "missing":  0,
+                                            "unreadable":  0,
+                                            "excluded_in_manifest":  [
+
+                                                                     ],
+                                            "expected_changes_absent_from_manifest":  [
+
+                                                                                      ],
+                                            "mismatch_details":  [
+
+                                                                 ]
+                                        },
+    "v0341_repair_manifest":  {
+                                  "manifest":  "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\manifest.sha256",
+                                  "checked":  66,
+                                  "mismatches":  0,
+                                  "missing":  0,
+                                  "unreadable":  0,
+                                  "excluded_in_manifest":  [
+
+                                                           ],
+                                  "expected_changes_absent_from_manifest":  [
+
+                                                                            ],
+                                  "mismatch_details":  [
+
+                                                       ]
+                              },
+    "external_corpus":  {
+                            "root":  "D:\\v031-corpus",
+                            "count":  83,
+                            "bytes":  218378108,
+                            "mismatches":  0,
+                            "missing":  0
+                        },
+    "overall":  "PASS"
+}

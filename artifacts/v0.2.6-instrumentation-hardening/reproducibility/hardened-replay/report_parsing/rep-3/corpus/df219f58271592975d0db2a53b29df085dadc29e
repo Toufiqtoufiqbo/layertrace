@@ -1,0 +1,10 @@
+{
+    "tool_vers{
+  "schema_version": "layertrace.report.v0",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+оооооооооооо"limits": {
+    "max_input_file_size": 268435456,
+    "mas_per_ sc 

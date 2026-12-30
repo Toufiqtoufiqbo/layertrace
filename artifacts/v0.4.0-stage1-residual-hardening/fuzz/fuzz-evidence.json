@@ -1,0 +1,242 @@
+{
+  "schema_version": "layertrace.v040.stage1.fuzz-evidence.v1",
+  "generated_utc": "2026-12-28T23:54:26Z",
+  "repository": "D:\\layertrace",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "nightly": "rustc 1.102.0-nightly (a27f10be2 2026-12-13), cargo 1.102.0-nightly (7eba9fe95 2026-12-11)",
+    "cargo_fuzz": "cargo-fuzz 0.13.2",
+    "target": "x86_64-pc-windows-gnu",
+    "custom_libfuzzer_path": "artifacts/v0.2.6-instrumentation-hardening/candidate-patches/libfuzzer/libfuzzer-hardened.a",
+    "custom_libfuzzer_sha256": "b9b23edfc2ab8dbcb240b7aa863bf863a1869a65a5390471c5d386a8d7e3c72b",
+    "env": "CUSTOM_LIBFUZZER_PATH, CUSTOM_LIBFUZZER_STD_CXX=stdc++, RUSTFLAGS=-C link-arg=-Wl,--no-gc-sections, CARGO_NET_OFFLINE=true"
+  },
+  "binaries": [
+    {
+      "path": "fuzz/target/x86_64-pc-windows-gnu/release/detection_parse.exe",
+      "bytes": 26202006,
+      "sha256": "e7aa2f58b9940de093c8ee726c0d7aa65d6201f789ec4119d7ca534b07dc6955"
+    },
+    {
+      "path": "fuzz/target/x86_64-pc-windows-gnu/release/detection_eval.exe",
+      "bytes": 23935014,
+      "sha256": "693985ea34ea4fc45999e8a692737cda80a531efd77c0e84b889eebd0a8bfb34"
+    }
+  ],
+  "builds": [
+    {
+      "file": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/build.log",
+      "command": "cargo +nightly-x86_64-pc-windows-gnu fuzz build detection_parse -s none",
+      "exit_code": null,
+      "wall_duration_seconds": null,
+      "done_line": "",
+      "stats": {},
+      "crash_markers": []
+    },
+    {
+      "file": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/build-eval.log",
+      "command": "cargo +nightly-x86_64-pc-windows-gnu fuzz build detection_eval -s none",
+      "exit_code": null,
+      "wall_duration_seconds": null,
+      "done_line": "",
+      "stats": {},
+      "crash_markers": []
+    },
+    {
+      "file": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/rebuild-after-fuzz-fix.log",
+      "command": "cargo +nightly-x86_64-pc-windows-gnu fuzz build detection_eval -s none",
+      "exit_code": null,
+      "wall_duration_seconds": null,
+      "done_line": "",
+      "stats": {},
+      "crash_markers": []
+    }
+  ],
+  "seeds": {
+    "parse": [
+      {
+        "path": "fuzz/seeds/detection_parse/condition-all.json",
+        "bytes": 657,
+        "sha256": "3a836556e385fd0bd432def354251ef70744f8be2fae2c4a4846d8df8a8dc663"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/condition-predicate.json",
+        "bytes": 141,
+        "sha256": "fd70a5fa0c54009edfb619b70ae5fb5aaea2672cd80ddb66e56f515aa26ed650"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/condition-result.json",
+        "bytes": 289,
+        "sha256": "a7a25ef054585e9f017e8f635b716abf24eaa5542b318a35645326306e5aeb14"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/evaluation-outcome.json",
+        "bytes": 4726,
+        "sha256": "e1e6e25907a8099a77eda95ba3fd0aca7441ce686508b516b3bb111119796c48"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/evaluation-result.json",
+        "bytes": 1796,
+        "sha256": "f515aaf2b715adebc2e34e64156dd59169e142955e97954d6acf24a2294afcf0"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/feature-context.json",
+        "bytes": 989,
+        "sha256": "9465cd097bcfab1e39b9ff6f1ab4be27eb9bc864e4cbe5e30ff6722ab6c27171"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/feature-observation.json",
+        "bytes": 149,
+        "sha256": "082a62b717ae31ce28dea7f1917c1b763c691bf3c17f39018d2b411cc5e1f6d0"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/feature-provenance.json",
+        "bytes": 437,
+        "sha256": "dba8ef97bbbc5d363fd75e9df37eee811ffec20ad6ee8b5b997ec85d5563c9c2"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/feature-value-string-set.json",
+        "bytes": 47,
+        "sha256": "94a650d405234bbc677e54f9b70fd0d9ef7924019819fe660d9481db027d057e"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/feature-value-uint.json",
+        "bytes": 28,
+        "sha256": "b255043c03e3ef690f21b741964cb99f4cf99dcff03ca451c2336eb0e0fd01f5"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/finding.json",
+        "bytes": 2245,
+        "sha256": "b8e9e763bdb3a8ce06a2be989f6ab79eca221538ff7e807ed61c1fbded77ec98"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/rule-spec.json",
+        "bytes": 1478,
+        "sha256": "a8fb8bfac45f5e68fd68097effa31f25df7b6524bb965068c01bd3e79c2e0595"
+      },
+      {
+        "path": "fuzz/seeds/detection_parse/validation-report.json",
+        "bytes": 32,
+        "sha256": "028d98c2cda40fe8962e1d785b307839656b7a7f861cd0f78b135e81c8c78b0f"
+      }
+    ],
+    "eval": [
+      {
+        "path": "fuzz/seeds/detection_eval/synthetic-pattern.bin",
+        "bytes": 64,
+        "sha256": "fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108"
+      },
+      {
+        "path": "fuzz/seeds/detection_eval/synthetic-pe-context.json",
+        "bytes": 988,
+        "sha256": "38591a6be2b3a076181afa59473195b201ce2100f98fd9972e5d0211d7982650"
+      }
+    ]
+  },
+  "campaigns": {
+    "detection_parse": {
+      "initial_pre_fix": {
+        "file": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/detection_parse-30s-initial.log",
+        "command": "cargo +nightly-x86_64-pc-windows-gnu fuzz run detection_parse -s none -- -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1",
+        "exit_code": 0,
+        "wall_duration_seconds": 34.657,
+        "done_line": "Done 213568 runs in 33 second(s)",
+        "stats": {
+          "number_of_executed_units": "213568",
+          "average_exec_per_sec": "6471",
+          "new_units_added": "5506",
+          "slowest_unit_time_sec": "0",
+          "peak_rss_mb": "51"
+        },
+        "crash_markers": []
+      },
+      "final_after_fix": {
+        "file": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/detection_parse-30s.log",
+        "command": "cargo +nightly-x86_64-pc-windows-gnu fuzz run detection_parse -s none -- -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1",
+        "exit_code": 0,
+        "wall_duration_seconds": 32.499,
+        "done_line": "Done 234832 runs in 31 second(s)",
+        "stats": {
+          "number_of_executed_units": "234832",
+          "average_exec_per_sec": "7575",
+          "new_units_added": "3188",
+          "slowest_unit_time_sec": "0",
+          "peak_rss_mb": "37"
+        },
+        "crash_markers": []
+      }
+    },
+    "detection_eval": {
+      "failed_before_fix": {
+        "file": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/detection_eval-30s-failed.log",
+        "command": "cargo +nightly-x86_64-pc-windows-gnu fuzz run detection_eval -s none -- -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1",
+        "exit_code": 1,
+        "wall_duration_seconds": 3.35,
+        "done_line": "",
+        "stats": {},
+        "crash_markers": [
+          "thread '<unnamed>' (11348) panicked at fuzz_targets\\detection_eval.rs:410:43:",
+          "thread '<unnamed>' (11348) panicked at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\\src\\panicking.rs:226:5:",
+          "error: process didn't exit successfully: `target\\x86_64-pc-windows-gnu\\release\\detection_eval.exe -artifact_prefix=D:\\layertrace\\fuzz\\artifacts\\detection_eval\\ -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1 D:\\layertrace\\fuzz\\corpus\\detection_eval` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)"
+        ]
+      },
+      "final_after_fix": {
+        "file": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/detection_eval-30s.log",
+        "command": "cargo +nightly-x86_64-pc-windows-gnu fuzz run detection_eval -s none -- -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1",
+        "exit_code": 0,
+        "wall_duration_seconds": 32.604,
+        "done_line": "Done 95255 runs in 31 second(s)",
+        "stats": {
+          "number_of_executed_units": "95255",
+          "average_exec_per_sec": "3072",
+          "new_units_added": "1587",
+          "slowest_unit_time_sec": "0",
+          "peak_rss_mb": "32"
+        },
+        "crash_markers": []
+      }
+    }
+  },
+  "corpora": [
+    {
+      "directory": "fuzz/corpus/detection_parse",
+      "file_count": 4293,
+      "total_bytes": 3426071,
+      "sorted_sha256_list_sha256": "c49934c07a41061a06257b3e18ee906f4872d1f5fb211203f4f642ade3c02d6c"
+    },
+    {
+      "directory": "fuzz/corpus/detection_eval",
+      "file_count": 538,
+      "total_bytes": 98027,
+      "sorted_sha256_list_sha256": "f4bee2459ebea99585f2d51fafb7c38a2544c755397c126b7b50941e94ca0747"
+    }
+  ],
+  "artifacts": [
+    {
+      "directory": "fuzz/artifacts/detection_eval",
+      "file_count": 0,
+      "total_bytes": 0,
+      "sorted_sha256_list_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "directory": "fuzz/artifacts/detection_parse",
+      "file_count": 0,
+      "total_bytes": 0,
+      "sorted_sha256_list_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "fuzz_discovered_defect": {
+    "id": "S1-F01",
+    "summary": "Custom FeatureValue Deserialize expected UINT while derived SCREAMING_SNAKE_CASE serialization emits U_INT, breaking UInt round-trip during detection_eval fuzzing.",
+    "status": "FIXED",
+    "fix": "Accept canonical U_INT tag in FeatureValue parser; added FeatureValue variant round-trip regression test and feature-value-uint fuzz seed.",
+    "failed_log": "artifacts/v0.4.0-stage1-residual-hardening/fuzz/detection_eval-30s-failed.log"
+  },
+  "limitations": [
+    "Windows x86-64 GNU with local V0.2.6 hardened libFuzzer archive and -s none; no ASan/UBSan/Linux/MSVC campaign.",
+    "30-second bounded per-target campaigns only; not proof of absence of defects.",
+    "libFuzzer default max_len=4096 unless supplied; detection_parse harness caps raw input at 256 KiB and DTO parsers enforce structural bounds.",
+    "Fuzz target asserts are synthetic-invariant checks; no production/official rule activation or real binary extraction."
+  ]
+}

@@ -1,0 +1,204 @@
+﻿{
+    "schema_version":  "layertrace.v033.expected-source-changes.v1",
+    "reason":  "V0.3.3 large-corpus validation and memory engineering: accounted memory budget (memory.rs), integrity-verified reusable snapshot/cache (snapshot.rs), corpus/snapshot/cursor/execution-metadata integration, CLI flags/exit codes, fuzz target expansion and additive V0.3.3 tests/examples/seeds/docs. No prior V0.3.0/V0.3.1/V0.3.2 docs, artifacts, fixtures, seeds, corpora or existing tests were modified.",
+    "expected_change_count":  7,
+    "all_expected_files_changed":  true,
+    "new_file_count":  25,
+    "all_new_files_present_and_absent_from_v032":  true,
+    "files":  [
+                  {
+                      "file":  "apps/layertrace-cli/src/main.rs",
+                      "baseline_v032_sha256":  "d32f6e8dba2433f0de58172e93223cdad41c67bde08318a31280323940a25f7a",
+                      "current_sha256":  "d5455dc9e0fbe161ae5dca55f97c4d906ddfdd5fca2f6727f2607db82975fa6a",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "apps/layertrace-cli/src/similarity_cli.rs",
+                      "baseline_v032_sha256":  "b2ea0a9037fe4b8cfb2e5e327509b981ca8f8aa6d8624d13660b09f1ad11d5a5",
+                      "current_sha256":  "ed1a7eef5e0afceaf00e1432519c8c9148872a3e0e21b3768d523b6499f45291",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "crates/similarity/src/corpus.rs",
+                      "baseline_v032_sha256":  "e9ee5106f32ebe9e41a674037eedf6d9322cd3021c0bf14a8a9ae81e29aabe1e",
+                      "current_sha256":  "939fa61eab63ad43bf612946ccb094db2c3ad6d6d222f3598a209c87c4e2c9ee",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "crates/similarity/src/error.rs",
+                      "baseline_v032_sha256":  "1143334fd21871b4b24f036f7bbbb386b0c8f9b8e9ce2ed48daa2c9c0d636118",
+                      "current_sha256":  "0dafee47d8371686691a78ca8dba1d8cb19704b808630b0dcd08dc38796a13f6",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "crates/similarity/src/lib.rs",
+                      "baseline_v032_sha256":  "2a81e659b1806515ee82bc36c4db13538d408deebc9be1e9731d47f2d2e76faf",
+                      "current_sha256":  "983c94d59bc69c9d2c1310144f96ca490895f2e6898837f9ef14a99d16231764",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "crates/similarity/src/normalize.rs",
+                      "baseline_v032_sha256":  "",
+                      "current_sha256":  "16eed0d2d11788b45a054db45703439295ece1b4a71ad0ac087cf3b2ae756ed6",
+                      "changed":  true
+                  },
+                  {
+                      "file":  "fuzz/fuzz_targets/similarity.rs",
+                      "baseline_v032_sha256":  "818a7a6ac6d51bcd8722ddf1a150a847181b6e0ef4a560b6bea7fa1152b7456e",
+                      "current_sha256":  "8d745b1d57480f9a7af5fad59094257c9d4900b67a92005f8db07e0d5d63ebb1",
+                      "changed":  true
+                  }
+              ],
+    "new_files":  [
+                      {
+                          "file":  "crates/similarity/src/memory.rs",
+                          "present":  true,
+                          "sha256":  "88446e1a1b2ef6c50c4fa952918206009ea96ff99908fdc146c866f31a9f61de",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/src/snapshot.rs",
+                          "present":  true,
+                          "sha256":  "e059579468f8c1588d9208db3a53ccbc8f20116d4eb6bbd6b6990c9326d58999",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/tests/v033_snapshot.rs",
+                          "present":  true,
+                          "sha256":  "6a2eb5ded9951dcc7c4c8aae7b33c52c7dd6aa264efd92131df36a7cb3c25148",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/tests/v033_cursor_determinism.rs",
+                          "present":  true,
+                          "sha256":  "93d250f23160f9d7854ff1edfbc3e4eaa01d03ee4575b1e10c7121666b19fe2b",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033.rs",
+                          "present":  true,
+                          "sha256":  "1749c606d960d21f5cd4cf89321fb55fae386c990c392578a8307244e4fea091",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/baseline_eval.rs",
+                          "present":  true,
+                          "sha256":  "fba719fceeeb323b947d4ebe0c514d3912e92425a8cd3b75d1382d7da9d5b49f",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/common.rs",
+                          "present":  true,
+                          "sha256":  "a5a48e5d2a15644bb3ea76673bd058bd89d25b2a9289abcf626450af3e5d97e3",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/determinism_eval.rs",
+                          "present":  true,
+                          "sha256":  "41f5a07653d2513455dc0c6a42b77bc2d373918893f20ca78fa1a714feeb96d4",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/filter_eval.rs",
+                          "present":  true,
+                          "sha256":  "e56b2e4f86ca59037fe49138775ad90c75fdbb638d178bdd1ca90d32f91a3134",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/perf_eval.rs",
+                          "present":  true,
+                          "sha256":  "86e3dcdb83df458665c512a7fae48072c89dea2f71cc18bb5947ea2f147321de",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/real_eval.rs",
+                          "present":  true,
+                          "sha256":  "5447a0fb9c5268ded2ac3f1e27c16a84b0ba5f383d96dd8d420c54886c9c2987",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/scaling_eval.rs",
+                          "present":  true,
+                          "sha256":  "b24aa9f1a9fa4068fb7503eed1658df2471b7e7095cf22ad4507628bbfead87c",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/snapshot_eval.rs",
+                          "present":  true,
+                          "sha256":  "b65c03dd4f874b5c960d6f633e38a18c1283ed186a349232efab459478635fb4",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "crates/similarity/examples/evaluate_v033/synth.rs",
+                          "present":  true,
+                          "sha256":  "0ba40ebdcf4fbbb4bae11b8cb1597295894661a1969aea81d89343e641707470",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "apps/layertrace-cli/tests/similarity_cli_v033.rs",
+                          "present":  true,
+                          "sha256":  "a880db85a2944c964d7b43c02343ef7bbc2f7b68569fd5153c7dfba2e76ebfbe",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/corpus-v033-bounded-partial-accounting.json",
+                          "present":  true,
+                          "sha256":  "5fdf63ee188d72b13f1ddf7db2f470c372c59fedf02c6094b8f340278de39484",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/corpus-v033-indexed-snapshot-page1.json",
+                          "present":  true,
+                          "sha256":  "48d062e2c6806d9c28cf60d56bb26c15e2e7a6bf0365d4c5e39ae669b79f39b8",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/cursor-v032-legacy-no-corpus-key.txt",
+                          "present":  true,
+                          "sha256":  "17b84e59f7520d931c9c2795a50f9d3ac2011a7b4e094696bb42ad7c0b64706b",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/cursor-v033-stale-snapshot-token.txt",
+                          "present":  true,
+                          "sha256":  "af6c6e2dc4500dd5c04b25309f871544ce6a18b147debe9021616935246b8d38",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/cursor-v033-unevaluated-next-batch-boundary.txt",
+                          "present":  true,
+                          "sha256":  "ae7e41844a32d84048c78c335710d73b70d6a0d57cdd3b397b8a7344e2992e92",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/cursor-v033-with-corpus-key.txt",
+                          "present":  true,
+                          "sha256":  "7dbe999de86e8905332cd2ed2ecf015fa6ff5ee161d9b7afc913e8281d68c30d",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/snapshot-valid-file-v033.ltsnap",
+                          "present":  true,
+                          "sha256":  "1075582a7dbdd7af496a4e762c57bfb5905abd9bf5c4f65617d9f1bacd8bd731",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "fuzz/seeds/similarity/snapshot-valid-payload-v033.json",
+                          "present":  true,
+                          "sha256":  "1507c2554e9d93b8211b65d7093e4f466af953587b67160fbb1ba1058afc272c",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "docs/V0.3.3_LARGE_CORPUS_VALIDATION.md",
+                          "present":  true,
+                          "sha256":  "3831e981da4973e392c9a98e077f65e7dcc8577d8116b15650ae0fbfb3e03b21",
+                          "absent_from_v032_baseline":  true
+                      },
+                      {
+                          "file":  "docs/V0.3.3_MEMORY_ENGINEERING.md",
+                          "present":  true,
+                          "sha256":  "b18e820d1a8c1e163ca353428822e93cccef71d15d7d5e92ef50853b3979b766",
+                          "absent_from_v032_baseline":  true
+                      }
+                  ]
+}

@@ -1,0 +1,16 @@
+{
+  "vschema_version": "layertrace.report.v0",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits"        ÿÿÿÿÿÿÿþ ce_type":   ÿÿÿÿÿÿÿþ       "evidence_type":       "max_single_artifaes": 36

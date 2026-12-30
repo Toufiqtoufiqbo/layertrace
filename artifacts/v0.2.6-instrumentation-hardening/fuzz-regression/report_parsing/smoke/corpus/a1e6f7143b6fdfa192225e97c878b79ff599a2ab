@@ -1,0 +1,22 @@
+{
+  "schema_vput": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analy:ed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_rcssion_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_perratafci_t": 2000,
+    "tal": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+@     "path": "iny string"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "base_fingerprint": {
+    "content_bytes_sampled": 1048576,
+    "content_chunks_retained": 512,
+    "content_chunks_total": 940,
+    "content_truncated": true
+  },
+  "cdc_parameters": {
+    "digest": "SHA-256 truncated 128-bit",
+    "mask": "0x3FF",
+    "max_chunk": 2048,
+    "min_chunk": 256,
+    "retained_chunk_policy": "lexicographically smallest deduplicated hashes (bottom-k) after byte cap"
+  },
+  "default_limits": {
+    "max_candidate_pairs": 50000,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_explanation_features": 32,
+    "max_file_size": 67108864,
+    "max_files": 512,
+    "max_results": 50,
+    "max_sections": 256,
+    "max_string_bytes": 256,
+    "max_symbols": 2048,
+    "max_total_bytes": 268435456,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "defect_confirmed": {
+    "bytes_after_first_mib_never_read": true,
+    "tail_content_similarity_1_0": true,
+    "tail_content_truncated_true": true,
+    "tail_overall_1_0": true
+  },
+  "file_bytes": 1573376,
+  "inside_1mib_edit": {
+    "comparison_id": "sim-4dee3b40ee43ba12e4285b012b90ff1fa10422300651ecfb3b0e79b5e7909a67",
+    "content_component": {
+      "available": true,
+      "different_count": 2,
+      "score": 0.996101,
+      "shared_count": 511,
+      "unavailable_reason": null
+    },
+    "edit_length": 128,
+    "edit_offset_in_section": 512000,
+    "exact_identical": false,
+    "overall_score": 0.999025
+  },
+  "large_file_section_bytes": 1572864,
+  "reproduction": "D_content_sampling_beyond_1_mib",
+  "root_cause": "extract_content_chunks() consumes at most max_content_bytes_per_file (default 1 MiB) in section order, stopping before reading the rest of the section; tail bytes after the budget never enter CDC, so both chunk sets contain only the identical first-1MiB chunk set and content/overall score 1.0 despite truncated=true.",
+  "tail_edit_after_1mib": {
+    "comparison_id": "sim-0c6e2714e52db0ca118e9aa90de1f16acbbc8cd52b51eb5b23a0bca2b855ad64",
+    "content_component": {
+      "available": true,
+      "different_count": 0,
+      "score": 1.0,
+      "shared_count": 512,
+      "unavailable_reason": null
+    },
+    "content_similarity": 1.0,
+    "edit_length": 128,
+    "edit_offset_in_section": 1228800,
+    "exact_identical": false,
+    "fingerprint": {
+      "content_bytes_sampled": 1048576,
+      "content_chunks_retained": 512,
+      "content_chunks_total": 940,
+      "content_truncated": true
+    },
+    "overall_score": 1.0,
+    "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s)"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "layertrace.v0341.review.integrity-report.v1",
+  "captured": "2026-12-25",
+  "verdict": "REVIEW PASSED WITH FINDINGS",
+  "repository": "D:\\layertrace (moved in full from C:\\Users\\Rahim\\Documents\\Default Project\\layertrace at user request; moved intact)",
+  "git": {
+    "branch": "feature/v0.2-evidence-graph",
+    "head": "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+    "main": "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+    "staged_count": 0,
+    "tracked_modified_count": 17,
+    "status_entry_count_at_baseline": 49,
+    "status_entry_count_at_final_review_log": 50,
+    "note": "The only baseline-to-final status difference is the new untracked docs/V0.3.4.1_CORRECTNESS_RESOURCE_CONTROL_REPAIR.md created by the repair phase before this review; review created files only under artifacts/independent-review-v0341-r1; source hashes baseline==final; review did not perform git operations."
+  },
+  "source_preservation": {
+    "baseline_source_hashes_equals_final_source_hashes": true,
+    "baseline_file": "baseline-source-hashes.txt",
+    "final_file": "final-source-hashes.txt",
+    "tracked_diff_stat_unchanged": true,
+    "no_production_or_test_source_modified": true
+  },
+  "manifest_verification": {
+    "method": "Independent SHA-256 verification script verify-integrity-review.ps1; historical manifests read-only; output written only in this review folder.",
+    "v033_deliverables": {"manifest": "artifacts/v0.3.3-large-corpus-validation/checksums/v033-deliverables.sha256", "manifest_entries": 3466, "checked": 3462, "mismatches": 0, "missing": 0, "unreadable": 0, "excluded_manifest_entries": 4},
+    "v033_old_4file_claim_reproduction": {"checked": 3463, "mismatches": 1, "mismatch_file": "apps/layertrace-cli/src/similarity_cli.rs"},
+    "revision2_preserved": {"manifest": "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/manifest.sha256", "checked": 85, "mismatches": 0, "missing": 0, "excluded_expected_v0341_source_changes": 6},
+    "independent_review_r1_preserved": {"manifest": "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/manifest.sha256", "checked": 34, "mismatches": 0, "missing": 0},
+    "v0341_repair_manifest": {"manifest": "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/manifest.sha256", "checked": 66, "mismatches": 0, "missing": 0},
+    "external_corpus": {"count": 83, "bytes": 218378108, "mismatches": 0, "missing": 0},
+    "repair_f04_consistent_with_independent_recompute": true,
+    "detail_file": "f04-integrity-reverification.json"
+  },
+  "tests": {
+    "workspace": {"command": "cargo test --workspace", "exit_code": 0, "suites": 50, "passed": 418, "failed": 0, "ignored": 3, "duration_s": 298.1, "log": "tests/workspace.log"},
+    "similarity_crate": {"command": "cargo test -p layertrace-similarity", "exit_code": 0, "suites": 11, "passed": 77, "failed": 0, "ignored": 0, "duration_s": 103.2, "log": "tests/similarity_crate.log"},
+    "v0341_unit": {"command": "cargo test -p layertrace-similarity --lib v0341_tests", "exit_code": 0, "passed": 3, "failed": 0, "duration_s": 74.5, "log": "tests/v0341_unit.log"},
+    "v0341_filter_v4": {"command": "cargo test -p layertrace-similarity --test v0341_filter_v4", "exit_code": 0, "passed": 8, "failed": 0, "duration_s": 16.9, "log": "tests/v0341_filter_v4.log"},
+    "cli_v032": {"exit_code": 0, "passed": 3, "failed": 0, "duration_s": 88.8, "log": "tests/cli_v032.log"},
+    "cli_v033": {"exit_code": 0, "passed": 4, "failed": 0, "duration_s": 6.0, "log": "tests/cli_v033.log"},
+    "relocation_note": "First attempt using moved C-path target cache failed with stale absolute paths; logs preserved as tests/*.stale-moved-target.log; authoritative runs used fresh CARGO_TARGET_DIR=D:\\v0341-review-cargo-target. No old cache cleaned.",
+    "toolchain": "Windows x86-64 GNU; rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "dataset_recalculation": {"dataset-count": 11, "metric_diffs_vs_repair": 0, "file": "dataset-recalculation.json", "duration_s": 241.2},
+  "independent_probe": {"file": "probe-results.jsonl", "perf_csv": "f01-independent-performance-results.csv", "work_units_512x5000": 99095839, "work_exhausted_512x5000": true, "cap_truncated_512x5000": false},
+  "snapshot_cursor": {"file": "historical-compatibility-results.json", "v4_create_exit": 0, "v4_reuse_exit": 0, "v2_snapshot_reject_exit": 4, "v3_snapshot_reject_exit": 4, "v3_cursor_reject_exit": 4, "memory_budget_1_exit": 6, "old_v2_preserved": true, "old_v3_preserved": true},
+  "fuzz": {"file": "fuzz-results-independent.json", "binary_sha256": "545e742a12029b3def1a2ab698b29e7041fbe869459ad21424c25430fb252d6a", "smoke_runs": 500, "smoke_exit": 0, "campaign_seconds": 120, "campaign_executions": 19192, "campaign_exit": 0, "crashes": 0, "timeouts": 0, "oom": 0, "artifacts": 0, "directed_seed_present_smoke": true, "directed_seed_present_campaign": true, "platform": "Windows x86-64 GNU only"},
+  "findings_summary": {"critical": 0, "high": 0, "medium": 1, "low": 3, "info": 1, "file": "findings.json", "ids": ["R-01","R-02","R-03","R-04","R-05"]},
+  "claims_audit": {"file": "claims-audit.csv", "rows": 30, "verified": 22, "verified_with_limitations": 4, "not_tested": 1, "contradicted": 2, "contradicted_with_low_impact": 1},
+  "manifest_policy": {"file": "manifest.sha256", "covers": "all files under independent-review-v0341-r1/ except manifest.sha256 itself", "excluded": ["manifest.sha256 (self)", "probe release build cache outside review folder at D:\\v0341-review-probe-target (not evidence; probe source/build log/raw results included)"], "historical_manifests_untouched": true}
+}

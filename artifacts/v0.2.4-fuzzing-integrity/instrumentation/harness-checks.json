@@ -1,0 +1,147 @@
+﻿[
+    {
+        "check":  "build-a/empty_is_baseline",
+        "pass":  true,
+        "detail":  "empty_cov=19 \u003c= min_branch_cov=19; baseline path exits 0"
+    },
+    {
+        "check":  "build-a/empty_reproducible",
+        "pass":  true,
+        "detail":  "3 empty runs identical"
+    },
+    {
+        "check":  "build-a/loop_four_gt_loop_two",
+        "pass":  true,
+        "detail":  "loop_four(cov=21) \u003e loop_two(20)"
+    },
+    {
+        "check":  "build-a/padding_excess_0_to_3",
+        "pass":  true,
+        "detail":  "excess_values=2"
+    },
+    {
+        "check":  "build-a/extra_counters_32",
+        "pass":  true,
+        "detail":  "extra_counters=32"
+    },
+    {
+        "check":  "build-a/all_runs_exit0",
+        "pass":  true,
+        "detail":  "no nonzero exit/timeout across 13 inputs x 3 reps"
+    },
+    {
+        "check":  "build-a/cov_le_pc_table_entries",
+        "pass":  true,
+        "detail":  "max_cov=21 \u003c= pcs=542"
+    },
+    {
+        "check":  "build-b/empty_is_baseline",
+        "pass":  true,
+        "detail":  "empty_cov=19 \u003c= min_branch_cov=19; baseline path exits 0"
+    },
+    {
+        "check":  "build-b/empty_reproducible",
+        "pass":  true,
+        "detail":  "3 empty runs identical"
+    },
+    {
+        "check":  "build-b/loop_four_gt_loop_two",
+        "pass":  true,
+        "detail":  "loop_four(cov=21) \u003e loop_two(20)"
+    },
+    {
+        "check":  "build-b/padding_excess_0_to_3",
+        "pass":  true,
+        "detail":  "excess_values=2"
+    },
+    {
+        "check":  "build-b/extra_counters_32",
+        "pass":  true,
+        "detail":  "extra_counters=32"
+    },
+    {
+        "check":  "build-b/all_runs_exit0",
+        "pass":  true,
+        "detail":  "no nonzero exit/timeout across 13 inputs x 3 reps"
+    },
+    {
+        "check":  "build-b/cov_le_pc_table_entries",
+        "pass":  true,
+        "detail":  "max_cov=21 \u003c= pcs=542"
+    },
+    {
+        "check":  "build-a/rebuild_identical_counts",
+        "pass":  true,
+        "detail":  "build-b differs on labels=[]"
+    },
+    {
+        "check":  "union/all_reps_identical",
+        "pass":  true,
+        "detail":  "union sets=21"
+    },
+    {
+        "check":  "union/zero_bit0_adds_coverage",
+        "pass":  true,
+        "detail":  "zero(18/18) + bit0 -\u003e 20/20"
+    },
+    {
+        "check":  "union/zero_bit1_adds_coverage",
+        "pass":  true,
+        "detail":  "zero + bit1 -\u003e 20/20"
+    },
+    {
+        "check":  "union/bit0_bit1_distinct",
+        "pass":  true,
+        "detail":  "bit0(19) + bit1(19) -\u003e union 22"
+    },
+    {
+        "check":  "union/zero_both_superset",
+        "pass":  true,
+        "detail":  "zero + bit0_bit1 -\u003e 22 \u003e zero(18)"
+    },
+    {
+        "check":  "union/nested_false_true_distinct",
+        "pass":  true,
+        "detail":  "nested_false+true union=21; zero+false=20; zero+true=20; zero=18"
+    },
+    {
+        "check":  "union/loop_paths_distinct",
+        "pass":  true,
+        "detail":  "loop0=20 loop2=20 loop4=21; union0+2=21 union2+4=22"
+    },
+    {
+        "check":  "union/pattern_gate_and_critical_byte_distinct",
+        "pass":  true,
+        "detail":  "miss=18 pzero=19 pone=19; union miss+zero=20 union zero+one=21"
+    },
+    {
+        "check":  "union/duplicate_zero_no_new_coverage",
+        "pass":  true,
+        "detail":  "dup_zero cov/ft=18/18 == zero 18/18"
+    },
+    {
+        "check":  "merge/bit_distinct",
+        "pass":  true,
+        "detail":  "kept=[bit0,bit1] expected_all=[bit0,bit1] exit=0"
+    },
+    {
+        "check":  "merge/nested_distinct",
+        "pass":  true,
+        "detail":  "kept=[nested_true,nested_false] expected_all=[nested_false,nested_true] exit=0"
+    },
+    {
+        "check":  "merge/loop_distinct",
+        "pass":  true,
+        "detail":  "kept=[loop_four,loop_zero,loop_two] expected_all=[loop_zero,loop_two,loop_four] exit=0"
+    },
+    {
+        "check":  "merge/pattern_critical_byte",
+        "pass":  true,
+        "detail":  "kept=[pattern_zero,pattern_one] expected_all=[pattern_zero,pattern_one] exit=0"
+    },
+    {
+        "check":  "merge/duplicate_identical_retained_once",
+        "pass":  true,
+        "detail":  "kept_count=1 exit=0"
+    }
+]

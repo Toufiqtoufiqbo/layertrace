@@ -1,0 +1,25 @@
+ 1 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+  mport_libraries":[],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+  "field": "raw.file_metadata.entry_point",
+      "action": "replaced by entry_point_present and entry_piZ

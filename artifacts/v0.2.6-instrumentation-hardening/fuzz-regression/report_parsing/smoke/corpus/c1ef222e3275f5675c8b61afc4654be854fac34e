@@ -1,0 +1,5 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name:": "LayerTrace",
+    "ver(ion": "0.ioatimo"

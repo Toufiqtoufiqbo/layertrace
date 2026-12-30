@@ -1,0 +1,3 @@
+   Compiling layertrace-similarity v0.2.0 (C:\Users\Rahim\Documents\Default Project\layertrace\crates\similarity)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.25s
+     Running `D:\v30target\debug\examples\generate_artifacts.exe artifacts\v0.3.0-similarity-engine`

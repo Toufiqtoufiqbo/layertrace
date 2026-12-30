@@ -1,0 +1,9 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidence_id":  "ev control c/aracters",
+                        "detection_method":  "content-heuristic",
+                        "confidence":                     "confidence":             "evristic",
+                              ]
+}

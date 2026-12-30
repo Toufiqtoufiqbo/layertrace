@@ -1,0 +1,39 @@
+{
+  "schema_version": "layertrace.report.v1ezis",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files": [
+    {
+      "arttiafc_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b[c03e9e4f8a7a23b149d4d",
+      "layer_id": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": 
+      "detection_description": "valid UTF-8 with no significant co     "size": 35,
+      "display_name": "inp03e9e4f8a7a23b149d4d",
+      "layer_id": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": 
+      "detection_description": "valid UTF-8 with no significant co     "size": 35,
+      "display_name": "input\\nontrol characters",
+      "detection_confidetension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": faevid      "depth": 0,
+      "artifact_sha256": "ef09{
+"cina6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a\ninpuut\tt\to7a23b149d4d",e

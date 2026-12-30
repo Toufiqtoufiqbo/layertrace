@@ -1,0 +1,71 @@
+﻿error: failed to run `rustc` to learn about target-specific information
+System.Management.Automation.RemoteException
+Caused by:
+  process didn't exit successfully: `C:\Users\Rahim\.rustup\toolchains\nightly-x86_64-pc-windows-gnu\bin\rustc.exe - --crate-name ___ --print=file-names -Cpasses=sancov-module -Cllvm-args=-sanitizer-coverage-level=4 -Cllvm-args=-sanitizer-coverage-inline-8bit-counters -Cllvm-args=-sanitizer-coverage-pc-table -Cllvm-args=-sanitizer-coverage-trace-compares --cfg fuzzing -Cllvm-args=-simplifycfg-branch-fold-threshold=0 -Zsanitizer=address -Cdebug-assertions -Ccodegen-units=1 --target x86_64-pc-windows-gnu --crate-type bin --crate-type rlib --crate-type dylib --crate-type cdylib --crate-type staticlib --crate-type proc-macro --print=sysroot --print=split-debuginfo --print=crate-name --print=cfg -Wwarnings` (exit code: 1)
+  --- stdout
+  ___.exe
+  lib___.rlib
+  ___.dll
+  ___.dll
+  lib___.a
+  ___.dll
+  D:\OpenCodeBuildTools\rustup-home\toolchains\nightly-x86_64-pc-windows-gnu
+  off
+  ___
+  debug_assertions
+  fmt_debug="full"
+  fuzzing
+  overflow_checks
+  panic="unwind"
+  proc_macro
+  relocation_model="pic"
+  sanitize="address"
+  target_abi=""
+  target_arch="x86_64"
+  target_c_int="i32"
+  target_endian="little"
+  target_env="gnu"
+  target_family="windows"
+  target_feature="cmpxchg16b"
+  target_feature="fxsr"
+  target_feature="lahfsahf"
+  target_feature="sse"
+  target_feature="sse2"
+  target_feature="sse3"
+  target_feature="x87"
+  target_has_atomic
+  target_has_atomic="128"
+  target_has_atomic="16"
+  target_has_atomic="32"
+  target_has_atomic="64"
+  target_has_atomic="8"
+  target_has_atomic="ptr"
+  target_has_atomic_load_store
+  target_has_atomic_load_store="128"
+  target_has_atomic_load_store="16"
+  target_has_atomic_load_store="32"
+  target_has_atomic_load_store="64"
+  target_has_atomic_load_store="8"
+  target_has_atomic_load_store="ptr"
+  target_has_atomic_primitive_alignment="128"
+  target_has_atomic_primitive_alignment="16"
+  target_has_atomic_primitive_alignment="32"
+  target_has_atomic_primitive_alignment="64"
+  target_has_atomic_primitive_alignment="8"
+  target_has_atomic_primitive_alignment="ptr"
+  target_has_reliable_f128
+  target_has_threads
+  target_object_format="coff"
+  target_os="windows"
+  target_pointer_width="64"
+  target_thread_local
+  target_vendor="pc"
+  ub_checks
+  windows
+System.Management.Automation.RemoteException
+  --- stderr
+  error: address sanitizer is not supported for this target
+System.Management.Automation.RemoteException
+  error: aborting due to 1 previous error
+System.Management.Automation.RemoteException
+Error: failed to build fuzz script: "cargo" "build" "--manifest-path" "D:\\layertrace\\fuzz\\Cargo.toml" "--target" "x86_64-pc-windows-gnu" "--release" "--config" "profile.release.debug=\"line-tables-only\"" "--bin" "similarity"

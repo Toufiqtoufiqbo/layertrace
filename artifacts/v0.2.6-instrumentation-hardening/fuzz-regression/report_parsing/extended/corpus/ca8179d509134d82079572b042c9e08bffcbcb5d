@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "toolt": {
+      "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },    "toorsn":  "5",
+  
+  "limits":						d": "DIRECTORY",
+    "files_seen": 1,
+  
+    "max string"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "grings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "ion": "layertyerTrace",
+    "verslimits": {
+    "max_input_f_artifacts": 0,
+    "evidence_records": 1,
+ "input_bytes": 35,
+    "stored_bytes": 35,
+    "t_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_liwe_bytes": 35,
+    "enforcement":
+    "": 40;6,
+    "max_depth": 6,
+      "max_single_artifact": 33554433,
+    "max_tbuffers are counted"
+  },
+ F-8 JSON serializa}

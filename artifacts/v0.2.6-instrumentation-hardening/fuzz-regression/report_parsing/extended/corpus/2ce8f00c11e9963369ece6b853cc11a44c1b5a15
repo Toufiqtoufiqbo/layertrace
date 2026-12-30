@@ -1,0 +1,10 @@
+{
+  "schema_version": "layerace.report.v1",
+  "tocase_id": "s09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seenrizm": 0,
+     "files_skipped"    nalyze 1,
+    "files{
+ 

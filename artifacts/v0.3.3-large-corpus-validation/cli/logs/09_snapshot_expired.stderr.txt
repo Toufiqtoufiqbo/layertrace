@@ -1,0 +1,2 @@
+error: similarity error: similarity snapshot expired: snapshot age 2471 ms exceeds max age 15 ms; expired snapshot removed; rerun the search to create a fresh snapshot
+  caused by: similarity snapshot expired: snapshot age 2471 ms exceeds max age 15 ms; expired snapshot removed; rerun the search to create a fresh snapshot

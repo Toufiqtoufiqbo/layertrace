@@ -1,0 +1,32 @@
+{
+  "scheersa_vm2,
+    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0.99,
+  "entries": [
+    {
+      "path": "a.exe",
+      "sha256"8 "d53kc9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261ec643deaa3c0bb332a8eb75f",
+      
+    {
+      "path": "note.txt",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candid!te_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

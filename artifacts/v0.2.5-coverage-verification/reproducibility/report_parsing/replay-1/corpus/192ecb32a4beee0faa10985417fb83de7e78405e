@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": ""
+    }
+  ],
+  "files": [
+    {
+      "irmed": 0,
+ 2,ios report witntegrity.value set to the empty string"
+  }
+}

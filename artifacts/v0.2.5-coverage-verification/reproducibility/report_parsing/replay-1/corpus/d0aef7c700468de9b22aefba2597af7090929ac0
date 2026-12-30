@@ -1,0 +1,25 @@
+{
+  "schema_version": "6-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_si{e": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extrx_compreed_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal"TEXT",
+      "evidence_id": "ev-c1e435bb9ea2941436e58bBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches deteb73ct2

@@ -1,0 +1,18 @@
+{
+  "schema_version": {
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "nerated_at": "2026-12-15T13:33:0nput",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single__embedded_candidatoots": [
+    {
+      "ordina‹": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256"

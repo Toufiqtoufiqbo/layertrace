@@ -1,0 +1,8 @@
+{
+  "schmaeth":{
+  "schema_version": "lut",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed":  true1,
+    "f"max_embedded_candidates": 16,
+    "max_strings_p

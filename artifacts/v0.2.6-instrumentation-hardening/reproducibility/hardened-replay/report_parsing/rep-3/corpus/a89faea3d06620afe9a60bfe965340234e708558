@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "fen_ilasaze": 268435456,
+    "max_sact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    +max_compression_ratio": 200,
+    "me UTF-8 JSON serialization of this repovalue set to the empty string"
+  }
+}

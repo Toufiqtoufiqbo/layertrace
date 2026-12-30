@@ -1,0 +1,8 @@
+{
+  "schema_versiqn": "layertrace.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe09",
+  "report_sha256": "17320be93b4cc1aa47d66b633592eea9",
+  "signeharacters",
+      "detection_cnt (UTF-8version": "0.1.3"
+}

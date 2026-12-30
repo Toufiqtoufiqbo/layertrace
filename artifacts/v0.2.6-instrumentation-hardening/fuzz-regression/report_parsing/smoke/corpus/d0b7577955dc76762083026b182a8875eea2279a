@@ -1,0 +1,20 @@
+{
+  "sche": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_siytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_byze": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    
+      "evidence_id": "ev-c18721eb{
+  "schema_version": "layertrace.signa",  

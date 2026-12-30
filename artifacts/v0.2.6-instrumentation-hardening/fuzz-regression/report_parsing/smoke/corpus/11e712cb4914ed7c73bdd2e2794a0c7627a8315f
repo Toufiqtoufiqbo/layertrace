@@ -1,0 +1,30 @@
+{
+  "sat": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_filedepth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candid\tes": 16,
+    "max_strings_p0r_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordin[l": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256"{
+  "schema_version": "layertrace.report. 1
+ v","tool": {
+    "name": "LayerTrace",
+    "version": 274f79ddpBLE",
+      "ext

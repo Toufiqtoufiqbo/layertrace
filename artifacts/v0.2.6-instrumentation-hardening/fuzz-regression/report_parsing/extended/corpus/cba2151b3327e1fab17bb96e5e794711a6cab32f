@@ -1,0 +1,12 @@
+{
+  "schema_version": "Layertrace.report.v1",
+  "too": {
+    "name": "LayerTrace",  "files_seen": 1,
+    "f": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size" :268435456,
+    "max_single_artifact" UT
+  }
+}

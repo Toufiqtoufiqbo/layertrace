@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertrac09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entrieind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+  maxd   "path":xt",
+      "laydr_id": "L0001",
+      "artifact_sha256": "ef0e set to the empty string"
+  }
+}

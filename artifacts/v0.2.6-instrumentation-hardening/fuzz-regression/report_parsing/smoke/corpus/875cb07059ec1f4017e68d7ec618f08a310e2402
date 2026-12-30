@@ -1,0 +1,18 @@
+{
+  "schema_vesion": "layertrace.report.v1",
+  "tool": {
+    "name": "Lraceoath",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_ts": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_totalrs_total": 50000
+  },
+  "roots":   [ 
+ {
+      "ordin  {
+  "schema_version": "layertrace.report.v1",
+  "tool": { "layer_id"artifact_sha256"
+    : "ef0

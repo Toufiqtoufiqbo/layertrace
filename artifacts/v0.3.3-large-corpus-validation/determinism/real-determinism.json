@@ -1,0 +1,252 @@
+{
+  "corpus_label": "real_v031_documented_corpus",
+  "corpus_root": "D:\\v031-corpus\\samples",
+  "note": "Each copy contains only temporary working copies created by the harness; the external read-only sample directory was never modified. Cross-root snapshot/cursor rejection confirms canonical-root binding; legacy cursors lacking corpus_key remain readable by explicit compatibility design (documented limitation).",
+  "reference_digest": {
+    "complete_search": true,
+    "entries": 83,
+    "entries_sha256": "4a2aa0d98a04783f20cc72be9d97f832f440ac51e5b55bc4a614e93d163dbcee",
+    "first_match": {
+      "comparison_id": "sim-a4f80d79981df3e80eaa2df8d3a268d1798f1eb78728d69af1e194b7c4394e57",
+      "exact_identical": false,
+      "path_a": "PE/controlled_o2.exe",
+      "path_b": "PE/controlled_o2_gc.exe",
+      "score_micros": 813384
+    },
+    "last_match": {
+      "comparison_id": "sim-7c68ff38393f856978b5b3ed8cefc5a3028dc03b84be7030ee5c4c86e7814339",
+      "exact_identical": false,
+      "path_a": "PE/controlled_o0.exe",
+      "path_b": "PE/github_bat_v0_27_0_pe.exe",
+      "score_micros": 201207
+    },
+    "matches": 820,
+    "query_id": "6ccc96430a9bc2717c380a9d5fe696e856246e5230c928c6f1053a4802ea28e3",
+    "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+    "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+    "snapshot_status": null,
+    "total_matches": 820
+  },
+  "scenarios": [
+    {
+      "digest": {
+        "complete_search": true,
+        "entries": 83,
+        "entries_sha256": "4a2aa0d98a04783f20cc72be9d97f832f440ac51e5b55bc4a614e93d163dbcee",
+        "first_match": {
+          "comparison_id": "sim-a4f80d79981df3e80eaa2df8d3a268d1798f1eb78728d69af1e194b7c4394e57",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o2.exe",
+          "path_b": "PE/controlled_o2_gc.exe",
+          "score_micros": 813384
+        },
+        "last_match": {
+          "comparison_id": "sim-7c68ff38393f856978b5b3ed8cefc5a3028dc03b84be7030ee5c4c86e7814339",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o0.exe",
+          "path_b": "PE/github_bat_v0_27_0_pe.exe",
+          "score_micros": 201207
+        },
+        "matches": 820,
+        "query_id": "6ccc96430a9bc2717c380a9d5fe696e856246e5230c928c6f1053a4802ea28e3",
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+        "snapshot_status": null,
+        "total_matches": 820
+      },
+      "elapsed_ms": 12571.084,
+      "scenario": "reference_fresh_full_indexed_no_snapshot"
+    },
+    {
+      "digest": {
+        "complete_search": true,
+        "entries": 83,
+        "entries_sha256": "4a2aa0d98a04783f20cc72be9d97f832f440ac51e5b55bc4a614e93d163dbcee",
+        "first_match": {
+          "comparison_id": "sim-a4f80d79981df3e80eaa2df8d3a268d1798f1eb78728d69af1e194b7c4394e57",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o2.exe",
+          "path_b": "PE/controlled_o2_gc.exe",
+          "score_micros": 813384
+        },
+        "last_match": {
+          "comparison_id": "sim-7c68ff38393f856978b5b3ed8cefc5a3028dc03b84be7030ee5c4c86e7814339",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o0.exe",
+          "path_b": "PE/github_bat_v0_27_0_pe.exe",
+          "score_micros": 201207
+        },
+        "matches": 820,
+        "query_id": "6ccc96430a9bc2717c380a9d5fe696e856246e5230c928c6f1053a4802ea28e3",
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+        "snapshot_status": null,
+        "total_matches": 820
+      },
+      "elapsed_ms": 11445.836,
+      "identical_entries_matches_snapshot_query": true,
+      "scenario": "repeat_fresh_full_indexed"
+    },
+    {
+      "created_status": "CREATED",
+      "matches": 820,
+      "pages": 17,
+      "reference_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+      "resumed_page_statuses": [
+        "CREATED",
+        "REUSED"
+      ],
+      "saved_cursor_page2_replay_identical": true,
+      "scenario": "snapshot_created_then_resumed_cursor_chain_page50",
+      "sequence_identical_to_reference": true,
+      "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+      "snapshot_payload_sha256": "3cda833585695b5ee6acce22e028529a22bc1ae4e3e4bcfa47324424708fef68",
+      "snapshot_semantics_before": {
+        "created_unix_ms": 1797786282596,
+        "file_bytes": 15545916,
+        "file_sha256": "5c981fd8b2cfeb11b4cc6d597d211dafd72cf2a643bf96aed13ecb5cf4c60bd9",
+        "payload_sha256": "3cda833585695b5ee6acce22e028529a22bc1ae4e3e4bcfa47324424708fef68",
+        "semantic_payload_sha256": "267425c3102bfb435bb2cdd32f12c1fd070eb495b0735e2066eccf6989807f10",
+        "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1"
+      }
+    },
+    {
+      "creation_timestamp_changed": true,
+      "elapsed_ms": 14951.632,
+      "note": "Rebuilds intentionally carry a new created_unix_ms in header and payload; snapshot_id and all index/file/version fields are deterministic and identical.",
+      "payload_sha256_after": "7e815f86d653f70a1901c0778addef7ce66b23c3526999ab9a72cf5764e09592",
+      "payload_sha256_before": "3cda833585695b5ee6acce22e028529a22bc1ae4e3e4bcfa47324424708fef68",
+      "raw_payload_bytes_identical": false,
+      "scenario": "snapshot_refresh_rebuilt",
+      "semantic_payload_identical": true,
+      "semantic_payload_sha256_after": "267425c3102bfb435bb2cdd32f12c1fd070eb495b0735e2066eccf6989807f10",
+      "semantic_payload_sha256_before": "267425c3102bfb435bb2cdd32f12c1fd070eb495b0735e2066eccf6989807f10",
+      "semantics_after": {
+        "created_unix_ms": 1797786360315,
+        "file_bytes": 15545916,
+        "file_sha256": "0406994b10312bbc22387c679b91e6dbdb0b7e70b7542142f9ce329effdd4d05",
+        "payload_sha256": "7e815f86d653f70a1901c0778addef7ce66b23c3526999ab9a72cf5764e09592",
+        "semantic_payload_sha256": "267425c3102bfb435bb2cdd32f12c1fd070eb495b0735e2066eccf6989807f10",
+        "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1"
+      },
+      "semantics_before": {
+        "created_unix_ms": 1797786282596,
+        "file_bytes": 15545916,
+        "file_sha256": "5c981fd8b2cfeb11b4cc6d597d211dafd72cf2a643bf96aed13ecb5cf4c60bd9",
+        "payload_sha256": "3cda833585695b5ee6acce22e028529a22bc1ae4e3e4bcfa47324424708fef68",
+        "semantic_payload_sha256": "267425c3102bfb435bb2cdd32f12c1fd070eb495b0735e2066eccf6989807f10",
+        "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1"
+      },
+      "snapshot_id_after": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+      "snapshot_id_before": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+      "status": "REFRESHED"
+    },
+    {
+      "digest": {
+        "complete_search": true,
+        "entries": 83,
+        "entries_sha256": "4a2aa0d98a04783f20cc72be9d97f832f440ac51e5b55bc4a614e93d163dbcee",
+        "first_match": {
+          "comparison_id": "sim-a4f80d79981df3e80eaa2df8d3a268d1798f1eb78728d69af1e194b7c4394e57",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o2.exe",
+          "path_b": "PE/controlled_o2_gc.exe",
+          "score_micros": 813384
+        },
+        "last_match": {
+          "comparison_id": "sim-7c68ff38393f856978b5b3ed8cefc5a3028dc03b84be7030ee5c4c86e7814339",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o0.exe",
+          "path_b": "PE/github_bat_v0_27_0_pe.exe",
+          "score_micros": 201207
+        },
+        "matches": 820,
+        "query_id": "6ccc96430a9bc2717c380a9d5fe696e856246e5230c928c6f1053a4802ea28e3",
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+        "snapshot_status": "REUSED",
+        "total_matches": 820
+      },
+      "elapsed_ms": 3841.968,
+      "identical_entries_matches_snapshot_query": true,
+      "scenario": "cached_snapshot_reuse_full_result"
+    },
+    {
+      "content_snapshot_id_equal": true,
+      "copy_snapshot_status": "CREATED",
+      "elapsed_ms": 40433.315,
+      "entries_identical": true,
+      "files_copied": 83,
+      "foreign_root_snapshot_dir_run": {
+        "copy_root_snapshot_file_name": "layertrace-snapshot-v1-d0a566c4375e47231c86b8568d4787ac57410bc3814c096d5a7e64af89511608.ltsnap",
+        "note": "Foreign snapshot is never loaded for a different root; a distinct root-keyed cache file is created alongside it.",
+        "original_root_snapshot_file_name": "layertrace-snapshot-v1-e99215cdbd660dea7677c7ec951c69dc4f292c2719735b8177beca75a66b7f3a.ltsnap",
+        "original_snapshot_preserved_unmodified": true,
+        "snapshot_files_in_dir_after": [
+          "layertrace-snapshot-v1-d0a566c4375e47231c86b8568d4787ac57410bc3814c096d5a7e64af89511608.ltsnap",
+          "layertrace-snapshot-v1-e99215cdbd660dea7677c7ec951c69dc4f292c2719735b8177beca75a66b7f3a.ltsnap"
+        ],
+        "status": "CREATED"
+      },
+      "fresh_index_identical": true,
+      "matches_identical": true,
+      "original_root_cursor_on_copy_root_error": "STALE_CURSOR",
+      "poisoned_foreign_snapshot_at_copy_root_filename": {
+        "error_code": "INVALID_SNAPSHOT",
+        "poisoned_foreign_file_preserved_unmodified": true
+      },
+      "query_id_equal": true,
+      "scenario": "different_root_identical_content"
+    },
+    {
+      "digest": {
+        "complete_search": true,
+        "entries": 83,
+        "entries_sha256": "4a2aa0d98a04783f20cc72be9d97f832f440ac51e5b55bc4a614e93d163dbcee",
+        "first_match": {
+          "comparison_id": "sim-a4f80d79981df3e80eaa2df8d3a268d1798f1eb78728d69af1e194b7c4394e57",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o2.exe",
+          "path_b": "PE/controlled_o2_gc.exe",
+          "score_micros": 813384
+        },
+        "last_match": {
+          "comparison_id": "sim-7c68ff38393f856978b5b3ed8cefc5a3028dc03b84be7030ee5c4c86e7814339",
+          "exact_identical": false,
+          "path_a": "PE/controlled_o0.exe",
+          "path_b": "PE/github_bat_v0_27_0_pe.exe",
+          "score_micros": 201207
+        },
+        "matches": 820,
+        "query_id": "6ccc96430a9bc2717c380a9d5fe696e856246e5230c928c6f1053a4802ea28e3",
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+        "snapshot_status": null,
+        "total_matches": 820
+      },
+      "elapsed_ms": 16067.803,
+      "files_copied": 83,
+      "identical_entries_matches_snapshot_query": true,
+      "scenario": "reversed_file_creation_order_root"
+    },
+    {
+      "added_file_snapshot_error": "STALE_SNAPSHOT",
+      "deleted_file_snapshot_error": "STALE_SNAPSHOT",
+      "restore_then_refresh": {
+        "full_reuse_status": "REUSED",
+        "identical_entries_matches_snapshot_query_to_reference": true,
+        "refresh_status": "REFRESHED"
+      },
+      "same_size_edit": {
+        "fresh_index_after_edit_changed_entries_and_snapshot_id": true,
+        "refresh_status": "REFRESHED",
+        "saved_cursor_with_snapshot_error": "STALE_SNAPSHOT",
+        "saved_cursor_without_snapshot_error": "STALE_CURSOR",
+        "snapshot_run_error": "STALE_SNAPSHOT"
+      },
+      "scenario": "post_snapshot_corpus_changes"
+    }
+  ],
+  "schema_version": "layertrace.v033.determinism.v1",
+  "work_dir": "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\determinism"
+}

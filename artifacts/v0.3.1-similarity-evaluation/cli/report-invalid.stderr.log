@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity result: unsupported result schema_version 'bad'
+  caused by: invalid similarity result: unsupported result schema_version 'bad'

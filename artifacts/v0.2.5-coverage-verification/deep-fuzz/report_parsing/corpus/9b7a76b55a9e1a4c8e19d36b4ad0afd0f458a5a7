@@ -1,0 +1,17 @@
+{
+    "rizetool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidened_uni": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [{
+  "schel": {
+    "name": "Layeÿ1rTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "sT13:0393:Z",
+  "input":  ]
+}

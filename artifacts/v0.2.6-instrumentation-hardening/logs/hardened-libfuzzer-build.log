@@ -1,0 +1,60 @@
+﻿=== V0.2.6 hardened libFuzzer archive build ===
+captured=2026-12-18T13:20:27.9277738-08:00
+libdir=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer
+flags=-O2 -ffunction-sections -fdata-sections -g -gdwarf-2 -fno-omit-frame-pointer -m64 -std=c++17 -w -D__pragma(x)= -D__builtin_function_start(fn)=((void*)0)
+note=FuzzerExtFunctionsWindows.o and sancov_markers.o reused from V0.2.3 archive (no FuzzerTracePC/FuzzerDefs layout dependency; ExtFunctionsWindows source does not compile under MinGW g++ in V0.2.3)
+OK FuzzerCrossOver.cpp
+OK FuzzerDataFlowTrace.cpp
+OK FuzzerDriver.cpp
+OK FuzzerExtFunctionsDlsym.cpp
+OK FuzzerExtFunctionsWeak.cpp
+OK FuzzerExtraCounters.cpp
+OK FuzzerExtraCountersDarwin.cpp
+OK FuzzerExtraCountersWindows.cpp
+OK FuzzerFork.cpp
+OK FuzzerInterceptors.cpp
+OK FuzzerIO.cpp
+OK FuzzerIOPosix.cpp
+OK FuzzerIOWindows.cpp
+OK FuzzerLoop.cpp
+OK FuzzerMain.cpp
+OK FuzzerMerge.cpp
+OK FuzzerMutate.cpp
+OK FuzzerSHA1.cpp
+OK FuzzerTracePC.cpp
+OK FuzzerUtil.cpp
+OK FuzzerUtilDarwin.cpp
+OK FuzzerUtilFuchsia.cpp
+OK FuzzerUtilLinux.cpp
+OK FuzzerUtilPosix.cpp
+OK FuzzerUtilWindows.cpp
+ar_exit=0 objs=27
+archive=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer\libfuzzer-hardened.a sha256=b9b23edfc2ab8dbcb240b7aa863bf863a1869a65a5390471c5d386a8d7e3c72b bytes=18409324
+--- archive members ---
+FuzzerCrossOver.o
+FuzzerDataFlowTrace.o
+FuzzerDriver.o
+FuzzerExtFunctionsDlsym.o
+FuzzerExtFunctionsWeak.o
+FuzzerExtraCounters.o
+FuzzerExtraCountersDarwin.o
+FuzzerExtraCountersWindows.o
+FuzzerFork.o
+FuzzerInterceptors.o
+FuzzerIO.o
+FuzzerIOPosix.o
+FuzzerIOWindows.o
+FuzzerLoop.o
+FuzzerMain.o
+FuzzerMerge.o
+FuzzerMutate.o
+FuzzerSHA1.o
+FuzzerTracePC.o
+FuzzerUtil.o
+FuzzerUtilDarwin.o
+FuzzerUtilFuchsia.o
+FuzzerUtilLinux.o
+FuzzerUtilPosix.o
+FuzzerUtilWindows.o
+FuzzerExtFunctionsWindows.o
+sancov_markers.o

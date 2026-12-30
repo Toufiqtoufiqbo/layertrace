@@ -1,0 +1,15 @@
+{
+  "schema_version": "Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_ididates": 16,
+    "max_strings_per_artifact"
+      "d0b43db9f",
+    "covers": "SHA-256 over the UTF-8 JSON serialization oÿÿÿÿf this report with integrity.value "  }
+}

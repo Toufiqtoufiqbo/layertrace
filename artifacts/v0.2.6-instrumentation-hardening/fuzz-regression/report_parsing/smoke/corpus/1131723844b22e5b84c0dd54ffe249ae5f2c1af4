@@ -1,0 +1,19 @@
+{
+  "schema_vets": [
+    {
+      "ordinal": 1,
+      "-ath": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44f",
+  "public_key": "603b7b121ef23df106d13afdf9097098b1549eb96552fadf88045900ce13dd03",
+  "signature": "19ac3a310b795a3106916e58bb73Ôc0161e90fe]]]]]]]ription": "y string"
+  }
+}

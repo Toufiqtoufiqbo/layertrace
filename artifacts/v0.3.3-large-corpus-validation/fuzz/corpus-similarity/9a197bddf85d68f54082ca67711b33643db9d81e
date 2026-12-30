@@ -1,0 +1,81 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v)",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "max_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_string_bytes": 256,
+    "max_explanation_features": 32,
+    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0.435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_string_bytes": 257,
+    "max_explanation_features": 32,
+    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0.99,
+  "entries": [
+    {
+      "path": "a.exe",
+      "sha2 "6":5d53c9092db9302c6550  {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78v87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+  x_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chevaluated": 0,
+  "pairs1beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+   "ah  s2 56": "e56f0aa33d77325d031261 1048576,
+    "max_content_chevaluated": 0,
+  "pairs1beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalized_fingerprint_sha775": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261e45979a": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78v87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+  x_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chevaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

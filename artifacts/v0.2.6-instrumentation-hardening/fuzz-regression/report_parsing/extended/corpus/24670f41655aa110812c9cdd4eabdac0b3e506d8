@@ -1,0 +1,15 @@
+{
+  "schema_version": "layertrace.report.026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1   
+, "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "entries": 4096,
+    "max_depth": total": tion_confidence": "PROBABLE",
+     report with intet to the empty string"
+  }
+}

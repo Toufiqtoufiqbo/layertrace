@@ -1,0 +1,123 @@
+﻿=== similarity_cli_v032 ===
+   Compiling typenum v1.20.1
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling rustversion v1.0.23
+   Compiling windows-sys v0.61.2
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling hybrid-array v0.4.16
+   Compiling cpufeatures v0.3.2
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+   Compiling zeroize_derive v1.5.0
+   Compiling thiserror v2.0.21
+   Compiling crc32fast v1.5.6
+   Compiling semver v1.0.28
+   Compiling memchr v2.8.4
+   Compiling rustc_version v0.4.1
+   Compiling zeroize v1.9.2
+   Compiling serde v1.0.230
+   Compiling block-buffer v0.12.2
+   Compiling crypto-common v0.2.2
+   Compiling layertrace-core v0.2.0 (D:\layertrace\crates\core)
+   Compiling windows-link v0.101.0
+   Compiling simd-adler32 v0.3.10
+   Compiling constant_time_eq v0.6.2
+   Compiling windows-sys v0.101.0
+   Compiling digest v0.11.3
+   Compiling curve25519-dalek v5.1.0
+   Compiling adler2 v2.0.1
+   Compiling filetime v0.2.30
+   Compiling miniz_oxide v0.9.1
+   Compiling serde_json v1.0.157
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling bumpalo v3.20.4
+   Compiling log v0.4.35
+   Compiling hashbrown v0.17.2
+   Compiling subtle v2.6.1
+   Compiling anstyle v1.0.15
+   Compiling once_cell_polyfill v1.70.2
+   Compiling utf8parse v0.2.2
+   Compiling signature v3.0.0
+   Compiling equivalent v1.0.3
+   Compiling zlib-rs v0.6.9
+   Compiling indexmap v2.15.0
+   Compiling ed25519 v3.0.0
+   Compiling anstyle-parse v1.0.1
+   Compiling anstyle-wincon v3.0.12
+   Compiling zopfli v0.8.3
+   Compiling anstyle-query v1.1.6
+   Compiling sha2 v0.11.0
+   Compiling winapi-util v0.1.11
+   Compiling colorchoice v1.0.6
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling typed-path v0.13.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling flate2 v1.1.11
+   Compiling anstream v1.0.1
+   Compiling zip v9.9.0
+   Compiling same-file v1.0.6
+   Compiling tar v0.4.46
+   Compiling layertrace-investigation-graph v0.2.0 (D:\layertrace\crates\investigation-graph)
+   Compiling layertrace-file-intelligence v0.2.0 (D:\layertrace\crates\file-intelligence)
+   Compiling layertrace-binary-analysis v0.2.0 (D:\layertrace\crates\binary-analysis)
+   Compiling base64 v0.22.1
+   Compiling strsim v0.11.1
+   Compiling heck v0.5.0
+   Compiling getrandom v0.3.4
+   Compiling clap_lex v1.1.2
+   Compiling clap_builder v4.6.10
+   Compiling tempfile v3.27.0
+   Compiling clap_derive v4.6.9
+   Compiling layertrace-layer-engine v0.2.0 (D:\layertrace\crates\layer-engine)
+   Compiling walkdir v2.5.1
+   Compiling layertrace-reporting v0.2.0 (D:\layertrace\crates\reporting)
+   Compiling layertrace-evidence v0.2.0 (D:\layertrace\crates\evidence)
+   Compiling clap v4.6.10
+   Compiling layertrace-analyzer v0.2.0 (D:\layertrace\crates\analyzer)
+   Compiling layertrace-similarity v0.2.0 (D:\layertrace\crates\similarity)
+   Compiling layertrace-cli v0.2.0 (D:\layertrace\apps\layertrace-cli)
+warning: unused import: `pe_baseline`
+  --> apps\layertrace-cli\tests\similarity_cli_v032.rs:10:52
+   |
+10 |     SyntheticPeSection, SyntheticPeSpec, build_pe, pe_baseline, pseudo_random_bytes,
+   |                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+System.Management.Automation.RemoteException
+warning: unused import: `parse_result_document`
+  --> apps\layertrace-cli\tests\similarity_cli_v032.rs:13:72
+   |
+13 |     ComparisonContentCoverage, CorpusSearchResult, PairwiseComparison, parse_result_document,
+   |                                                                        ^^^^^^^^^^^^^^^^^^^^^
+System.Management.Automation.RemoteException
+warning: `layertrace-cli` (test "similarity_cli_v032") generated 2 warnings (run `cargo fix --test "similarity_cli_v032" -p layertrace-cli` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 37s
+     Running tests\similarity_cli_v032.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-cli/dcd4a643e50c23c6\out\similarity_cli_v032-dcd4a643e50c23c6.exe)
+
+running 3 tests
+test corpus_cli_empty_indexed_human_and_legacy_report_visibility ... ok
+test corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial ... ok
+test fingerprint_and_compare_cli_disclose_content_coverage_beyond_1mib ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.47s
+
+v032_exit=0
+=== similarity_cli_v033 ===
+   Compiling layertrace-cli v0.2.0 (D:\layertrace\apps\layertrace-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.54s
+     Running tests\similarity_cli_v033.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-cli/0a0ad7d95297dd6e\out\similarity_cli_v033-0a0ad7d95297dd6e.exe)
+
+running 4 tests
+test memory_budget_exhaustion_is_explicit_and_leaves_no_snapshot ... ok
+test snapshot_flags_require_snapshot_dir_and_historical_results_report ... ok
+test snapshot_cli_cross_root_cursor_is_stale_but_legacy_cursor_is_bound_by_identity ... ok
+test snapshot_cli_lifecycle_reuse_stale_refresh_and_corruption ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+
+v033_exit=0

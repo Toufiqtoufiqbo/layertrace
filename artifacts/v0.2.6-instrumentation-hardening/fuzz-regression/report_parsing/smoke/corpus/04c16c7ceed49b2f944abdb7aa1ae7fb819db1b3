@@ -1,0 +1,37 @@
+{
+    "rizetool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidened_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256": "_f09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "display_name": "input\\noEte.txt",
+      "virtual_path": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records": [
+      {
+        "evid1ence_id": "ev-c09360ebf11bcf5e",
+        "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44f8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidenbe": "PROBABLE",
+        "tool_version": "0.1.3"
+      }
+    ]
+  },
+  "operations": [],
+  "diagnostics": []ILE_TYPE_DETECTED",
+                        "descripton":  "Detected UTF-
+}

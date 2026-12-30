@@ -1,0 +1,2 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_vuirements":"ALL_EVALUATED_CONDITIONS","availability_policy":"THREE_VALUED_NO_UNKNOWN_AS_FALSE","provenanc~":{"origin":"benchmark","rationale":"deterministic synthetic fixture","reviewba_sis":"Stage 1 R-15"},"compatibility":{"min_engine_version{"condition_path":"root.0","feature":"artifact.format","operator":"EQ"
+v1"},"status":"ACTIVE"}

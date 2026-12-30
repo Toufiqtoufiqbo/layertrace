@@ -1,0 +1,24 @@
+{
+  "schema_v@rsion": "layertrace.report.v1",
+  "too": {
+    "path": "input",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 53354432,
+    "max_total_extracted": 268435456,
+    "max_archiv__entries": 4096,
+    "max$depth": 6,
+    "max_compression_ratmax_string_length": 512,
+    "max_evidence_records"‰ 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 2,
+      "path": "inppty string"
+  }
+}

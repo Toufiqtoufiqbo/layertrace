@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.reported-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_tartifact": 33554432,
+    "max_total_extracted" "max_depth": ",
+  "generated_at": "2026-12-15T13:3inb4c03{

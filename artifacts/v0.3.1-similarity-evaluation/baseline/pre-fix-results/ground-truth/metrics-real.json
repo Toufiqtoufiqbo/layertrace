@@ -1,0 +1,874 @@
+{
+  "note": "Pairs are correlated within projects; raw counts are reported and positive counts in held-out test are tiny (3/3/2 for PE/ELF/Mach-O), so rates are unstable and insufficient for population error estimates. No naive pair-level confidence interval is claimed. Similar-toolchain different-origin pairs are confounders; same-project siblings are reported separately and excluded from variant/negative metrics.",
+  "schema_version": "layertrace.v031.real-metrics.v1",
+  "schemes": {
+    "variant_vs_all_other_origin": {
+      "calibration:ELF": {
+        "f1": 0.4,
+        "fn_count": 3,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 40,
+        "positives": 4,
+        "pr_auc": 1.0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 40,
+        "tp": 1
+      },
+      "calibration:MACH_O": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 4,
+        "positives": 2,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 4,
+        "tp": 0
+      },
+      "calibration:PE": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 26,
+        "positives": 2,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 26,
+        "tp": 0
+      },
+      "development:ELF": {
+        "f1": null,
+        "fn_count": 6,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 88,
+        "positives": 6,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 88,
+        "tp": 0
+      },
+      "development:MACH_O": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 4,
+        "positives": 2,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 4,
+        "tp": 0
+      },
+      "development:PE": {
+        "f1": 0.4,
+        "fn_count": 9,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 76,
+        "positives": 12,
+        "pr_auc": 0.9676989676989678,
+        "precision": 1.0,
+        "recall": 0.25,
+        "roc_auc": 0.9945175438596491,
+        "threshold": 0.75,
+        "tn": 76,
+        "tp": 3
+      },
+      "test:ELF": {
+        "f1": null,
+        "fn_count": 3,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 36,
+        "positives": 3,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 36,
+        "tp": 0
+      },
+      "test:MACH_O": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 4,
+        "positives": 2,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 4,
+        "tp": 0
+      },
+      "test:PE": {
+        "f1": null,
+        "fn_count": 3,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 65,
+        "positives": 3,
+        "pr_auc": 0.7575757575757576,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 0.958974358974359,
+        "threshold": 0.75,
+        "tn": 65,
+        "tp": 0
+      }
+    },
+    "variant_vs_different_toolchain": {
+      "calibration:ELF": {
+        "f1": 0.4,
+        "fn_count": 3,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 24,
+        "positives": 4,
+        "pr_auc": 1.0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 24,
+        "tp": 1
+      },
+      "calibration:MACH_O": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 0,
+        "positives": 2,
+        "pr_auc": null,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": null,
+        "threshold": 0.75,
+        "tn": 0,
+        "tp": 0
+      },
+      "calibration:PE": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 16,
+        "positives": 2,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 16,
+        "tp": 0
+      },
+      "development:ELF": {
+        "f1": null,
+        "fn_count": 6,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 48,
+        "positives": 6,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 48,
+        "tp": 0
+      },
+      "development:MACH_O": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 0,
+        "positives": 2,
+        "pr_auc": null,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": null,
+        "threshold": 0.75,
+        "tn": 0,
+        "tp": 0
+      },
+      "development:PE": {
+        "f1": 0.4,
+        "fn_count": 9,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 44,
+        "positives": 12,
+        "pr_auc": 1.0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 44,
+        "tp": 3
+      },
+      "test:ELF": {
+        "f1": null,
+        "fn_count": 3,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 32,
+        "positives": 3,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 32,
+        "tp": 0
+      },
+      "test:MACH_O": {
+        "f1": null,
+        "fn_count": 2,
+        "fp": 0,
+        "insufficient_sample": true,
+        "negatives": 4,
+        "positives": 2,
+        "pr_auc": 1.0,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "threshold": 0.75,
+        "tn": 4,
+        "tp": 0
+      },
+      "test:PE": {
+        "f1": null,
+        "fn_count": 3,
+        "fp": 0,
+        "insufficient_sample": false,
+        "negatives": 50,
+        "positives": 3,
+        "pr_auc": 0.9166666666666666,
+        "precision": null,
+        "recall": 0.0,
+        "roc_auc": 0.9933333333333333,
+        "threshold": 0.75,
+        "tn": 50,
+        "tp": 0
+      }
+    }
+  },
+  "separate_categories": {
+    "same_project_sibling": {
+      "by_split_format_counts": {
+        "calibration": 1,
+        "development": 29,
+        "test": 16
+      },
+      "count": 46,
+      "max_score": 0.71313,
+      "mean_score": 0.504623,
+      "samples": [
+        {
+          "components": {
+            "content": 0.017045,
+            "imports_exports": 0.421965,
+            "metadata": 0.833333,
+            "sections": 0.542169
+          },
+          "format": "ELF",
+          "overall_score": 0.44508,
+          "pair_id": "test-ELF-debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm--debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump",
+          "sample_a": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm",
+          "sample_b": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump",
+          "split": "test"
+        },
+        {
+          "components": {
+            "content": 0.010772,
+            "imports_exports": 0.323741,
+            "metadata": 0.833333,
+            "sections": 0.6
+          },
+          "format": "ELF",
+          "overall_score": 0.444108,
+          "pair_id": "test-ELF-debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm--debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf",
+          "sample_a": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm",
+          "sample_b": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf",
+          "split": "test"
+        },
+        {
+          "components": {
+            "content": 0.03125,
+            "imports_exports": 0.361111,
+            "metadata": 0.833333,
+            "sections": 0.580247
+          },
+          "format": "ELF",
+          "overall_score": 0.449788,
+          "pair_id": "test-ELF-debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm--debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip",
+          "sample_a": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm",
+          "sample_b": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip",
+          "split": "test"
+        },
+        {
+          "components": {
+            "content": 0.009864,
+            "imports_exports": 0.391753,
+            "metadata": 0.833333,
+            "sections": 0.620253
+          },
+          "format": "ELF",
+          "overall_score": 0.464572,
+          "pair_id": "test-ELF-debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump--debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf",
+          "sample_a": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump",
+          "sample_b": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf",
+          "split": "test"
+        },
+        {
+          "components": {
+            "content": 0.013393,
+            "imports_exports": 0.511416,
+            "metadata": 0.833333,
+            "sections": 0.662338
+          },
+          "format": "ELF",
+          "overall_score": 0.504116,
+          "pair_id": "test-ELF-debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump--debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip",
+          "sample_a": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump",
+          "sample_b": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip",
+          "split": "test"
+        },
+        {
+          "components": {
+            "content": 0.009188,
+            "imports_exports": 0.262911,
+            "metadata": 0.833333,
+            "sections": 0.542169
+          },
+          "format": "ELF",
+          "overall_score": 0.411305,
+          "pair_id": "test-ELF-debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf--debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip",
+          "sample_a": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf",
+          "sample_b": "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip",
+          "split": "test"
+        },
+        {
+          "components": {
+            "content": 0.036649,
+            "imports_exports": 0.427673,
+            "metadata": 0.833333,
+            "sections": 0.609756
+          },
+          "format": "ELF",
+          "overall_score": 0.474778,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cat--debian_coreutils_bookworm_9_1_1_cp",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_cp",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.094737,
+            "imports_exports": 0.760563,
+            "metadata": 1.0,
+            "sections": 0.76
+          },
+          "format": "ELF",
+          "overall_score": 0.641797,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cat--debian_coreutils_bookworm_9_1_1_echo",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_echo",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.034286,
+            "imports_exports": 0.417266,
+            "metadata": 0.833333,
+            "sections": 0.590361
+          },
+          "format": "ELF",
+          "overall_score": 0.465318,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cat--debian_coreutils_bookworm_9_1_1_ls",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.037433,
+            "imports_exports": 0.427673,
+            "metadata": 0.833333,
+            "sections": 0.609756
+          },
+          "format": "ELF",
+          "overall_score": 0.474974,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cat--debian_coreutils_bookworm_9_1_1_mv",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_mv",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.045161,
+            "imports_exports": 0.430556,
+            "metadata": 0.833333,
+            "sections": 0.590361
+          },
+          "format": "ELF",
+          "overall_score": 0.470694,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cat--debian_coreutils_bookworm_9_1_1_sort",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_sort",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.015957,
+            "imports_exports": 0.404255,
+            "metadata": 0.833333,
+            "sections": 0.547619
+          },
+          "format": "ELF",
+          "overall_score": 0.443173,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cat--debian_coreutils_bullseye_8_32_4_b1_ls",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bullseye_8_32_4_b1_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.037433,
+            "imports_exports": 0.358491,
+            "metadata": 0.833333,
+            "sections": 0.571429
+          },
+          "format": "ELF",
+          "overall_score": 0.447723,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cp--debian_coreutils_bookworm_9_1_1_echo",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cp",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_echo",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.026515,
+            "imports_exports": 0.391304,
+            "metadata": 1.0,
+            "sections": 0.609756
+          },
+          "format": "ELF",
+          "overall_score": 0.498304,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cp--debian_coreutils_bookworm_9_1_1_ls",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cp",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.059701,
+            "imports_exports": 0.9875,
+            "metadata": 1.0,
+            "sections": 0.859155
+          },
+          "format": "ELF",
+          "overall_score": 0.71313,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cp--debian_coreutils_bookworm_9_1_1_mv",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cp",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_mv",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.028571,
+            "imports_exports": 0.325893,
+            "metadata": 0.833333,
+            "sections": 0.714286
+          },
+          "format": "ELF",
+          "overall_score": 0.488988,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cp--debian_coreutils_bookworm_9_1_1_sort",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cp",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_sort",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.015544,
+            "imports_exports": 0.39375,
+            "metadata": 0.833333,
+            "sections": 0.547619
+          },
+          "format": "ELF",
+          "overall_score": 0.440969,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cp--debian_coreutils_bullseye_8_32_4_b1_cat",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cp",
+          "sample_b": "debian_coreutils_bullseye_8_32_4_b1_cat",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.010791,
+            "imports_exports": 0.363208,
+            "metadata": 1.0,
+            "sections": 0.585366
+          },
+          "format": "ELF",
+          "overall_score": 0.480217,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_cp--debian_coreutils_bullseye_8_32_4_b1_ls",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cp",
+          "sample_b": "debian_coreutils_bullseye_8_32_4_b1_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.035088,
+            "imports_exports": 0.44186,
+            "metadata": 0.833333,
+            "sections": 0.609756
+          },
+          "format": "ELF",
+          "overall_score": 0.477225,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_echo--debian_coreutils_bookworm_9_1_1_ls",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_echo",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.038251,
+            "imports_exports": 0.358491,
+            "metadata": 0.833333,
+            "sections": 0.571429
+          },
+          "format": "ELF",
+          "overall_score": 0.447928,
+          "pair_id": "development-ELF-debian_coreutils_bookworm_9_1_1_echo--debian_coreutils_bookworm_9_1_1_mv",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_echo",
+          "sample_b": "debian_coreutils_bookworm_9_1_1_mv",
+          "split": "development"
+        }
+      ],
+      "scores_ge_threshold_0_75": 0
+    },
+    "similar_structure_same_toolchain": {
+      "by_split_format_counts": {
+        "calibration": 30,
+        "development": 76,
+        "test": 19
+      },
+      "count": 125,
+      "max_score": 0.62097,
+      "mean_score": 0.4191120080000001,
+      "samples": [
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.016529,
+            "metadata": 0.833333,
+            "sections": 0.32
+          },
+          "format": "PE",
+          "overall_score": 0.281972,
+          "pair_id": "development-PE-controlled_o0--local_gitfw_coreutils_cat",
+          "sample_a": "controlled_o0",
+          "sample_b": "local_gitfw_coreutils_cat",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.00995,
+            "metadata": 0.692308,
+            "sections": 0.236364
+          },
+          "format": "PE",
+          "overall_score": 0.223179,
+          "pair_id": "development-PE-controlled_o0--local_gitfw_coreutils_ls",
+          "sample_a": "controlled_o0",
+          "sample_b": "local_gitfw_coreutils_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010695,
+            "metadata": 0.692308,
+            "sections": 0.236364
+          },
+          "format": "PE",
+          "overall_score": 0.223328,
+          "pair_id": "development-PE-controlled_o0--local_gitfw_coreutils_sort",
+          "sample_a": "controlled_o0",
+          "sample_b": "local_gitfw_coreutils_sort",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.013793,
+            "metadata": 0.692308,
+            "sections": 0.269231
+          },
+          "format": "PE",
+          "overall_score": 0.235451,
+          "pair_id": "development-PE-controlled_o0--local_gitfw_gzip_gzip",
+          "sample_a": "controlled_o0",
+          "sample_b": "local_gitfw_gzip_gzip",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010811,
+            "metadata": 0.692308,
+            "sections": 0.245283
+          },
+          "format": "PE",
+          "overall_score": 0.226473,
+          "pair_id": "development-PE-controlled_o0--local_gitfw_sed_sed",
+          "sample_a": "controlled_o0",
+          "sample_b": "local_gitfw_sed_sed",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.016529,
+            "metadata": 0.833333,
+            "sections": 0.32
+          },
+          "format": "PE",
+          "overall_score": 0.281972,
+          "pair_id": "development-PE-controlled_o2--local_gitfw_coreutils_cat",
+          "sample_a": "controlled_o2",
+          "sample_b": "local_gitfw_coreutils_cat",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.00995,
+            "metadata": 0.692308,
+            "sections": 0.236364
+          },
+          "format": "PE",
+          "overall_score": 0.223179,
+          "pair_id": "development-PE-controlled_o2--local_gitfw_coreutils_ls",
+          "sample_a": "controlled_o2",
+          "sample_b": "local_gitfw_coreutils_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010695,
+            "metadata": 0.692308,
+            "sections": 0.236364
+          },
+          "format": "PE",
+          "overall_score": 0.223328,
+          "pair_id": "development-PE-controlled_o2--local_gitfw_coreutils_sort",
+          "sample_a": "controlled_o2",
+          "sample_b": "local_gitfw_coreutils_sort",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.013793,
+            "metadata": 0.692308,
+            "sections": 0.269231
+          },
+          "format": "PE",
+          "overall_score": 0.235451,
+          "pair_id": "development-PE-controlled_o2--local_gitfw_gzip_gzip",
+          "sample_a": "controlled_o2",
+          "sample_b": "local_gitfw_gzip_gzip",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010811,
+            "metadata": 0.692308,
+            "sections": 0.245283
+          },
+          "format": "PE",
+          "overall_score": 0.226473,
+          "pair_id": "development-PE-controlled_o2--local_gitfw_sed_sed",
+          "sample_a": "controlled_o2",
+          "sample_b": "local_gitfw_sed_sed",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.016529,
+            "metadata": 0.833333,
+            "sections": 0.294118
+          },
+          "format": "PE",
+          "overall_score": 0.272914,
+          "pair_id": "development-PE-controlled_o2_gc--local_gitfw_coreutils_cat",
+          "sample_a": "controlled_o2_gc",
+          "sample_b": "local_gitfw_coreutils_cat",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.00995,
+            "metadata": 0.692308,
+            "sections": 0.236364
+          },
+          "format": "PE",
+          "overall_score": 0.223179,
+          "pair_id": "development-PE-controlled_o2_gc--local_gitfw_coreutils_ls",
+          "sample_a": "controlled_o2_gc",
+          "sample_b": "local_gitfw_coreutils_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010695,
+            "metadata": 0.692308,
+            "sections": 0.236364
+          },
+          "format": "PE",
+          "overall_score": 0.223328,
+          "pair_id": "development-PE-controlled_o2_gc--local_gitfw_coreutils_sort",
+          "sample_a": "controlled_o2_gc",
+          "sample_b": "local_gitfw_coreutils_sort",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.013793,
+            "metadata": 0.692308,
+            "sections": 0.269231
+          },
+          "format": "PE",
+          "overall_score": 0.235451,
+          "pair_id": "development-PE-controlled_o2_gc--local_gitfw_gzip_gzip",
+          "sample_a": "controlled_o2_gc",
+          "sample_b": "local_gitfw_gzip_gzip",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010811,
+            "metadata": 0.692308,
+            "sections": 0.245283
+          },
+          "format": "PE",
+          "overall_score": 0.226473,
+          "pair_id": "development-PE-controlled_o2_gc--local_gitfw_sed_sed",
+          "sample_a": "controlled_o2_gc",
+          "sample_b": "local_gitfw_sed_sed",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.016529,
+            "metadata": 0.833333,
+            "sections": 0.368421
+          },
+          "format": "PE",
+          "overall_score": 0.29892,
+          "pair_id": "development-PE-controlled_o2_stripped--local_gitfw_coreutils_cat",
+          "sample_a": "controlled_o2_stripped",
+          "sample_b": "local_gitfw_coreutils_cat",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.00995,
+            "metadata": 0.833333,
+            "sections": 0.35
+          },
+          "format": "PE",
+          "overall_score": 0.291157,
+          "pair_id": "development-PE-controlled_o2_stripped--local_gitfw_coreutils_ls",
+          "sample_a": "controlled_o2_stripped",
+          "sample_b": "local_gitfw_coreutils_ls",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010695,
+            "metadata": 0.833333,
+            "sections": 0.35
+          },
+          "format": "PE",
+          "overall_score": 0.291306,
+          "pair_id": "development-PE-controlled_o2_stripped--local_gitfw_coreutils_sort",
+          "sample_a": "controlled_o2_stripped",
+          "sample_b": "local_gitfw_coreutils_sort",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.013793,
+            "metadata": 0.833333,
+            "sections": 0.368421
+          },
+          "format": "PE",
+          "overall_score": 0.298373,
+          "pair_id": "development-PE-controlled_o2_stripped--local_gitfw_gzip_gzip",
+          "sample_a": "controlled_o2_stripped",
+          "sample_b": "local_gitfw_gzip_gzip",
+          "split": "development"
+        },
+        {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 0.010811,
+            "metadata": 0.833333,
+            "sections": 0.368421
+          },
+          "format": "PE",
+          "overall_score": 0.297776,
+          "pair_id": "development-PE-controlled_o2_stripped--local_gitfw_sed_sed",
+          "sample_a": "controlled_o2_stripped",
+          "sample_b": "local_gitfw_sed_sed",
+          "split": "development"
+        }
+      ],
+      "scores_ge_threshold_0_75": 0
+    }
+  },
+  "split_counts": {
+    "calibration": 22,
+    "development": 34,
+    "test": 27
+  },
+  "working_threshold": 0.75
+}

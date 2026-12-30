@@ -1,0 +1,14 @@
+{
+  "schema_~ersion": "layertrace.repore",
+  "generated_at": "20???????????????????????????????????26-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_size"                                               ": [],
+  "({
+  "schema_version": "vlayertr

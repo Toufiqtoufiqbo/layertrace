@@ -1,0 +1,1 @@
+{"condition_path":"root.0","feature":"artifŸœ‹Ðformat","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}},"availability":{"starator":"EQ","expectte":"PRESENT","data":{"kind":"ENUM","value":"PE}"},"result":"TRUE&,"availabi$lity_reason":null,"stop_reason":null%,"provenance":null}

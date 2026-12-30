@@ -1,0 +1,257 @@
+﻿{
+    "schema_version":  "layertrace.v033.compiler-diversity.ground-truth.v1",
+    "provenance":  "Project-authored MIT-licensed controlled source (compiler-diversity/source). Built binaries are controlled variants of one program; they are never executed by the validation harness.",
+    "origin_groups":  [
+                          {
+                              "origin_group":  "controlled_project_origin_v033",
+                              "relation":  "same_origin_variant",
+                              "variants":  [
+                                               {
+                                                   "label":  "gcc_o0_debug_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_o0_debug_unstripped.exe",
+                                                   "variant_kind":  "flag_debug_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O0",
+                                                                 "-g"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "e9500f0122ec96adf0cf0ce1d900f51f8c1e7af8b29f43b0fd9ad12fe3880bde",
+                                                   "bytes":  70470
+                                               },
+                                               {
+                                                   "label":  "gcc_o0_release_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_o0_release_unstripped.exe",
+                                                   "variant_kind":  "flag_release_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O0"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "c267d519d5b01f2980b090def9d8ccc32743e8c3c2633b2e3110bd2cd98d1efc",
+                                                   "bytes":  64918
+                                               },
+                                               {
+                                                   "label":  "gcc_o1_debug_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_o1_debug_unstripped.exe",
+                                                   "variant_kind":  "flag_debug_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O1",
+                                                                 "-g"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "280f9c9c7e3ed0e6ce5dbd4aee30ef57193d78933d0bf44f690b77ad7bc25033",
+                                                   "bytes":  71989
+                                               },
+                                               {
+                                                   "label":  "gcc_o1_release_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_o1_release_unstripped.exe",
+                                                   "variant_kind":  "flag_release_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O1"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "1851ae1b61f22daf9201be81896d4fb298dd18223723a5fb982e5290ffa69396",
+                                                   "bytes":  63705
+                                               },
+                                               {
+                                                   "label":  "gcc_o2_debug_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_o2_debug_unstripped.exe",
+                                                   "variant_kind":  "flag_debug_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2",
+                                                                 "-g"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "92fdd049dc31069053184c8f1d720a5038c0dc74ba3360e86b6e79d2dbcad0fb",
+                                                   "bytes":  73640
+                                               },
+                                               {
+                                                   "label":  "gcc_o2_release_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_o2_release_unstripped.exe",
+                                                   "variant_kind":  "flag_release_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "79a907c16bf74c778f7b9e27ce1544848650d097fa31b6f3fc1258761f5b49f8",
+                                                   "bytes":  64844
+                                               },
+                                               {
+                                                   "label":  "gcc_os_debug_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_os_debug_unstripped.exe",
+                                                   "variant_kind":  "flag_debug_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-Os",
+                                                                 "-g"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "31e1f496a30ce385a5c548f405b8eac6b838652737026d3d929cebf5e1f4e770",
+                                                   "bytes":  71592
+                                               },
+                                               {
+                                                   "label":  "gcc_os_release_unstripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_os_release_unstripped.exe",
+                                                   "variant_kind":  "flag_release_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-Os"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "1c672e83dfa3063da926bf6f90021772c62ce5699064a5b0bf3e0f27c36d3e93",
+                                                   "bytes":  63308
+                                               },
+                                               {
+                                                   "label":  "gcc_o2_release_stripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_o2_release_stripped.exe",
+                                                   "variant_kind":  "strip_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2"
+                                                             ],
+                                                   "stripped":  true,
+                                                   "sha256":  "6c43051afb81b48fe0a3058042a2fd65c01fb495ecda6b8edcf3b6cc00375c73",
+                                                   "bytes":  23054
+                                               },
+                                               {
+                                                   "label":  "gcc_os_release_stripped",
+                                                   "file":  "compiler-diversity/binaries/gcc_os_release_stripped.exe",
+                                                   "variant_kind":  "strip_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-Os"
+                                                             ],
+                                                   "stripped":  true,
+                                                   "sha256":  "1e8aebaa1d10d22076a5b74a78259019c76e13eb8abeaa6b1aded853bc3eab59",
+                                                   "bytes":  21518
+                                               },
+                                               {
+                                                   "label":  "gcc_o2_release_gc_sections",
+                                                   "file":  "compiler-diversity/binaries/gcc_o2_release_gc_sections.exe",
+                                                   "variant_kind":  "linker_option_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2",
+                                                                 "-ffunction-sections",
+                                                                 "-fdata-sections",
+                                                                 "-Wl,--gc-sections"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "f8ce02d4f7b33d7a0ad10a886c5a87981c7443b085cf33ac1e4e31b6b7123e14",
+                                                   "bytes":  59630
+                                               },
+                                               {
+                                                   "label":  "gcc_o2_release_no_pie",
+                                                   "file":  "compiler-diversity/binaries/gcc_o2_release_no_pie.exe",
+                                                   "variant_kind":  "linker_option_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2",
+                                                                 "-fno-pie",
+                                                                 "-no-pie"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "9ff4c965798064fcab925728d72b7fb755d546164b1fa136c035928308e36df4",
+                                                   "bytes":  64844
+                                               },
+                                               {
+                                                   "label":  "gcc_o2_release_lto",
+                                                   "file":  "compiler-diversity/binaries/gcc_o2_release_lto.exe",
+                                                   "variant_kind":  "linker_option_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2",
+                                                                 "-flto"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "79a9456da0ac8825db8a24532beca7e90a0f114ccaeafaf4796abeb0d51e2d39",
+                                                   "bytes":  63987
+                                               },
+                                               {
+                                                   "label":  "gcc_o2_release_static",
+                                                   "file":  "compiler-diversity/binaries/gcc_o2_release_static.exe",
+                                                   "variant_kind":  "linker_option_variant",
+                                                   "compiler_driver":  "gcc",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2",
+                                                                 "-static"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "cb9b996520601a03cf71925f2f3a6ac0c064c02cda5cdc2095f181f0af072d85",
+                                                   "bytes":  64844
+                                               },
+                                               {
+                                                   "label":  "gxx_o2_release_cpp_driver",
+                                                   "file":  "compiler-diversity/binaries/gxx_o2_release_cpp_driver.exe",
+                                                   "variant_kind":  "driver_language_variant",
+                                                   "compiler_driver":  "g++",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-O2"
+                                                             ],
+                                                   "stripped":  false,
+                                                   "sha256":  "2f53035b83d9b467e41a3a8453b3b2fbe0b160cf49657c45fa0f1fe520cf1b5d",
+                                                   "bytes":  64891
+                                               },
+                                               {
+                                                   "label":  "gxx_os_release_cpp_driver_stripped",
+                                                   "file":  "compiler-diversity/binaries/gxx_os_release_cpp_driver_stripped.exe",
+                                                   "variant_kind":  "driver_language_variant",
+                                                   "compiler_driver":  "g++",
+                                                   "compiler_family":  "GCC",
+                                                   "compiler_version":  "16.2.0",
+                                                   "flags":  [
+                                                                 "-Os"
+                                                             ],
+                                                   "stripped":  true,
+                                                   "sha256":  "27b278a5d31fb32769475d2b789444db226cfe9cd3f71efba99b430f4b10afcf",
+                                                   "bytes":  21518
+                                               }
+                                           ]
+                          }
+                      ],
+    "variant_count":  16,
+    "pair_count":  120,
+    "split_leakage_guard":  "Every built variant is assigned to exactly one origin_group; no variant-level split or cross-group label is created for flag/strip/driver variants.",
+    "compiler_family_groups":  [
+                                   "GCC 16.2.0"
+                               ],
+    "compiler_family_group_count":  1,
+    "true_cross_compiler_family_pairs":  0,
+    "flag_and_driver_variant_count":  16,
+    "gap":  "No second compiler family/version (clang/LLVM, MSVC cl, zig) or alternative linker (lld, gold) is installed. Only GCC flag/strip/driver/linker-option variants were built; compiler-family/version diversity is NOT VERIFIED."
+}

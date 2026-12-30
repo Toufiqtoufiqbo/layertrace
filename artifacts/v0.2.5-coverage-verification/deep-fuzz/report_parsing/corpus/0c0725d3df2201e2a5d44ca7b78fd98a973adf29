@@ -1,0 +1,36 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "generated_at": "2026-12-15T13:23:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 0,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268430000
+  },
+  "roots": [
+    {
+      "ordinal"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+: 1,
+      "path": "input\\note.txt",
+    "kind":{
+  "s`hema_versio’Ý: "l“““““Å“““““““{
+  "

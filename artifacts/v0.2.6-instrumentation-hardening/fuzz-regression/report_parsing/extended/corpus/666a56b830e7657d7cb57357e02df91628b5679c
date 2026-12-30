@@ -1,0 +1,8 @@
+{
+  "schema_version": "layertrZ",
+ 
+ "limits": {
+    "max_input_file_sizet ": 268435456,
+    "max_single_artifact": 33554431,
+    "max_total_extracted": 268435456,  "max_embedded_candx_single_artifact": 33554432,
+    "max_total_extracted": 268435ompression_ratio": 200,x

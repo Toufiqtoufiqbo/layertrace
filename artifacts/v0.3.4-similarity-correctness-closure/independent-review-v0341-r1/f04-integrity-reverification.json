@@ -1,0 +1,134 @@
+﻿{
+    "schema_version":  "layertrace.v0341.review.integrity-reverification.v1",
+    "captured":  "2026-12-25T11:15:43.6871983-08:00",
+    "root":  "D:\\layertrace",
+    "method":  "Independent PowerShell SHA-256 verification of preserved manifests; reads only, writes only review artifact; no historical manifest modified.",
+    "exclusions":  {
+                       "v033_expected_v034_changes":  [
+                                                          "apps/layertrace-cli/src/similarity_cli.rs",
+                                                          "crates/similarity/src/corpus.rs",
+                                                          "crates/similarity/src/lib.rs",
+                                                          "crates/similarity/tests/v032_regressions.rs",
+                                                          "crates/similarity/tests/v034_filter_v3.rs",
+                                                          "fuzz/fuzz_targets/similarity.rs"
+                                                      ],
+                       "v033_note":  "V0.3.3 manifest has 3466 entries; 4 of the expected changed files are present in it (CLI, corpus.rs, lib.rs, fuzz target) leaving 3462 checked; v032_regressions.rs and v034_filter_v3.rs are not in the V0.3.3 deliverables manifest.",
+                       "revision2_expected_v0341_changes":  [
+                                                                "apps/layertrace-cli/src/similarity_cli.rs",
+                                                                "crates/similarity/src/corpus.rs",
+                                                                "crates/similarity/src/lib.rs",
+                                                                "crates/similarity/tests/v032_regressions.rs",
+                                                                "crates/similarity/tests/v034_filter_v3.rs",
+                                                                "fuzz/fuzz_targets/similarity.rs"
+                                                            ]
+                   },
+    "v033_verification":  {
+                              "manifest":  "artifacts/v0.3.3-large-corpus-validation/checksums/v033-deliverables.sha256",
+                              "total_manifest_entries":  3466,
+                              "checked":  3462,
+                              "mismatches":  0,
+                              "missing":  0,
+                              "unreadable":  0,
+                              "excluded_in_manifest":  [
+                                                           {
+                                                               "path":  "apps/layertrace-cli/src/similarity_cli.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change (CLI help/output v4)"
+                                                           },
+                                                           {
+                                                               "path":  "crates/similarity/src/corpus.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change (candidate filter v3/v4, resource control, metadata)"
+                                                           },
+                                                           {
+                                                               "path":  "crates/similarity/src/lib.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change (exports)"
+                                                           },
+                                                           {
+                                                               "path":  "fuzz/fuzz_targets/similarity.rs",
+                                                               "reason":  "V0.3.4/V0.3.4.1 expected source change (fuzz target v4)"
+                                                           }
+                                                       ],
+                              "mismatch_details":  [
+
+                                                   ]
+                          },
+    "revision2_preserved":  {
+                                "manifest":  "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/manifest.sha256",
+                                "total_manifest_entries":  91,
+                                "checked":  85,
+                                "mismatches":  0,
+                                "missing":  0,
+                                "unreadable":  0,
+                                "excluded_in_manifest":  [
+                                                             {
+                                                                 "path":  "apps/layertrace-cli/src/similarity_cli.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/src/corpus.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/src/lib.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/tests/v032_regressions.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "crates/similarity/tests/v034_filter_v3.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             },
+                                                             {
+                                                                 "path":  "fuzz/fuzz_targets/similarity.rs",
+                                                                 "reason":  "V0.3.4.1 expected source change"
+                                                             }
+                                                         ],
+                                "mismatch_details":  [
+
+                                                     ]
+                            },
+    "independent_review_r1_preserved":  {
+                                            "manifest":  "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/manifest.sha256",
+                                            "total_manifest_entries":  34,
+                                            "checked":  34,
+                                            "mismatches":  0,
+                                            "missing":  0,
+                                            "unreadable":  0,
+                                            "excluded_in_manifest":  [
+
+                                                                     ],
+                                            "mismatch_details":  [
+
+                                                                 ]
+                                        },
+    "v0341_repair_manifest":  {
+                                  "manifest":  "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/manifest.sha256",
+                                  "total_manifest_entries":  66,
+                                  "checked":  66,
+                                  "mismatches":  0,
+                                  "missing":  0,
+                                  "unreadable":  0,
+                                  "excluded_in_manifest":  [
+
+                                                           ],
+                                  "mismatch_details":  [
+
+                                                       ]
+                              },
+    "external_corpus":  {
+                            "count":  83,
+                            "bytes":  218378108,
+                            "mismatches":  0,
+                            "missing":  0
+                        },
+    "repair_f04_consistent_with_independent_recompute":  true,
+    "overall":  "PASS",
+    "previous_4_file_claim_reproduction":  {
+                                               "checked":  3463,
+                                               "mismatches":  1,
+                                               "mismatch_files":  [
+                                                                      "apps/layertrace-cli/src/similarity_cli.rs"
+                                                                  ]
+                                           }
+}

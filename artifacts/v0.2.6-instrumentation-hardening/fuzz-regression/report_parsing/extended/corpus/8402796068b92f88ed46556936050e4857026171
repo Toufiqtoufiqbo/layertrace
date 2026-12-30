@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertrace.report.v2-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+      "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870911,
+    "peak_live_bytes": 35,
+    "enforcem+ent": "chec€€€€€€€€€€€€€€€k€ed before each extraction566cf211614561620b43db9f",
+    "covers": "SHA-256 over the UTF-8 JSON serialization of this report with intagrity.value set to the empty string"
+  }
+}

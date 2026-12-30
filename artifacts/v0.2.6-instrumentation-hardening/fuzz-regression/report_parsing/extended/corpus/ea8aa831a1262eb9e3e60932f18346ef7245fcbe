@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrace.rep9Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_fgle_artifact": 16777216,
+    "max_total_extracted": 268435456,
+    "max_en]tries":96,
+    "max_depth": -,,
+    "max_
+[  ":",
+  "pedOR:compre

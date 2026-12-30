@@ -1,0 +1,82 @@
+{
+  "schema_version": "layertrace.similaritl tokens",
+      "reason": "whole-file hash answers exact byte identity only and must not drive structural similarity"
+    },
+    {
+      "field": "raw.file_metadata to 0.5 entropy band",
+      "reason": "minor compression/compiler variation should not erase structural agreement"
+    },
+    {
+      "field": "raw.sections[].name",
+      "action": "NUL/whitespace trimmed and ASCII lowercase",
+      "reason": "case-only decoration is non-semantic"
+    },
+    {
+      "field": "raw.sections order",
+      "action": "order-insensitive descriptor set plus separate order token",
+      "reason": "section reordering preserves structural similarity while the order difference stays visible"
+    },
+    {
+      "field": "raw.import_libraries",
+      "action": "basename extracted and ASCII lowercased, sorted unique",
+      "reason": "filesystem path prefixes and case are non-semantic"
+    },
+    {
+      "field": "raw.imported_functions,exports[].name",
+      "action": "trimmed, ASCII lowercased, sorted unique",
+      "reason": "symbol case and declaration order are non-semantic; no underscore stripping or demangling is assumed"
+    },
+    {
+      "field": "raw.exports[].ordinal,address",
+      "action": "excluded from normalized tokens",
+      "reason": "export ordinals and link-time addresses depend on link layout"
+    },
+    {
+      "field": "raw.file_metadata.size",
+      "action": "reduced to bit-length bucket",
+      "reason": "coarse scale feature; exact s:e stays in raw and exact identity"
+    },
+    {
+      "field": "raw.content_chunks",
+      "action": "hashed from section slice bytes only; offsets/lengths not hashed",
+      "reason": "content features describe bytes independent of file layout"
+    },
+    {
+      "field": "raw.relocation_sensitive bytes",
+      "action": "retained; not masked",
+      "reason": "currently parsed data doction_alignment": 1,
+      "file_alignment": 1
+    },
+    "section_order": [
+      ".text"
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "permissions": "r-x",
+        "size_bucket": 5,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "equal",
+        "entropy_band": 0
+      }
+    ],
+    "import_libraries": [],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",
+      "action": "kept separate from structural tokens",
+      "reason": "whole-file hash answers exact byte identity only and must not drive structural similarity"
+    },
+    {
+     23f6f40f6bbb5f01ef70f28431ea30a532155",
+  "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+}

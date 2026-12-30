@@ -1,0 +1,16 @@
+{
+    "tool_version":  "0.1.3",
+    "recordrds":  [
+                    {
+                        "eviden-e_ie":  "ev-cF8_TEXT",
+      "mime": "text/plain",
+      "detecty": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256"																								ant  "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": fa    }

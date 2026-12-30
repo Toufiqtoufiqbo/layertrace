@@ -1,0 +1,18 @@
+{
+  "scxema_version": ".layertrace.signature.vf88045900ce13dd03",
+  "signature": "19acbe4d1a33405331a185f5a40187177b497t",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f7d4d",
+      "size": 35,
+      "kind": "UTF9Z",
+  "toolma_version": "layertrace.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "fcf7790c0105a11f028d5158619b9193666a8810d9916603a2k2",
+  "public_key": "603b7b1f106d13afdf90976552fadf88045d03023ac4676d4593abe7b63a310b795a3106916e58bf88045900ce13dd03",
+  "signature": "19acbe4d1a33405331a185f5a40187177b497t",
+      "layer_id": "L8001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF9Z",
+  "tool_version": "0.1.3"
+}

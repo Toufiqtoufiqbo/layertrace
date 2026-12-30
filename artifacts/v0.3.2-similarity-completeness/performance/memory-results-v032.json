@@ -1,0 +1,90 @@
+﻿{
+    "schema_version":  "layertrace.v032.memory-results.v1",
+    "method":  "External polling of the release CLI process WorkingSet64/PrivateMemorySize64 every 50 ms on Windows; values are sampled peaks, not an in-process allocator peak. Host/cache state affects timings; memory values are descriptive for this single host.",
+    "host":  {
+                 "processor_count":  4,
+                 "computer":  "DESKTOP-L94VE19",
+                 "os":  "Microsoft Windows NT 10.0.19045.0"
+             },
+    "executable":  "D:\\v30target\\release\\layertrace.exe",
+    "executable_sha256":  "a537d8b1e4bfd77ac7b4215f64f665550edc19782a3e0fe8a7e8b4d06f09ac7c",
+    "commands":  [
+                     [
+                         "real_indexed_search_min0: exit=0 elapsed_ms=25281.9 peak_ws_mib=140.234 peak_private_mib=139.969 stdout_bytes=15831930 samples=371",
+                         {
+                             "name":  "real_indexed_search_min0",
+                             "exit_code":  0,
+                             "elapsed_ms":  25281.9,
+                             "peak_working_set_bytes":  147046400,
+                             "peak_working_set_mib":  140.234,
+                             "peak_private_bytes":  146767872,
+                             "peak_private_mib":  139.969,
+                             "samples":  371,
+                             "stdout_bytes":  15831930,
+                             "stdout_sha256":  "782c5b15c264672f86a89d56c43c10dee4b577b95fa08a5098313eb88f79726c",
+                             "timed_out_or_truncated":  false,
+                             "stderr_log":  "performance/memory-real_indexed_search_min0.stderr.txt"
+                         }
+                     ],
+                     [
+                         "real_complete_search_page1: exit=0 elapsed_ms=14991.4 peak_ws_mib=179.977 peak_private_mib=180.852 stdout_bytes=19000815 samples=210",
+                         {
+                             "name":  "real_complete_search_page1",
+                             "exit_code":  0,
+                             "elapsed_ms":  14991.4,
+                             "peak_working_set_bytes":  188719104,
+                             "peak_working_set_mib":  179.977,
+                             "peak_private_bytes":  189636608,
+                             "peak_private_mib":  180.852,
+                             "samples":  210,
+                             "stdout_bytes":  19000815,
+                             "stdout_sha256":  "43192d4446910cbf04a3386c91c91d8409ad7d5b76ea3db00831abf8358f1667",
+                             "timed_out_or_truncated":  false,
+                             "stderr_log":  "performance/memory-real_complete_search_page1.stderr.txt"
+                         }
+                     ],
+                     [
+                         "real_bounded_cap50_page1: exit=2 elapsed_ms=13942.3 peak_ws_mib=92.254 peak_private_mib=92.062 stdout_bytes=1010877 samples=196",
+                         {
+                             "name":  "real_bounded_cap50_page1",
+                             "exit_code":  2,
+                             "elapsed_ms":  13942.3,
+                             "peak_working_set_bytes":  96735232,
+                             "peak_working_set_mib":  92.254,
+                             "peak_private_bytes":  96534528,
+                             "peak_private_mib":  92.062,
+                             "samples":  196,
+                             "stdout_bytes":  1010877,
+                             "stdout_sha256":  "ea13002d32ac53f8d2da5b7eca1531f7af9e8cf93db8052b4c36acfd691a9033",
+                             "timed_out_or_truncated":  false,
+                             "stderr_log":  "performance/memory-real_bounded_cap50_page1.stderr.txt"
+                         }
+                     ],
+                     [
+                         "real_large_file_fingerprint: exit=0 elapsed_ms=1326.5 peak_ws_mib=36.945 peak_private_mib=33.891 stdout_bytes=534962 samples=19",
+                         {
+                             "name":  "real_large_file_fingerprint",
+                             "exit_code":  0,
+                             "elapsed_ms":  1326.5,
+                             "peak_working_set_bytes":  38739968,
+                             "peak_working_set_mib":  36.945,
+                             "peak_private_bytes":  35536896,
+                             "peak_private_mib":  33.891,
+                             "samples":  19,
+                             "stdout_bytes":  534962,
+                             "stdout_sha256":  "7fe373da82461b59e5c100ae290b8357608179957a802ab4cf3e6c686b80b834",
+                             "timed_out_or_truncated":  false,
+                             "stderr_log":  "performance/memory-real_large_file_fingerprint.stderr.txt"
+                         }
+                     ]
+                 ],
+    "v031_harness_peak_working_set_mib":  61.672,
+    "comparison_note":  "V0.3.1 peak 61.672 MiB was measured for the evaluation harness holding all 83 fingerprints plus corpus search result; V0.3.2 rows are release CLI process peaks for single commands (Complete search returns up to 1000 detailed matches; Indexed 820; Bounded 50 evaluated/displayed). Compare within-method, not across methods.",
+    "bounded_structure_limits":  {
+                                     "max_results_hard":  1000,
+                                     "max_content_chunks_hard":  4096,
+                                     "max_sections_hard":  1024,
+                                     "max_candidate_pairs_hard":  500000,
+                                     "max_symbols_hard":  16384
+                                 }
+}

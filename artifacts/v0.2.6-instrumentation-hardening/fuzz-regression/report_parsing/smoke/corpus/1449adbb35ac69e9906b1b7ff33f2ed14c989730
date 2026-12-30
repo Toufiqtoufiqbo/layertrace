@@ -1,0 +1,10 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"},
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "inp!t\\note.txt",
+      "layer_id" :"L0001",   "artifact_sha2c340d06170ac5692c8566cf  l

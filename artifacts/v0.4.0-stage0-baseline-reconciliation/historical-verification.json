@@ -1,0 +1,76 @@
+{
+    "schema_version":  "layertrace.v040.stage0.historical-verification.v1",
+    "timestamp_utc":  "2026-12-27T21:02:26Z",
+    "branch":  "feature/v0.2-evidence-graph",
+    "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+    "phase1_2_manifest":  {
+                              "path":  "D:/layertrace/artifacts/v0.4.0-phase1.2/manifest.sha256",
+                              "entries":  19,
+                              "matched":  19,
+                              "mismatched":  0,
+                              "missing":  0
+                          },
+    "phase1_2_final_source_hashes":  {
+                                         "path":  "D:/layertrace/artifacts/v0.4.0-phase1.2/final-source-hashes.txt",
+                                         "entries":  162,
+                                         "matched":  162,
+                                         "mismatched":  0,
+                                         "missing":  0
+                                     },
+    "phase1_manifest":  {
+                            "path":  "D:/layertrace/artifacts/v0.4.0-phase1/manifest.sha256",
+                            "entries":  18,
+                            "matched":  18,
+                            "mismatched":  0,
+                            "missing":  0
+                        },
+    "independent_review_r1_manifest":  {
+                                           "path":  "D:/layertrace/artifacts/v0.4.0-phase1/independent-review-r1/manifest.sha256",
+                                           "entries":  27,
+                                           "matched":  27,
+                                           "mismatched":  0,
+                                           "missing":  0
+                                       },
+    "architecture_manifest":  {
+                                  "path":  "D:/layertrace/artifacts/v0.4.0-architecture/manifest.sha256",
+                                  "entries":  28,
+                                  "matched":  28,
+                                  "mismatched":  0,
+                                  "missing":  0
+                              },
+    "decision_closure_r1_manifest":  {
+                                         "path":  "D:/layertrace/artifacts/v0.4.0-architecture/decision-closure-r1/manifest.sha256",
+                                         "entries":  15,
+                                         "matched":  15,
+                                         "mismatched":  0,
+                                         "missing":  0
+                                     },
+    "decision_closure_r2_manifest":  {
+                                         "path":  "D:/layertrace/artifacts/v0.4.0-architecture/decision-closure-r2/manifest.sha256",
+                                         "entries":  15,
+                                         "matched":  15,
+                                         "mismatched":  0,
+                                         "missing":  0
+                                     },
+    "phase1_2_baseline_changed_files":  [
+                                            "crates/detection/src/error.rs",
+                                            "crates/detection/src/evaluate.rs",
+                                            "crates/detection/src/feature.rs",
+                                            "crates/detection/src/lib.rs",
+                                            "crates/detection/src/limits.rs",
+                                            "crates/detection/src/model.rs",
+                                            "crates/detection/src/rule.rs",
+                                            "crates/detection/tests/common/mod.rs",
+                                            "crates/detection/tests/determinism_tests.rs",
+                                            "crates/detection/tests/feature_availability_tests.rs",
+                                            "crates/detection/tests/initial_rule_registry.rs",
+                                            "crates/detection/tests/operator_tests.rs",
+                                            "crates/detection/tests/resource_limit_tests.rs",
+                                            "crates/detection/tests/rule_model_validation.rs",
+                                            "crates/detection/tests/three_valued_logic.rs",
+                                            "docs/V0.4.0_PHASE1_IMPLEMENTATION.md"
+                                        ],
+    "phase1_2_baseline_missing_files":  [
+
+                                        ]
+}

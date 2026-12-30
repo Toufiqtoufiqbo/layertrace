@@ -1,0 +1,29 @@
+[
+    {
+        "case":  "v0.1.1-committed",
+        "verify_exit":  0,
+        "graph_validate_exit":  0,
+        "verify_status":  null,
+        "checks":  7,
+        "bytes_unchanged":  true,
+        "report_sha256":  "fcd87fe3fe7757adc42434084f9258d75093d34a96449bfa1cdb47fc87190516"
+    },
+    {
+        "case":  "v0.1.1-audit-local",
+        "verify_exit":  0,
+        "graph_validate_exit":  0,
+        "verify_status":  null,
+        "checks":  7,
+        "bytes_unchanged":  true,
+        "report_sha256":  "91990d69662a9adfdb52ee19f25d6810d9285b5c861117540010645aab16d04a"
+    },
+    {
+        "case":  "v0.1.2-audit-local",
+        "verify_exit":  0,
+        "graph_validate_exit":  0,
+        "verify_status":  null,
+        "checks":  7,
+        "bytes_unchanged":  true,
+        "report_sha256":  "3787dfec1bc59823226d3df662516fb72ea4e8b0defee12a423a2d67c2186dca"
+    }
+]

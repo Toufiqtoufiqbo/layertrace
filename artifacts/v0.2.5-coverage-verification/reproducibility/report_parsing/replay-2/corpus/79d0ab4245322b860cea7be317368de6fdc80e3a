@@ -1,0 +1,7 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "ve_id":  "ev-c18721ebf11bcf5e",
+                        "aztifact_sha256":  "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+                        "evidence_type":        "description":  "Detected UTF-8 text: valid 74f79ddc44fc9         

@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity snapshot: snapshot header terminator is missing
+  caused by: invalid similarity snapshot: snapshot header terminator is missing

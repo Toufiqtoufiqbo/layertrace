@@ -1,0 +1,37 @@
+{
+  "fixture_pagination": {
+    "all_cursor_tests_passed": true,
+    "bounded_candidates_recovered": 115,
+    "bounded_pages": 6,
+    "cap_pages": 17,
+    "cap_pairs_recovered": 282,
+    "complete_pages": 6,
+    "complete_pairs_recovered": 282,
+    "cursor_validation_cases": 8
+  },
+  "real_cap50_complete": {
+    "first_unexamined_pair": {
+      "candidate_ordinal": 50,
+      "format": "ELF",
+      "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+      "path_b": "ELF/debian_gzip_bullseye_1_10_4_deb11u1_gzip.elf",
+      "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+      "sha256_b": "ba757f55ac46ded64366c7385fdc295e6e54abb2e138eebf960a7bdedcdf937e"
+    },
+    "next_cursor_present": true,
+    "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1"
+  },
+  "real_cap50_indexed": {
+    "first_unexamined_pair": {
+      "candidate_ordinal": 50,
+      "format": "ELF",
+      "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+      "path_b": "ELF/debian_coreutils_bookworm_9_1_1_echo.elf",
+      "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+      "sha256_b": "a049fb47554c6cde2ee452e5d87f6386abb63af7cdcae9cd0dc99fc80e0bcf35"
+    },
+    "next_cursor_present": true,
+    "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1"
+  },
+  "schema_version": "layertrace.v032.pagination-summary.v1"
+}

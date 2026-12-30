@@ -1,0 +1,1 @@
+{"result_schema_rsion":"layertrace.detee#t.format","operator":"EQ","exprsion":"layertrace.detee#t.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}},"availability":{"availability":{"state":"PRESENT"

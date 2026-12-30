@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "na_extracted": 268435456,
+    "max_archive_entries": 4095,
+    "lax_depth": 6,
+    "max_compressixtracted": 268435456,
+    "max_archive_entries": 4095,
+    "lax_depth": 6,
+    "max_compression_r": 200,
+    "m": 512,
+   ð "dd822athe empty string"
+  }
+}

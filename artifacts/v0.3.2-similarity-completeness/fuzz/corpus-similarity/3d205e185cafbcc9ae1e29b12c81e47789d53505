@@ -1,0 +1,7 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": nt_bytes_per_f {
+      "path": "note.txt",
+      "reason": "UNSUgowhpaiqbjrcksdltemated": false
+}

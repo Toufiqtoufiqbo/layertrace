@@ -1,0 +1,20 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                 {
+                        "evidence_id":  "e,v-cta.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "recordol_version":  "0.1.3",
+    "records":  [
+                 {
+                        "evidence_id":  "e,v-cta.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embed "name" :r a

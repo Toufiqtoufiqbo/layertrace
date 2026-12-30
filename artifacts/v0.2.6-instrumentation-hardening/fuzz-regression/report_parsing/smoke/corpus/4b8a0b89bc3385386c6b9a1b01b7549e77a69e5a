@@ -1,0 +1,8 @@
+{
+  "schema_version": ".signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf77909097098b1549eb96552fadf88045900ce13dd03",
+  "signature": "19acbe4d1a33405331a185f4#d66b633592eea9",
+  "signed_at": "2026-12-15T13:09Z",
+  "tool_version": "0.1.3"
+}

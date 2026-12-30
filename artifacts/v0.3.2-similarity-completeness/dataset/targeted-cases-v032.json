@@ -1,0 +1,1265 @@
+{
+  "limitations": {
+    "no_threshold_adopted": "Threshold points remain analysis-only; no family/attribution claim is made.",
+    "same_source_different_compiler": {
+      "reason": "The preserved V0.3.1 real dataset contains no authenticated same-source pair compiled by two different compiler families; controlled builds all use GCC 16.2.0 WinLibs. A synthetic x86 vs x64 same-section-bytes probe is included only as a structural illustration and is not compiler provenance evidence.",
+      "status": "LIMITATION",
+      "synthetic_proxy": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-bc6cd8731e7d1ac6c61f93c08e279e27f718f17ad42d14ca354e64eff77f655d",
+        "components": [
+          {
+            "available": true,
+            "different_count": 6,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 0.571429,
+            "shared_count": 8,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 1.0,
+            "shared_count": 5,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 0,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 1.0,
+            "shared_count": 9,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 8192,
+            "bytes_examined": 8192,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 9,
+            "chunk_occurrences_total": 9,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "ceb69aa22ac9d222c5f3316a0bae6ec65d86182ddfc32e5b20562f8942924463",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 8192,
+            "bytes_examined": 8192,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 9,
+            "chunk_occurrences_total": 9,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "ceb69aa22ac9d222c5f3316a0bae6ec65d86182ddfc32e5b20562f8942924463",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.914286,
+        "raw_differences_truncated": false,
+        "raw_field_differences": [
+          "raw.file_metadata.architecture",
+          "raw.file_metadata.machine_type",
+          "raw.file_metadata.bits",
+          "raw.file_metadata.image_base"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.914286 across 4 available component(s); 22 shared, 6 different, 0 unavailable feature group(s); 4 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      }
+    },
+    "sample_size": "Positive real held-out pairs are tiny (3 PE, 3 ELF, 2 Mach-O); target results are case studies, not population error-rate estimates."
+  },
+  "real_controlled_pairs": [
+    {
+      "case": "same_source_different_optimization_o0_vs_o2",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-f12847eeba8e64b1ea036e8e4baf6b5b49bd5885580ec28f07c84991400dfb5f",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 12,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 0.744681,
+            "shared_count": 35,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 54,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 48,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 0.142857,
+            "shared_count": 8,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 28160,
+            "bytes_examined": 28160,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 32,
+            "chunk_occurrences_total": 33,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "6c4273f0e4f519bca49b2daf14f0b562a89027bbbbbe32d21d092ea4ebcb444c",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 28672,
+            "bytes_examined": 28672,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 32,
+            "chunk_occurrences_total": 33,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "ffec3075638506c84e17dbd2b6edd3796961670c56e32e144e6593224730ed97",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.696353,
+        "raw_differences_truncated": true,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.file_metadata.overlay_size",
+          "raw.sections[0].virtual_size",
+          "raw.sections[0].file_size",
+          "raw.sections[0].entropy_scaled",
+          "raw.sections[1].file_offset",
+          "raw.sections[1].entropy_scaled",
+          "raw.sections[2].virtual_size",
+          "raw.sections[2].file_offset",
+          "raw.sections[2].entropy_scaled",
+          "raw.sections[3].file_offset",
+          "raw.sections[4].virtual_size",
+          "raw.sections[4].file_offset",
+          "raw.sections[4].entropy_scaled",
+          "raw.sections[5].virtual_size",
+          "raw.sections[5].file_offset",
+          "raw.sections[5].entropy_scaled",
+          "raw.sections[7].file_offset",
+          "raw.sections[8].file_offset",
+          "raw.sections[9].file_offset",
+          "raw.sections[10].virtual_size",
+          "raw.sections[10].file_offset",
+          "raw.sections[10].entropy_scaled",
+          "raw.sections[11].virtual_size",
+          "raw.sections[11].file_offset",
+          "raw.sections[11].entropy_scaled",
+          "raw.sections[12].virtual_size",
+          "raw.sections[12].file_offset",
+          "raw.sections[12].file_size",
+          "raw.sections[12].entropy_scaled",
+          "raw.sections[13].virtual_size",
+          "raw.sections[13].entropy_scaled"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.696353 across 4 available component(s); 32 shared, 32 different, 0 unavailable feature group(s); 32 raw field difference(s) listed (truncated); content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      },
+      "format": "PE",
+      "note": "same source, build flag -O0 vs -O2",
+      "sample_a": "controlled_o2",
+      "sample_b": "controlled_o0",
+      "split": "development"
+    },
+    {
+      "case": "same_source_different_optimization_o2_vs_os",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-abfc3f93a5b92ff78ebbd9b58d7c4c9982f9619eb00158c32a4f89affda3be1d",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 1.0,
+            "shared_count": 41,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 54,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 38,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 0.24,
+            "shared_count": 12,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 28160,
+            "bytes_examined": 28160,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 32,
+            "chunk_occurrences_total": 33,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "6c4273f0e4f519bca49b2daf14f0b562a89027bbbbbe32d21d092ea4ebcb444c",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 27648,
+            "bytes_examined": 27648,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 30,
+            "chunk_occurrences_total": 31,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "75d72b4d90d58df21e5a0cc192db2bcca8f78f47f6c0c96622881b86b8f732e2",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.81,
+        "raw_differences_truncated": true,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.file_metadata.overlay_size",
+          "raw.sections[0].virtual_size",
+          "raw.sections[0].file_size",
+          "raw.sections[0].entropy_scaled",
+          "raw.sections[1].file_offset",
+          "raw.sections[1].entropy_scaled",
+          "raw.sections[2].virtual_size",
+          "raw.sections[2].file_offset",
+          "raw.sections[2].entropy_scaled",
+          "raw.sections[3].file_offset",
+          "raw.sections[4].virtual_size",
+          "raw.sections[4].file_offset",
+          "raw.sections[4].entropy_scaled",
+          "raw.sections[5].virtual_size",
+          "raw.sections[5].file_offset",
+          "raw.sections[5].entropy_scaled",
+          "raw.sections[7].file_offset",
+          "raw.sections[8].file_offset",
+          "raw.sections[9].file_offset",
+          "raw.sections[10].virtual_size",
+          "raw.sections[10].file_offset",
+          "raw.sections[10].entropy_scaled",
+          "raw.sections[11].file_offset",
+          "raw.sections[11].entropy_scaled",
+          "raw.sections[12].file_offset",
+          "raw.sections[12].entropy_scaled",
+          "raw.sections[13].file_offset",
+          "raw.sections[14].file_offset",
+          "raw.sections[14].entropy_scaled",
+          "raw.sections[15].file_offset",
+          "raw.sections[16].file_offset"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.810000 across 4 available component(s); 32 shared, 32 different, 0 unavailable feature group(s); 32 raw field difference(s) listed (truncated); content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      },
+      "format": "PE",
+      "note": "same source, build flag -O2 vs -Os",
+      "sample_a": "controlled_o2",
+      "sample_b": "controlled_os",
+      "split": "development"
+    },
+    {
+      "case": "same_source_same_flags_extra_gc_sections",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-a4f80d79981df3e80eaa2df8d3a268d1798f1eb78728d69af1e194b7c4394e57",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 6,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 0.863636,
+            "shared_count": 38,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 54,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 25,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 0.444444,
+            "shared_count": 20,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 28160,
+            "bytes_examined": 28160,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 32,
+            "chunk_occurrences_total": 33,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "6c4273f0e4f519bca49b2daf14f0b562a89027bbbbbe32d21d092ea4ebcb444c",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 27136,
+            "bytes_examined": 27136,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 33,
+            "chunk_occurrences_total": 34,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "87da4d36eff9d42490804db0956fa7a632b7d6e2ae5a6b8a3349c9b58eb66c73",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.813384,
+        "raw_differences_truncated": true,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.file_metadata.pe_timestamp",
+          "raw.file_metadata.overlay_size",
+          "raw.sections[0].virtual_size",
+          "raw.sections[0].file_size",
+          "raw.sections[0].entropy_scaled",
+          "raw.sections[1].virtual_size",
+          "raw.sections[1].file_offset",
+          "raw.sections[1].entropy_scaled",
+          "raw.sections[2].virtual_size",
+          "raw.sections[2].file_offset",
+          "raw.sections[2].file_size",
+          "raw.sections[2].entropy_scaled",
+          "raw.sections[3].file_offset",
+          "raw.sections[4].file_offset",
+          "raw.sections[4].entropy_scaled",
+          "raw.sections[5].file_offset",
+          "raw.sections[6].virtual_size",
+          "raw.sections[7].file_offset",
+          "raw.sections[8].file_offset",
+          "raw.sections[9].file_offset",
+          "raw.sections[10].virtual_size",
+          "raw.sections[10].file_offset",
+          "raw.sections[10].entropy_scaled",
+          "raw.sections[11].file_offset",
+          "raw.sections[12].file_offset",
+          "raw.sections[12].entropy_scaled",
+          "raw.sections[13].file_offset",
+          "raw.sections[14].file_offset",
+          "raw.sections[15].file_offset",
+          "raw.sections[16].file_offset",
+          "raw.sections[17].file_offset"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.813384 across 4 available component(s); 32 shared, 31 different, 0 unavailable feature group(s); 32 raw field difference(s) listed (truncated); content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      },
+      "format": "PE",
+      "note": "same source, -O2 vs -O2 -fno-ident -Wl,--gc-sections",
+      "sample_a": "controlled_o2",
+      "sample_b": "controlled_o2_gc",
+      "split": "development"
+    },
+    {
+      "case": "stripped_vs_unstripped",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-94819d1c299da41c8c494e1cd6106677569e4c21239a55498285d6005d06139f",
+        "components": [
+          {
+            "available": true,
+            "different_count": 4,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 0.692308,
+            "shared_count": 9,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 40,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 0.259259,
+            "shared_count": 14,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 54,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 10,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 0.6875,
+            "shared_count": 22,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 28160,
+            "bytes_examined": 28160,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 32,
+            "chunk_occurrences_total": 33,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "6c4273f0e4f519bca49b2daf14f0b562a89027bbbbbe32d21d092ea4ebcb444c",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 19968,
+            "bytes_examined": 19968,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 22,
+            "chunk_occurrences_total": 23,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "270558f2e175dbc1684b1993dc40f3d9ef1c212099aaf05fc5f6bccf9c844865",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.601077,
+        "raw_differences_truncated": false,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.file_metadata.overlay_size",
+          "raw.file_metadata.section_count",
+          "raw.sections.count",
+          "raw.sections[0].file_offset",
+          "raw.sections[1].file_offset",
+          "raw.sections[2].file_offset",
+          "raw.sections[3].name",
+          "raw.sections[3].file_offset",
+          "raw.sections[4].file_offset",
+          "raw.sections[5].file_offset",
+          "raw.sections[7].file_offset",
+          "raw.sections[8].file_offset",
+          "raw.sections[9].file_offset",
+          "raw.sections[10].file_offset",
+          "raw.content_chunks",
+          "raw.content_bytes_sampled",
+          "raw.content_chunks_total",
+          "raw.content_coverage"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.601077 across 4 available component(s); 32 shared, 32 different, 0 unavailable feature group(s); 19 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      },
+      "format": "PE",
+      "note": "same source, -O2 unstripped vs -O2 stripped",
+      "sample_a": "controlled_o2",
+      "sample_b": "controlled_o2_stripped",
+      "split": "development"
+    }
+  ],
+  "schema_version": "layertrace.v032.targeted-dataset-cases.v1",
+  "synthetic_targeted_cases": [
+    {
+      "case": "metadata_only_change",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-41c3d7028c125d25d87905ec5184c34d988e81ad5e5bf72d9bbeaf043f02f1fb",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 1.0,
+            "shared_count": 15,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 8,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 1.0,
+            "shared_count": 5,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 3093,
+            "bytes_examined": 3093,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 5,
+            "chunk_occurrences_total": 5,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "2b928242bd458cac3d8566a0c8d8a1e21f55a6d3dc92528504160356e99513ed",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 3093,
+            "bytes_examined": 3093,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 5,
+            "chunk_occurrences_total": 5,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "2b928242bd458cac3d8566a0c8d8a1e21f55a6d3dc92528504160356e99513ed",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 1.0,
+        "raw_differences_truncated": false,
+        "raw_field_differences": [
+          "raw.file_metadata.image_base",
+          "raw.file_metadata.pe_timestamp"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      },
+      "exact_identical": false,
+      "raw_field_differences": [
+        "raw.file_metadata.image_base",
+        "raw.file_metadata.pe_timestamp"
+      ]
+    },
+    {
+      "case": "similar_sections_without_similar_content",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-fe3bd50e590bea6d483502a9a2cdafe412ebf5977ef7b6b1cc29decafd446ec5",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 2,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 0.875,
+            "shared_count": 14,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 8,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 3,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 0.571429,
+            "shared_count": 4,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 3093,
+            "bytes_examined": 3093,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 5,
+            "chunk_occurrences_total": 5,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "711ebc67ba8cc6946f42acd7d9b9a705bbbfcd74133459fed28d30c5a175d40b",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 3093,
+            "bytes_examined": 3093,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 6,
+            "chunk_occurrences_total": 6,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "f8852c74ef3982416992cbfed5803427dd8d3ab88574c760171f0a15ddebd4c1",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.849107,
+        "raw_differences_truncated": false,
+        "raw_field_differences": [
+          "raw.sections[1].entropy_scaled",
+          "raw.content_chunks",
+          "raw.content_chunks_total",
+          "raw.content_coverage"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.849107 across 4 available component(s); 32 shared, 5 different, 0 unavailable feature group(s); 4 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      }
+    },
+    {
+      "case": "shared_imports_independent_programs",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-767e565152a85f68708ea2f0c2dde40f35b2bedfb2785e5fa6cb4f6688079f9e",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 1.0,
+            "shared_count": 8,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 3,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 7,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 0.125,
+            "shared_count": 1,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 4207,
+            "bytes_examined": 4207,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 4,
+            "chunk_occurrences_total": 4,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "6927b4bf1e328942074360b219cef6227750ba8e7e622116567a94494f83b26c",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 4207,
+            "bytes_examined": 4207,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 5,
+            "chunk_occurrences_total": 5,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "da2b7550f2447cab6ab110e1926989e131cdf275147f7b578675a7ec0e724269",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.78125,
+        "raw_differences_truncated": false,
+        "raw_field_differences": [
+          "raw.sections[0].entropy_scaled",
+          "raw.content_chunks",
+          "raw.content_chunks_total",
+          "raw.content_coverage"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.781250 across 4 available component(s); 23 shared, 7 different, 0 unavailable feature group(s); 4 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      }
+    },
+    {
+      "case": "empty_sections",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.266667|sections:available:eff=0.466667|imports_exports:available:eff=0.266667|content:unavailable:reason=no section content chunks on either input",
+        "comparable": true,
+        "comparison_id": "sim-b09302e28919290747acb2ae177523f04f7b5b3f10fba92154cb290d31d8145b",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.266667,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.466667,
+            "name": "sections",
+            "score": 1.0,
+            "shared_count": 5,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.266667,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 0,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": false,
+            "different_count": 0,
+            "effective_weight": 0.0,
+            "name": "content",
+            "score": null,
+            "shared_count": 0,
+            "unavailable_reason": "no section content chunks on either input",
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 0,
+            "bytes_available": 0,
+            "bytes_examined": 0,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 0,
+            "chunk_occurrences_total": 0,
+            "chunk_retention_status": "NONE",
+            "chunk_sampling_policy": "none",
+            "examined_sections_sha256": "f93ce8909b3ac38016aaa21f537ca45ee5af7acf894788e18a40e6e3c0395f1f",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "NONE",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 0,
+            "bytes_available": 0,
+            "bytes_examined": 0,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 0,
+            "chunk_occurrences_total": 0,
+            "chunk_retention_status": "NONE",
+            "chunk_sampling_policy": "none",
+            "examined_sections_sha256": "f93ce8909b3ac38016aaa21f537ca45ee5af7acf894788e18a40e6e3c0395f1f",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "NONE",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": false,
+          "content_similarity_scope": "UNAVAILABLE_NO_CONTENT_CHUNKS",
+          "disclosure": "no section content chunks were available; the content component is excluded and renormalized rather than treated as 0.0.",
+          "fully_examined_content": false,
+          "sampled_score_hides_byte_difference": false,
+          "status": "NONE"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records",
+          "content coverage is NONE (not fully examined): no section content chunks were available; the content component is excluded and renormalized rather than treated as 0.0."
+        ],
+        "overall_score": 1.0,
+        "raw_differences_truncated": false,
+        "raw_field_differences": [
+          "raw.file_metadata.pe_timestamp"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 3 available component(s); 16 shared, 0 different, 1 unavailable feature group(s); 1 raw field difference(s) listed; content_coverage=NONE (fully_examined_content=false; content score is scoped to UNAVAILABLE_NO_CONTENT_CHUNKS): no section content chunks were available; the content component is excluded and renormalized rather than treated as 0.0.",
+        "unavailable_features": [
+          "content: no section content chunks on either input"
+        ]
+      }
+    },
+    {
+      "case": "large_file_tail_edit_after_1mib",
+      "comparison": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": true,
+        "comparison_id": "sim-ea0a2d558180f086dffee291b1b79070b6dc32e97603c8237c20fdad259c79fd",
+        "components": [
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "metadata",
+            "score": 1.0,
+            "shared_count": 11,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.35,
+            "name": "sections",
+            "score": 1.0,
+            "shared_count": 5,
+            "unavailable_reason": null,
+            "weight": 0.35
+          },
+          {
+            "available": true,
+            "different_count": 0,
+            "effective_weight": 0.2,
+            "name": "imports_exports",
+            "score": 1.0,
+            "shared_count": 0,
+            "unavailable_reason": null,
+            "weight": 0.2
+          },
+          {
+            "available": true,
+            "different_count": 2,
+            "effective_weight": 0.25,
+            "name": "content",
+            "score": 0.998567,
+            "shared_count": 1394,
+            "unavailable_reason": null,
+            "weight": 0.25
+          }
+        ],
+        "content_coverage": {
+          "a": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 1572864,
+            "bytes_examined": 1572864,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 1395,
+            "chunk_occurrences_total": 1395,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "4809c65b3f6614dd4c7cf6f2f115099bf60332cb8788d183bc4ab55fa2e30fa7",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "b": {
+            "byte_coverage_micros": 1000000,
+            "bytes_available": 1572864,
+            "bytes_examined": 1572864,
+            "bytes_unexamined": 0,
+            "chunk_hashes_retained": 1395,
+            "chunk_occurrences_total": 1395,
+            "chunk_retention_status": "FULL",
+            "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+            "examined_sections_sha256": "3f9d8a489f5f91eefff51053212b39098f137b831cca8b2dce0c04a95f405372",
+            "model_version": "layertrace.content-coverage.v2",
+            "scope": "valid_declared_section_ranges",
+            "status": "FULL",
+            "unexamined_ranges": [],
+            "unexamined_ranges_count": 0,
+            "unexamined_ranges_truncated": false
+          },
+          "byte_coverage_complete": true,
+          "chunk_set_complete": true,
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "disclosure": "content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.",
+          "fully_examined_content": true,
+          "sampled_score_hides_byte_difference": false,
+          "status": "FULL"
+        },
+        "exact_identical": false,
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "limitations": [
+          "similarity score is an analytical lead backed by listed features, not proof or probability",
+          "evaluation is structural only; it is not malware family detection or attribution",
+          "relocation-sensitive section bytes are not masked; see normalization records"
+        ],
+        "overall_score": 0.999642,
+        "raw_differences_truncated": false,
+        "raw_field_differences": [
+          "raw.content_chunks",
+          "raw.content_coverage"
+        ],
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.999642 across 4 available component(s); 32 shared, 2 different, 0 unavailable feature group(s); 2 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)",
+        "unavailable_features": []
+      }
+    }
+  ],
+  "v031_ground_truth_reused_unchanged": true,
+  "v031_split_audit_reference": {
+    "duplicate_hash_count": 0,
+    "path": "artifacts\\v0.3.1-similarity-evaluation/dataset/split-leakage-audit.json",
+    "project_confined_splits_unchanged": true,
+    "project_leakage": 0,
+    "sha256": null,
+    "splits": {
+      "calibration": 22,
+      "development": 34,
+      "test": 27
+    }
+  }
+}

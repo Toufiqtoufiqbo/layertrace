@@ -1,0 +1,18 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingint_version": "layertrace.fingerprint.v1",
+  "root"erprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\orithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limies": [
+    {
+      "path": "a.exeb332a8eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbORMAT"
+    }
+  ],
+  "candidate_
+}

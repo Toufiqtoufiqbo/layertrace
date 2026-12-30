@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-casm",
+  "generated_input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 5
+  },
+  "limits": {
+    "max_input_singlehive_entries": 4096,
+    "max_depth"

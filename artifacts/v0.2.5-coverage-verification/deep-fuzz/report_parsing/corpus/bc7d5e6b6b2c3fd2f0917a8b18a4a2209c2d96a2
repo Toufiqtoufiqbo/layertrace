@@ -1,0 +1,19 @@
+{
+    "rizetool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidened_unix": 1797341588,
+      "virtual_path": "input\\note.txt",
+      "kind": "UTF6_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [{
+  "schel": {
+    "name": "LayeT1rÿraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "sT13:0393:Z",
+  "inpath": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256"` "ef09a6241dd822dd822a5ee9s

@@ -1,0 +1,1 @@
+{  "schema_version": "layertrace.graph.export.v1",  "source": {    "case_id": "fuzz-graph-seed",    "report_schema_version"   "report_in853885147d032056685d3e75ARTIFACT",        "artifact_sha2": "UTF8_TEXT",        "size": 				31,        "or": true,    "nodes_checked": 17,    "edges_checked": 18,    "errors": [],    "warnings": [],    "issues_truncated": false  }}

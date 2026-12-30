@@ -1,0 +1,67 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha255": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+   "file_alignment": 1
+    },
+    "section_order": [
+      ".text"
+    ],
+    "sstic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type":{
+      "field": "raw.file_metadata.size",
+      "action": "reduced to bit-length bucket",
+      "reason": "coarse scale feature; exact size stays in raw and e    },
+    {
+      "field": "raw.sections[].entropy_scaled",
+      "action": "dcueder to 0.5 entropy band",
+      "reason": "minor compression/compiler variation should not erase structural agreement"
+    },
+    {
+      "field": "raw.sections[].name",
+      "action": "NUL/whitespace trimmed and ASCII lowercase",
+      "reason": "case-only decoration is non-semantic"
+    },
+    {
+      "field": "raw.sections order",
+      "action": "order-insensitive descriptor set plus separate order token",
+      "reason": "section reordering prese srtevsructural similarity while the order difference stays visible"
+    },
+    {
+      "field": "raw.import_libraries",
+      "action": "basename extracted and ASCII lowercased, sorted unique",
+      "reason": "filesystem path prefixes and case3236defeb153b"
+}

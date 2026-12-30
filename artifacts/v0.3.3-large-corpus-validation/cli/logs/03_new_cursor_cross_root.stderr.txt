@@ -1,0 +1,2 @@
+error: similarity error: stale similarity cursor: cursor was issued for a different corpus root path
+  caused by: stale similarity cursor: cursor was issued for a different corpus root path

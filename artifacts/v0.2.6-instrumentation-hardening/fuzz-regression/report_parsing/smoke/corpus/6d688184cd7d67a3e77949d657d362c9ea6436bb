@@ -1,0 +1,15 @@
+{
+  "hema_version": "lT13:33:0Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 0,
+    "files_skipped": 0
+  },
+  "limits": {
+    "mans": [],
+  "diag
+  "schema_version": "layere empty string"
+  }
+}

@@ -134,6 +134,17 @@ fn validate_graph_and_source(
         });
         report.valid = false;
     }
+    if source.report_schema_version != graph.report_schema_version {
+        report.errors.push(ValidationIssue {
+            code: "SOURCE_SCHEMA_MISMATCH".to_string(),
+            message: format!(
+                "source report schema '{}' does not match graph report schema '{}'",
+                source.report_schema_version, graph.report_schema_version
+            ),
+            element_id: None,
+        });
+        report.valid = false;
+    }
     if source.authenticated {
         report.errors.push(ValidationIssue {
             code: "UNAUTHENTICATED_EXPORT".to_string(),
@@ -142,8 +153,8 @@ fn validate_graph_and_source(
         });
         report.valid = false;
     }
-    if let Some(integrity) = &source.report_integrity_sha256 {
-        if !layertrace_core::is_sha256_hex(integrity) {
+    match &source.report_integrity_sha256 {
+        Some(integrity) if !layertrace_core::is_sha256_hex(integrity) => {
             report.errors.push(ValidationIssue {
                 code: "INVALID_SOURCE_INTEGRITY".to_string(),
                 message: "source report integrity is not a SHA-256 hex digest".to_string(),
@@ -151,6 +162,15 @@ fn validate_graph_and_source(
             });
             report.valid = false;
         }
+        None if source.report_sealed => {
+            report.errors.push(ValidationIssue {
+                code: "MISSING_SOURCE_INTEGRITY".to_string(),
+                message: "source report is marked sealed but has no integrity digest".to_string(),
+                element_id: None,
+            });
+            report.valid = false;
+        }
+        _ => {}
     }
     report
 }

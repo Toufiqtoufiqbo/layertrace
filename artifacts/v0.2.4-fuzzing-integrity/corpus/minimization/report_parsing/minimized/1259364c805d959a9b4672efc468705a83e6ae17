@@ -1,0 +1,28 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "eviden-e_id":  "ev-cF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detectioion": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "display_name": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+          "description":  "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+                        "detection_method":  "content-heuristic",
+           ½            "confidence":  "PROBABLE"_version":  "0.1.3"
+          }
+           
+]    }

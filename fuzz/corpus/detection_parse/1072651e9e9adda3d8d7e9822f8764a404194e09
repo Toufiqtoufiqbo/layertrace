@@ -1,0 +1,2 @@
+{"result_schema_version":"layertrace.detection.report.v1","engine_version":"layertrace.de297","result_schema_version":"layertrace.detection.repor.0","feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}},"e\ance":null}617dcb48c","rule_set_provenance":"CUSTOM",","availability_reason":null,"stop_reason":null,"prove\ance":null}617dcb48c","rule_set_provenance":"CUSTOM","artifact_sha256":"0123456789abcdef0123456789abed":{"k
+":"binary.parser_dia_reason_codes","

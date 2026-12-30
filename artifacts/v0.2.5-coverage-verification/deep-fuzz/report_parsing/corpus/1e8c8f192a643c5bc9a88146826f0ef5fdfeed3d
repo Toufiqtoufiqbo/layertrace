@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.report.v26-12-15T13:33:09Z",
+  "input": {
+    "pathped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435e456,
+    "max_single_artifact": 33554432,
+    "max_ompreimits": {
+    "max_input_file_size": 268435e456,
+    "max_single_artifact": 33554432,
+    "max_ompre,"
+    }
+  ]

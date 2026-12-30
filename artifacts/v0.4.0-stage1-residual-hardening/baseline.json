@@ -1,0 +1,17 @@
+{
+    "stage":  "Stage 1 - Phase 1.2 Residual Hardening",
+    "baseline_utc":  "2026-12-27T21:06:03Z",
+    "repository":  "D:\\layertrace",
+    "branch":  "feature/v0.2-evidence-graph",
+    "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+    "main":  "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+    "staged_count":  0,
+    "tracked_modified_count":  17,
+    "status_entry_count":  56,
+    "baseline_source_hash_entries":  187,
+    "phase1_2_verified_by_stage0":  true,
+    "stage0_evidence_dir":  "artifacts/v0.4.0-stage0-baseline-reconciliation",
+    "stage1_scope":  "R-11 accounting audit/tests/docs; R-12 bounded DTO parsing and safe destruction; R-15 focused detection fuzzing and deterministic benchmark baseline",
+    "excluded":  "Phase 1.3 review, Phase 2, rule activation, extraction/integration, new dependencies, historical evidence modification",
+    "no_prohibited_git_operations":  true
+}

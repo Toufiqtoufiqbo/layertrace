@@ -1,0 +1,12 @@
+{
+  "schemarated_aT": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+   "max_single_artifact": 33554096,
+      "max_compression_ratio"

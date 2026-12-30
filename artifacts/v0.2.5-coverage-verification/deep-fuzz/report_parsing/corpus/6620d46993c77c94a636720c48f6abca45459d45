@@ -1,0 +1,53 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a62a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "display_name": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+   }
+   ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records": [
+   {
+  "schem   a_version": "lagggggyertrace.signature.v1{
+        "evidence_id": "ev-c18721ebf11bcf5e",
+        "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03en",
+      "de",
+  "algorithm": "etection_description": "valid UTF-8 with no signd25519",if
+  "i

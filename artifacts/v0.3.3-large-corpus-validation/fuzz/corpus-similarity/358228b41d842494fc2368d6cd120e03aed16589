@@ -1,0 +1,29 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_ve2sion": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_si[ze": 67108864,
+    "max_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 024,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_string_bytes": 256,
+    "max_explanation_features": 32,
+    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0fba0d959ecf3849c887969b05ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261e45979tches_truncated": false
+}

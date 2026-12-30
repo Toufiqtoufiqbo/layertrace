@@ -22,5 +22,9 @@ layertrace-trust.json
 # Temporary files and local logs
 *.tmp
 *.log
+
+# Evidence logs inside artifacts/ are referenced by evidence manifests and must
+# be preserved for bundle integrity (everything else keeps ignoring *.log)
+!artifacts/**/*.log
 Thumbs.db
 .DS_Store

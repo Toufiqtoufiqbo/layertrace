@@ -1,0 +1,23 @@
+{
+  "schrprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limit+s": {
+    "max_file_s=ze": 67108864,
+    "m4,
+    "max_total_byt=s": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_conthntees": 32,	    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_x_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_c#hevaluated": 0,
+  "pairs_t: false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

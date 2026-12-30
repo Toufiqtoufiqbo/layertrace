@@ -1,0 +1,15 @@
+{
+  "schema_version": "lay5T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_fies_per_scan": 2048,
+    "max_embedded_candidates"  "artifact_"deptrings_per_artifact": 2000,
+ ý   "max_string_le11 "key_id": "f1d8fe03-c1c4cf7790c0145a19b5519","
+    }
+  ]

@@ -1,0 +1,18 @@
+{
+  "schema_evriosne": "PROBABLE",
+      "extension": "txt",
+      "e*tizesion_mismatch": false,
+      "extension_note": "extension '.tt' matchd content (UTF-8 text)",
+      "modif": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "l,ayer_id": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF9_TEXT",
+      "mime": "tbxt/plain",
+      "detection_description": "valid UTF-8 wiicant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "e*xtension_mismatch": false,
+      "extension_note": "extension "readonly"0d06170ae empty string"
+  }
+}

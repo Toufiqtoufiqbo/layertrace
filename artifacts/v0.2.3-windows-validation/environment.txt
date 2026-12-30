@@ -1,0 +1,103 @@
+V0.2.3 Native Windows Validation - Environment Snapshot
+Captured: 2026-12-17 (local time PST, UTC-08:00)
+
+=== Operating System ===
+Caption:                 Microsoft Windows 10 Pro
+Version:                 10.0.19045
+BuildNumber:             19045
+OSArchitecture:          64-bit
+TotalVisibleMemorySize:  11968112 KB (~11.4 GiB)
+FreePhysicalMemory:      ~352564 KB at snapshot time (varies; system under normal desktop load)
+
+=== CPU ===
+Name:                    Intel(R) Core(TM) i5-6500 CPU @ 3.20GHz
+NumberOfCores:           4
+NumberOfLogicalProcessors: 4
+
+=== Disk ===
+Drive C: free ~7.8 GB (fluctuates during builds/fuzzing; was ~17.8 GiB before fuzz builds/corpora)
+Note: workspace fuzz/target + fuzz/corpus consume ~1.3+ GiB; no cleanup performed.
+
+=== Shell / Git ===
+PowerShell:              5.1.19041.6456 (Desktop)
+Git:                     git version 2.56.1.windows.2
+Working directory:       C:\Users\Rahim\Documents\Default Project\layertrace
+
+=== Rust / Cargo (default active toolchain) ===
+rustup:                  1.29.3 (edbc831ce 2026-11-02)
+active toolchain:        stable-x86_64-pc-windows-gnu (active, default)
+rustc:                   1.100.1 (20ddd0171 2026-11-25)
+  commit-hash:           20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+  commit-date:           2026-11-25
+  host:                  x86_64-pc-windows-gnu
+  release:               1.100.1
+  LLVM version:          23.1.5
+cargo:                   1.100.1 (3acc79c0c 2026-11-05)
+
+=== Installed Rust toolchains ===
+stable-x86_64-pc-windows-gnu (active, default)
+nightly-x86_64-pc-windows-gnu
+nightly-x86_64-pc-windows-msvc
+
+Note: toolchain was not installed under the date-qualified name `nightly-2026-12-13`.
+The installed `nightly-x86_64-pc-windows-gnu` reports:
+  rustc 1.102.0-nightly (a27f10be2 2026-12-13)
+  commit-hash: a27f10be2667d9e20097e243fd5e9c25c6b5c7fe
+  commit-date: 2026-12-13
+  release: 1.102.0-nightly
+  LLVM version: 23.1.7
+  cargo 1.102.0-nightly (7eba9fe95 2026-12-11)
+This is treated as the installed commit-date-equivalent of the required nightly-2026-12-13.
+
+=== Cargo subcommands ===
+cargo-fuzz:              cargo-fuzz 0.13.2  (C:\Users\Rahim\.cargo\bin\cargo-fuzz.exe)
+cargo-audit:             cargo-audit-audit 0.23.0 (C:\Users\Rahim\.cargo\bin\cargo-audit.exe)
+
+=== Tool scan (where.exe / Get-Command) ===
+PRESENT:
+  rustc            C:\Users\Rahim\.cargo\bin\rustc.exe
+  cargo            C:\Users\Rahim\.cargo\bin\cargo.exe
+  rustup           C:\Users\Rahim\.cargo\bin\rustup.exe
+  cargo-fuzz       C:\Users\Rahim\.cargo\bin\cargo-fuzz.exe
+  cargo-audit      C:\Users\Rahim\.cargo\bin\cargo-audit.exe
+  gcc              C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\gcc.exe
+  g++              C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\g++.exe
+  gdb              C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\gdb.exe
+  cmake            C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\cmake.exe
+  ninja            C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\ninja.exe
+  objdump/ar/nm    present in WinLibs mingw64\bin
+  winget           C:\Users\Rahim\AppData\Local\WindowsApps\winget.exe
+  python           C:\Users\Rahim\AppData\Local\Microsoft\WindowsApps\python.exe (WindowsApps stub)
+
+MISSING:
+  cl               NOT FOUND
+  link             NOT FOUND (link.exe MSVC linker absent)
+  clang            NOT FOUND
+  clang-cl         NOT FOUND
+  llvm-symbolizer  NOT FOUND
+  llvm-config      NOT FOUND
+  vswhere          NOT FOUND at standard path:
+                   C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe
+
+=== Visual Studio / Build Tools / SDK / LLVM directories ===
+C:\Program Files (x86)\Microsoft Visual Studio  exists=False
+C:\Program Files\Microsoft Visual Studio        exists=False
+C:\Program Files (x86)\Windows Kits\10         exists=False
+C:\Program Files\LLVM                          exists=False
+C:\Program Files (x86)\LLVM                    exists=False
+
+=== GCC / MinGW (present, used only for local libFuzzer runtime workaround) ===
+gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+
+=== Network / advisory database ===
+Network access: GitHub reachable (HTTP 200) during prior check.
+cargo audit: fetched/loaded 1654 security advisories from C:\Users\Rahim\.cargo\advisory-db and scanned 130 crate dependencies in Cargo.lock.
+
+=== MSVC link probe (toolchain-check.log) ===
+rustc +nightly-x86_64-pc-windows-msvc tiny probe:
+  exit_code=1
+  error: linker `link.exe` not found
+  note: the msvc targets depend on the msvc linker but `link.exe` was not found
+  note: please ensure that Visual Studio 2017 or later, or Build Tools for Visual Studio were installed with the Visual C++ option
+MSVC / LLVM native fuzzing prerequisites are absent and were not installed (would require admin/system-level installation, not performed).

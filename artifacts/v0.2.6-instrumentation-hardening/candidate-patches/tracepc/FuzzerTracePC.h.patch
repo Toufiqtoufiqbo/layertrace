@@ -1,0 +1,169 @@
+﻿git.exe : warning: in the working copy of 'C:\Users\Rahim\Documents\Default 
+Project\layertrace\artifacts\v0.2.3-windows-validation\tools\libfuzzer\FuzzerTracePC.h', LF will be replaced by CRLF 
+the next time Git touches it
+At line:5 char:68
++ ... ring]$out) { $o = & git diff --no-index -- "$old" "$new" 2>&1 | Out-S ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'C:\Users\Rahim\Documents\Default 
+Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\tracepc\FuzzerTracePC.h', LF will be 
+replaced by CRLF the next time Git touches it
+diff --git "a/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.3-windows-validation\\tools\\libfuzzer\\FuzzerTracePC.h" "b/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\candidate-patches\\tracepc\\FuzzerTracePC.h"
+index af1f9d8..e6584cc 100644
+--- "a/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.3-windows-validation\\tools\\libfuzzer\\FuzzerTracePC.h"	
++++ "b/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\candidate-patches\\tracepc\\FuzzerTracePC.h"	
+@@ -81,11 +81,11 @@ class TracePC {
+   void UpdateObservedPCs();
+   template <class Callback> size_t CollectFeatures(Callback CB) const;
+ 
+-  void ResetMaps() {
+-    ValueProfileMap.Reset();
+-    ClearExtraCounters();
+-    ClearInlineCounters();
+-  }
++  void ResetMaps();
++  bool FinalizeLayout();
++  bool IsLayoutValid() const { return LayoutFinalized && LayoutValid; }
++  int LayoutErrorCode() const { return LayoutError; }
++  const char *LayoutErrorText() const;
+ 
+   void ClearInlineCounters();
+ 
+@@ -129,10 +129,10 @@ class TracePC {
+   bool PcIsFuncEntry(const PCTableEntry *TE) { return TE->PCFlags & 1; }
+ 
+ private:
+-  bool UseCounters = false;
+-  uint32_t UseValueProfileMask = false;
+-  bool DoPrintNewPCs = false;
+-  size_t NumPrintNewFuncs = 0;
++  bool UseCounters;
++  uint32_t UseValueProfileMask;
++  bool DoPrintNewPCs;
++  size_t NumPrintNewFuncs;
+ 
+   // Module represents the array of 8-bit counters split into regions
+   // such that every region, except maybe the first and the last one, is one
+@@ -147,16 +147,28 @@ private:
+     size_t NumRegions;
+     uint8_t *Start() { return Regions[0].Start; }
+     uint8_t *Stop()  { return Regions[NumRegions - 1].Stop; }
+-    size_t Size()   { return Stop() - Start(); }
++    size_t Size()   {
++      return static_cast<size_t>(reinterpret_cast<uintptr_t>(Stop()) -
++                                 reinterpret_cast<uintptr_t>(Start()));
++    }
+     size_t  Idx(uint8_t *P) {
+-      assert(P >= Start() && P < Stop());
+-      return P - Start();
++      uintptr_t p = reinterpret_cast<uintptr_t>(P);
++      uintptr_t s = reinterpret_cast<uintptr_t>(Start());
++      uintptr_t e = reinterpret_cast<uintptr_t>(Stop());
++      assert(p >= s && p < e);
++      return static_cast<size_t>(p - s);
+     }
+   };
+ 
++  static bool ValidateModuleRegions(const Module &M, uintptr_t &OutStart,
++                                    uintptr_t &OutStop, size_t &OutSize);
++
+   Module Modules[4096];
+-  size_t NumModules;  // linker-initialized.
++  size_t NumModules;  // static zero-initialized; must survive any ctor order.
+   size_t NumInline8bitCounters;
++  bool LayoutFinalized;
++  bool LayoutValid;
++  int LayoutError;
+ 
+   template <class Callback>
+   void IterateCounterRegions(Callback CB) {
+@@ -172,7 +184,7 @@ private:
+   std::set<const PCTableEntry *> ObservedPCs;
+   std::unordered_map<uintptr_t, uintptr_t> ObservedFuncs;  // PC => Counter.
+ 
+-  uint8_t *FocusFunctionCounterPtr = nullptr;
++  uint8_t *FocusFunctionCounterPtr;
+ 
+   ValueBitMap ValueProfileMap;
+   uintptr_t InitialStack;
+@@ -186,26 +198,33 @@ size_t ForEachNonZeroByte(const uint8_t *Begin, const uint8_t *End,
+   typedef uintptr_t LargeType;
+   const size_t Step = sizeof(LargeType) / sizeof(uint8_t);
+   const size_t StepMask = Step - 1;
+-  auto P = Begin;
++  uintptr_t BeginAddr = reinterpret_cast<uintptr_t>(Begin);
++  uintptr_t EndAddr = reinterpret_cast<uintptr_t>(End);
++  if (BeginAddr >= EndAddr) return 0; // empty or malformed range: no access
++  size_t Len = static_cast<size_t>(EndAddr - BeginAddr);
++  size_t Off = 0;
+   // Iterate by 1 byte until either the alignment boundary or the end.
+-  for (; reinterpret_cast<uintptr_t>(P) & StepMask && P < End; P++)
+-    if (uint8_t V = *P)
+-      Handle8bitCounter(FirstFeature, P - Begin, V);
+-
+-  // Iterate by Step bytes at a time.
+-  for (; P + Step <= End; P += Step)
+-    if (LargeType Bundle = *reinterpret_cast<const LargeType *>(P)) {
++  while (Off < Len && ((BeginAddr + Off) & StepMask) != 0) {
++    if (uint8_t V = Begin[Off]) Handle8bitCounter(FirstFeature, Off, V);
++    Off++;
++  }
++  // Iterate by Step bytes at a time using constant-size builtin copy
++  // (compiles to a single unaligned x86-64 load; no libc call).
++  for (; Off + Step <= Len; Off += Step) {
++    LargeType Bundle = 0;
++    __builtin_memcpy(&Bundle, Begin + Off, sizeof(LargeType));
++    if (Bundle) {
+       Bundle = HostToLE(Bundle);
+       for (size_t I = 0; I < Step; I++, Bundle >>= 8)
+         if (uint8_t V = Bundle & 0xff)
+-          Handle8bitCounter(FirstFeature, P - Begin + I, V);
++          Handle8bitCounter(FirstFeature, Off + I, V);
+     }
+-
+-  // Iterate by 1 byte until the end.
+-  for (; P < End; P++)
+-    if (uint8_t V = *P)
+-      Handle8bitCounter(FirstFeature, P - Begin, V);
+-  return End - Begin;
++  }
++  // Iterate by 1 byte until the end (Off + Step never overflows; Len bounded).
++  for (; Off < Len; Off++) {
++    if (uint8_t V = Begin[Off]) Handle8bitCounter(FirstFeature, Off, V);
++  }
++  return Len;
+ }
+ 
+ // Given a non-zero Counter returns a number in the range [0,7].
+@@ -246,6 +265,7 @@ TracePC::CollectFeatures(Callback HandleFeature) const {
+       HandleFeature(static_cast<uint32_t>(FirstFeature + Idx));
+   };
+ 
++  if (!LayoutFinalized || !LayoutValid) return 0;
+   size_t FirstFeature = 0;
+ 
+   for (size_t i = 0; i < NumModules; i++) {
+@@ -257,9 +277,17 @@ TracePC::CollectFeatures(Callback HandleFeature) const {
+     }
+   }
+ 
+-  FirstFeature +=
+-      8 * ForEachNonZeroByte(ExtraCountersBegin(), ExtraCountersEnd(),
+-                             FirstFeature, Handle8bitCounter);
++  // Only validated logical extra-counter regions are observed; marker bytes,
++  // linker padding and sentinels are never included.
++  const size_t ExtraRegions = ExtraCountersRegionCount();
++  for (size_t i = 0; i < ExtraRegions; i++) {
++    const uint8_t *Start = ExtraCountersRegionStart(i);
++    size_t Len = ExtraCountersRegionLength(i);
++    if (!Start || Len == 0) continue;
++    const uint8_t *End = Start + Len; // validated region inside section
++    FirstFeature += 8 * ForEachNonZeroByte(Start, End, FirstFeature,
++                                           Handle8bitCounter);
++  }
+ 
+   if (UseValueProfileMask) {
+     ValueProfileMap.ForEach([&](size_t Idx) {
+

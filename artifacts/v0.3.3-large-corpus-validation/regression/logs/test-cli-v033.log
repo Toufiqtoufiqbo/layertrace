@@ -1,0 +1,11 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running tests\similarity_cli_v033.rs (D:\v30target\debug\build\layertrace-cli/0a0ad7d95297dd6e\out\similarity_cli_v033-0a0ad7d95297dd6e.exe)
+
+running 4 tests
+test memory_budget_exhaustion_is_explicit_and_leaves_no_snapshot ... ok
+test snapshot_flags_require_snapshot_dir_and_historical_results_report ... ok
+test snapshot_cli_cross_root_cursor_is_stale_but_legacy_cursor_is_bound_by_identity ... ok
+test snapshot_cli_lifecycle_reuse_stale_refresh_and_corruption ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+

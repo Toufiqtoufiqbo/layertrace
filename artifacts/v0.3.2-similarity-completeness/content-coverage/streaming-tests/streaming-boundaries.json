@@ -1,0 +1,31 @@
+{
+  "base_coverage": {
+    "byte_coverage_micros": 1000000,
+    "bytes_available": 1572864,
+    "bytes_examined": 1572864,
+    "bytes_unexamined": 0,
+    "chunk_hashes_retained": 1400,
+    "chunk_occurrences_total": 1400,
+    "chunk_retention_status": "FULL",
+    "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+    "examined_sections_sha256": "93358cc9ad48bba0d8f8f9c59b4754ee75a1fdfa072eb96363d0a61449dc1922",
+    "model_version": "layertrace.content-coverage.v2",
+    "scope": "valid_declared_section_ranges",
+    "status": "FULL",
+    "unexamined_ranges": [],
+    "unexamined_ranges_count": 0,
+    "unexamined_ranges_truncated": false
+  },
+  "cdc_streaming_blocks_equal_single_slice_custom_chunker": true,
+  "chunk_count_base_matches": true,
+  "fingerprint_bytes_equals_file_content_chunks": true,
+  "fingerprint_bytes_repeat_equal": true,
+  "fingerprint_file_repeat_equal": true,
+  "insert_512_mid_coverage": {
+    "bytes_available": 1573376,
+    "bytes_examined": 1573376,
+    "coverage_status": "FULL"
+  },
+  "schema_version": "layertrace.v032.streaming-boundaries.v1",
+  "streaming_block_bytes": 65536
+}

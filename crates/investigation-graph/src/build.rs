@@ -15,7 +15,9 @@ use crate::model::{
     GraphNode, InvestigationGraph, LayerNode, NodePayload, OperationNode, OperationStatus,
     Provenance, ProvenanceOrigin, RelationshipType, confidence_rank,
 };
-use crate::source::{BinaryFact, EvidenceFact, InvestigationSource, LayerFact, OperationFact};
+use crate::source::{
+    BinaryFact, EvidenceFact, InvestigationSource, LayerFact, OperationFact, SimilarityFindingFact,
+};
 
 /// Builds one [`InvestigationGraph`] under an explicit resource envelope.
 #[derive(Debug, Clone)]
@@ -32,7 +34,21 @@ impl GraphBuilder {
 
     /// Build a graph from the given facts.
     pub fn build(&self, source: &InvestigationSource) -> GraphResult<InvestigationGraph> {
-        Builder::new(self.limits.clone()).run(source)
+        Builder::new(self.limits.clone()).run(source, &[])
+    }
+
+    /// Build a graph from the given facts plus similarity finding facts.
+    ///
+    /// The existing `build` behaviour is exactly preserved when `findings` is
+    /// empty. Similarity findings become existing `BINARY_FINDING` nodes with
+    /// the existing `INDICATOR` finding type plus `ANALYZED_BY`, `LOCATED_IN`
+    /// and optional `SUPPORTED_BY` edges.
+    pub fn build_with_similarity_facts(
+        &self,
+        source: &InvestigationSource,
+        findings: &[SimilarityFindingFact],
+    ) -> GraphResult<InvestigationGraph> {
+        Builder::new(self.limits.clone()).run(source, findings)
     }
 }
 
@@ -68,7 +84,11 @@ impl Builder {
         }
     }
 
-    fn run(mut self, source: &InvestigationSource) -> GraphResult<InvestigationGraph> {
+    fn run(
+        mut self,
+        source: &InvestigationSource,
+        similarity_findings: &[SimilarityFindingFact],
+    ) -> GraphResult<InvestigationGraph> {
         if source.case_id.is_empty() {
             return Err(GraphError::InvalidSource("empty case id".into()));
         }
@@ -140,9 +160,70 @@ impl Builder {
         self.materialize_operations(&layer_facts, &source.tool.version)?;
         self.materialize_evidence(&evidence_facts)?;
         self.materialize_binaries(&binary_facts)?;
+        self.materialize_similarity_findings(similarity_findings)?;
         self.link_layers(&layer_facts)?;
         self.link_evidence(&evidence_facts)?;
         self.finish(source)
+    }
+
+    fn materialize_similarity_findings(
+        &mut self,
+        findings: &[SimilarityFindingFact],
+    ) -> GraphResult<()> {
+        for fact in findings {
+            if fact.subtype.is_empty() {
+                return Err(GraphError::InvalidSource(
+                    "similarity finding has an empty subtype".into(),
+                ));
+            }
+            self.check_text(&fact.subtype, "similarity finding subtype")?;
+            let artifact_node = self.artifact_node(&fact.artifact_sha256)?.to_string();
+            let mut metadata = fact.metadata.clone();
+            if let Some(existing) = metadata.get("finding_subtype") {
+                if existing != &fact.subtype {
+                    return Err(GraphError::InvalidSource(
+                        "similarity finding metadata contains a conflicting finding_subtype"
+                            .into(),
+                    ));
+                }
+            }
+            metadata.insert("finding_subtype".to_string(), fact.subtype.clone());
+            let payload = BinaryFindingNode {
+                artifact_sha256: fact.artifact_sha256.clone(),
+                finding_type: BinaryFindingType::Indicator,
+                confidence: fact.confidence,
+                metadata,
+                source_section: None,
+                source_offset: None,
+                evidence_id: fact.evidence_id.clone(),
+            };
+            let finding_node = self.add_binary_finding(payload)?;
+            self.insert_edge(
+                RelationshipType::AnalyzedBy,
+                &artifact_node,
+                &finding_node,
+                Provenance {
+                    origin: ProvenanceOrigin::BinaryAnalysis,
+                    record_id: fact.artifact_sha256.clone(),
+                    source_offset: None,
+                    detail: format!(
+                        "artifact '{}' analyzed by similarity finding '{}'",
+                        fact.artifact_sha256, fact.subtype
+                    ),
+                },
+                Vec::new(),
+                fact.confidence,
+                "similarity-finding-analysis",
+            )?;
+            self.link_binary_finding(
+                &artifact_node,
+                &finding_node,
+                fact.evidence_id.as_deref(),
+                fact.confidence,
+                "similarity-finding-analysis",
+            )?;
+        }
+        Ok(())
     }
 
     // ----------------------------------------------------------- collection
@@ -894,7 +975,49 @@ impl Builder {
             nodes: self.nodes.into_values().collect(),
             edges: self.edges.into_values().collect(),
         };
-        graph.with_computed_id()
+        let graph = graph.with_computed_id()?;
+
+        // Construction must never hand back a graph that later validation
+        // rejects: check text/serialized limits first for accurate errors,
+        // then run the full validator (provenance cycles and chain length).
+        if let Some((what, actual, limit)) =
+            crate::validate::first_string_limit_violation(&graph, &self.limits)
+        {
+            return Err(GraphError::LimitExceeded {
+                what,
+                actual: actual as u64,
+                limit: limit as u64,
+            });
+        }
+        let serialized = crate::validate::serialized_size(&graph).map_err(GraphError::Json)?;
+        if serialized > self.limits.max_serialized_bytes {
+            return Err(GraphError::LimitExceeded {
+                what: "serialized graph size".into(),
+                actual: serialized as u64,
+                limit: self.limits.max_serialized_bytes as u64,
+            });
+        }
+        let report = crate::validate::validate_graph(&graph, &self.limits);
+        if !report.valid {
+            if report
+                .errors
+                .iter()
+                .any(|issue| issue.code == "PROVENANCE_CHAIN_TOO_LONG")
+            {
+                let actual =
+                    crate::validate::max_provenance_chain_length(&graph).unwrap_or(0) as u64;
+                return Err(GraphError::LimitExceeded {
+                    what: "provenance chain".into(),
+                    actual,
+                    limit: self.limits.max_provenance_chain as u64,
+                });
+            }
+            return Err(GraphError::InvalidSource(format!(
+                "built graph failed validation: {}",
+                report.summary()
+            )));
+        }
+        Ok(graph)
     }
 
     // ------------------------------------------------------------- helpers

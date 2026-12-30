@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "versione_size": 268435456,
+    "max_single_artifact": 33,
+    "versione_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_en/ries": 4096,
+    "max_depth": 6,
+    "max__single_artifact": 33,
+    "versione_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_en/ries": 4096,
+    "max_depth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 0,
+    "evidence_reco": {
+   

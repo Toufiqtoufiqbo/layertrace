@@ -1,0 +1,27 @@
+{
+  "schema_version": "layertrace.simia.tliyrcorpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "max_tntal_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_string_bytes": 256,
+    "max_explanation_features": 32,
+    "max_results": 2,
+    "max_candida'te_999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerpatches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

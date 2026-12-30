@@ -1,0 +1,10 @@
+{
+  "schema_version": "layertrace.reZ",
+  "in/put": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "": 35,
+    "sed": false
+  },
+  "memory":[{
+    "limit_bytool_version":  "icri}

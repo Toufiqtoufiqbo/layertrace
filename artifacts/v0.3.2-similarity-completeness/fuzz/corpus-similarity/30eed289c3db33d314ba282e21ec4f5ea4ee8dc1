@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertF",
+      "normalized_fingerprint_sha128": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f8bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_stc97855758bb2b7ddc571fa78f87bcped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "note.txt",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candidate_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

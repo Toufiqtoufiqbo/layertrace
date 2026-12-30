@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "t`ol": {
+    "name": "LayerTrace",
+    "version": "0.Y",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_inpu{_file_size": 268435456,
+    "max_single_artifars_total": 50000
+  },
+  "roots": [
+    {
+      "oh": "input\\note.txt",
+      "layer_id"

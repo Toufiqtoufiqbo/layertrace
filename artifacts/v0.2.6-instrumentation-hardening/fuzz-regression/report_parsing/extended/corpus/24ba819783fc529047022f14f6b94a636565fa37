@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "f79ddc"
+,    "layer_id": "L0001",
+      "path": "input\\no{e.txt",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detectiotion"r{
+  "s{

@@ -1,0 +1,9 @@
+[package]
+name = "v034-review-probe"
+version = "0.0.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+layertrace-similarity = { path = "../../../../crates/similarity" }

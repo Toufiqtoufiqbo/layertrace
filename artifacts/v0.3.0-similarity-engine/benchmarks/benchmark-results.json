@@ -1,0 +1,226 @@
+﻿{
+    "schema_version":  "layertrace.similarity.benchmark.v1",
+    "algorithm_version":  "layertrace.similarity.weighted-jaccard.v1",
+    "fingerprint_version":  "layertrace.fingerprint.v1",
+    "platform":  "windows/x86_64",
+    "measurement_environment":  {
+                                    "process_peak_working_set_bytes":  9527296,
+                                    "process_peak_working_set_mib":  9.086,
+                                    "sampling_interval_ms":  20,
+                                    "samples":  128,
+                                    "wall_seconds":  4.929,
+                                    "build_profile":  "release",
+                                    "tool":  "artifacts/v0.3.0-similarity-engine/scripts/run-benchmarks.ps1"
+                                },
+    "fingerprinting":  [
+                           {
+                               "input_bytes":  9216,
+                               "iterations":  30,
+                               "total_ms":  9.2468,
+                               "avg_ms":  0.3082266666666667,
+                               "throughput_mib_s":  28.51493219275857,
+                               "content_chunks":  8,
+                               "sampled_content_bytes":  8295,
+                               "content_truncated":  false
+                           },
+                           {
+                               "input_bytes":  21504,
+                               "iterations":  30,
+                               "total_ms":  19.8996,
+                               "avg_ms":  0.66332,
+                               "throughput_mib_s":  30.916921696918532,
+                               "content_chunks":  19,
+                               "sampled_content_bytes":  20583,
+                               "content_truncated":  false
+                           },
+                           {
+                               "input_bytes":  70656,
+                               "iterations":  12,
+                               "total_ms":  25.6578,
+                               "avg_ms":  2.13815,
+                               "throughput_mib_s":  31.51453943829946,
+                               "content_chunks":  57,
+                               "sampled_content_bytes":  69735,
+                               "content_truncated":  false
+                           },
+                           {
+                               "input_bytes":  267264,
+                               "iterations":  12,
+                               "total_ms":  93.3277,
+                               "avg_ms":  7.777308333333333,
+                               "throughput_mib_s":  32.77262538346064,
+                               "content_chunks":  231,
+                               "sampled_content_bytes":  266343,
+                               "content_truncated":  false
+                           },
+                           {
+                               "input_bytes":  1053696,
+                               "iterations":  6,
+                               "total_ms":  182.0795,
+                               "avg_ms":  30.34658333333333,
+                               "throughput_mib_s":  33.11354037659374,
+                               "content_chunks":  512,
+                               "sampled_content_bytes":  1048576,
+                               "content_truncated":  true
+                           },
+                           {
+                               "input_bytes":  4199424,
+                               "iterations":  3,
+                               "total_ms":  295.8215,
+                               "avg_ms":  98.60716666666667,
+                               "throughput_mib_s":  40.614520707588866,
+                               "content_chunks":  512,
+                               "sampled_content_bytes":  1048576,
+                               "content_truncated":  true
+                           }
+                       ],
+    "pairwise_comparison":  {
+                                "input_bytes":  534528,
+                                "iterations":  200,
+                                "total_ms":  53.4963,
+                                "avg_ms":  0.2674815,
+                                "overall_score":  0.997934,
+                                "component_count":  4,
+                                "shared_features":  32,
+                                "different_features":  2
+                            },
+    "corpus_scaling":  [
+                           {
+                               "files":  8,
+                               "total_input_bytes":  12288,
+                               "possible_pairs":  28,
+                               "candidate_pairs":  4,
+                               "pairs_evaluated":  4,
+                               "all_pairs_avoided_ratio":  0.8571428571428572,
+                               "pairs_truncated":  false,
+                               "indexing_iterations":  3,
+                               "indexing_avg_ms":  16.16613333333333,
+                               "indexing_files_per_s":  494.86168615871867,
+                               "search_iterations":  3,
+                               "search_avg_ms":  3.9723666666666664,
+                               "matches_shown":  4,
+                               "total_matches":  4,
+                               "skipped_count":  0
+                           },
+                           {
+                               "files":  16,
+                               "total_input_bytes":  24576,
+                               "possible_pairs":  120,
+                               "candidate_pairs":  24,
+                               "pairs_evaluated":  24,
+                               "all_pairs_avoided_ratio":  0.8,
+                               "pairs_truncated":  false,
+                               "indexing_iterations":  3,
+                               "indexing_avg_ms":  18.3825,
+                               "indexing_files_per_s":  870.3930368557052,
+                               "search_iterations":  3,
+                               "search_avg_ms":  9.384166666666667,
+                               "matches_shown":  20,
+                               "total_matches":  24,
+                               "skipped_count":  0
+                           },
+                           {
+                               "files":  32,
+                               "total_input_bytes":  49152,
+                               "possible_pairs":  496,
+                               "candidate_pairs":  112,
+                               "pairs_evaluated":  112,
+                               "all_pairs_avoided_ratio":  0.7741935483870968,
+                               "pairs_truncated":  false,
+                               "indexing_iterations":  3,
+                               "indexing_avg_ms":  24.805133333333334,
+                               "indexing_files_per_s":  1290.055553017252,
+                               "search_iterations":  3,
+                               "search_avg_ms":  22.306033333333332,
+                               "matches_shown":  20,
+                               "total_matches":  112,
+                               "skipped_count":  0
+                           },
+                           {
+                               "files":  64,
+                               "total_input_bytes":  98304,
+                               "possible_pairs":  2016,
+                               "candidate_pairs":  480,
+                               "pairs_evaluated":  480,
+                               "all_pairs_avoided_ratio":  0.7619047619047619,
+                               "pairs_truncated":  false,
+                               "indexing_iterations":  2,
+                               "indexing_avg_ms":  89.061,
+                               "indexing_files_per_s":  718.6085941096552,
+                               "search_iterations":  3,
+                               "search_avg_ms":  59.04743333333334,
+                               "matches_shown":  20,
+                               "total_matches":  480,
+                               "skipped_count":  0
+                           },
+                           {
+                               "files":  128,
+                               "total_input_bytes":  196608,
+                               "possible_pairs":  8128,
+                               "candidate_pairs":  1984,
+                               "pairs_evaluated":  1984,
+                               "all_pairs_avoided_ratio":  0.7559055118110236,
+                               "pairs_truncated":  false,
+                               "indexing_iterations":  2,
+                               "indexing_avg_ms":  176.7055,
+                               "indexing_files_per_s":  724.3690773631835,
+                               "search_iterations":  2,
+                               "search_avg_ms":  179.56545,
+                               "matches_shown":  20,
+                               "total_matches":  1984,
+                               "skipped_count":  0
+                           },
+                           {
+                               "files":  256,
+                               "total_input_bytes":  393216,
+                               "possible_pairs":  32640,
+                               "candidate_pairs":  8064,
+                               "pairs_evaluated":  8064,
+                               "all_pairs_avoided_ratio":  0.7529411764705882,
+                               "pairs_truncated":  false,
+                               "indexing_iterations":  2,
+                               "indexing_avg_ms":  342.9898,
+                               "indexing_files_per_s":  746.3778806250215,
+                               "search_iterations":  2,
+                               "search_avg_ms":  606.5626,
+                               "matches_shown":  20,
+                               "total_matches":  8064,
+                               "skipped_count":  0
+                           }
+                       ],
+    "serialization":  [
+                          {
+                              "document":  "pairwise_comparison_pretty_roundtrip",
+                              "json_bytes":  8309,
+                              "iterations":  200,
+                              "total_ms":  15.3355,
+                              "avg_ms":  0.0766775,
+                              "throughput_mib_s":  103.3429610383689,
+                              "roundtrip_valid":  true
+                          },
+                          {
+                              "document":  "corpus_result_pretty_roundtrip",
+                              "json_bytes":  163660,
+                              "iterations":  50,
+                              "total_ms":  87.5257,
+                              "avg_ms":  1.750514,
+                              "throughput_mib_s":  89.16143408338743,
+                              "roundtrip_valid":  true
+                          },
+                          {
+                              "document":  "corpus_result_compact_roundtrip",
+                              "json_bytes":  115113,
+                              "iterations":  50,
+                              "total_ms":  80.52579999999999,
+                              "avg_ms":  1.6105159999999998,
+                              "throughput_mib_s":  68.1646823654485,
+                              "roundtrip_valid":  true
+                          }
+                      ],
+    "complexity_notes":  [
+                             "Fingerprinting is linear in input bytes up to the content sampling cap (max_content_bytes_per_file); retained chunk sets are capped by max_content_chunks.",
+                             "Pairwise comparison is linear in the bounded feature-set sizes, not in file byte size; feature lists are bounded by max_explanation_features.",
+                             "Corpus search indexes candidate tokens in a single pass and evaluates only same-format pairs sharing a token, capped by max_candidate_pairs; top-k matches are retained in bounded memory.",
+                             "Candidate filtering avoids evaluating cross-format pairs and pairs with no shared section/import/export/content token; the pair cap bounds worst-case quadratic work."
+                         ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_size"                                                                                                     : 268435456,
+    "m1dd822a5ee9cd2 empty-15T13:33: }
+}

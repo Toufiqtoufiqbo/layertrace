@@ -1,0 +1,46 @@
+{
+  "candidate_pairs": 115,
+  "candidate_recall": 0.4078014184397163,
+  "candidate_reduction": 0.5921985815602837,
+  "complete_vs_direct_reference_differences": 0,
+  "empty_section_pair_candidate": true,
+  "engine_matches_pure_filter": true,
+  "excluded_files": 6,
+  "excluded_sample": [
+    {
+      "code": "MALFORMED_BINARY",
+      "name": "corrupt-bad-magic.exe"
+    },
+    {
+      "code": "MALFORMED_BINARY",
+      "name": "corrupt-truncated.elf"
+    },
+    {
+      "code": "MALFORMED_BINARY",
+      "name": "corrupt-truncated.exe"
+    },
+    {
+      "code": "MALFORMED_BINARY",
+      "name": "corrupt-truncated.macho"
+    },
+    {
+      "code": "UNSUPPORTED_FORMAT",
+      "name": "random.bin"
+    },
+    {
+      "code": "UNSUPPORTED_FORMAT",
+      "name": "tiny-invalid.bin"
+    }
+  ],
+  "fixture_input_files": 36,
+  "high_score_candidates": 107,
+  "high_score_ge_0_75_total": 107,
+  "high_score_recall": 1.0,
+  "indexed_files": 30,
+  "missed_high_score_pairs": [],
+  "missed_zero_or_empty_pairs": [],
+  "pairs_evaluated": 115,
+  "possible_comparable_pairs": 282,
+  "pure_filter_ms": 0.3268,
+  "zero_section_pair_candidate": true
+}

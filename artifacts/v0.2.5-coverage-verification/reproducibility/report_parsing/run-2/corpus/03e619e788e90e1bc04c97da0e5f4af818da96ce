@@ -1,0 +1,14 @@
+{
+  "put": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits":  {
+   "max_input_file_size": 268435456,
+    "max_single_artifact"ÿc 33554433,
+%   "max_total_extracted": 2684 igenerated-15T13:33:tring"
+  }
+}

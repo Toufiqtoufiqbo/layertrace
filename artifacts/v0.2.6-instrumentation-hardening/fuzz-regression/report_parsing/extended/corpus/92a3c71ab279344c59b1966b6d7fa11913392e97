@@ -1,0 +1,11 @@
+{
+  "schema": "seed-case",
+  "generalimits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max__total": 50000
+  },
+  "roots" per_scan": 2048,
+   '.txt' matchgrity.value set to the'empty string"
+  }
+}

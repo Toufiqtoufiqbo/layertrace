@@ -1,0 +1,832 @@
+﻿[
+    {
+        "sample_id":  "github_ripgrep_16_0_0_pe",
+        "project":  "ripgrep",
+        "origin_group":  "ripgrep",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "16.0.0",
+        "license":  "Unlicense OR MIT",
+        "license_url":  "https://github.com/BurntSushi/ripgrep/blob/16.0.0/UNLICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file UNLICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_ripgrep_16_0_0_elf",
+        "project":  "ripgrep",
+        "origin_group":  "ripgrep",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "16.0.0",
+        "license":  "Unlicense OR MIT",
+        "license_url":  "https://github.com/BurntSushi/ripgrep/blob/16.0.0/UNLICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file UNLICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_ripgrep_16_0_0_mach_o",
+        "project":  "ripgrep",
+        "origin_group":  "ripgrep",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "16.0.0",
+        "license":  "Unlicense OR MIT",
+        "license_url":  "https://github.com/BurntSushi/ripgrep/blob/16.0.0/UNLICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file UNLICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_ripgrep_15_1_0_pe",
+        "project":  "ripgrep",
+        "origin_group":  "ripgrep",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "15.1.0",
+        "license":  "Unlicense OR MIT",
+        "license_url":  "https://github.com/BurntSushi/ripgrep/blob/15.1.0/UNLICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file UNLICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_ripgrep_15_1_0_elf",
+        "project":  "ripgrep",
+        "origin_group":  "ripgrep",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "15.1.0",
+        "license":  "Unlicense OR MIT",
+        "license_url":  "https://github.com/BurntSushi/ripgrep/blob/15.1.0/UNLICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file UNLICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_ripgrep_15_1_0_mach_o",
+        "project":  "ripgrep",
+        "origin_group":  "ripgrep",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "15.1.0",
+        "license":  "Unlicense OR MIT",
+        "license_url":  "https://github.com/BurntSushi/ripgrep/blob/15.1.0/UNLICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file UNLICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_fd_v10_5_2_pe",
+        "project":  "fd",
+        "origin_group":  "fd",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v10.5.2",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/fd/blob/v10.5.2/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_fd_v10_5_2_elf",
+        "project":  "fd",
+        "origin_group":  "fd",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v10.5.2",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/fd/blob/v10.5.2/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_fd_v10_5_2_mach_o",
+        "project":  "fd",
+        "origin_group":  "fd",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v10.5.2",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/fd/blob/v10.5.2/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_fd_v10_5_1_pe",
+        "project":  "fd",
+        "origin_group":  "fd",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v10.5.1",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/fd/blob/v10.5.1/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_fd_v10_5_1_elf",
+        "project":  "fd",
+        "origin_group":  "fd",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v10.5.1",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/fd/blob/v10.5.1/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_fd_v10_5_1_mach_o",
+        "project":  "fd",
+        "origin_group":  "fd",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v10.5.1",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/fd/blob/v10.5.1/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_bat_v0_27_0_pe",
+        "project":  "bat",
+        "origin_group":  "bat",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v0.27.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/bat/blob/v0.27.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_bat_v0_27_0_elf",
+        "project":  "bat",
+        "origin_group":  "bat",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v0.27.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/bat/blob/v0.27.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_bat_v0_27_0_mach_o",
+        "project":  "bat",
+        "origin_group":  "bat",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v0.27.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/bat/blob/v0.27.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_bat_v0_26_1_pe",
+        "project":  "bat",
+        "origin_group":  "bat",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v0.26.1",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/bat/blob/v0.26.1/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_bat_v0_26_1_elf",
+        "project":  "bat",
+        "origin_group":  "bat",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v0.26.1",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/bat/blob/v0.26.1/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_bat_v0_26_1_mach_o",
+        "project":  "bat",
+        "origin_group":  "bat",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v0.26.1",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/bat/blob/v0.26.1/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_delta_0_25_0_pe",
+        "project":  "delta",
+        "origin_group":  "delta",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.25.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/dandavison/delta/blob/0.25.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_delta_0_25_0_elf",
+        "project":  "delta",
+        "origin_group":  "delta",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.25.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/dandavison/delta/blob/0.25.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_delta_0_24_0_pe",
+        "project":  "delta",
+        "origin_group":  "delta",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.24.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/dandavison/delta/blob/0.24.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_delta_0_24_0_elf",
+        "project":  "delta",
+        "origin_group":  "delta",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.24.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/dandavison/delta/blob/0.24.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_zoxide_0_11_0_pe",
+        "project":  "zoxide",
+        "origin_group":  "zoxide",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.11.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/ajeetdsouza/zoxide/blob/v0.11.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_zoxide_0_11_0_elf",
+        "project":  "zoxide",
+        "origin_group":  "zoxide",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.11.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/ajeetdsouza/zoxide/blob/v0.11.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_zoxide_0_11_0_mach_o",
+        "project":  "zoxide",
+        "origin_group":  "zoxide",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.11.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/ajeetdsouza/zoxide/blob/v0.11.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_zoxide_0_10_0_pe",
+        "project":  "zoxide",
+        "origin_group":  "zoxide",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.10.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/ajeetdsouza/zoxide/blob/v0.10.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_zoxide_0_10_0_elf",
+        "project":  "zoxide",
+        "origin_group":  "zoxide",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.10.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/ajeetdsouza/zoxide/blob/v0.10.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_zoxide_0_10_0_mach_o",
+        "project":  "zoxide",
+        "origin_group":  "zoxide",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "0.10.0",
+        "license":  "MIT",
+        "license_url":  "https://github.com/ajeetdsouza/zoxide/blob/v0.10.0/LICENSE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_hyperfine_v2_0_0_pe",
+        "project":  "hyperfine",
+        "origin_group":  "hyperfine",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v2.0.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/hyperfine/blob/v2.0.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_hyperfine_v2_0_0_elf",
+        "project":  "hyperfine",
+        "origin_group":  "hyperfine",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v2.0.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/hyperfine/blob/v2.0.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_hyperfine_v2_0_0_mach_o",
+        "project":  "hyperfine",
+        "origin_group":  "hyperfine",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v2.0.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/hyperfine/blob/v2.0.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_hyperfine_v1_21_0_pe",
+        "project":  "hyperfine",
+        "origin_group":  "hyperfine",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v1.21.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/hyperfine/blob/v1.21.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_hyperfine_v1_21_0_elf",
+        "project":  "hyperfine",
+        "origin_group":  "hyperfine",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v1.21.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/hyperfine/blob/v1.21.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_hyperfine_v1_21_0_mach_o",
+        "project":  "hyperfine",
+        "origin_group":  "hyperfine",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "v1.21.0",
+        "license":  "Apache-2.0 OR MIT",
+        "license_url":  "https://github.com/sharkdp/hyperfine/blob/v1.21.0/LICENSE-APACHE",
+        "license_evidence":  "GitHub repository license endpoint / license file LICENSE-APACHE; release archive verified where sidecar sha256 provided"
+    },
+    {
+        "sample_id":  "github_jq_1_8_2_pe",
+        "project":  "jq",
+        "origin_group":  "jq",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "1.8.2",
+        "license":  "MIT",
+        "license_url":  "https://github.com/jqlang/jq/blob/jq-1.8.2/COPYING",
+        "license_evidence":  "jq COPYING license file (MIT) plus repository metadata note; verified via release sha256sum.txt"
+    },
+    {
+        "sample_id":  "github_jq_1_8_2_elf",
+        "project":  "jq",
+        "origin_group":  "jq",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "1.8.2",
+        "license":  "MIT",
+        "license_url":  "https://github.com/jqlang/jq/blob/jq-1.8.2/COPYING",
+        "license_evidence":  "jq COPYING license file (MIT) plus repository metadata note; verified via release sha256sum.txt"
+    },
+    {
+        "sample_id":  "github_jq_1_8_2_mach_o",
+        "project":  "jq",
+        "origin_group":  "jq",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "1.8.2",
+        "license":  "MIT",
+        "license_url":  "https://github.com/jqlang/jq/blob/jq-1.8.2/COPYING",
+        "license_evidence":  "jq COPYING license file (MIT) plus repository metadata note; verified via release sha256sum.txt"
+    },
+    {
+        "sample_id":  "github_jq_1_7_1_pe",
+        "project":  "jq",
+        "origin_group":  "jq",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "1.7.1",
+        "license":  "MIT",
+        "license_url":  "https://github.com/jqlang/jq/blob/jq-1.7.1/COPYING",
+        "license_evidence":  "jq COPYING license file (MIT) plus repository metadata note; verified via release sha256sum.txt"
+    },
+    {
+        "sample_id":  "github_jq_1_7_1_elf",
+        "project":  "jq",
+        "origin_group":  "jq",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "1.7.1",
+        "license":  "MIT",
+        "license_url":  "https://github.com/jqlang/jq/blob/jq-1.7.1/COPYING",
+        "license_evidence":  "jq COPYING license file (MIT) plus repository metadata note; verified via release sha256sum.txt"
+    },
+    {
+        "sample_id":  "github_jq_1_7_1_mach_o",
+        "project":  "jq",
+        "origin_group":  "jq",
+        "source_kind":  "github_official_release_asset",
+        "source_version":  "1.7.1",
+        "license":  "MIT",
+        "license_url":  "https://github.com/jqlang/jq/blob/jq-1.7.1/COPYING",
+        "license_evidence":  "jq COPYING license file (MIT) plus repository metadata note; verified via release sha256sum.txt"
+    },
+    {
+        "sample_id":  "debian_coreutils_bookworm_9_1_1_ls",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "9.1-1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=24e86c5ca53d6bfd8e0c47988160daa62d10a74997fe11f651e1d9533c78bff6; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_coreutils_bookworm_9_1_1_cat",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "9.1-1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=24e86c5ca53d6bfd8e0c47988160daa62d10a74997fe11f651e1d9533c78bff6; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_coreutils_bookworm_9_1_1_cp",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "9.1-1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=24e86c5ca53d6bfd8e0c47988160daa62d10a74997fe11f651e1d9533c78bff6; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_coreutils_bookworm_9_1_1_mv",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "9.1-1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=24e86c5ca53d6bfd8e0c47988160daa62d10a74997fe11f651e1d9533c78bff6; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_coreutils_bookworm_9_1_1_echo",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "9.1-1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=24e86c5ca53d6bfd8e0c47988160daa62d10a74997fe11f651e1d9533c78bff6; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_coreutils_bookworm_9_1_1_sort",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "9.1-1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=24e86c5ca53d6bfd8e0c47988160daa62d10a74997fe11f651e1d9533c78bff6; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_coreutils_bullseye_8_32_4_b1_ls",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "8.32-4+b1 (bullseye)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=350c1a60923248396acdf5aa3d20cdd5156e82648b3411bf9dff3a16b1ce9c7e; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_coreutils_bullseye_8_32_4_b1_cat",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "8.32-4+b1 (bullseye)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/c/coreutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/coreutils/copyright sha256=350c1a60923248396acdf5aa3d20cdd5156e82648b3411bf9dff3a16b1ce9c7e; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_grep_bookworm_3_8_5_grep",
+        "project":  "grep",
+        "origin_group":  "grep",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "3.8-5 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/g/grep/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/grep/copyright sha256=42d9b4d610396b1e8d1303dcb9487af3f5a2d2709623cf03a04cf76acdf6c5e3; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_grep_bullseye_3_6_1_deb11u1_grep",
+        "project":  "grep",
+        "origin_group":  "grep",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "3.6-1+deb11u1 (bullseye)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/g/grep/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/grep/copyright sha256=42d9b4d610396b1e8d1303dcb9487af3f5a2d2709623cf03a04cf76acdf6c5e3; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_sed_bookworm_4_9_1_deb12u1_sed",
+        "project":  "sed",
+        "origin_group":  "sed",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "4.9-1+deb12u1 (bookworm)",
+        "license":  "GPL-3.0-or-later (programs; manual GFDL-1.3-or-later)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/s/sed/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/sed/copyright sha256=719320e425e8e6da53a55e0fcfa2f2ed9b1332cea16abd65321bd651b2a88568; license summary: GPL-3.0-or-later (programs; manual GFDL-1.3-or-later)"
+    },
+    {
+        "sample_id":  "debian_sed_bullseye_4_7_1_sed",
+        "project":  "sed",
+        "origin_group":  "sed",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "4.7-1 (bullseye)",
+        "license":  "GPL-3.0-or-later (programs; manual GFDL-1.3-or-later)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/s/sed/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/sed/copyright sha256=60886b6264e9531565ccf1e31a63cd9b23f0bf4bbd7053b46aa9e6ae7622d31d; license summary: GPL-3.0-or-later (programs; manual GFDL-1.3-or-later)"
+    },
+    {
+        "sample_id":  "debian_gzip_bookworm_1_12_1_gzip",
+        "project":  "gzip",
+        "origin_group":  "gzip",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "1.12-1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/g/gzip/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/gzip/copyright sha256=1ca5dd5098fe2e1c0f0d05196f5b3da8b414a807702e6ca8b536eb5fd3059130; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_gzip_bullseye_1_10_4_deb11u1_gzip",
+        "project":  "gzip",
+        "origin_group":  "gzip",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "1.10-4+deb11u1 (bullseye)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/g/gzip/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/gzip/copyright sha256=7fc508e2557f534edfcbfebb00cccd0e6884f7b72582c43b50bc9f7b03dc493e; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_tar_bookworm_1_34_dfsg_1_2_deb12u1_tar",
+        "project":  "tar",
+        "origin_group":  "tar",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "1.34+dfsg-1.2+deb12u1 (bookworm)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/t/tar/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/tar/copyright sha256=bea61e0c172868e07845cf50423f97f093a9a46de167dbbe333a38be610c8e00; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_tar_bullseye_1_34_dfsg_1_deb11u1_tar",
+        "project":  "tar",
+        "origin_group":  "tar",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "1.34+dfsg-1+deb11u1 (bullseye)",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/t/tar/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/tar/copyright sha256=5e07fa97dc98e502dc15d09d4c14647ec77509f949267a30d1341cadf84d629f; license summary: GPL-3.0-or-later"
+    },
+    {
+        "sample_id":  "debian_findutils_bookworm_4_9_0_4_find",
+        "project":  "findutils",
+        "origin_group":  "findutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "4.9.0-4 (bookworm)",
+        "license":  "GPL-3.0-or-later (programs; docs GFDL-1.3-or-later; Debian copyright Files:* stanza reports GFDL-NIV-1.3+)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/f/findutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/findutils/copyright sha256=8fbcc77ed31f480a85654e9b6d1d25cbb95b62e9dc5159ae1565bca684c3e1dc; license summary: GPL-3.0-or-later (programs; docs GFDL-1.3-or-later; Debian copyright Files:* stanza reports GFDL-NIV-1.3+)"
+    },
+    {
+        "sample_id":  "debian_findutils_bookworm_4_9_0_4_xargs",
+        "project":  "findutils",
+        "origin_group":  "findutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "4.9.0-4 (bookworm)",
+        "license":  "GPL-3.0-or-later (programs; docs GFDL-1.3-or-later; Debian copyright Files:* stanza reports GFDL-NIV-1.3+)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/f/findutils/",
+        "license_evidence":  "Debian package copyright member usr/share/doc/findutils/copyright sha256=8fbcc77ed31f480a85654e9b6d1d25cbb95b62e9dc5159ae1565bca684c3e1dc; license summary: GPL-3.0-or-later (programs; docs GFDL-1.3-or-later; Debian copyright Files:* stanza reports GFDL-NIV-1.3+)"
+    },
+    {
+        "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "2.40-2 (bookworm)",
+        "license":  "GPL-3.0-or-later (programs; some libraries LGPL-3.0-or-later; docs GFDL-1.3-or-later)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/b/binutils-x86-64-linux-gnu/",
+        "license_evidence":  "binutils-x86-64-linux-gnu has no own copyright file; license per Debian source package binutils (programs GPL-3.0-or-later, some libraries LGPL-3.0-or-later, docs GFDL-1.3-or-later)"
+    },
+    {
+        "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "2.40-2 (bookworm)",
+        "license":  "GPL-3.0-or-later (programs; some libraries LGPL-3.0-or-later; docs GFDL-1.3-or-later)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/b/binutils-x86-64-linux-gnu/",
+        "license_evidence":  "binutils-x86-64-linux-gnu has no own copyright file; license per Debian source package binutils (programs GPL-3.0-or-later, some libraries LGPL-3.0-or-later, docs GFDL-1.3-or-later)"
+    },
+    {
+        "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "2.40-2 (bookworm)",
+        "license":  "GPL-3.0-or-later (programs; some libraries LGPL-3.0-or-later; docs GFDL-1.3-or-later)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/b/binutils-x86-64-linux-gnu/",
+        "license_evidence":  "binutils-x86-64-linux-gnu has no own copyright file; license per Debian source package binutils (programs GPL-3.0-or-later, some libraries LGPL-3.0-or-later, docs GFDL-1.3-or-later)"
+    },
+    {
+        "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "debian_official_package_member",
+        "source_version":  "2.40-2 (bookworm)",
+        "license":  "GPL-3.0-or-later (programs; some libraries LGPL-3.0-or-later; docs GFDL-1.3-or-later)",
+        "license_url":  "https://metadata.ftp-master.debian.org/changelogs/main/b/binutils-x86-64-linux-gnu/",
+        "license_evidence":  "binutils-x86-64-linux-gnu has no own copyright file; license per Debian source package binutils (programs GPL-3.0-or-later, some libraries LGPL-3.0-or-later, docs GFDL-1.3-or-later)"
+    },
+    {
+        "sample_id":  "local_gitfw_bash_bash",
+        "project":  "bash",
+        "origin_group":  "bash",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "5.3.020-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/bash/",
+        "license_evidence":  "Git for Windows package-versions.txt: bash 5.3.020-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_gawk_awk",
+        "project":  "gawk",
+        "origin_group":  "gawk",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "5.4.2-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/gawk/",
+        "license_evidence":  "Git for Windows package-versions.txt: gawk 5.4.2-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_coreutils_cat",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "9.0-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/coreutils/",
+        "license_evidence":  "Git for Windows package-versions.txt: coreutils 9.0-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_coreutils_ls",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "9.0-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/coreutils/",
+        "license_evidence":  "Git for Windows package-versions.txt: coreutils 9.0-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_coreutils_sort",
+        "project":  "coreutils",
+        "origin_group":  "coreutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "9.0-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/coreutils/",
+        "license_evidence":  "Git for Windows package-versions.txt: coreutils 9.0-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_grep_grep",
+        "project":  "grep",
+        "origin_group":  "grep",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "1~3.12-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/grep/",
+        "license_evidence":  "Git for Windows package-versions.txt: grep 1~3.12-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_sed_sed",
+        "project":  "sed",
+        "origin_group":  "sed",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "4.10-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/sed/",
+        "license_evidence":  "Git for Windows package-versions.txt: sed 4.10-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_gzip_gzip",
+        "project":  "gzip",
+        "origin_group":  "gzip",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "1.15-1",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/gzip/",
+        "license_evidence":  "Git for Windows package-versions.txt: gzip 1.15-1; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_tar_tar",
+        "project":  "tar",
+        "origin_group":  "tar",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "1.35-3",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/tar/",
+        "license_evidence":  "Git for Windows package-versions.txt: tar 1.35-3; Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_gitfw_git_git",
+        "project":  "git",
+        "origin_group":  "git",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "2.56.1(2) (Git for Windows; package git 2.56.1.2-1)",
+        "license":  "GPL-2.0-only",
+        "license_url":  "https://git-scm.com/",
+        "license_evidence":  "Git for Windows package-versions.txt: git 2.56.1(2) (Git for Windows; package git 2.56.1.2-1); Git for Windows LICENSE.txt sha256=5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e; upstream project license"
+    },
+    {
+        "sample_id":  "local_mingw_gcc_gcc",
+        "project":  "gcc",
+        "origin_group":  "gcc",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "GCC 16.2.0 / WinLibs POSIX UCRT package",
+        "license":  "GPL-3.0-or-later WITH GCC-exception-3.1",
+        "license_url":  "https://gcc.gnu.org/",
+        "license_evidence":  "Installed WinLibs POSIX UCRT package (GCC 16.2.0); upstream project license https://gcc.gnu.org/"
+    },
+    {
+        "sample_id":  "local_mingw_binutils_ld",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "GCC 16.2.0 / WinLibs POSIX UCRT package",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/binutils/",
+        "license_evidence":  "Installed WinLibs POSIX UCRT package (GCC 16.2.0); upstream project license https://www.gnu.org/software/binutils/"
+    },
+    {
+        "sample_id":  "local_mingw_binutils_objdump",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "GCC 16.2.0 / WinLibs POSIX UCRT package",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/binutils/",
+        "license_evidence":  "Installed WinLibs POSIX UCRT package (GCC 16.2.0); upstream project license https://www.gnu.org/software/binutils/"
+    },
+    {
+        "sample_id":  "local_mingw_binutils_strip",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "GCC 16.2.0 / WinLibs POSIX UCRT package",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/binutils/",
+        "license_evidence":  "Installed WinLibs POSIX UCRT package (GCC 16.2.0); upstream project license https://www.gnu.org/software/binutils/"
+    },
+    {
+        "sample_id":  "local_mingw_binutils_as",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "GCC 16.2.0 / WinLibs POSIX UCRT package",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/binutils/",
+        "license_evidence":  "Installed WinLibs POSIX UCRT package (GCC 16.2.0); upstream project license https://www.gnu.org/software/binutils/"
+    },
+    {
+        "sample_id":  "local_mingw_binutils_nm",
+        "project":  "binutils",
+        "origin_group":  "binutils",
+        "source_kind":  "local_installed_open_source_binary",
+        "source_version":  "GCC 16.2.0 / WinLibs POSIX UCRT package",
+        "license":  "GPL-3.0-or-later",
+        "license_url":  "https://www.gnu.org/software/binutils/",
+        "license_evidence":  "Installed WinLibs POSIX UCRT package (GCC 16.2.0); upstream project license https://www.gnu.org/software/binutils/"
+    },
+    {
+        "sample_id":  "controlled_o0",
+        "project":  "controlled-build",
+        "origin_group":  "controlled-build",
+        "source_kind":  "controlled_build",
+        "source_version":  "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o0",
+        "license":  "CC0-1.0",
+        "license_url":  "file:///C:/Users/Rahim/Documents/Default Project/layertrace/artifacts/v0.3.1-similarity-evaluation/dataset/controlled/controlled_source.c",
+        "license_evidence":  "Source authored for this evaluation and dedicated to public domain (CC0-1.0); see dataset/controlled/controlled_source.c"
+    },
+    {
+        "sample_id":  "controlled_o2",
+        "project":  "controlled-build",
+        "origin_group":  "controlled-build",
+        "source_kind":  "controlled_build",
+        "source_version":  "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o2",
+        "license":  "CC0-1.0",
+        "license_url":  "file:///C:/Users/Rahim/Documents/Default Project/layertrace/artifacts/v0.3.1-similarity-evaluation/dataset/controlled/controlled_source.c",
+        "license_evidence":  "Source authored for this evaluation and dedicated to public domain (CC0-1.0); see dataset/controlled/controlled_source.c"
+    },
+    {
+        "sample_id":  "controlled_os",
+        "project":  "controlled-build",
+        "origin_group":  "controlled-build",
+        "source_kind":  "controlled_build",
+        "source_version":  "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=os",
+        "license":  "CC0-1.0",
+        "license_url":  "file:///C:/Users/Rahim/Documents/Default Project/layertrace/artifacts/v0.3.1-similarity-evaluation/dataset/controlled/controlled_source.c",
+        "license_evidence":  "Source authored for this evaluation and dedicated to public domain (CC0-1.0); see dataset/controlled/controlled_source.c"
+    },
+    {
+        "sample_id":  "controlled_o2_stripped",
+        "project":  "controlled-build",
+        "origin_group":  "controlled-build",
+        "source_kind":  "controlled_build",
+        "source_version":  "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o2_stripped",
+        "license":  "CC0-1.0",
+        "license_url":  "file:///C:/Users/Rahim/Documents/Default Project/layertrace/artifacts/v0.3.1-similarity-evaluation/dataset/controlled/controlled_source.c",
+        "license_evidence":  "Source authored for this evaluation and dedicated to public domain (CC0-1.0); see dataset/controlled/controlled_source.c"
+    },
+    {
+        "sample_id":  "controlled_o2_gc",
+        "project":  "controlled-build",
+        "origin_group":  "controlled-build",
+        "source_kind":  "controlled_build",
+        "source_version":  "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o2_gc",
+        "license":  "CC0-1.0",
+        "license_url":  "file:///C:/Users/Rahim/Documents/Default Project/layertrace/artifacts/v0.3.1-similarity-evaluation/dataset/controlled/controlled_source.c",
+        "license_evidence":  "Source authored for this evaluation and dedicated to public domain (CC0-1.0); see dataset/controlled/controlled_source.c"
+    }
+]

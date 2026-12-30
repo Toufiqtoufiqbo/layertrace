@@ -1,0 +1,12 @@
+{
+  "schemaid": "seed-case",
+  "generated_at": "2026-12-1:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": 
+  e": "extension '.ion '.tx

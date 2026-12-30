@@ -1,0 +1,26 @@
+# Build outputs
+/target/
+/fuzz/target/
+/fuzz/coverage/
+
+# Generated cases and archived tooling output (private investigation data)
+/layertrace-cases/
+/audit/
+
+# Local signing material, credentials and trust configuration (never commit)
+signing.key
+signing.pub
+*.key
+*.pem
+*.p12
+*.pfx
+.lt-key-*
+layertrace-trust.json
+.env
+.env.*
+
+# Temporary files and local logs
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

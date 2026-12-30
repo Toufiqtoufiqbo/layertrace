@@ -1,0 +1,18 @@
+{
+  "schema_version": "layertrace.13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",								
+
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+ 
+    "mngle_artifact": 33554432,
+    "max_total_extracted"
+   "tool_versio
+       # mbedde: "4Z",d_candidateax_layers_ottal": 50000
+  },
+  

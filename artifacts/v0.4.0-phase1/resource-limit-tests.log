@@ -1,0 +1,28 @@
+﻿PHASE1_COMMAND_LOG
+COMMAND: cargo test -p layertrace-detection --test resource_limit_tests
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running tests\resource_limit_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/8c6d9ebc8dabd0de\out\resource_limit_tests-8c6d9ebc8dabd0de.exe)
+
+running 17 tests
+test deadline_between_rules_preserves_completed_prefix_and_stops_next_rule ... ok
+test check_interval_forces_cooperative_deadline_checks_and_zero_interval_is_bounded ... ok
+test deadline_expired_after_applicability_produces_partial_with_not_evaluated_conditions ... ok
+test deadline_expired_at_start_produces_no_findings_and_not_evaluated ... ok
+test deadline_expired_before_rule_boundary_lists_rule_not_evaluated ... ok
+test limits_are_clamped_to_hard_ceilings_and_recorded_in_outcome ... ok
+test deadline_expired_before_finalization_keeps_evaluated_condition_but_marks_partial ... ok
+test max_findings_zero_and_one_stop_with_explicit_disclosure ... ok
+test registry_rule_count_limit_is_enforced ... ok
+test memory_budget_zero_rejects_condition_result_and_lists_rule_not_evaluated ... ok
+test memory_budget_rejected_at_finding_stage_releases_rule_memory_and_never_matches ... ok
+test work_budget_exhausted_at_finalization_turns_would_be_match_into_partial ... ok
+test work_budget_exhausted_at_materialization_produces_partial_never_match ... ok
+test work_budget_stops_before_rule_when_zero ... ok
+test work_budget_exact_is_enough_and_second_rule_is_not_evaluated ... ok
+test work_units_exact_charges_for_applicability_materialization_leaf_and_finalization ... ok
+test work_units_never_exceed_budget_for_every_budget ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+EXIT_CODE=0

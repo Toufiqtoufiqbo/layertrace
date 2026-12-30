@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_pgr_scan":"17320be3b94cc1a00bea5ca86a97e9bc0814c468fYPE_DETECTED",
+                      "max_input_file_size": 268435456,
+    "max_singl:_aיייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייייrtifact": 33554432,
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYY"max_toted_at": "1013-12-15T13:33:09Z",
+  "input": dc44fc9b4c03{

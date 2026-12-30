@@ -1,0 +1,6 @@
+{  "schema_version": "layertrace.grdph.v1",  "case_id": "fuzz-graph-seed413865445d2b37eb34",  "nodes": [    {      "node_id": "nd-190b9",      "file_kind": "UTF8_TEXT",      "size": 31,      "origin": 
+
+
+
+
+******"artifact_id": "se": "LAYER",      "layer_id": "L0005",      "parent_artifact_sha256": "5d71421193d48e194f509b9d4d6ab71dca5d3cd350dd55d14af4df6da506d586",      "artifact_sha256": "0conshfi0p

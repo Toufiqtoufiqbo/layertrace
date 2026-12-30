@@ -1,0 +1,95 @@
+V0.3.4 Independent Adversarial Review — Test Reproducibility Log
+Captured: 2026-12-25 (see integrity-report.json captured timestamp)
+Platform: Windows x86-64 GNU
+Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1 (3acc79c0c 2026-11-05)
+Host triple: x86_64-pc-windows-gnu
+
+NOTE: No production source or test source was modified by this review.
+All commands below were run read-only against the repository; logs were written
+only under artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/.
+
+1. Filter v3 regression tests
+Command: cargo test -p layertrace-similarity --test v034_filter_v3
+Exit code: 0
+Result: 1 suite, 5 passed, 0 failed, 0 ignored
+Duration: 4.9 s (includes build/incremental check)
+Log: tests/v034_filter_v3.log
+
+2. Similarity crate tests
+Command: cargo test -p layertrace-similarity
+Exit code: 0
+Result: 10 suites, 66 passed, 0 failed, 0 ignored
+Duration: 37.4 s
+Log: tests/similarity_crate.log
+(Note: includes v034_filter_v3, v033_snapshot, v033_cursor_determinism, v032_regressions, matrix, graph, corpus, v031 tests, unit tests.)
+
+3. Snapshot / cursor integration tests (explicit)
+Command: cargo test -p layertrace-similarity --test v033_snapshot --test v033_cursor_determinism
+Exit code: 0
+Result: 2 suites, 13 passed, 0 failed, 0 ignored (8 snapshot + 5 cursor)
+Duration: 8.3 s
+Log: tests/v033_snapshot_cursor.log
+
+4. CLI compatibility V0.3.3
+Command: cargo test -p layertrace-cli --test similarity_cli_v033
+Exit code: 0
+Result: 1 suite, 4 passed, 0 failed, 0 ignored
+Duration: 1.0 s
+Log: tests/cli_v033.log
+
+5. CLI compatibility V0.3.2
+Command: cargo test -p layertrace-cli --test similarity_cli_v032
+Exit code: 0
+Result: 1 suite, 3 passed, 0 failed, 0 ignored
+Duration: 8.5 s
+Log: tests/cli_v032.log
+
+6. Full workspace regression
+Command: cargo test --workspace
+Exit code: 0
+Result: 49 suites, 407 passed, 0 failed, 3 ignored
+Duration: 89.8 s (warm build cache; Revision 2 reported 172 s including build)
+Log: tests/workspace.log
+Ignored: 3 pre-existing ignored tests (including job_object helper workload and other pre-existing ignores; no new ignore in V0.3.4 test file).
+Comparison to Revision 2: identical suite/test counts (49/407/0/3); no failure hidden by aggregate.
+
+7. Independent recomputation of Filter v3 metrics (example harness)
+Command: cargo run -q -p layertrace-similarity --example evaluate_v034 -- "D:\v031-corpus\samples" "artifacts\v0.3.3-large-corpus-validation\compiler-diversity\binaries" "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/recomputed-filter-v3-evaluation.json"
+Exit code: 0
+Duration: 189.8 s
+Result: 11 datasets; metric comparison against revision2-investigation/filter-v3-evaluation.json: 0 differences for files, possible pairs, candidates, skipped pairs, positive/high/same-origin totals and candidates.
+Log: recompute-filter.log; output: recomputed-filter-v3-evaluation.json
+
+8. Adversarial probe (separate Cargo project inside review folder only)
+Build: cargo build --release (target dir independent-review-r1/probe/target)
+Exit code: 0; 56.8 s
+Edge probe: probe/target/release/v034-review-probe.exe edge > probe-edge.log
+  n=1001 cap=500000: v2 pairs=0 truncated=false 12.288 ms; v3 pairs=0 truncated=true 134.453 ms
+  n=32 identical/cap 495/496/497: pairs=0/trunc=true, 496/false, 496/false
+Fuzzcase probe: ... fuzzcase > probe-fuzzcase.log
+  n=6 cap=14 profiles p0,p1,p2,p3,p0,p1: v2 2 pairs/trunc=false; v3 2 pairs/trunc=true
+Stress probe: ... stress 200 500 > probe-stress-200-500.log
+  19,900 pairs, 9,950,000 increments: v2 39.0 ms, v3 793.8 ms
+Stress probe: ... stress 300 1000 > probe-stress-300-1000.log
+  44,850 pairs, 44,850,000 increments: v2 116.1 ms, v3 3,377.8 ms
+(Probe source and Cargo.toml are in probe/; no repository source/test files touched.)
+
+9. Integrity verification
+- V0.3.3 manifest using Revision 2 recorded 4-file exclusion list:
+  3,463 checked, 1 mismatch (apps/layertrace-cli/src/similarity_cli.rs), 0 missing.
+- V0.3.3 manifest using correct 5-file V0.3.4 expected-source-change exclusion:
+  3,462 checked, 0 mismatches, 0 missing.
+- Revision 2 manifest: 91 entries, 0 mismatches/missing (exclusions:
+  scaling-work/** transient and manifest itself).
+- External corpus manifest: 83 samples, 218,378,108 bytes, 0 mismatches/missing.
+- Snapshot copy preserved: old v2 copy SHA-256 equals original
+  13493B84EAEEF8629E571A7922063C92A3925F4812F9583BBFCBE32DA555673E.
+- Tools: clang/clang++/cl/zig/ld.lld/ld.gold not found; gcc/g++/rustc found.
+Details: integrity-report.json
+
+10. Git state
+- Branch feature/v0.2-evidence-graph, HEAD fc97d1e32ee88b0691fb2b3da16050f8213c58a2,
+  main ce6d0ca0d593e33cbc561d96863e040db0e3f8f2 unchanged.
+- Staged 0; status short lines before=49 after=49; status_diff_lines=0.
+- 17 tracked modified files identical before/after (pre-existing V0.2.x work).
+- No commit/push/merge/rebase/reset/clean/checkout/stash performed.

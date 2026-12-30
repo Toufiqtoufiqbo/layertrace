@@ -1,0 +1,22 @@
+{
+  "schema_version": "layertrace.r13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracts_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "pA_records": 1,
+    "bonfirmed": 0,
+    "probabath": "input\\th integrity.vag"
+  }
+}

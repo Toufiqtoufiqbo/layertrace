@@ -1,0 +1,732 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v2",
+  "input": {
+    "path": "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\compiler-diversity\\binaries\\gcc_o0_release_unstripped.exe",
+    "sha256": "c267d519d5b01f2980b090def9d8ccc32743e8c3c2633b2e3110bd2cd98d1efc",
+    "size_bytes": 64918
+  },
+  "exact_identity": {
+    "sha256": "c267d519d5b01f2980b090def9d8ccc32743e8c3c2633b2e3110bd2cd98d1efc",
+    "size_bytes": 64918
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4191,
+      "entry_point_kind": "pe_rva",
+      "file_size": 64918,
+      "image_base": 5368709120,
+      "pe_timestamp": 1798144428,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "overlay_size": 33174,
+      "section_count": 18
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 11360,
+        "file_offset": 1536,
+        "file_size": 11776,
+        "entropy_scaled": 54891,
+        "executable": true,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": ".data",
+        "virtual_address": 16384,
+        "virtual_size": 320,
+        "file_offset": 13312,
+        "file_size": 512,
+        "entropy_scaled": 13922,
+        "executable": false,
+        "writable": true,
+        "readable": true
+      },
+      {
+        "name": ".rdata",
+        "virtual_address": 20480,
+        "virtual_size": 2104,
+        "file_offset": 13824,
+        "file_size": 2560,
+        "entropy_scaled": 41011,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/4",
+        "virtual_address": 24576,
+        "virtual_size": 4,
+        "file_offset": 16384,
+        "file_size": 512,
+        "entropy_scaled": 0,
+        "executable": false,
+        "writable": true,
+        "readable": true
+      },
+      {
+        "name": ".pdata",
+        "virtual_address": 28672,
+        "virtual_size": 744,
+        "file_offset": 16896,
+        "file_size": 1024,
+        "entropy_scaled": 32221,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": ".xdata",
+        "virtual_address": 32768,
+        "virtual_size": 764,
+        "file_offset": 17920,
+        "file_size": 1024,
+        "entropy_scaled": 32224,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": ".bss",
+        "virtual_address": 36864,
+        "virtual_size": 448,
+        "file_offset": 0,
+        "file_size": 0,
+        "entropy_scaled": 0,
+        "executable": false,
+        "writable": true,
+        "readable": true
+      },
+      {
+        "name": ".idata",
+        "virtual_address": 40960,
+        "virtual_size": 2344,
+        "file_offset": 18944,
+        "file_size": 2560,
+        "entropy_scaled": 37656,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": ".tls",
+        "virtual_address": 45056,
+        "virtual_size": 16,
+        "file_offset": 21504,
+        "file_size": 512,
+        "entropy_scaled": 0,
+        "executable": false,
+        "writable": true,
+        "readable": true
+      },
+      {
+        "name": ".rsrc",
+        "virtual_address": 49152,
+        "virtual_size": 688,
+        "file_offset": 22016,
+        "file_size": 1024,
+        "entropy_scaled": 40698,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": ".reloc",
+        "virtual_address": 53248,
+        "virtual_size": 128,
+        "file_offset": 23040,
+        "file_size": 512,
+        "entropy_scaled": 16825,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/14",
+        "virtual_address": 57344,
+        "virtual_size": 80,
+        "file_offset": 23552,
+        "file_size": 512,
+        "entropy_scaled": 2365,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/29",
+        "virtual_address": 61440,
+        "virtual_size": 4702,
+        "file_offset": 24064,
+        "file_size": 5120,
+        "entropy_scaled": 50858,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/41",
+        "virtual_address": 69632,
+        "virtual_size": 202,
+        "file_offset": 29184,
+        "file_size": 512,
+        "entropy_scaled": 24144,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/55",
+        "virtual_address": 73728,
+        "virtual_size": 164,
+        "file_offset": 29696,
+        "file_size": 512,
+        "entropy_scaled": 14524,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/67",
+        "virtual_address": 77824,
+        "virtual_size": 72,
+        "file_offset": 30208,
+        "file_size": 512,
+        "entropy_scaled": 7070,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/80",
+        "virtual_address": 81920,
+        "virtual_size": 108,
+        "file_offset": 30720,
+        "file_size": 512,
+        "entropy_scaled": 17168,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      },
+      {
+        "name": "/91",
+        "virtual_address": 86016,
+        "virtual_size": 330,
+        "file_offset": 31232,
+        "file_size": 512,
+        "entropy_scaled": 37516,
+        "executable": false,
+        "writable": false,
+        "readable": true
+      }
+    ],
+    "import_libraries": [
+      "KERNEL32.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-private-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll"
+    ],
+    "imported_functions": [
+      "KERNEL32.dll!DeleteCriticalSection",
+      "KERNEL32.dll!EnterCriticalSection",
+      "KERNEL32.dll!FreeLibrary",
+      "KERNEL32.dll!GetLastError",
+      "KERNEL32.dll!GetModuleHandleA",
+      "KERNEL32.dll!GetProcAddress",
+      "KERNEL32.dll!InitializeCriticalSection",
+      "KERNEL32.dll!LeaveCriticalSection",
+      "KERNEL32.dll!LoadLibraryA",
+      "KERNEL32.dll!SetUnhandledExceptionFilter",
+      "KERNEL32.dll!Sleep",
+      "KERNEL32.dll!TlsGetValue",
+      "KERNEL32.dll!VirtualProtect",
+      "KERNEL32.dll!VirtualQuery",
+      "api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+      "api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+      "api-ms-win-crt-heap-l1-1-0.dll!calloc",
+      "api-ms-win-crt-heap-l1-1-0.dll!free",
+      "api-ms-win-crt-heap-l1-1-0.dll!malloc",
+      "api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+      "api-ms-win-crt-math-l1-1-0.dll!__setusermatherr",
+      "api-ms-win-crt-private-l1-1-0.dll!__C_specific_handler",
+      "api-ms-win-crt-private-l1-1-0.dll!memcpy",
+      "api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+      "api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+      "api-ms-win-crt-runtime-l1-1-0.dll!abort",
+      "api-ms-win-crt-runtime-l1-1-0.dll!exit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!signal",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf",
+      "api-ms-win-crt-stdio-l1-1-0.dll!fflush",
+      "api-ms-win-crt-stdio-l1-1-0.dll!putchar",
+      "api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+      "api-ms-win-crt-string-l1-1-0.dll!strcmp",
+      "api-ms-win-crt-string-l1-1-0.dll!strlen",
+      "api-ms-win-crt-string-l1-1-0.dll!strncmp"
+    ],
+    "exports": [],
+    "content_chunks": [
+      "076a27c79e5ace2a3d47f9dd2e83e4ff",
+      "0be6ed10afe74dc142d13f024b4902d5",
+      "108f7ae7ab6d58c108482f69f2e5eb00",
+      "115f1fb8b04b6f3d049a4fbfc570241d",
+      "1297022dcf779a35b8f32c23d4f4da13",
+      "20398af17fe1f1336b21d8cdd11eda9e",
+      "29bb189e59ac831d90456516ad07ce19",
+      "2b86e6c19552e205e631ed7d411faf83",
+      "3498dc6b5cbbd9d0945b229dc30ff13a",
+      "39bfcead2410efa8c99c60957f942a09",
+      "3dbf8978e28baefe97fe87f107d70004",
+      "4a05a86f47e1b4f75c5bd5eb598292e0",
+      "4d7b8015ec1ca9d0e69ca4629d0589c0",
+      "52ba4607c902a200013349952cd4341a",
+      "5302ea5491fd0a5ac87ba4fecf77c1cd",
+      "5bb2489ec981389fa8cf4f66896ffc88",
+      "7c4a4a17e11e354d601d0fdc12719805",
+      "80dc9593172d9fbef6af8e4a1045644a",
+      "8415ad556a3655fef5354cc42f9acd90",
+      "84ad193f74ca7c81562e53bca6841715",
+      "89a8557924c091a780a5f9e95e36608b",
+      "9005de980b37ad9d5aeb9d9cb8ed6d41",
+      "96a7d69d8eb5ad28cd4edf541ba0f781",
+      "aac6ae74cc961d9471a3533d6d161793",
+      "b6dae2d02e426afabcdd655de0d3ecec",
+      "bc6c6115ce4926f4e07b6a1da82f173f",
+      "bcc1c83f8980516600c6ab6e1a54f70e",
+      "c77a98a43357a5531d321f8ca3470606",
+      "e39768ed3415a068258eb5a58dd952d0",
+      "ece9ca3c4c39c5f786b00586227c58ce",
+      "fd90957bc6b4ed6c1c594a1f818f609d"
+    ],
+    "content_bytes_sampled": 30208,
+    "content_chunks_total": 32,
+    "content_truncated": false,
+    "content_coverage": {
+      "model_version": "layertrace.content-coverage.v2",
+      "scope": "valid_declared_section_ranges",
+      "status": "FULL",
+      "bytes_available": 30208,
+      "bytes_examined": 30208,
+      "bytes_unexamined": 0,
+      "byte_coverage_micros": 1000000,
+      "chunk_occurrences_total": 32,
+      "chunk_hashes_retained": 31,
+      "chunk_retention_status": "FULL",
+      "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+      "unexamined_ranges": [],
+      "unexamined_ranges_count": 0,
+      "unexamined_ranges_truncated": false,
+      "examined_sections_sha256": "e7ea0edb5aa5b960b8f2dbdc97176670094bf15779fc3a3627f6606ab965a6ef"
+    }
+  },
+  "normalized": {
+    "metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 16,
+      "section_count_bucket": 5,
+      "section_alignment": 4096,
+      "file_alignment": 512
+    },
+    "section_order": [
+      ".text",
+      ".data",
+      ".rdata",
+      "/4",
+      ".pdata",
+      ".xdata",
+      ".bss",
+      ".idata",
+      ".tls",
+      ".rsrc",
+      ".reloc",
+      "/14",
+      "/29",
+      "/41",
+      "/55",
+      "/67",
+      "/80",
+      "/91"
+    ],
+    "sections": [
+      {
+        "name": ".bss",
+        "permissions": "rw-",
+        "size_bucket": 0,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_zero",
+        "entropy_band": 0
+      },
+      {
+        "name": ".data",
+        "permissions": "rw-",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 3
+      },
+      {
+        "name": ".idata",
+        "permissions": "r--",
+        "size_bucket": 12,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 8
+      },
+      {
+        "name": ".pdata",
+        "permissions": "r--",
+        "size_bucket": 11,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 6
+      },
+      {
+        "name": ".rdata",
+        "permissions": "r--",
+        "size_bucket": 12,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 8
+      },
+      {
+        "name": ".reloc",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 3
+      },
+      {
+        "name": ".rsrc",
+        "permissions": "r--",
+        "size_bucket": 11,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 8
+      },
+      {
+        "name": ".text",
+        "permissions": "r-x",
+        "size_bucket": 14,
+        "relative_size_bucket": 6,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 11
+      },
+      {
+        "name": ".tls",
+        "permissions": "rw-",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 0
+      },
+      {
+        "name": ".xdata",
+        "permissions": "r--",
+        "size_bucket": 11,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 6
+      },
+      {
+        "name": "/14",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 0
+      },
+      {
+        "name": "/29",
+        "permissions": "r--",
+        "size_bucket": 13,
+        "relative_size_bucket": 3,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 10
+      },
+      {
+        "name": "/4",
+        "permissions": "rw-",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 0
+      },
+      {
+        "name": "/41",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 5
+      },
+      {
+        "name": "/55",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 3
+      },
+      {
+        "name": "/67",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 1
+      },
+      {
+        "name": "/80",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 3
+      },
+      {
+        "name": "/91",
+        "permissions": "r--",
+        "size_bucket": 10,
+        "relative_size_bucket": 0,
+        "virtual_to_raw": "raw_larger",
+        "entropy_band": 8
+      }
+    ],
+    "import_libraries": [
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-private-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "kernel32.dll"
+    ],
+    "imported_functions": [
+      "api-ms-win-crt-environment-l1-1-0.dll!__p__environ",
+      "api-ms-win-crt-heap-l1-1-0.dll!_set_new_mode",
+      "api-ms-win-crt-heap-l1-1-0.dll!calloc",
+      "api-ms-win-crt-heap-l1-1-0.dll!free",
+      "api-ms-win-crt-heap-l1-1-0.dll!malloc",
+      "api-ms-win-crt-locale-l1-1-0.dll!_configthreadlocale",
+      "api-ms-win-crt-math-l1-1-0.dll!__setusermatherr",
+      "api-ms-win-crt-private-l1-1-0.dll!__c_specific_handler",
+      "api-ms-win-crt-private-l1-1-0.dll!memcpy",
+      "api-ms-win-crt-runtime-l1-1-0.dll!__p___argc",
+      "api-ms-win-crt-runtime-l1-1-0.dll!__p___argv",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_cexit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_configure_narrow_argv",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_crt_atexit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_exit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initialize_narrow_environment",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initterm",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_initterm_e",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_set_app_type",
+      "api-ms-win-crt-runtime-l1-1-0.dll!_set_invalid_parameter_handler",
+      "api-ms-win-crt-runtime-l1-1-0.dll!abort",
+      "api-ms-win-crt-runtime-l1-1-0.dll!exit",
+      "api-ms-win-crt-runtime-l1-1-0.dll!signal",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__acrt_iob_func",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__p__commode",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__p__fmode",
+      "api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vfprintf",
+      "api-ms-win-crt-stdio-l1-1-0.dll!fflush",
+      "api-ms-win-crt-stdio-l1-1-0.dll!putchar",
+      "api-ms-win-crt-stdio-l1-1-0.dll!setvbuf",
+      "api-ms-win-crt-string-l1-1-0.dll!strcmp",
+      "api-ms-win-crt-string-l1-1-0.dll!strlen",
+      "api-ms-win-crt-string-l1-1-0.dll!strncmp",
+      "kernel32.dll!deletecriticalsection",
+      "kernel32.dll!entercriticalsection",
+      "kernel32.dll!freelibrary",
+      "kernel32.dll!getlasterror",
+      "kernel32.dll!getmodulehandlea",
+      "kernel32.dll!getprocaddress",
+      "kernel32.dll!initializecriticalsection",
+      "kernel32.dll!leavecriticalsection",
+      "kernel32.dll!loadlibrarya",
+      "kernel32.dll!setunhandledexceptionfilter",
+      "kernel32.dll!sleep",
+      "kernel32.dll!tlsgetvalue",
+      "kernel32.dll!virtualprotect",
+      "kernel32.dll!virtualquery"
+    ],
+    "exports": [],
+    "content_chunks": [
+      "076a27c79e5ace2a3d47f9dd2e83e4ff",
+      "0be6ed10afe74dc142d13f024b4902d5",
+      "108f7ae7ab6d58c108482f69f2e5eb00",
+      "115f1fb8b04b6f3d049a4fbfc570241d",
+      "1297022dcf779a35b8f32c23d4f4da13",
+      "20398af17fe1f1336b21d8cdd11eda9e",
+      "29bb189e59ac831d90456516ad07ce19",
+      "2b86e6c19552e205e631ed7d411faf83",
+      "3498dc6b5cbbd9d0945b229dc30ff13a",
+      "39bfcead2410efa8c99c60957f942a09",
+      "3dbf8978e28baefe97fe87f107d70004",
+      "4a05a86f47e1b4f75c5bd5eb598292e0",
+      "4d7b8015ec1ca9d0e69ca4629d0589c0",
+      "52ba4607c902a200013349952cd4341a",
+      "5302ea5491fd0a5ac87ba4fecf77c1cd",
+      "5bb2489ec981389fa8cf4f66896ffc88",
+      "7c4a4a17e11e354d601d0fdc12719805",
+      "80dc9593172d9fbef6af8e4a1045644a",
+      "8415ad556a3655fef5354cc42f9acd90",
+      "84ad193f74ca7c81562e53bca6841715",
+      "89a8557924c091a780a5f9e95e36608b",
+      "9005de980b37ad9d5aeb9d9cb8ed6d41",
+      "96a7d69d8eb5ad28cd4edf541ba0f781",
+      "aac6ae74cc961d9471a3533d6d161793",
+      "b6dae2d02e426afabcdd655de0d3ecec",
+      "bc6c6115ce4926f4e07b6a1da82f173f",
+      "bcc1c83f8980516600c6ab6e1a54f70e",
+      "c77a98a43357a5531d321f8ca3470606",
+      "e39768ed3415a068258eb5a58dd952d0",
+      "ece9ca3c4c39c5f786b00586227c58ce",
+      "fd90957bc6b4ed6c1c594a1f818f609d"
+    ],
+    "content_bytes_sampled": 30208,
+    "content_chunks_total": 32,
+    "content_truncated": false,
+    "content_coverage": {
+      "model_version": "layertrace.content-coverage.v2",
+      "scope": "valid_declared_section_ranges",
+      "status": "FULL",
+      "bytes_available": 30208,
+      "bytes_examined": 30208,
+      "bytes_unexamined": 0,
+      "byte_coverage_micros": 1000000,
+      "chunk_occurrences_total": 32,
+      "chunk_hashes_retained": 31,
+      "chunk_retention_status": "FULL",
+      "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+      "unexamined_ranges": [],
+      "unexamined_ranges_count": 0,
+      "unexamined_ranges_truncated": false,
+      "examined_sections_sha256": "e7ea0edb5aa5b960b8f2dbdc97176670094bf15779fc3a3627f6606ab965a6ef"
+    }
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",
+      "action": "kept separate from structural tokens",
+      "reason": "whole-file hash answers exact byte identity only and must not drive structural similarity"
+    },
+    {
+      "field": "raw.file_metadata.pe_timestamp",
+      "action": "removed from normalized metadata",
+      "reason": "linker build timestamp is build metadata, not executable structure"
+    },
+    {
+      "field": "raw.file_metadata.entry_point",
+      "action": "replaced by entry_point_present and entry_point_section",
+      "reason": "absolute entry address/RVA is relocation and image-base sensitive"
+    },
+    {
+      "field": "raw.sections[].virtual_address",
+      "action": "removed from normalized sections",
+      "reason": "absolute virtual addresses change under rebasing without changing structural shape"
+    },
+    {
+      "field": "raw.sections[].file_offset",
+      "action": "removed from normalized sections",
+      "reason": "file offsets change with layout and alignment padding"
+    },
+    {
+      "field": "raw.sections[].virtual_size,file_size",
+      "action": "reduced to size buckets and virtual-to-raw relation",
+      "reason": "exact sizes include alignment padding while coarse shape is structural"
+    },
+    {
+      "field": "raw.sections[].entropy_scaled",
+      "action": "reduced to 0.5 entropy band",
+      "reason": "minor compression/compiler variation should not erase structural agreement"
+    },
+    {
+      "field": "raw.sections[].name",
+      "action": "NUL/whitespace trimmed and ASCII lowercase",
+      "reason": "case-only decoration is non-semantic"
+    },
+    {
+      "field": "raw.sections order",
+      "action": "order-insensitive descriptor set plus separate order token",
+      "reason": "section reordering preserves structural similarity while the order difference stays visible"
+    },
+    {
+      "field": "raw.import_libraries",
+      "action": "basename extracted and ASCII lowercased, sorted unique",
+      "reason": "filesystem path prefixes and case are non-semantic"
+    },
+    {
+      "field": "raw.imported_functions,exports[].name",
+      "action": "trimmed, ASCII lowercased, sorted unique",
+      "reason": "symbol case and declaration order are non-semantic; no underscore stripping or demangling is assumed"
+    },
+    {
+      "field": "raw.exports[].ordinal,address",
+      "action": "excluded from normalized tokens",
+      "reason": "export ordinals and link-time addresses depend on link layout"
+    },
+    {
+      "field": "raw.file_metadata.size",
+      "action": "reduced to bit-length bucket",
+      "reason": "coarse scale feature; exact size stays in raw and exact identity"
+    },
+    {
+      "field": "raw.content_chunks",
+      "action": "hashed from section slice bytes only; offsets/lengths not hashed",
+      "reason": "content features describe bytes independent of file layout"
+    },
+    {
+      "field": "raw.relocation_sensitive bytes",
+      "action": "retained; not masked",
+      "reason": "currently parsed data does not prove relocation locations, so masking would manufacture false similarity"
+    },
+    {
+      "field": "pe.checksum",
+      "action": "not synthesized",
+      "reason": "current parser does not expose a checksum field; no unproven feature is added"
+    }
+  ],
+  "raw_fingerprint_sha256": "5920547df2cd0f2b1524dc4257ef59f6404d6d9d64244655cd53de8646ec5bbd",
+  "normalized_fingerprint_sha256": "e01430bfb82867d660b5cb477514f6cb720a3e745465bacac1039e44eeacbbd6"
+}

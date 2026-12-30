@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "max<_total_bytes": 268435456,
+    "max_files": ++++++++++++++    {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261e45979a41797980ea27c643dealse
+}

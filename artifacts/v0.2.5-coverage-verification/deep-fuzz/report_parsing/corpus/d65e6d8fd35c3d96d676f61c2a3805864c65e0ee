@@ -1,0 +1,33 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "5.1.3"
+  },
+  "casu_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "mle": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes"   "probable": 1,
+    "unverified": 0,
+    "diagno2c3798b8240d0617лллллллллллллллллллллллллллллллллл0ac5692c8566cf2116145616 "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    HA-256 over the UTF-8"kind": "DI JR

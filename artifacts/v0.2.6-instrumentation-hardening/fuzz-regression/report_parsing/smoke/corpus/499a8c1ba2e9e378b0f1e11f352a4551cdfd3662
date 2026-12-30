@@ -1,0 +1,38 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidence_id":  "ev-c18721ebfA11boathcf5e",
+         "artifact_sha256":  "ef09a6241dd822a5ee9cd29efuuuuuuuuuuuuuuuuuuuuuuuuuuuuuc03e9e4f8a7a2,r149d4d",
+                        "evidence_type":  "FILE_TYPE_DETECTED",
+                        "description":  "Detect-d UTF-8 text: valid UTF-8 with no significant control characters$",
+                        "detection_method":  "content-heuriBLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readnd": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records": [
+      {
+        "evidence_id": "ev-c18721ebf11bcf5e",
+        "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": ""
+    }
+  ],
+  "files": [
+    EC  "schema_version": "laiþ:TED",
+        "description": ""
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+ersÚÅ "SHA-256 over the U                ]
+}

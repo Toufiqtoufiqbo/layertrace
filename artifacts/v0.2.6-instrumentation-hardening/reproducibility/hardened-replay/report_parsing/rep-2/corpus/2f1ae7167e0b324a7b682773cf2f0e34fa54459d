@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "f79ddc44fc9b4c0Śƚ4f8a7a23b149d4d  "
+,    "layer_id": "L0001",
+      "path": "input\\no{e.txt",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no sinote "size": 17,
+      "display_name": "input\\note.txt",
+      "virtual_path": "input\\note.t8t",
+      "kind": "UTF8_TEXT"
+   }
+   ],
+  "embedded_signatures": [],
+  "bin{
+    "tool_ver{
+  "s{

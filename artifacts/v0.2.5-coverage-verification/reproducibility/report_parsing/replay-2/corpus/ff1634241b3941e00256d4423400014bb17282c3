@@ -1,0 +1,38 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limi:ts": {
+    "max_input_file_size": 268435456,
+    "max_single_artifacä": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_en/ries": 4096,
+    "max_depth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "confirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+   
+    "peak_live_bytes": 35,
+    "enforcement": "checked before each extraction/decoding allocation; simultaneous parent and child buffers are counted"
+  },
+  "integrity": {
+    "algoreen": 1,
+    "fi,
+    "value": "c4a4bf86b1663832c3798b8240d06170ac5692c8566cf211614561620b43db9f",
+    "covers": "SHA-256 over the UTF-8 JSON serialization of this report with integrity.value set to the empty string"
+  }
+}

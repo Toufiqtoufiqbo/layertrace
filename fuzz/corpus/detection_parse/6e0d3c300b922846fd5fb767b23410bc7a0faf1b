@@ -1,0 +1,2 @@
+{"feature_key":"artifact.bormat","availability":{"scnik":"PRESENT","data":{"kind":"STRING_SET","value":["PE_SECTION_OUT_OF_BOUNDS"]}},"result":"TRUE","availability_reason":null,"stop_reason":null,"provenance{"kind":"ALL","value":[{"kind":"PREDICATE","value":{"feature":"artifaerator""value":"PE_SECT"kind":"PVEDICATE","value":{"feature":"binary.sections.rwx_descriptors","operator":"COUNT_COMAT_LEAST","expectPed"LETE",:{"kind":"COUNT","va"provenancelue":1}}}]}":n
+ull}

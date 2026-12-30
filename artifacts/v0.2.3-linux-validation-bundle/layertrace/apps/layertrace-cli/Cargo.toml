@@ -1,0 +1,35 @@
+[package]
+name = "layertrace-cli"
+description = "LayerTrace command-line interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "layertrace"
+path = "src/main.rs"
+
+[dependencies]
+layertrace-core = { workspace = true }
+layertrace-analyzer = { workspace = true }
+layertrace-reporting = { workspace = true }
+layertrace-investigation-graph = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tempfile = { workspace = true }
+getrandom = { workspace = true }
+base64 = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+] }

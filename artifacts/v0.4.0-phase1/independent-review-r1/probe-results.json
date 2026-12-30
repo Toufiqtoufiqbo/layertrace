@@ -1,0 +1,3510 @@
+{
+  "approved_and_catalog": {
+    "approved_rules": [
+      {
+        "availability_policy": "THREE_VALUED_NO_UNKNOWN_AS_FALSE",
+        "category": "FORMAT_INTEGRITY",
+        "compatibility": {
+          "min_engine_version": "layertrace.detection.engine.v1",
+          "min_feature_model_version": "layertrace.detection.features.v1"
+        },
+        "condition": {
+          "kind": "ANY",
+          "value": [
+            {
+              "kind": "ALL",
+              "value": [
+                {
+                  "kind": "PREDICATE",
+                  "value": {
+                    "expected": {
+                      "kind": "SCALAR",
+                      "value": {
+                        "kind": "ENUM",
+                        "value": "PE"
+                      }
+                    },
+                    "feature": "artifact.format",
+                    "operator": "EQ"
+                  }
+                },
+                {
+                  "kind": "PREDICATE",
+                  "value": {
+                    "expected": {
+                      "kind": "SCALAR",
+                      "value": {
+                        "kind": "STRING",
+                        "value": "PE_SECTION_OUT_OF_BOUNDS"
+                      }
+                    },
+                    "feature": "binary.parser_diagnostic_codes",
+                    "operator": "SET_CONTAINS"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "ALL",
+              "value": [
+                {
+                  "kind": "PREDICATE",
+                  "value": {
+                    "expected": {
+                      "kind": "SCALAR",
+                      "value": {
+                        "kind": "ENUM",
+                        "value": "ELF"
+                      }
+                    },
+                    "feature": "artifact.format",
+                    "operator": "EQ"
+                  }
+                },
+                {
+                  "kind": "PREDICATE",
+                  "value": {
+                    "expected": {
+                      "kind": "SCALAR",
+                      "value": {
+                        "kind": "STRING",
+                        "value": "ELF_SECTION_OUT_OF_BOUNDS"
+                      }
+                    },
+                    "feature": "binary.parser_diagnostic_codes",
+                    "operator": "SET_CONTAINS"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "description": "Existing PE/ELF parser emitted a stable out-of-bounds diagnostic for a declared section raw range. This is a structural observation of malformed/truncated/inconsistent declared range; it is not a malware verdict.",
+        "evidence_requirements": "ALL_EVALUATED_CONDITIONS",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "PE/ELF Section Raw-Range Out-of-Bounds Diagnostic",
+        "provenance": {
+          "origin": "LayerTrace V0.4.0 MVP frozen specification (decision-closure-r2)",
+          "rationale": "Pins only stable existing parser diagnostics; no new diagnostic or inference is invented and absence is not proof of in-bounds.",
+          "review_basis": "Phase 2 requires positive, negative, unknown-data, boundary, unsupported-format, evidence-mapping, and benign FP review tests."
+        },
+        "required_features": [
+          "artifact.format",
+          "binary.parser_diagnostic_codes"
+        ],
+        "rule_id": "LT-INTEGRITY-0001",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "PE",
+          "ELF"
+        ]
+      },
+      {
+        "availability_policy": "THREE_VALUED_NO_UNKNOWN_AS_FALSE",
+        "category": "FORMAT_INTEGRITY",
+        "compatibility": {
+          "min_engine_version": "layertrace.detection.engine.v1",
+          "min_feature_model_version": "layertrace.detection.features.v1"
+        },
+        "condition": {
+          "kind": "ALL",
+          "value": [
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "SCALAR",
+                  "value": {
+                    "kind": "ENUM",
+                    "value": "PE"
+                  }
+                },
+                "feature": "artifact.format",
+                "operator": "EQ"
+              }
+            },
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "SCALAR",
+                  "value": {
+                    "kind": "BOOL",
+                    "value": true
+                  }
+                },
+                "feature": "pe.alignment_relation_inconsistent",
+                "operator": "EQ"
+              }
+            }
+          ]
+        },
+        "description": "PE header alignment relationship is inconsistent per PE semantics: FileAlignment > SectionAlignment, or SectionAlignment < 0x1000 and FileAlignment != SectionAlignment. Structural observation only; not malware.",
+        "evidence_requirements": "ALL_EVALUATED_CONDITIONS",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "PE Alignment Relationship Inconsistency",
+        "provenance": {
+          "origin": "LayerTrace V0.4.0 MVP frozen specification (decision-closure-r2)",
+          "rationale": "Uses exact PE alignment semantics and treats zero/default or unavailable alignments as UNKNOWN; equal small alignments are explicitly not flagged. 0x1000 is the PE page-size specification constant, not a guessed statistical threshold.",
+          "review_basis": "Phase 2 requires boundary tests (small equal, file>section, low-alignment mismatch, zero->UNKNOWN) and benign FP review; rule may be downgraded or deferred if legitimate layouts remain unexplained."
+        },
+        "required_features": [
+          "artifact.format",
+          "pe.alignment_relation_inconsistent",
+          "pe.section_alignment",
+          "pe.file_alignment"
+        ],
+        "rule_id": "LT-INTEGRITY-0002",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "PE"
+        ]
+      },
+      {
+        "availability_policy": "THREE_VALUED_NO_UNKNOWN_AS_FALSE",
+        "category": "STRUCTURAL_ANOMALY",
+        "compatibility": {
+          "min_engine_version": "layertrace.detection.engine.v1",
+          "min_feature_model_version": "layertrace.detection.features.v1"
+        },
+        "condition": {
+          "kind": "ALL",
+          "value": [
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "SCALAR",
+                  "value": {
+                    "kind": "ENUM",
+                    "value": "PE"
+                  }
+                },
+                "feature": "artifact.format",
+                "operator": "EQ"
+              }
+            },
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "SCALAR",
+                  "value": {
+                    "kind": "ENUM",
+                    "value": "OUTSIDE"
+                  }
+                },
+                "feature": "pe.entry_point_in_parsed_sections",
+                "operator": "EQ"
+              }
+            }
+          ]
+        },
+        "description": "Non-zero PE entry RVA lies outside all parsed declared sections when section headers were parsed completely. Structural observation only; legitimate unusual/protected binaries can match.",
+        "evidence_requirements": "ALL_EVALUATED_CONDITIONS",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "Non-zero PE Entry RVA Outside Fully Parsed Sections",
+        "provenance": {
+          "origin": "LayerTrace V0.4.0 MVP frozen specification (decision-closure-r2)",
+          "rationale": "Derived tri-state entry-point section status requires complete PE section parsing and uses the exact existing parser virtual-span rule; incomplete sections remain UNKNOWN instead of false/no-match/match.",
+          "review_basis": "Phase 2 requires boundary tests for zero entry, inclusive/exclusive spans, complete outside, truncated/limit/zero sections -> UNKNOWN, evidence mapping, and benign FP review."
+        },
+        "required_features": [
+          "artifact.format",
+          "pe.entry_point_in_parsed_sections",
+          "pe.entry_point_rva",
+          "pe.sections.parsed_complete"
+        ],
+        "rule_id": "LT-STRUCT-0001",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "PE"
+        ]
+      },
+      {
+        "availability_policy": "THREE_VALUED_NO_UNKNOWN_AS_FALSE",
+        "category": "STRUCTURAL_ANOMALY",
+        "compatibility": {
+          "min_engine_version": "layertrace.detection.engine.v1",
+          "min_feature_model_version": "layertrace.detection.features.v1"
+        },
+        "condition": {
+          "kind": "ALL",
+          "value": [
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "VALUES",
+                  "value": [
+                    {
+                      "kind": "ENUM",
+                      "value": "PE"
+                    },
+                    {
+                      "kind": "ENUM",
+                      "value": "ELF"
+                    }
+                  ]
+                },
+                "feature": "artifact.format",
+                "operator": "IN_SET"
+              }
+            },
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "COUNT",
+                  "value": 1
+                },
+                "feature": "binary.sections.rwx_descriptors",
+                "operator": "COUNT_AT_LEAST"
+              }
+            }
+          ]
+        },
+        "description": "At least one parsed PE/ELF section has both writable and executable permissions. Security observation only; JIT, packed, older/legitimate binaries may have this property.",
+        "evidence_requirements": "ALL_EVALUATED_CONDITIONS",
+        "finding_class": "SECURITY_OBSERVATION",
+        "name": "PE/ELF Section with Writable + Executable Permissions",
+        "provenance": {
+          "origin": "LayerTrace V0.4.0 MVP frozen specification (decision-closure-r2)",
+          "rationale": "Complete PE/ELF parsed section permissions are described by canonical bounded descriptors; Mach-O is excluded because current parser protection semantics mix segment and section flags. This is explicitly not SuspiciousIndicator.",
+          "review_basis": "Phase 2 requires complete RWX descriptors visible, empty complete set -> NO_MATCH, incomplete sections -> UNKNOWN, Mach-O -> NOT_APPLICABLE, permission boundary tests, evidence mapping, and benign FP review."
+        },
+        "required_features": [
+          "artifact.format",
+          "binary.sections.rwx_descriptors",
+          "binary.sections.parse_complete"
+        ],
+        "rule_id": "LT-STRUCT-0002",
+        "rule_version": 1,
+        "severity": "LOW",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "PE",
+          "ELF"
+        ]
+      },
+      {
+        "availability_policy": "THREE_VALUED_NO_UNKNOWN_AS_FALSE",
+        "category": "STRUCTURAL_ANOMALY",
+        "compatibility": {
+          "min_engine_version": "layertrace.detection.engine.v1",
+          "min_feature_model_version": "layertrace.detection.features.v1"
+        },
+        "condition": {
+          "kind": "ALL",
+          "value": [
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "SCALAR",
+                  "value": {
+                    "kind": "ENUM",
+                    "value": "MACH_O"
+                  }
+                },
+                "feature": "artifact.format",
+                "operator": "EQ"
+              }
+            },
+            {
+              "kind": "PREDICATE",
+              "value": {
+                "expected": {
+                  "kind": "SCALAR",
+                  "value": {
+                    "kind": "BOOL",
+                    "value": true
+                  }
+                },
+                "feature": "macho.encrypted",
+                "operator": "EQ"
+              }
+            }
+          ]
+        },
+        "description": "Mach-O encryption load command metadata declares encrypted contents (cryptid != 0) in the parsed Mach-O image. Structural observation; encrypted/DRM/protected software is not automatically malware or packed.",
+        "evidence_requirements": "ALL_EVALUATED_CONDITIONS",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "Mach-O Encryption Metadata Present",
+        "provenance": {
+          "origin": "LayerTrace V0.4.0 MVP frozen specification (decision-closure-r2)",
+          "rationale": "Uses only existing MachOInfo.encrypted cryptid != 0 observation; false/unobserved absence requires complete load-command scan and single-slice scope; incomplete/multi-slice cases remain UNKNOWN; no packing or malware inference.",
+          "review_basis": "Phase 2 requires encrypted true, complete thin false, load-command truncated/limit -> UNKNOWN, multi-slice fat absence -> UNKNOWN, non-Mach-O -> NOT_APPLICABLE, evidence mapping, and benign FP review."
+        },
+        "required_features": [
+          "artifact.format",
+          "macho.encrypted",
+          "macho.load_commands_complete"
+        ],
+        "rule_id": "LT-STRUCT-0003",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "MACH_O"
+        ]
+      }
+    ],
+    "approved_rules_count": 5,
+    "catalog_len": 13,
+    "catalog_mismatches": [],
+    "catalog_rows": [
+      {
+        "enum_checks": [
+          [
+            "PE",
+            true
+          ],
+          [
+            "ELF",
+            true
+          ],
+          [
+            "MACH_O",
+            true
+          ]
+        ],
+        "formats": [
+          "Pe",
+          "Elf",
+          "MachO"
+        ],
+        "key": "artifact.format",
+        "value_type": "Enum"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe",
+          "Elf",
+          "MachO"
+        ],
+        "key": "artifact.sha256",
+        "value_type": "String"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe",
+          "Elf",
+          "MachO"
+        ],
+        "key": "binary.parser_diagnostic_codes",
+        "value_type": "StringSet"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe"
+        ],
+        "key": "pe.section_alignment",
+        "value_type": "UInt"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe"
+        ],
+        "key": "pe.file_alignment",
+        "value_type": "UInt"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe"
+        ],
+        "key": "pe.alignment_relation_inconsistent",
+        "value_type": "Bool"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe"
+        ],
+        "key": "pe.entry_point_rva",
+        "value_type": "UInt"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe"
+        ],
+        "key": "pe.sections.parsed_complete",
+        "value_type": "Bool"
+      },
+      {
+        "enum_checks": [
+          [
+            "NO_ENTRY_POINT",
+            true
+          ],
+          [
+            "INSIDE",
+            true
+          ],
+          [
+            "OUTSIDE",
+            true
+          ]
+        ],
+        "formats": [
+          "Pe"
+        ],
+        "key": "pe.entry_point_in_parsed_sections",
+        "value_type": "Enum"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe",
+          "Elf"
+        ],
+        "key": "binary.sections.parse_complete",
+        "value_type": "Bool"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "Pe",
+          "Elf"
+        ],
+        "key": "binary.sections.rwx_descriptors",
+        "value_type": "StringSet"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "MachO"
+        ],
+        "key": "macho.load_commands_complete",
+        "value_type": "Bool"
+      },
+      {
+        "enum_checks": [],
+        "formats": [
+          "MachO"
+        ],
+        "key": "macho.encrypted",
+        "value_type": "Bool"
+      }
+    ],
+    "context_only_artifact_sha256_rule": {
+      "finding_status": "MATCH",
+      "outcome_status": "COMPLETED",
+      "registered_and_evaluated": true,
+      "validation_issues": []
+    }
+  },
+  "condition_ast": {
+    "contradictions": {
+      "absent_and_not_absent": [],
+      "eq_and_not_eq": [
+        "CONTRADICTORY_DEFINITION"
+      ],
+      "eq_true_and_eq_false": [
+        "CONTRADICTORY_DEFINITION"
+      ],
+      "present_and_absent": [
+        "CONTRADICTORY_DEFINITION"
+      ],
+      "present_and_not_present": []
+    },
+    "deep_nesting_timing": [
+      {
+        "ast_depth": 101,
+        "elapsed_micros": 196,
+        "issues": [
+          "CONDITION_COUNT_LIMIT_EXCEEDED",
+          "EVALUATION_DEPTH_LIMIT_EXCEEDED"
+        ],
+        "not_depth": 100
+      },
+      {
+        "ast_depth": 1001,
+        "elapsed_micros": 2939,
+        "issues": [
+          "CONDITION_COUNT_LIMIT_EXCEEDED",
+          "EVALUATION_DEPTH_LIMIT_EXCEEDED"
+        ],
+        "not_depth": 1000
+      },
+      {
+        "ast_depth": 4001,
+        "elapsed_micros": 16250,
+        "issues": [
+          "CONDITION_COUNT_LIMIT_EXCEEDED",
+          "EVALUATION_DEPTH_LIMIT_EXCEEDED"
+        ],
+        "not_depth": 4000
+      }
+    ],
+    "depth_boundary": [
+      {
+        "ast_depth": 7,
+        "issues": [],
+        "not_depth": 6
+      },
+      {
+        "ast_depth": 8,
+        "issues": [],
+        "not_depth": 7
+      },
+      {
+        "ast_depth": 9,
+        "issues": [
+          "EVALUATION_DEPTH_LIMIT_EXCEEDED"
+        ],
+        "not_depth": 8
+      }
+    ],
+    "diagnostic_determinism": {
+      "repeat_equal": true,
+      "serialized": "[{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"INVALID_RULE_ID\",\"field_path\":\"rule_id\",\"message\":\"rule id 'BAD-ID' must match LT-<CATEGORY>-<4 DIGITS>\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"INVALID_RULE_VERSION\",\"field_path\":\"rule_version\",\"message\":\"rule version must be greater than zero\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"EMPTY_NAME\",\"field_path\":\"name\",\"message\":\"rule name must not be empty\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"EMPTY_DESCRIPTION\",\"field_path\":\"description\",\"message\":\"rule description must not be empty\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"UNSUPPORTED_FORMAT\",\"field_path\":\"supported_formats[0]\",\"message\":\"BinaryFormat::None is not a supported rule format\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"EMPTY_CONDITION\",\"field_path\":\"condition\",\"message\":\"All/Any condition must contain at least one child\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"EMPTY_PROVENANCE\",\"field_path\":\"provenance.origin\",\"message\":\"rule provenance origin must not be empty\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"EMPTY_PROVENANCE\",\"field_path\":\"provenance.rationale\",\"message\":\"rule provenance rationale must not be empty\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"EMPTY_PROVENANCE\",\"field_path\":\"provenance.review_basis\",\"message\":\"rule provenance review basis must not be empty\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"INVALID_COMPATIBILITY\",\"field_path\":\"compatibility.min_engine_version\",\"message\":\"rule requires engine 'wrong', current engine is 'layertrace.detection.engine.v1'\"},{\"rule_id\":\"BAD-ID\",\"rule_version\":0,\"code\":\"INVALID_COMPATIBILITY\",\"field_path\":\"compatibility.min_feature_model_version\",\"message\":\"rule requires feature model 'wrong', current feature model is 'layertrace.detection.features.v1'\"}]",
+      "serialized_equal": true,
+      "sorted": true
+    },
+    "operator_count": 14,
+    "operators": [
+      {
+        "as_str": "FEATURE_PRESENT",
+        "variant": "FeaturePresent"
+      },
+      {
+        "as_str": "FEATURE_ABSENT",
+        "variant": "FeatureAbsent"
+      },
+      {
+        "as_str": "EQ",
+        "variant": "Eq"
+      },
+      {
+        "as_str": "LT",
+        "variant": "Lt"
+      },
+      {
+        "as_str": "LE",
+        "variant": "Le"
+      },
+      {
+        "as_str": "GT",
+        "variant": "Gt"
+      },
+      {
+        "as_str": "GE",
+        "variant": "Ge"
+      },
+      {
+        "as_str": "BETWEEN_INCLUSIVE",
+        "variant": "BetweenInclusive"
+      },
+      {
+        "as_str": "IN_SET",
+        "variant": "InSet"
+      },
+      {
+        "as_str": "SET_CONTAINS",
+        "variant": "SetContains"
+      },
+      {
+        "as_str": "SET_CONTAINS_ANY",
+        "variant": "SetContainsAny"
+      },
+      {
+        "as_str": "COUNT_AT_LEAST",
+        "variant": "CountAtLeast"
+      },
+      {
+        "as_str": "COUNT_AT_MOST",
+        "variant": "CountAtMost"
+      },
+      {
+        "as_str": "COUNT_EQUALS",
+        "variant": "CountEquals"
+      }
+    ],
+    "rule_count_over_limit_validation": {
+      "empty_name_issues": 200,
+      "issue_count": 201,
+      "rule_count_limit_present": true
+    },
+    "unbounded_literal": {
+      "in_set_values": 2000,
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-0c78c5a2d41fd6e21be05700afbde0d8b9848542c01a607de4625905490d524a",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1015",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 65031,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 5
+      },
+      "registered": true,
+      "validation_issues": []
+    },
+    "validation_cases": {
+      "between_min_gt_max": [
+        "INVALID_RANGE"
+      ],
+      "bool_lt_uint": [
+        "TYPE_MISMATCH"
+      ],
+      "duplicate_in_set": [
+        "DUPLICATE_VALUE"
+      ],
+      "duplicate_set_contains_any": [
+        "DUPLICATE_STRING"
+      ],
+      "empty_all": [
+        "EMPTY_CONDITION"
+      ],
+      "empty_any": [
+        "EMPTY_CONDITION"
+      ],
+      "empty_in_set": [
+        "EMPTY_VALUE_SET"
+      ],
+      "empty_set_contains_any": [
+        "EMPTY_STRING_LIST"
+      ],
+      "uint_vs_int_expected": [
+        "TYPE_MISMATCH"
+      ]
+    }
+  },
+  "deterministic_identity": {
+    "artifact_sha_change_changes_id": true,
+    "condition_paths": [
+      "root.0",
+      "root.1",
+      "root.2",
+      "root.3"
+    ],
+    "cwd_change_equal": true,
+    "finding_id": "df-38982a35d93317036ea7a73959de5220a033f2e3b87fa7d47cecc759c0a8808c",
+    "finding_id_hex_lowercase": true,
+    "finding_id_length_67_prefix_df": true,
+    "finding_id_recomputed_equal": true,
+    "prohibited_key_or_float_hits": [],
+    "repeat_equal": true,
+    "reverse_context_insertion_equal": true,
+    "reverse_rule_registration_equal": true,
+    "roundtrip_equal": true,
+    "rule_version_change_changes_id": true,
+    "serialized_bytes_equal": true,
+    "serialized_condition_fields": {
+      "availability": {
+        "data": {
+          "kind": "ENUM",
+          "value": "PE"
+        },
+        "state": "PRESENT"
+      },
+      "availability_reason": null,
+      "condition_path": "root.0",
+      "expected": {
+        "kind": "SCALAR",
+        "value": {
+          "kind": "ENUM",
+          "value": "PE"
+        }
+      },
+      "feature": "artifact.format",
+      "operator": "EQ",
+      "provenance": null,
+      "result": "TRUE",
+      "stop_reason": null
+    },
+    "tampered_finding_deserialization": {
+      "computed_id": "df-38982a35d93317036ea7a73959de5220a033f2e3b87fa7d47cecc759c0a8808c",
+      "deserialized_finding_id": "df-0000000000000000000000000000000000000000000000000000000000000000",
+      "finding_id_matches_computed": false
+    }
+  },
+  "evaluator": {
+    "evaluation_failure_not_false": {
+      "condition_results": [
+        {
+          "actual_value_present": true,
+          "availability": "Present(UInt(1))",
+          "availability_reason": null,
+          "feature": "pe.alignment_relation_inconsistent",
+          "operator": "EQ",
+          "path": "root.0",
+          "result": "EVALUATION_FAILED",
+          "stop_reason": null
+        },
+        {
+          "actual_value_present": true,
+          "availability": "Present(Bool(true))",
+          "availability_reason": null,
+          "feature": "pe.sections.parsed_complete",
+          "operator": "EQ",
+          "path": "root.1",
+          "result": "TRUE",
+          "stop_reason": null
+        }
+      ],
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "PARTIAL",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": {
+              "code": "FEATURE_VALUE_TYPE_MISMATCH",
+              "message": "Eq operand type does not match feature value type"
+            },
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-87e8a15345cb705186ba23f1589b3e3f9ab28c753127118f7cc4beb5905ac6c3",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1412",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "EVALUATION_FAILED",
+            "status_reason": "EVALUATION_FAILED",
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1658,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "PARTIAL",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 7
+      }
+    },
+    "no_short_circuit_all_false_unknown_true": {
+      "condition_results": [
+        {
+          "actual_value_present": true,
+          "availability": "Present(Bool(false))",
+          "availability_reason": null,
+          "feature": "pe.alignment_relation_inconsistent",
+          "operator": "EQ",
+          "path": "root.0",
+          "result": "FALSE",
+          "stop_reason": null
+        },
+        {
+          "actual_value_present": false,
+          "availability": "Unknown(ParserTruncated)",
+          "availability_reason": "PARSER_TRUNCATED",
+          "feature": "pe.sections.parsed_complete",
+          "operator": "EQ",
+          "path": "root.1",
+          "result": "UNKNOWN",
+          "stop_reason": null
+        },
+        {
+          "actual_value_present": true,
+          "availability": "Present(Enum(\"PE\"))",
+          "availability_reason": null,
+          "feature": "artifact.format",
+          "operator": "EQ",
+          "path": "root.2",
+          "result": "TRUE",
+          "stop_reason": null
+        }
+      ],
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [
+              "PARSER_TRUNCATED"
+            ],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-4a1054961f49bf270b627ecef164ca1186392d118d1298b19366de95de2dc10b",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1410",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "NO_MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 1,
+            "unmatched_condition_count": 1
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 2151,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 8
+      }
+    },
+    "no_short_circuit_any_true_unknown_true": {
+      "condition_results": [
+        {
+          "actual_value_present": true,
+          "availability": "Present(Bool(true))",
+          "availability_reason": null,
+          "feature": "pe.alignment_relation_inconsistent",
+          "operator": "EQ",
+          "path": "root.0",
+          "result": "TRUE",
+          "stop_reason": null
+        },
+        {
+          "actual_value_present": false,
+          "availability": "Unknown(ParserTruncated)",
+          "availability_reason": "PARSER_TRUNCATED",
+          "feature": "pe.sections.parsed_complete",
+          "operator": "EQ",
+          "path": "root.1",
+          "result": "UNKNOWN",
+          "stop_reason": null
+        },
+        {
+          "actual_value_present": true,
+          "availability": "Present(Enum(\"PE\"))",
+          "availability_reason": null,
+          "feature": "artifact.format",
+          "operator": "EQ",
+          "path": "root.2",
+          "result": "TRUE",
+          "stop_reason": null
+        }
+      ],
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [
+              "PARSER_TRUNCATED"
+            ],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-0cc68b7ebe7de75975cfa54ebe286cd994d2c1f5a6f7dac394cf63bf202d75d0",
+            "matched_condition_count": 2,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1411",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 1,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 2151,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 8
+      }
+    },
+    "partial_mid_rule": {
+      "condition_results": [
+        {
+          "actual_value_present": true,
+          "availability": "Present(Enum(\"PE\"))",
+          "availability_reason": null,
+          "feature": "artifact.format",
+          "operator": "EQ",
+          "path": "root.0",
+          "result": "TRUE",
+          "stop_reason": null
+        },
+        {
+          "actual_value_present": false,
+          "availability": null,
+          "availability_reason": null,
+          "feature": "pe.alignment_relation_inconsistent",
+          "operator": "EQ",
+          "path": "root.1",
+          "result": "NOT_EVALUATED",
+          "stop_reason": "WORK_BUDGET"
+        },
+        {
+          "actual_value_present": false,
+          "availability": null,
+          "availability_reason": null,
+          "feature": "pe.sections.parsed_complete",
+          "operator": "EQ",
+          "path": "root.2",
+          "result": "NOT_EVALUATED",
+          "stop_reason": "WORK_BUDGET"
+        }
+      ],
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "PARTIAL",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-5f434c5ce07d77865f1ffe83c3e09ec1879f49c62ae873ae8276c2e7a429015d",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 2,
+            "rule_id": "LT-TEST-1413",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "PARTIAL",
+            "status_reason": "WORK_BUDGET",
+            "stop_reason": "WORK_BUDGET",
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 2010,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "PARTIAL",
+        "stop_reason": "WORK_BUDGET",
+        "work_budget_units": 4,
+        "work_units_used": 4
+      }
+    },
+    "post_finalization_deadline_edge": {
+      "deadline_calls": 5,
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-f1f40939414df3d44c5fca1a81fb9ae03466fa7ac546977e5ba66e6a4a631b39",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1430",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1041,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "PARTIAL",
+        "stop_reason": "DEADLINE",
+        "work_budget_units": 10000000,
+        "work_units_used": 4
+      }
+    },
+    "prefix_completed_plus_not_evaluated": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [
+        {
+          "analysis_completeness": "COMPLETE",
+          "artifact_format": "Pe",
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "availability_reasons": [],
+          "evaluation_error": null,
+          "evidence_strength": "CONFIRMED",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "finding_id": "df-d9a9c3a148eab945cd0199e68e7d01f65968e58bd286086fe7262646203602d9",
+          "matched_condition_count": 1,
+          "not_evaluated_condition_count": 0,
+          "rule_id": "LT-TEST-1420",
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "rule_version": 1,
+          "status": "MATCH",
+          "status_reason": null,
+          "stop_reason": null,
+          "unknown_condition_count": 0,
+          "unmatched_condition_count": 0
+        }
+      ],
+      "findings_len": 1,
+      "memory_budget_bytes": 134217728,
+      "memory_peak_accounted_bytes": 1041,
+      "not_evaluated": [
+        {
+          "reason": "WORK_BUDGET",
+          "rule_id": "LT-TEST-1421",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 1,
+      "not_evaluated_total": 1,
+      "not_evaluated_truncated": false,
+      "results_len": 1,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "PARTIAL",
+      "stop_reason": "WORK_BUDGET",
+      "work_budget_units": 4,
+      "work_units_used": 4
+    },
+    "six_statuses": {
+      "EVALUATION_FAILED": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "PARTIAL",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": {
+              "code": "FEATURE_VALUE_TYPE_MISMATCH",
+              "message": "Eq operand type does not match feature value type"
+            },
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-1465987d3b4750f814d2a1fe1435ed273aab0203a05f37eab34f9df7bf71708e",
+            "matched_condition_count": 0,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1406",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "EVALUATION_FAILED",
+            "status_reason": "EVALUATION_FAILED",
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1104,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "PARTIAL",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 5
+      },
+      "INDETERMINATE": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [
+              "HEADER_UNPARSED"
+            ],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-44314640510fc66e140546cab9002c21d52470fad06765465595f76e0a996d0c",
+            "matched_condition_count": 0,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1403",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "INDETERMINATE",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 1,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1079,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 5
+      },
+      "MATCH": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-cfdbe422aee440ca2ea84c9a53839f26c5616c37f9e1c6401abe52f77a09da05",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1401",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1087,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 5
+      },
+      "NOT_APPLICABLE": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Elf",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-f533d915839aa8c0923734d8652a20f6d90da4cf49a966d7291146fa6c8c517c",
+            "matched_condition_count": 0,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1404",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "NOT_APPLICABLE",
+            "status_reason": "FORMAT_NOT_SUPPORTED",
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 547,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 3
+      },
+      "NO_MATCH": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-e8a5fab9c44c4d2a3f4f92362de0cbe86e6804d7a0503dc094315a6119525408",
+            "matched_condition_count": 0,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1402",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "NO_MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 1
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1087,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 5
+      },
+      "PARTIAL": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "PARTIAL",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-0167e65c8f0bbfdf02b5d660a7f8bb62e2d5a7b775aa5622a9316b1ec434702d",
+            "matched_condition_count": 0,
+            "not_evaluated_condition_count": 2,
+            "rule_id": "LT-TEST-1405",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "PARTIAL",
+            "status_reason": "WORK_BUDGET",
+            "stop_reason": "WORK_BUDGET",
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1500,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "PARTIAL",
+        "stop_reason": "WORK_BUDGET",
+        "work_budget_units": 3,
+        "work_units_used": 3
+      }
+    }
+  },
+  "feature_availability": {
+    "availability_reasons_preserved": [
+      {
+        "condition_reason": "UNSUPPORTED_FORMAT",
+        "finding_availability_reasons": [
+          "UNSUPPORTED_FORMAT"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "UNSUPPORTED_FORMAT"
+      },
+      {
+        "condition_reason": "HEADER_UNPARSED",
+        "finding_availability_reasons": [
+          "HEADER_UNPARSED"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "HEADER_UNPARSED"
+      },
+      {
+        "condition_reason": "FEATURE_NOT_IMPLEMENTED",
+        "finding_availability_reasons": [
+          "FEATURE_NOT_IMPLEMENTED"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "FEATURE_NOT_IMPLEMENTED"
+      },
+      {
+        "condition_reason": "PARSER_TRUNCATED",
+        "finding_availability_reasons": [
+          "PARSER_TRUNCATED"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "PARSER_TRUNCATED"
+      },
+      {
+        "condition_reason": "PARSER_LIMIT_REACHED",
+        "finding_availability_reasons": [
+          "PARSER_LIMIT_REACHED"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "PARSER_LIMIT_REACHED"
+      },
+      {
+        "condition_reason": "SILENT_PARTIAL_CAP",
+        "finding_availability_reasons": [
+          "SILENT_PARTIAL_CAP"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "SILENT_PARTIAL_CAP"
+      },
+      {
+        "condition_reason": "BUDGET_OR_DEADLINE",
+        "finding_availability_reasons": [
+          "BUDGET_OR_DEADLINE"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "BUDGET_OR_DEADLINE"
+      },
+      {
+        "condition_reason": "EVIDENCE_CAPACITY",
+        "finding_availability_reasons": [
+          "EVIDENCE_CAPACITY"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "EVIDENCE_CAPACITY"
+      },
+      {
+        "condition_reason": "INTERNAL_ERROR",
+        "finding_availability_reasons": [
+          "INTERNAL_ERROR"
+        ],
+        "finding_status": "INDETERMINATE",
+        "input_reason": "INTERNAL_ERROR"
+      }
+    ],
+    "complete_empty_set": [
+      {
+        "operator": "SET_CONTAINS",
+        "status": "NO_MATCH"
+      },
+      {
+        "operator": "SET_CONTAINS_ANY",
+        "status": "NO_MATCH"
+      },
+      {
+        "operator": "COUNT_AT_LEAST",
+        "status": "NO_MATCH"
+      },
+      {
+        "operator": "COUNT_AT_MOST",
+        "status": "MATCH"
+      },
+      {
+        "operator": "COUNT_EQUALS",
+        "status": "MATCH"
+      }
+    ],
+    "context_accepts_unregistered_key": true,
+    "extra_context_key_changes_outcome": false,
+    "extra_context_key_finding_id_same": true,
+    "format_gate_cases": [
+      {
+        "case": "ELF_supported_list_excludes",
+        "condition_results_len": 0,
+        "evaluation_error": null,
+        "status": "NOT_APPLICABLE",
+        "status_reason": "FORMAT_NOT_SUPPORTED"
+      },
+      {
+        "case": "MACH_O_supported_list_excludes",
+        "condition_results_len": 0,
+        "evaluation_error": null,
+        "status": "NOT_APPLICABLE",
+        "status_reason": "FORMAT_NOT_SUPPORTED"
+      },
+      {
+        "case": "missing_format",
+        "condition_results_len": 1,
+        "evaluation_error": null,
+        "status": "INDETERMINATE",
+        "status_reason": "FORMAT_UNAVAILABLE:FEATURE_NOT_IMPLEMENTED"
+      },
+      {
+        "case": "absent_confirmed_format",
+        "condition_results_len": 0,
+        "evaluation_error": null,
+        "status": "NOT_APPLICABLE",
+        "status_reason": "FORMAT_NOT_SUPPORTED"
+      },
+      {
+        "case": "unknown_unsupported_format",
+        "condition_results_len": 0,
+        "evaluation_error": null,
+        "status": "NOT_APPLICABLE",
+        "status_reason": "FORMAT_NOT_SUPPORTED"
+      },
+      {
+        "case": "unknown_header_unparsed",
+        "condition_results_len": 1,
+        "evaluation_error": null,
+        "status": "INDETERMINATE",
+        "status_reason": "FORMAT_UNAVAILABLE:HEADER_UNPARSED"
+      },
+      {
+        "case": "unknown_other_reason",
+        "condition_results_len": 1,
+        "evaluation_error": null,
+        "status": "INDETERMINATE",
+        "status_reason": "FORMAT_UNAVAILABLE:EVIDENCE_CAPACITY"
+      },
+      {
+        "case": "invalid_format_enum_value",
+        "condition_results_len": 0,
+        "evaluation_error": "INVALID_ARTIFACT_FORMAT",
+        "status": "EVALUATION_FAILED",
+        "status_reason": "EVALUATION_FAILED"
+      },
+      {
+        "case": "wrong_type_format",
+        "condition_results_len": 0,
+        "evaluation_error": "INVALID_ARTIFACT_FORMAT",
+        "status": "EVALUATION_FAILED",
+        "status_reason": "EVALUATION_FAILED"
+      }
+    ],
+    "matrix_rows": [
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "FEATURE_PRESENT",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "FALSE",
+        "operator": "FEATURE_PRESENT",
+        "state": "AbsentConfirmed",
+        "status": "NO_MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "FEATURE_PRESENT",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "FEATURE_PRESENT",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "FEATURE_PRESENT",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "FALSE",
+        "operator": "FEATURE_ABSENT",
+        "state": "Present",
+        "status": "NO_MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "FEATURE_ABSENT",
+        "state": "AbsentConfirmed",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "FEATURE_ABSENT",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "FEATURE_ABSENT",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "FEATURE_ABSENT",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "EQ",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "EQ",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "EQ",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "EQ",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "EQ",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "LT",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "LT",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "LT",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "LT",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "LT",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "LE",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "LE",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "LE",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "LE",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "LE",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "FALSE",
+        "operator": "GT",
+        "state": "Present",
+        "status": "NO_MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "GT",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "GT",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "GT",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "GT",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "FALSE",
+        "operator": "GE",
+        "state": "Present",
+        "status": "NO_MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "GE",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "GE",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "GE",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "GE",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "BETWEEN_INCLUSIVE",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "BETWEEN_INCLUSIVE",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "BETWEEN_INCLUSIVE",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "BETWEEN_INCLUSIVE",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "BETWEEN_INCLUSIVE",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "IN_SET",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "IN_SET",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "IN_SET",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "IN_SET",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "IN_SET",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "SET_CONTAINS",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "SET_CONTAINS_ANY",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS_ANY",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS_ANY",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS_ANY",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS_ANY",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "COUNT_AT_LEAST",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_LEAST",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_LEAST",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_LEAST",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_LEAST",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "COUNT_AT_MOST",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_MOST",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_MOST",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_MOST",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_MOST",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": true,
+        "availability_reason": null,
+        "condition_result": "TRUE",
+        "operator": "COUNT_EQUALS",
+        "state": "Present",
+        "status": "MATCH"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": null,
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_EQUALS",
+        "state": "AbsentConfirmed",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "PARSER_TRUNCATED",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_EQUALS",
+        "state": "Unknown",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_EQUALS",
+        "state": "PartialPresent",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability_reason": "FEATURE_NOT_IMPLEMENTED",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_EQUALS",
+        "state": "Missing",
+        "status": "INDETERMINATE"
+      }
+    ],
+    "partial_collection": [
+      {
+        "actual_value_present": false,
+        "availability": "Some(Unknown(SilentPartialCap))",
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_LEAST",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability": "Some(Unknown(SilentPartialCap))",
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_AT_MOST",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability": "Some(Unknown(SilentPartialCap))",
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "COUNT_EQUALS",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability": "Some(Unknown(SilentPartialCap))",
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS",
+        "status": "INDETERMINATE"
+      },
+      {
+        "actual_value_present": false,
+        "availability": "Some(Unknown(SilentPartialCap))",
+        "availability_reason": "SILENT_PARTIAL_CAP",
+        "condition_result": "UNKNOWN",
+        "operator": "SET_CONTAINS_ANY",
+        "status": "INDETERMINATE"
+      }
+    ],
+    "rule_validator_rejects_unregistered_key_condition": [
+      "UNKNOWN_FEATURE",
+      "UNKNOWN_FEATURE"
+    ],
+    "unexpected_definitive": [],
+    "wrong_type_context_value": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [
+        {
+          "analysis_completeness": "PARTIAL",
+          "artifact_format": "Pe",
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "availability_reasons": [],
+          "evaluation_error": {
+            "code": "FEATURE_VALUE_TYPE_MISMATCH",
+            "message": "Eq operand type does not match feature value type"
+          },
+          "evidence_strength": "UNVERIFIED",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "finding_id": "df-05d0e2d7d5b4b0331e4c07e2de23448753f11e293b0f87815430479468ef7d9b",
+          "matched_condition_count": 0,
+          "not_evaluated_condition_count": 0,
+          "rule_id": "LT-TEST-1205",
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "rule_version": 1,
+          "status": "EVALUATION_FAILED",
+          "status_reason": "EVALUATION_FAILED",
+          "stop_reason": null,
+          "unknown_condition_count": 0,
+          "unmatched_condition_count": 0
+        }
+      ],
+      "findings_len": 1,
+      "memory_budget_bytes": 134217728,
+      "memory_peak_accounted_bytes": 1104,
+      "not_evaluated": [],
+      "not_evaluated_len": 0,
+      "not_evaluated_total": 0,
+      "not_evaluated_truncated": false,
+      "results_len": 1,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "PARTIAL",
+      "stop_reason": null,
+      "work_budget_units": 10000000,
+      "work_units_used": 5
+    }
+  },
+  "note": "Review-only probe using only public layertrace-detection APIs; not part of production or test source.",
+  "provenance": {
+    "duplicate_context_observation_rejected": true,
+    "empty_context_key_rejected": true,
+    "feature_model_version_override": {
+      "context_version": "layertrace.detection.features.v99",
+      "finding_feature_model_version": "layertrace.detection.features.v99",
+      "finding_status": "MATCH",
+      "outcome_feature_model_version": "layertrace.detection.features.v99",
+      "outcome_status": "COMPLETED"
+    },
+    "invalid_artifact_sha": {
+      "context_sha": "",
+      "finding_artifact_sha": "",
+      "finding_status": "MATCH"
+    },
+    "non_reproducible_provenance": {
+      "evidence_strength": "CONFIRMED",
+      "finding_status": "MATCH",
+      "reproducible_in_serialized_result": false
+    },
+    "parser_version_present_when_none_invalid_constructor_accepted": {
+      "condition_provenance": {
+        "feature_model_version": "layertrace.detection.features.v1",
+        "parser": "pe",
+        "parser_provenance_status": "NOT_INDEPENDENTLY_VERSIONED",
+        "parser_version": "fabricated-parser-9.9",
+        "raw_or_derived": "PARSED",
+        "reproducible": true,
+        "source_component": "layertrace-binary-analysis",
+        "source_format": "PE",
+        "source_layer": "ROOT_BINARY_ANALYSIS",
+        "tool_version": "0.2.0",
+        "transformation": null
+      },
+      "finding_status": "MATCH"
+    },
+    "valid_provenance_condition_serialization": {
+      "feature_model_version": "layertrace.detection.features.v1",
+      "parser": "pe",
+      "parser_provenance_status": "NOT_INDEPENDENTLY_VERSIONED",
+      "parser_version": null,
+      "raw_or_derived": "DERIVED",
+      "reproducible": true,
+      "source_component": "layertrace-binary-analysis",
+      "source_format": "PE",
+      "source_layer": "ROOT_BINARY_ANALYSIS",
+      "tool_version": "0.2.0",
+      "transformation": "pe_alignment_relation_v1"
+    }
+  },
+  "registry_activation": {
+    "approved_registry": {
+      "active_rule_count": 0,
+      "active_rule_ids": [],
+      "all_match_context_outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [],
+        "findings_len": 0,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 0,
+        "not_evaluated": [
+          {
+            "reason": "RULE_NOT_ACTIVE",
+            "rule_id": "LT-INTEGRITY-0001",
+            "rule_version": 1
+          },
+          {
+            "reason": "RULE_NOT_ACTIVE",
+            "rule_id": "LT-INTEGRITY-0002",
+            "rule_version": 1
+          },
+          {
+            "reason": "RULE_NOT_ACTIVE",
+            "rule_id": "LT-STRUCT-0001",
+            "rule_version": 1
+          },
+          {
+            "reason": "RULE_NOT_ACTIVE",
+            "rule_id": "LT-STRUCT-0002",
+            "rule_version": 1
+          },
+          {
+            "reason": "RULE_NOT_ACTIVE",
+            "rule_id": "LT-STRUCT-0003",
+            "rule_version": 1
+          }
+        ],
+        "not_evaluated_len": 5,
+        "not_evaluated_total": 5,
+        "not_evaluated_truncated": false,
+        "results_len": 0,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 0
+      },
+      "len": 5,
+      "pending_spec_roundtrip_valid_issues": []
+    },
+    "approved_rules": [
+      {
+        "category": "FORMAT_INTEGRITY",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "PE/ELF Section Raw-Range Out-of-Bounds Diagnostic",
+        "required_features": [
+          "artifact.format",
+          "binary.parser_diagnostic_codes"
+        ],
+        "rule_id": "LT-INTEGRITY-0001",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "Pe",
+          "Elf"
+        ],
+        "validation_issues": []
+      },
+      {
+        "category": "FORMAT_INTEGRITY",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "PE Alignment Relationship Inconsistency",
+        "required_features": [
+          "artifact.format",
+          "pe.alignment_relation_inconsistent",
+          "pe.section_alignment",
+          "pe.file_alignment"
+        ],
+        "rule_id": "LT-INTEGRITY-0002",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "Pe"
+        ],
+        "validation_issues": []
+      },
+      {
+        "category": "STRUCTURAL_ANOMALY",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "Non-zero PE Entry RVA Outside Fully Parsed Sections",
+        "required_features": [
+          "artifact.format",
+          "pe.entry_point_in_parsed_sections",
+          "pe.entry_point_rva",
+          "pe.sections.parsed_complete"
+        ],
+        "rule_id": "LT-STRUCT-0001",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "Pe"
+        ],
+        "validation_issues": []
+      },
+      {
+        "category": "STRUCTURAL_ANOMALY",
+        "finding_class": "SECURITY_OBSERVATION",
+        "name": "PE/ELF Section with Writable + Executable Permissions",
+        "required_features": [
+          "artifact.format",
+          "binary.sections.rwx_descriptors",
+          "binary.sections.parse_complete"
+        ],
+        "rule_id": "LT-STRUCT-0002",
+        "rule_version": 1,
+        "severity": "LOW",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "Pe",
+          "Elf"
+        ],
+        "validation_issues": []
+      },
+      {
+        "category": "STRUCTURAL_ANOMALY",
+        "finding_class": "STRUCTURAL_OBSERVATION",
+        "name": "Mach-O Encryption Metadata Present",
+        "required_features": [
+          "artifact.format",
+          "macho.encrypted",
+          "macho.load_commands_complete"
+        ],
+        "rule_id": "LT-STRUCT-0003",
+        "rule_version": 1,
+        "severity": "INFO",
+        "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+        "supported_formats": [
+          "MachO"
+        ],
+        "validation_issues": []
+      }
+    ],
+    "bogus_rule_id_category": {
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-187d5fd7fa36b1bacb1a1a84c215807c512593c86068068d3d41c937157ac5bd",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-BOGUS-0001",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 1042,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 4
+      },
+      "registered_and_evaluated": true,
+      "rule_id": "LT-BOGUS-0001",
+      "validation_issues": []
+    },
+    "empty_registry": {
+      "constructed_ok": true,
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [],
+        "findings_len": 0,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 0,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 0,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 0
+      }
+    },
+    "historical_versions": {
+      "disabled_v1_plus_active_v2_ok": [
+        [
+          "LT-REVIEW-0001",
+          1,
+          "DISABLED"
+        ],
+        [
+          "LT-REVIEW-0001",
+          2,
+          "ACTIVE"
+        ]
+      ],
+      "duplicate_id_version_rejected": "rule validation failed: 1 validation issue(s); DUPLICATE_RULE_ID LT-REVIEW-0001 at rules[1].rule_id: rule id 'LT-REVIEW-0001' version 1 is duplicated (also at rules[0])",
+      "two_active_versions_rejected": "rule validation failed: 1 validation issue(s); MULTIPLE_ACTIVE_RULE_VERSIONS LT-REVIEW-0001 at rules[1].status: rule id 'LT-REVIEW-0001' has multiple ACTIVE versions (versions 1 and 2)"
+    },
+    "inactive_only_registry": {
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [],
+        "findings_len": 0,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 0,
+        "not_evaluated": [
+          {
+            "reason": "RULE_NOT_ACTIVE",
+            "rule_id": "LT-INTEGRITY-0002",
+            "rule_version": 1
+          },
+          {
+            "reason": "RULE_NOT_ACTIVE",
+            "rule_id": "LT-STRUCT-0001",
+            "rule_version": 1
+          }
+        ],
+        "not_evaluated_len": 2,
+        "not_evaluated_total": 2,
+        "not_evaluated_truncated": false,
+        "results_len": 0,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 0
+      }
+    },
+    "invalid_rule_partial_entry": {
+      "mixed_registry_result": "rule validation failed: 10 validation issue(s); INVALID_RULE_ID BAD-ID at rule_id: rule id 'BAD-ID' must match LT-<CATEGORY>-<4 DIGITS>; INVALID_RULE_VERSION BAD-ID at rule_version: rule version must be greater than zero; EMPTY_NAME BAD-ID at name: rule name must not be empty; EMPTY_DESCRIPTION BAD-ID at description: rule description must not be empty; EMPTY_CONDITION BAD-ID at condition: All/Any condition must contain at least one child; EMPTY_PROVENANCE BAD-ID at provenance.origin: rule provenance origin must not be empty; EMPTY_PROVENANCE BAD-ID at provenance.rationale: rule provenance rationale must not be empty; EMPTY_PROVENANCE BAD-ID at provenance.review_basis: rule provenance review basis must not be empty; INVALID_COMPATIBILITY BAD-ID at compatibility.min_engine_version: rule requires engine 'wrong', current engine is 'layertrace.detection.engine.v1'; INVALID_COMPATIBILITY BAD-ID at compatibility.min_feature_model_version: rule requires feature model 'wrong', current feature model is 'layertrace.detection.features.v1'",
+      "valid_rule_alone_registry_len": 1
+    },
+    "mismatched_rule_id_category_enum": {
+      "category": "FORMAT_INTEGRITY",
+      "rule_id": "LT-STRUCT-0002",
+      "validation_issues": []
+    },
+    "public_activation_path": {
+      "activated_status": "ACTIVE",
+      "activation_allowed_via_public_with_status": true,
+      "original_status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+      "outcome": {
+        "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engine_version": "layertrace.detection.engine.v1",
+        "feature_model_version": "layertrace.detection.features.v1",
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-364e29a7ee2b582c03ca71022c51de982aaa356d30ae9f886eb852e7a8d20b95",
+            "matched_condition_count": 2,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-INTEGRITY-0001",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 2
+          }
+        ],
+        "findings_len": 1,
+        "memory_budget_bytes": 134217728,
+        "memory_peak_accounted_bytes": 2985,
+        "not_evaluated": [],
+        "not_evaluated_len": 0,
+        "not_evaluated_total": 0,
+        "not_evaluated_truncated": false,
+        "results_len": 1,
+        "rule_set_version": "layertrace.ruleset.v040.1",
+        "status": "COMPLETED",
+        "stop_reason": null,
+        "work_budget_units": 10000000,
+        "work_units_used": 8
+      }
+    }
+  },
+  "resource_controls": {
+    "clamped_budget": {
+      "memory_budget_bytes": 536870912,
+      "outcome_status": "COMPLETED",
+      "work_budget_units": 100000000
+    },
+    "deadline_cases": [
+      {
+        "calls": 1,
+        "expire_at_call": 1,
+        "outcome": {
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "engine_version": "layertrace.detection.engine.v1",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "findings": [],
+          "findings_len": 0,
+          "memory_budget_bytes": 134217728,
+          "memory_peak_accounted_bytes": 0,
+          "not_evaluated": [
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1610",
+              "rule_version": 1
+            },
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1611",
+              "rule_version": 1
+            }
+          ],
+          "not_evaluated_len": 2,
+          "not_evaluated_total": 2,
+          "not_evaluated_truncated": false,
+          "results_len": 0,
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "status": "PARTIAL",
+          "stop_reason": "DEADLINE",
+          "work_budget_units": 10000000,
+          "work_units_used": 0
+        }
+      },
+      {
+        "calls": 2,
+        "expire_at_call": 2,
+        "outcome": {
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "engine_version": "layertrace.detection.engine.v1",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "findings": [],
+          "findings_len": 0,
+          "memory_budget_bytes": 134217728,
+          "memory_peak_accounted_bytes": 0,
+          "not_evaluated": [
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1610",
+              "rule_version": 1
+            },
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1611",
+              "rule_version": 1
+            }
+          ],
+          "not_evaluated_len": 2,
+          "not_evaluated_total": 2,
+          "not_evaluated_truncated": false,
+          "results_len": 0,
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "status": "PARTIAL",
+          "stop_reason": "DEADLINE",
+          "work_budget_units": 10000000,
+          "work_units_used": 0
+        }
+      },
+      {
+        "calls": 3,
+        "expire_at_call": 3,
+        "outcome": {
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "engine_version": "layertrace.detection.engine.v1",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "findings": [
+            {
+              "analysis_completeness": "PARTIAL",
+              "artifact_format": "Pe",
+              "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "availability_reasons": [],
+              "evaluation_error": null,
+              "evidence_strength": "UNVERIFIED",
+              "feature_model_version": "layertrace.detection.features.v1",
+              "finding_id": "df-0d8ce371bed062a68d3589a18ea569f229bb9f3502fe8575c015ee63bc0dad2d",
+              "matched_condition_count": 0,
+              "not_evaluated_condition_count": 1,
+              "rule_id": "LT-TEST-1610",
+              "rule_set_version": "layertrace.ruleset.v040.1",
+              "rule_version": 1,
+              "status": "PARTIAL",
+              "status_reason": "DEADLINE",
+              "stop_reason": "DEADLINE",
+              "unknown_condition_count": 0,
+              "unmatched_condition_count": 0
+            }
+          ],
+          "findings_len": 1,
+          "memory_budget_bytes": 134217728,
+          "memory_peak_accounted_bytes": 981,
+          "not_evaluated": [
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1611",
+              "rule_version": 1
+            }
+          ],
+          "not_evaluated_len": 1,
+          "not_evaluated_total": 1,
+          "not_evaluated_truncated": false,
+          "results_len": 1,
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "status": "PARTIAL",
+          "stop_reason": "DEADLINE",
+          "work_budget_units": 10000000,
+          "work_units_used": 3
+        }
+      },
+      {
+        "calls": 4,
+        "expire_at_call": 4,
+        "outcome": {
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "engine_version": "layertrace.detection.engine.v1",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "findings": [
+            {
+              "analysis_completeness": "PARTIAL",
+              "artifact_format": "Pe",
+              "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "availability_reasons": [],
+              "evaluation_error": null,
+              "evidence_strength": "UNVERIFIED",
+              "feature_model_version": "layertrace.detection.features.v1",
+              "finding_id": "df-de9b9d173cfdf5543c8d00e4f5d146bc36e41ff4e92a1ace02512550a59738b7",
+              "matched_condition_count": 1,
+              "not_evaluated_condition_count": 0,
+              "rule_id": "LT-TEST-1610",
+              "rule_set_version": "layertrace.ruleset.v040.1",
+              "rule_version": 1,
+              "status": "PARTIAL",
+              "status_reason": "DEADLINE",
+              "stop_reason": "DEADLINE",
+              "unknown_condition_count": 0,
+              "unmatched_condition_count": 0
+            }
+          ],
+          "findings_len": 1,
+          "memory_budget_bytes": 134217728,
+          "memory_peak_accounted_bytes": 1049,
+          "not_evaluated": [
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1611",
+              "rule_version": 1
+            }
+          ],
+          "not_evaluated_len": 1,
+          "not_evaluated_total": 1,
+          "not_evaluated_truncated": false,
+          "results_len": 1,
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "status": "PARTIAL",
+          "stop_reason": "DEADLINE",
+          "work_budget_units": 10000000,
+          "work_units_used": 4
+        }
+      },
+      {
+        "calls": 5,
+        "expire_at_call": 5,
+        "outcome": {
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "engine_version": "layertrace.detection.engine.v1",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "findings": [
+            {
+              "analysis_completeness": "COMPLETE",
+              "artifact_format": "Pe",
+              "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "availability_reasons": [],
+              "evaluation_error": null,
+              "evidence_strength": "CONFIRMED",
+              "feature_model_version": "layertrace.detection.features.v1",
+              "finding_id": "df-5d893623edb750e7f63ec35dbb8e5ca22711fcf46b21f5237e677aecab793696",
+              "matched_condition_count": 1,
+              "not_evaluated_condition_count": 0,
+              "rule_id": "LT-TEST-1610",
+              "rule_set_version": "layertrace.ruleset.v040.1",
+              "rule_version": 1,
+              "status": "MATCH",
+              "status_reason": null,
+              "stop_reason": null,
+              "unknown_condition_count": 0,
+              "unmatched_condition_count": 0
+            }
+          ],
+          "findings_len": 1,
+          "memory_budget_bytes": 134217728,
+          "memory_peak_accounted_bytes": 1041,
+          "not_evaluated": [
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1611",
+              "rule_version": 1
+            }
+          ],
+          "not_evaluated_len": 1,
+          "not_evaluated_total": 1,
+          "not_evaluated_truncated": false,
+          "results_len": 1,
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "status": "PARTIAL",
+          "stop_reason": "DEADLINE",
+          "work_budget_units": 10000000,
+          "work_units_used": 4
+        }
+      },
+      {
+        "calls": 6,
+        "expire_at_call": 6,
+        "outcome": {
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "engine_version": "layertrace.detection.engine.v1",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "findings": [
+            {
+              "analysis_completeness": "COMPLETE",
+              "artifact_format": "Pe",
+              "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "availability_reasons": [],
+              "evaluation_error": null,
+              "evidence_strength": "CONFIRMED",
+              "feature_model_version": "layertrace.detection.features.v1",
+              "finding_id": "df-5d893623edb750e7f63ec35dbb8e5ca22711fcf46b21f5237e677aecab793696",
+              "matched_condition_count": 1,
+              "not_evaluated_condition_count": 0,
+              "rule_id": "LT-TEST-1610",
+              "rule_set_version": "layertrace.ruleset.v040.1",
+              "rule_version": 1,
+              "status": "MATCH",
+              "status_reason": null,
+              "stop_reason": null,
+              "unknown_condition_count": 0,
+              "unmatched_condition_count": 0
+            }
+          ],
+          "findings_len": 1,
+          "memory_budget_bytes": 134217728,
+          "memory_peak_accounted_bytes": 1041,
+          "not_evaluated": [
+            {
+              "reason": "DEADLINE",
+              "rule_id": "LT-TEST-1611",
+              "rule_version": 1
+            }
+          ],
+          "not_evaluated_len": 1,
+          "not_evaluated_total": 1,
+          "not_evaluated_truncated": false,
+          "results_len": 1,
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "status": "PARTIAL",
+          "stop_reason": "DEADLINE",
+          "work_budget_units": 10000000,
+          "work_units_used": 4
+        }
+      }
+    ],
+    "inactive_rules_memory_budget_zero": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [],
+      "findings_len": 0,
+      "memory_budget_bytes": 0,
+      "memory_peak_accounted_bytes": 0,
+      "not_evaluated": [
+        {
+          "reason": "RULE_NOT_ACTIVE",
+          "rule_id": "LT-INTEGRITY-0001",
+          "rule_version": 1
+        },
+        {
+          "reason": "RULE_NOT_ACTIVE",
+          "rule_id": "LT-INTEGRITY-0002",
+          "rule_version": 1
+        },
+        {
+          "reason": "RULE_NOT_ACTIVE",
+          "rule_id": "LT-STRUCT-0001",
+          "rule_version": 1
+        },
+        {
+          "reason": "RULE_NOT_ACTIVE",
+          "rule_id": "LT-STRUCT-0002",
+          "rule_version": 1
+        },
+        {
+          "reason": "RULE_NOT_ACTIVE",
+          "rule_id": "LT-STRUCT-0003",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 5,
+      "not_evaluated_total": 5,
+      "not_evaluated_truncated": false,
+      "results_len": 0,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "COMPLETED",
+      "stop_reason": null,
+      "work_budget_units": 10000000,
+      "work_units_used": 0
+    },
+    "max_findings_0": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [],
+      "findings_len": 0,
+      "memory_budget_bytes": 134217728,
+      "memory_peak_accounted_bytes": 0,
+      "not_evaluated": [
+        {
+          "reason": "MAX_FINDINGS",
+          "rule_id": "LT-TEST-1610",
+          "rule_version": 1
+        },
+        {
+          "reason": "MAX_FINDINGS",
+          "rule_id": "LT-TEST-1611",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 2,
+      "not_evaluated_total": 2,
+      "not_evaluated_truncated": false,
+      "results_len": 0,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "PARTIAL",
+      "stop_reason": "MAX_FINDINGS",
+      "work_budget_units": 10000000,
+      "work_units_used": 0
+    },
+    "max_findings_1": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [
+        {
+          "analysis_completeness": "COMPLETE",
+          "artifact_format": "Pe",
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "availability_reasons": [],
+          "evaluation_error": null,
+          "evidence_strength": "CONFIRMED",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "finding_id": "df-5d893623edb750e7f63ec35dbb8e5ca22711fcf46b21f5237e677aecab793696",
+          "matched_condition_count": 1,
+          "not_evaluated_condition_count": 0,
+          "rule_id": "LT-TEST-1610",
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "rule_version": 1,
+          "status": "MATCH",
+          "status_reason": null,
+          "stop_reason": null,
+          "unknown_condition_count": 0,
+          "unmatched_condition_count": 0
+        }
+      ],
+      "findings_len": 1,
+      "memory_budget_bytes": 134217728,
+      "memory_peak_accounted_bytes": 1041,
+      "not_evaluated": [
+        {
+          "reason": "MAX_FINDINGS",
+          "rule_id": "LT-TEST-1611",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 1,
+      "not_evaluated_total": 1,
+      "not_evaluated_truncated": false,
+      "results_len": 1,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "PARTIAL",
+      "stop_reason": "MAX_FINDINGS",
+      "work_budget_units": 10000000,
+      "work_units_used": 4
+    },
+    "memory_1024": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [],
+      "findings_len": 0,
+      "memory_budget_bytes": 1024,
+      "memory_peak_accounted_bytes": 257,
+      "not_evaluated": [
+        {
+          "reason": "MEMORY_BUDGET",
+          "rule_id": "LT-TEST-1600",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 1,
+      "not_evaluated_total": 1,
+      "not_evaluated_truncated": false,
+      "results_len": 0,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "PARTIAL",
+      "stop_reason": "MEMORY_BUDGET",
+      "work_budget_units": 10000000,
+      "work_units_used": 4
+    },
+    "memory_500": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [],
+      "findings_len": 0,
+      "memory_budget_bytes": 500,
+      "memory_peak_accounted_bytes": 257,
+      "not_evaluated": [
+        {
+          "reason": "MEMORY_BUDGET",
+          "rule_id": "LT-TEST-1600",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 1,
+      "not_evaluated_total": 1,
+      "not_evaluated_truncated": false,
+      "results_len": 0,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "PARTIAL",
+      "stop_reason": "MEMORY_BUDGET",
+      "work_budget_units": 10000000,
+      "work_units_used": 4
+    },
+    "memory_normal_peak": 1041,
+    "memory_zero": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [],
+      "findings_len": 0,
+      "memory_budget_bytes": 0,
+      "memory_peak_accounted_bytes": 0,
+      "not_evaluated": [
+        {
+          "reason": "MEMORY_BUDGET",
+          "rule_id": "LT-TEST-1600",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 1,
+      "not_evaluated_total": 1,
+      "not_evaluated_truncated": false,
+      "results_len": 0,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "PARTIAL",
+      "stop_reason": "MEMORY_BUDGET",
+      "work_budget_units": 10000000,
+      "work_units_used": 3
+    },
+    "normal": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [
+        {
+          "analysis_completeness": "COMPLETE",
+          "artifact_format": "Pe",
+          "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "availability_reasons": [],
+          "evaluation_error": null,
+          "evidence_strength": "CONFIRMED",
+          "feature_model_version": "layertrace.detection.features.v1",
+          "finding_id": "df-f2fe990981acbaabad9856533a4be169664b47cc048c26d9b720c9eba9536912",
+          "matched_condition_count": 1,
+          "not_evaluated_condition_count": 0,
+          "rule_id": "LT-TEST-1600",
+          "rule_set_version": "layertrace.ruleset.v040.1",
+          "rule_version": 1,
+          "status": "MATCH",
+          "status_reason": null,
+          "stop_reason": null,
+          "unknown_condition_count": 0,
+          "unmatched_condition_count": 0
+        }
+      ],
+      "findings_len": 1,
+      "memory_budget_bytes": 134217728,
+      "memory_peak_accounted_bytes": 1041,
+      "not_evaluated": [],
+      "not_evaluated_len": 0,
+      "not_evaluated_total": 0,
+      "not_evaluated_truncated": false,
+      "results_len": 1,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "COMPLETED",
+      "stop_reason": null,
+      "work_budget_units": 10000000,
+      "work_units_used": 4
+    },
+    "sample_limit_0": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [],
+      "findings_len": 0,
+      "memory_budget_bytes": 134217728,
+      "memory_peak_accounted_bytes": 0,
+      "not_evaluated": [],
+      "not_evaluated_len": 0,
+      "not_evaluated_total": 5,
+      "not_evaluated_truncated": true,
+      "results_len": 0,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "COMPLETED",
+      "stop_reason": null,
+      "work_budget_units": 10000000,
+      "work_units_used": 0
+    },
+    "sample_limit_2": {
+      "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engine_version": "layertrace.detection.engine.v1",
+      "feature_model_version": "layertrace.detection.features.v1",
+      "findings": [],
+      "findings_len": 0,
+      "memory_budget_bytes": 134217728,
+      "memory_peak_accounted_bytes": 0,
+      "not_evaluated": [
+        {
+          "reason": "RULE_NOT_ACTIVE",
+          "rule_id": "LT-INTEGRITY-0001",
+          "rule_version": 1
+        },
+        {
+          "reason": "RULE_NOT_ACTIVE",
+          "rule_id": "LT-INTEGRITY-0002",
+          "rule_version": 1
+        }
+      ],
+      "not_evaluated_len": 2,
+      "not_evaluated_total": 5,
+      "not_evaluated_truncated": true,
+      "results_len": 0,
+      "rule_set_version": "layertrace.ruleset.v040.1",
+      "status": "COMPLETED",
+      "stop_reason": null,
+      "work_budget_units": 10000000,
+      "work_units_used": 0
+    },
+    "two_rule_same_feature_work_used": 7,
+    "work_sweep": [
+      {
+        "budget": 0,
+        "findings": [],
+        "not_evaluated_total": 1,
+        "outcome_status": "PARTIAL",
+        "stop_reason": "WORK_BUDGET",
+        "work_used": 0
+      },
+      {
+        "budget": 1,
+        "findings": [
+          {
+            "analysis_completeness": "PARTIAL",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-6bd37f96024490de8f4cbda7ec872a23323441b8724139dd013f0bd2ec1a7a78",
+            "matched_condition_count": 0,
+            "not_evaluated_condition_count": 1,
+            "rule_id": "LT-TEST-1600",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "PARTIAL",
+            "status_reason": "WORK_BUDGET",
+            "stop_reason": "WORK_BUDGET",
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "not_evaluated_total": 0,
+        "outcome_status": "PARTIAL",
+        "stop_reason": "WORK_BUDGET",
+        "work_used": 1
+      },
+      {
+        "budget": 2,
+        "findings": [
+          {
+            "analysis_completeness": "PARTIAL",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-6bd37f96024490de8f4cbda7ec872a23323441b8724139dd013f0bd2ec1a7a78",
+            "matched_condition_count": 0,
+            "not_evaluated_condition_count": 1,
+            "rule_id": "LT-TEST-1600",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "PARTIAL",
+            "status_reason": "WORK_BUDGET",
+            "stop_reason": "WORK_BUDGET",
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "not_evaluated_total": 0,
+        "outcome_status": "PARTIAL",
+        "stop_reason": "WORK_BUDGET",
+        "work_used": 2
+      },
+      {
+        "budget": 3,
+        "findings": [
+          {
+            "analysis_completeness": "PARTIAL",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "UNVERIFIED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-2a7da32fd328b50d5a039baa1526cbfbe6c919b20c979a20707dabd70ef1ddae",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1600",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "PARTIAL",
+            "status_reason": "WORK_BUDGET",
+            "stop_reason": "WORK_BUDGET",
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "not_evaluated_total": 0,
+        "outcome_status": "PARTIAL",
+        "stop_reason": "WORK_BUDGET",
+        "work_used": 3
+      },
+      {
+        "budget": 4,
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-f2fe990981acbaabad9856533a4be169664b47cc048c26d9b720c9eba9536912",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1600",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "not_evaluated_total": 0,
+        "outcome_status": "COMPLETED",
+        "stop_reason": null,
+        "work_used": 4
+      },
+      {
+        "budget": 5,
+        "findings": [
+          {
+            "analysis_completeness": "COMPLETE",
+            "artifact_format": "Pe",
+            "artifact_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "availability_reasons": [],
+            "evaluation_error": null,
+            "evidence_strength": "CONFIRMED",
+            "feature_model_version": "layertrace.detection.features.v1",
+            "finding_id": "df-f2fe990981acbaabad9856533a4be169664b47cc048c26d9b720c9eba9536912",
+            "matched_condition_count": 1,
+            "not_evaluated_condition_count": 0,
+            "rule_id": "LT-TEST-1600",
+            "rule_set_version": "layertrace.ruleset.v040.1",
+            "rule_version": 1,
+            "status": "MATCH",
+            "status_reason": null,
+            "stop_reason": null,
+            "unknown_condition_count": 0,
+            "unmatched_condition_count": 0
+          }
+        ],
+        "not_evaluated_total": 0,
+        "outcome_status": "COMPLETED",
+        "stop_reason": null,
+        "work_used": 4
+      }
+    ]
+  },
+  "schema_version": "layertrace.v040.phase1.independent-review.probe.v1",
+  "strong_kleene": {
+    "all_cases": [
+      {
+        "actual": "MATCH",
+        "condition_results": 2,
+        "expected": "MATCH",
+        "left": "T",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "T"
+      },
+      {
+        "actual": "NO_MATCH",
+        "condition_results": 2,
+        "expected": "NO_MATCH",
+        "left": "T",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "F"
+      },
+      {
+        "actual": "INDETERMINATE",
+        "condition_results": 2,
+        "expected": "INDETERMINATE",
+        "left": "T",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "U"
+      },
+      {
+        "actual": "NO_MATCH",
+        "condition_results": 2,
+        "expected": "NO_MATCH",
+        "left": "F",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "T"
+      },
+      {
+        "actual": "NO_MATCH",
+        "condition_results": 2,
+        "expected": "NO_MATCH",
+        "left": "F",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "F"
+      },
+      {
+        "actual": "NO_MATCH",
+        "condition_results": 2,
+        "expected": "NO_MATCH",
+        "left": "F",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "U"
+      },
+      {
+        "actual": "INDETERMINATE",
+        "condition_results": 2,
+        "expected": "INDETERMINATE",
+        "left": "U",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "T"
+      },
+      {
+        "actual": "NO_MATCH",
+        "condition_results": 2,
+        "expected": "NO_MATCH",
+        "left": "U",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "F"
+      },
+      {
+        "actual": "INDETERMINATE",
+        "condition_results": 2,
+        "expected": "INDETERMINATE",
+        "left": "U",
+        "paths": [
+          "root.0",
+          "root.1"
+        ],
+        "right": "U"
+      }
+    ],
+    "all_mismatches": 0,
+    "any_cases": [
+      {
+        "actual": "MATCH",
+        "condition_results": 2,
+        "expected": "MATCH",
+        "left": "T",
+        "right": "T"
+      },
+      {
+        "actual": "MATCH",
+        "condition_results": 2,
+        "expected": "MATCH",
+        "left": "T",
+        "right": "F"
+      },
+      {
+        "actual": "MATCH",
+        "condition_results": 2,
+        "expected": "MATCH",
+        "left": "T",
+        "right": "U"
+      },
+      {
+        "actual": "MATCH",
+        "condition_results": 2,
+        "expected": "MATCH",
+        "left": "F",
+        "right": "T"
+      },
+      {
+        "actual": "NO_MATCH",
+        "condition_results": 2,
+        "expected": "NO_MATCH",
+        "left": "F",
+        "right": "F"
+      },
+      {
+        "actual": "INDETERMINATE",
+        "condition_results": 2,
+        "expected": "INDETERMINATE",
+        "left": "F",
+        "right": "U"
+      },
+      {
+        "actual": "MATCH",
+        "condition_results": 2,
+        "expected": "MATCH",
+        "left": "U",
+        "right": "T"
+      },
+      {
+        "actual": "INDETERMINATE",
+        "condition_results": 2,
+        "expected": "INDETERMINATE",
+        "left": "U",
+        "right": "F"
+      },
+      {
+        "actual": "INDETERMINATE",
+        "condition_results": 2,
+        "expected": "INDETERMINATE",
+        "left": "U",
+        "right": "U"
+      }
+    ],
+    "any_mismatches": 0,
+    "nested_unknown_availability_reasons": [
+      "PARSER_TRUNCATED"
+    ],
+    "nested_unknown_paths": [
+      "root.0.0",
+      "root.0.1",
+      "root.1.not"
+    ],
+    "nested_unknown_status": "INDETERMINATE",
+    "not_cases": [
+      {
+        "actual": "NO_MATCH",
+        "availability_reason": null,
+        "expected": "NO_MATCH",
+        "finding_availability_reasons": [],
+        "input": "T",
+        "path": "root.not"
+      },
+      {
+        "actual": "MATCH",
+        "availability_reason": null,
+        "expected": "MATCH",
+        "finding_availability_reasons": [],
+        "input": "F",
+        "path": "root.not"
+      },
+      {
+        "actual": "INDETERMINATE",
+        "availability_reason": "PARSER_TRUNCATED",
+        "expected": "INDETERMINATE",
+        "finding_availability_reasons": [
+          "PARSER_TRUNCATED"
+        ],
+        "input": "U",
+        "path": "root.not"
+      }
+    ],
+    "not_mismatches": 0
+  }
+}

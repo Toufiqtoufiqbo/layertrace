@@ -1,0 +1,28 @@
+{
+  "schema_vershon": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "5.1.3"
+  },
+  "casu_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435455,
+    "max_single_artifact": 33554.4443333333373333433e313_e}ed": 268435456,
+    "maxers": 1,
+    "extracted_artifacts": 0,
+    "evidence_ut_file_s"unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "s456,
+    "max_single_artifact": 33554432,
+    "max_tota: "sha256b1663832c3798b8240d0617le_artif empst i1yrng"
+  }
+}

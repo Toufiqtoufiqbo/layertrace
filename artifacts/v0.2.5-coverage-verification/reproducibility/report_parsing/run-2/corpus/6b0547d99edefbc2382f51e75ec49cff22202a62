@@ -1,0 +1,30 @@
+{
+  "schema_version": "layertrace.report.v0",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "sede-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "eax_input_file_size": 268435456,
+    "max_single_arMifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan"   "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      " }
+  ],
+  "layers": [
+    {
+  "integr/ity": {
+    "algorithmport with integrity.value set to the empty s]
+}trinuncated_or_limited":

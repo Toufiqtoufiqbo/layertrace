@@ -1,0 +1,33 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "0.1.3"
+  },
+  "casd_at": "2026-12-15T13:3s:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_inputpth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 5,
+    "evidence_records": 1,
+    "confirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_liwe_bytes": ‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚counted"
+  ion of this report with integrity.value set to the empty string"
+  }
+}

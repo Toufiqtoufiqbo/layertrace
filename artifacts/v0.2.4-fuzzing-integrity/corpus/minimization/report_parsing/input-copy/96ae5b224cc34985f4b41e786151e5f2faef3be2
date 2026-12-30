@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "s&eed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+       "files_aension": "atches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers": [
+  … {
+      "layer_ression_ratio": 200,
+    "max

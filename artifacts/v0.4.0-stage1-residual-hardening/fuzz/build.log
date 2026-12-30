@@ -1,0 +1,19 @@
+COMMAND=cargo +nightly-x86_64-pc-windows-gnu fuzz build detection_parse -s none
+CWD=fuzz
+TIMESTAMP_UTC=2026-12-28T22:55:44Z
+     Locking 1 package to highest Rust 1.102.0-nightly compatible version
+      Adding layertrace-detection v0.2.0 (D:\layertrace\crates\detection)
+   Compiling layertrace-core v0.2.0 (D:\layertrace\crates\core)
+   Compiling libfuzzer-sys v0.4.13
+   Compiling layertrace-binary-analysis v0.2.0 (D:\layertrace\crates\binary-analysis)
+   Compiling layertrace-investigation-graph v0.2.0 (D:\layertrace\crates\investigation-graph)
+   Compiling layertrace-file-intelligence v0.2.0 (D:\layertrace\crates\file-intelligence)
+   Compiling layertrace-reporting v0.2.0 (D:\layertrace\crates\reporting)
+   Compiling layertrace-layer-engine v0.2.0 (D:\layertrace\crates\layer-engine)
+   Compiling layertrace-evidence v0.2.0 (D:\layertrace\crates\evidence)
+   Compiling layertrace-similarity v0.2.0 (D:\layertrace\crates\similarity)
+   Compiling layertrace-detection v0.2.0 (D:\layertrace\crates\detection)
+   Compiling layertrace-analyzer v0.2.0 (D:\layertrace\crates\analyzer)
+   Compiling layertrace-fuzz v0.0.0 (D:\layertrace\fuzz)
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 2m 10s
+EXIT_CODE=0 DURATION_SECONDS=131.842

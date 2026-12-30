@@ -1,0 +1,17 @@
+﻿{
+    "schema_version":  "layertrace.v0342.portable-manifest-verification.v1",
+    "captured":  "2026-12-25T13:15:41.5504729-08:00",
+    "script":  "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-manifest-portable-v2.ps1",
+    "repo_root":  "D:\\layertrace",
+    "manifest":  "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\manifest.sha256",
+    "base_root":  "D:\\layertrace",
+    "entries_checked":  39,
+    "malformed_lines":  0,
+    "mismatches":  0,
+    "missing":  0,
+    "unreadable":  0,
+    "details":  [
+
+                ],
+    "overall":  "PASS"
+}

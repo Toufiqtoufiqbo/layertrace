@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_version":1,"name":"SyntG[ITY","supported_formats":["PE"],"required_features"0["artifact.format","pe.alignment_relation_inconsistent","binary.parser_diagnostic_codes","binary.sectsion.rwx_descriptors"],"condition":{"k:"BOOL","feaet_prove

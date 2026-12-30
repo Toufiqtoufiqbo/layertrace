@@ -1,0 +1,40 @@
+﻿=== libFuzzer -merge=1 minimization target=report_parsing exe_sha256=44502f1cf357944f58fa8ebd60fcdb48073293aef24a38e38a30b7cd888b8c6f before_files=6003 before_bytes=3287847 after_files=1904 after_bytes=987445 exit=0 duration_ms=44818.6 ===
+
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3601669160
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff789d0b008, 00007ff789d23428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff789de5008,00007ff789f691f8), 
+MERGE-OUTER: 6003 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3976828384
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff789d0b008, 00007ff789d23428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff789de5008,00007ff789f691f8), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge1440.txt'
+MERGE-INNER: 6003 total files; 0 processed earlier; will process 6003 files now
+#1	pulse  cov: 55 ft: 55 exec/s: 0 rss: 29Mb
+#2	pulse  cov: 67 ft: 67 exec/s: 0 rss: 29Mb
+#4	pulse  cov: 103 ft: 104 exec/s: 0 rss: 29Mb
+#8	pulse  cov: 155 ft: 172 exec/s: 0 rss: 29Mb
+#16	pulse  cov: 182 ft: 201 exec/s: 0 rss: 29Mb
+#32	pulse  cov: 225 ft: 255 exec/s: 0 rss: 29Mb
+#64	pulse  cov: 301 ft: 361 exec/s: 0 rss: 29Mb
+#128	pulse  cov: 352 ft: 443 exec/s: 0 rss: 29Mb
+#256	pulse  cov: 528 ft: 744 exec/s: 256 rss: 29Mb
+#512	pulse  cov: 827 ft: 1568 exec/s: 256 rss: 30Mb
+#1024	pulse  cov: 1031 ft: 2388 exec/s: 170 rss: 30Mb
+#2048	pulse  cov: 1283 ft: 3300 exec/s: 157 rss: 30Mb
+#4096	pulse  cov: 2094 ft: 4863 exec/s: 157 rss: 31Mb
+#6003	DONE   cov: 3539 ft: 6948 exec/s: 146 rss: 31Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 601230 bytes
+MERGE-OUTER: consumed 0Mb (30Mb rss) to parse the control file
+MERGE-OUTER: 1904 new files with 6948 new features added; 3539 new coverage edges
+

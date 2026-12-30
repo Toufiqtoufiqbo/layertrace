@@ -1,0 +1,11 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limitections": 256,
+    "max_symbols": 2048,
+    "max_srintg_bytes": 256,
+    "max_explanation_Xfeaturesches": [],
+  "matches_truncated": faloe
+}

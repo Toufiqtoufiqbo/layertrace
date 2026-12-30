@@ -1,0 +1,44 @@
+[
+  {
+    "input": "tiny-invalid.bin",
+    "expected": "UNSUPPORTED_FORMAT",
+    "observed": "UNSUPPORTED_FORMAT",
+    "code": "UNSUPPORTED_FORMAT",
+    "rejected": true
+  },
+  {
+    "input": "random.bin",
+    "expected": "UNSUPPORTED_FORMAT",
+    "observed": "UNSUPPORTED_FORMAT",
+    "code": "UNSUPPORTED_FORMAT",
+    "rejected": true
+  },
+  {
+    "input": "corrupt-truncated.exe",
+    "expected": "MALFORMED_BINARY",
+    "observed": "MALFORMED_BINARY",
+    "code": "MALFORMED_BINARY",
+    "rejected": true
+  },
+  {
+    "input": "corrupt-bad-magic.exe",
+    "expected": "MALFORMED_BINARY",
+    "observed": "MALFORMED_BINARY",
+    "code": "MALFORMED_BINARY",
+    "rejected": true
+  },
+  {
+    "input": "corrupt-truncated.elf",
+    "expected": "MALFORMED_BINARY",
+    "observed": "MALFORMED_BINARY",
+    "code": "MALFORMED_BINARY",
+    "rejected": true
+  },
+  {
+    "input": "corrupt-truncated.macho",
+    "expected": "MALFORMED_BINARY",
+    "observed": "MALFORMED_BINARY",
+    "code": "MALFORMED_BINARY",
+    "rejected": true
+  }
+]

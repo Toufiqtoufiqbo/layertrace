@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrace.report.v1",
+ 
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_ardence_records": 200000,
+    "max_layers_total": 50000
+  },
+  "roots":  {  	 [
+     ef09a6241dd822a5ee9nd": "UTF8_TñEXT",
+      "evidence_id": "ev-c18721ebf1y": {
+ 561620b43db9fÂ”ıﬂﬂﬂﬂ›ce empty string"
+  }
+}

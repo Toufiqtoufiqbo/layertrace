@@ -1,0 +1,22 @@
+{
+  "schema_version": "layertrace.v0341.review.f02-regression-results.v1",
+  "source": "Independent probe probe-results.jsonl plus rerun tests/targeted-results.json",
+  "tests": {
+    "corpus::v0341_tests": {"passed": 3, "failed": 0, "log": "tests/v0341_unit.log"},
+    "v0341_filter_v4": {"passed": 8, "failed": 0, "log": "tests/v0341_filter_v4.log"}
+  },
+  "five_required_cases": {
+    "case_a_1001_low_jaccard": {"files": 1001, "cap": 500000, "pairs": 0, "cap_truncated": false, "work_exhausted": false, "work_units": 1056055, "ms": 25.477},
+    "case_b_32_identical_cap495": {"files": 32, "eligible": 496, "cap": 495, "pairs": 495, "cap_truncated": true, "cap496_pairs": 496, "cap496_truncated": false, "cap497_pairs": 496, "cap497_truncated": false},
+    "case_c_6_files_profiles_cap14": {"pairs": [[0,4],[1,5]], "cap_truncated": false, "work_exhausted": false, "work_units": 212, "historical_v3_pairs": [[0,4],[1,5]], "historical_v3_truncated": true},
+    "case_d_exact_cap": {"cap6_pairs": 6, "cap6_truncated": false, "work_units": 101, "cap496_pairs": 496, "cap496_truncated": false},
+    "case_e_overflow_cap": {"cap100_files300_tokens1000_pairs": 100, "cap_truncated": true, "work_exhausted": false, "work_units": 1201800, "ms": 273.441, "deterministic_repeat": true}
+  },
+  "cross_channel_checks": {
+    "v2_exact_cap_no_extra": {"pairs": [[0,1],[0,2],[1,2]], "cap_truncated": false, "work_units": 114},
+    "v2_cap_with_jaccard_extra": {"pairs": [[0,1],[0,2],[1,2]], "cap_truncated": true, "work_units": 74},
+    "exact_all_six": {"pairs": [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]], "cap_truncated": false, "work_units": 101},
+    "malformed_lengths": {"pairs": 0, "cap_truncated": false, "work_exhausted": false, "deadline": false, "work_units": 0}
+  },
+  "conclusion": "PASS"
+}

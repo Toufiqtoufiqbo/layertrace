@@ -1,0 +1,8 @@
+  
+ {
+  "schema_version": "layertrace.reorrace",
+ "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "fixtracted": 2684

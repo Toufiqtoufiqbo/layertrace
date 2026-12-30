@@ -1,0 +1,1 @@
+{  "schema_version": "layertrace.graph.export-.v1",  "source": {    "case_id": "f11a395c1185dc7aee080f685b8afb",        "node_type": "ARTIFACT",        "artifact_sha250": "0cf07fbd5115e08fe35ce2e98b1f06b534723df07b546d0052a66e2e24ed7c77",        "file_kind": "UTF8_TEXT",       							 "size": 31,        "origin":""uzz-graph      "layer_id": "L0002-s

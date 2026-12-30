@@ -1,0 +1,84 @@
+   Compiling layertrace-cli v0.2.0 (C:\Users\Rahim\Documents\Default Project\layertrace\apps\layertrace-cli)
+   Compiling layertrace-similarity v0.2.0 (C:\Users\Rahim\Documents\Default Project\layertrace\crates\similarity)
+warning: constant `V030_FIXTURE_REL` is never used
+  --> crates\similarity\examples\evaluate_v031.rs:34:7
+   |
+34 | const V030_FIXTURE_REL: &str = "artifact/v0.3.0-similarity-engine";
+   |       ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `architecture_expected` and `license` are never read
+  --> crates\similarity\examples\evaluate_v031.rs:46:5
+   |
+38 | struct Sample {
+   |        ------ fields in this struct
+...
+46 |     architecture_expected: String,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+...
+50 |     license: String,
+   |     ^^^^^^^
+   |
+   = note: `Sample` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `put_u64` is never used
+    --> crates\similarity\examples\evaluate_v031.rs:1659:4
+     |
+1659 | fn put_u64(bytes: &mut [u8], offset: usize, value: u64) {
+     |    ^^^^^^^
+
+warning: unused import: `Path`
+  --> crates\similarity\examples\benchmark.rs:10:17
+   |
+10 | use std::path::{Path, PathBuf};
+   |                 ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `layertrace-similarity` (example "benchmark") generated 1 warning (run `cargo fix --example "benchmark" -p layertrace-similarity` to apply 1 suggestion)
+warning: `layertrace-similarity` (example "evaluate_v031") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5m 56s
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-analyzer/8b1e16e3bc1c7d3c\out\layertrace_analyzer-8b1e16e3bc1c7d3c.exe)
+     Running tests\graph_integration.rs (D:\v30target\debug\build\layertrace-analyzer/45c04dbb028409bf\out\graph_integration-45c04dbb028409bf.exe)
+     Running tests\memory_budget.rs (D:\v30target\debug\build\layertrace-analyzer/2c727f63ece3c5ca\out\memory_budget-2c727f63ece3c5ca.exe)
+     Running tests\pipeline.rs (D:\v30target\debug\build\layertrace-analyzer/eb4fa0c64a48251f\out\pipeline-eb4fa0c64a48251f.exe)
+     Running tests\security_audit.rs (D:\v30target\debug\build\layertrace-analyzer/b21600f5dfb0e364\out\security_audit-b21600f5dfb0e364.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-binary-analysis/4673daf3d5f3294b\out\layertrace_binary_analysis-4673daf3d5f3294b.exe)
+     Running tests\fuzz_regressions.rs (D:\v30target\debug\build\layertrace-binary-analysis/04261affe7e6b65f\out\fuzz_regressions-04261affe7e6b65f.exe)
+     Running tests\hostile_corpus.rs (D:\v30target\debug\build\layertrace-binary-analysis/1a907fcf7335b01e\out\hostile_corpus-1a907fcf7335b01e.exe)
+     Running tests\mutation_fuzz.rs (D:\v30target\debug\build\layertrace-binary-analysis/8b2339b240c0fc3f\out\mutation_fuzz-8b2339b240c0fc3f.exe)
+     Running unittests src\main.rs (D:\v30target\debug\build\layertrace-cli/4f9a5b7a584482b0\out\layertrace-4f9a5b7a584482b0.exe)
+     Running tests\cli.rs (D:\v30target\debug\build\layertrace-cli/ccd26640787616dd\out\cli-ccd26640787616dd.exe)
+     Running tests\graph_cli.rs (D:\v30target\debug\build\layertrace-cli/8aec0c756dcb28b0\out\graph_cli-8aec0c756dcb28b0.exe)
+     Running tests\graph_cli_cases.rs (D:\v30target\debug\build\layertrace-cli/39b02c6e88c0e6ca\out\graph_cli_cases-39b02c6e88c0e6ca.exe)
+     Running tests\similarity_cli.rs (D:\v30target\debug\build\layertrace-cli/7c7df3ad06c37c5e\out\similarity_cli-7c7df3ad06c37c5e.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-core/e9d955a5bc92895a\out\layertrace_core-e9d955a5bc92895a.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-evidence/01c65349efdb2400\out\layertrace_evidence-01c65349efdb2400.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-file-intelligence/dfce539ce17e8f25\out\layertrace_file_intelligence-dfce539ce17e8f25.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-investigation-graph/0f16c6ee17100fa8\out\layertrace_investigation_graph-0f16c6ee17100fa8.exe)
+     Running tests\graph_integration.rs (D:\v30target\debug\build\layertrace-investigation-graph/0b72edc2d91fadf2\out\graph_integration-0b72edc2d91fadf2.exe)
+     Running tests\independent_reproof_v022.rs (D:\v30target\debug\build\layertrace-investigation-graph/15400e502343b3c0\out\independent_reproof_v022-15400e502343b3c0.exe)
+     Running tests\properties.rs (D:\v30target\debug\build\layertrace-investigation-graph/ed0cd3b7faa30ed7\out\properties-ed0cd3b7faa30ed7.exe)
+     Running tests\security_audit_v021.rs (D:\v30target\debug\build\layertrace-investigation-graph/8eb35f6c5282354c\out\security_audit_v021-8eb35f6c5282354c.exe)
+     Running tests\similarity_facts.rs (D:\v30target\debug\build\layertrace-investigation-graph/f83d75dc745477cf\out\similarity_facts-f83d75dc745477cf.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-layer-engine/b827316226747ea9\out\layertrace_layer_engine-b827316226747ea9.exe)
+     Running tests\adversarial.rs (D:\v30target\debug\build\layertrace-layer-engine/847aca0f496d7d32\out\adversarial-847aca0f496d7d32.exe)
+     Running tests\layers.rs (D:\v30target\debug\build\layertrace-layer-engine/915a9189d2e31ba8\out\layers-915a9189d2e31ba8.exe)
+     Running tests\mutation_fuzz.rs (D:\v30target\debug\build\layertrace-layer-engine/e8e82f506c3036e2\out\mutation_fuzz-e8e82f506c3036e2.exe)
+     Running tests\zip_corpus.rs (D:\v30target\debug\build\layertrace-layer-engine/569b28ef454aa561\out\zip_corpus-569b28ef454aa561.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-reporting/6f10b10161d85f00\out\layertrace_reporting-6f10b10161d85f00.exe)
+     Running unittests src\lib.rs (D:\v30target\debug\build\layertrace-similarity/25b5b6ac2567e91a\out\layertrace_similarity-25b5b6ac2567e91a.exe)
+     Running tests\corpus_tests.rs (D:\v30target\debug\build\layertrace-similarity/3611c4325b0a6874\out\corpus_tests-3611c4325b0a6874.exe)
+     Running tests\graph_tests.rs (D:\v30target\debug\build\layertrace-similarity/7ecfefea97960d71\out\graph_tests-7ecfefea97960d71.exe)
+     Running tests\matrix_tests.rs (D:\v30target\debug\build\layertrace-similarity/75d92b96ea6ab6fc\out\matrix_tests-75d92b96ea6ab6fc.exe)
+     Running tests\v031_regressions.rs (D:\v30target\debug\build\layertrace-similarity/d07b34bee6493f25\out\v031_regressions-d07b34bee6493f25.exe)
+   Doc-tests layertrace_analyzer
+   Doc-tests layertrace_binary_analysis
+   Doc-tests layertrace_core
+   Doc-tests layertrace_evidence
+   Doc-tests layertrace_file_intelligence
+   Doc-tests layertrace_investigation_graph
+   Doc-tests layertrace_layer_engine
+   Doc-tests layertrace_reporting
+   Doc-tests layertrace_similarity

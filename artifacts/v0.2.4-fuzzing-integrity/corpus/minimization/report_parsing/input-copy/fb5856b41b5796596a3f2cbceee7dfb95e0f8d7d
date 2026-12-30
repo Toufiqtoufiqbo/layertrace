@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "emimtool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2025-12-15T13:33:09Z",
+  "input": {
+    "path": "in÷÷÷÷÷od": "content-heuristic",
+        "co06170ac5692c8566cf211is report with integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,1 @@
+{"condition_path":"root.0","feature":"artifact.format","operator":"EQ","expected":{"kind":"SCT_CONTAINS","expected":{"kind":"SCALAR","value":{"kind":"STRING","value":"PE_SECTION_OUT_OF_BOUNDS"}}}},{"kind":"PREDICATE","value":{"feature":"binary.":null,"stop_reason":null,"provenance":null}

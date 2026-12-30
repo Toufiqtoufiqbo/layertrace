@@ -1,0 +1,27 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "inpup": {
+    "path": "input",
+    "kind": "DEC¬°­©",
+    "files_seen": 0,
+    "files_analyzed": 0,
+    "files_skippe_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal"     "display_name": "input\\note.txt",
+      "virtual_pathkind": "UTF8_TEXT"
+    }rsion": "0.1.3",
+    "records": [
+      {
+        "evide~ce_id": "ev-c18721ebf1ETECTED",
+        "description": "y string"
+  }
+}

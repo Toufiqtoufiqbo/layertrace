@@ -1,0 +1,22 @@
+[package]
+name = "layertrace-investigation-graph"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Deterministic, provenance-first investigation graph for LayerTrace"
+
+[dependencies]
+layertrace-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[[bench]]
+name = "graph_bench"
+harness = false

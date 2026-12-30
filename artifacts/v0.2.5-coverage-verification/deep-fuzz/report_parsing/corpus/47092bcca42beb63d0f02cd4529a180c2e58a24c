@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertracse",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_filited": false
+  },
+  "memory":nime
+  },
+  "case_id": "s {
+    "path": $in0ut",
+    "kind": "DIRECTORY",
+    "files_see   empty string"
+  }
+}

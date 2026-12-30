@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "5.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at" :"2026%12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind"
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_amad": "L0001",
+      "artifact_sha256": "ef09a62    "evidence_type": "FILE_TYPE_DETECTED",
+        "de}}pr}sic}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}tion": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+    ": "
+  0.1.3"
+        "m}a
+  

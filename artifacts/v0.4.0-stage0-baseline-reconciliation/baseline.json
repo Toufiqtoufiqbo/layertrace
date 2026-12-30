@@ -1,0 +1,47 @@
+{
+  "stage": "Stage 0 - Baseline Reconciliation",
+  "execution_utc": "2026-12-27T21:02:26Z",
+  "repository": "D:\\layertrace",
+  "branch": "feature/v0.2-evidence-graph",
+  "head": "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+  "main": "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+  "working_tree": {
+    "staged_count": 0,
+    "tracked_modified_count": 17,
+    "status_entry_count": 56,
+    "pre_existing_changes_preserved": true
+  },
+  "source_modified_during_stage0": false,
+  "phase1_2_verification": {
+    "report": "docs/V0.4.0_PHASE1.2_REPAIR_REPORT.md",
+    "reported_verdict": "REPAIR PASSED WITH LIMITATIONS",
+    "manifest_entries": 19,
+    "manifest_matched": 19,
+    "final_source_entries": 162,
+    "final_source_matched": 162,
+    "post_report_source_changes_found": false
+  },
+  "official_ruleset": {
+    "rules_count": 5,
+    "status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+    "active_rule_count": 0,
+    "sha256": "26f4d9b12fc1cb0475eafc0988922d932261e1ca4ea87ba8bddf74837ed51973"
+  },
+  "baseline_tests": {
+    "detection": {"command": "cargo test -p layertrace-detection", "exit": 0, "passed": 102, "failed": 0, "ignored": 0, "duration_seconds": 10.648},
+    "similarity": {"command": "cargo test -p layertrace-similarity", "exit": 0, "passed": 82, "failed": 0, "ignored": 0, "duration_seconds": 20.525},
+    "workspace": {"command": "cargo test --workspace", "exit": 0, "passed": 525, "failed": 0, "ignored": 3, "duration_seconds": 63.405},
+    "log": "artifacts/v0.4.0-stage0-baseline-reconciliation/stage0-test-results.log"
+  },
+  "historical_verification_file": "artifacts/v0.4.0-stage0-baseline-reconciliation/historical-verification.json",
+  "frozen_architecture_conflict": false,
+  "remaining_limitations": [
+    "R-11 conservative accounting is not OS memory enforcement; validation/deserialization/caller-owned buffers unaccounted; memory rejection drops started rule to explicit not_evaluated disclosure",
+    "R-12 recursive derived Condition/RuleSpec DTO deserialization and recursive Drop can overflow on arbitrarily deep external input before/after validation",
+    "R-15 no fuzz campaign or benchmark executed in Phase 1.2; cargo-fuzz 0.13.2, nightly GNU toolchain and historical hardened libFuzzer archive available locally"
+  ],
+  "next_authorized_stage": "Stage 1 - Phase 1.2 Residual Hardening (R-11, R-12, R-15)",
+  "phase1_3_review_started": false,
+  "phase2_started": false,
+  "prohibited_git_operations_performed": "none"
+}

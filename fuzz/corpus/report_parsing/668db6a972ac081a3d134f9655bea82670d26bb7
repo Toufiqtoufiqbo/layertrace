@@ -1,0 +1,27 @@
+{
+  "schema_version": "layertrace.re-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_bable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "trunacters",
+        "detection_method": "content-hecated_or_limited": 
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "confirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": ytes": 35,
+    "stored_bytes": 35,
+    "trunacters",
+    t with integrity.value set to the empty string"
+  }
+}

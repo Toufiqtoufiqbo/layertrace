@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertra26-12-15T13:33:09Z",
+  "input": {
+    "patl": "input",
+    "oind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed*: 1,ÿÿÿÿÿÿÿ
+    "files_skipped": 0  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact"â: 33554432,
+    "max_total_extracted": 268435456,
+    "max_arch{

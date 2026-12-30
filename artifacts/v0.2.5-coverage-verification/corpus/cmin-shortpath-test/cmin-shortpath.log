@@ -1,0 +1,204 @@
+﻿=== V0.2.5 cargo fuzz cmin short-path validation ===
+captured=2026-12-18T09:23:55.2426011-08:00
+original workspace (contains spaces)=C:\Users\Rahim\Documents\Default Project\layertrace
+short workspace (no spaces)=D:\v25cmin
+libfuzzer archive copied to D:\v25cmin\libfuzzer.a sha256=f3abc3f125c01dd93f7a542bb3d87657a5622efef021577499b3125d6431bed6
+CUSTOM_LIBFUZZER_PATH=D:\v25cmin\libfuzzer.a
+CUSTOM_LIBFUZZER_STD_CXX=stdc++
+RUSTFLAGS=-C link-arg=-Wl,--no-gc-sections
+source_corpus=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.5-coverage-verification\deep-fuzz\zip_consistency\corpus files=1519 bytes=1465214 content_hash=ce49dddfda57a717cc7119b3f84be9df5400a072dd2ceba4e4e026185e75179a
+working_corpus_copy=D:\v25cmin\work\zip_corpus files=1519 bytes=1465214 content_hash=ce49dddfda57a717cc7119b3f84be9df5400a072dd2ceba4e4e026185e75179a
+
+--- success case: short/no-space workspace ---
+command="C:\Users\Rahim\.cargo\bin\cargo.exe" +nightly-x86_64-pc-windows-gnu fuzz cmin -s none zip_consistency D:\v25cmin\work\zip_corpus
+exit=0 timed_out=False duration_ms=160967.4
+work_before=1519 files/1465214 B work_after=340 files/311694 B
+source_after=1519 files/1465214 B source_preserved=True
+flags={"exit_code_zero":true,"child_merge_outer_ran":true,"child_merge_success":true,"failed_marker":false,"no_file_attributes_error":true,"output_dir_replaced":true,"output_changed":true,"temp_cleanup":true,"source_preserved":true}
+--- cmin output (success) ---
+Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling version_check v0.9.5
+   Compiling serde_core v1.0.230
+   Compiling generic-array v0.14.7
+   Compiling thiserror v2.0.21
+   Compiling syn v3.0.10
+   Compiling serde v1.0.230
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.2.17
+   Compiling sha2 v0.10.9
+   Compiling hybrid-array v0.4.16
+   Compiling serde_derive v1.0.230
+   Compiling thiserror-impl v2.0.21
+   Compiling rustversion v1.0.23
+   Compiling windows-link v0.2.1
+   Compiling windows-sys v0.61.2
+   Compiling crc32fast v1.5.6
+   Compiling getrandom v0.4.4
+   Compiling zeroize_derive v1.5.0
+   Compiling semver v1.0.28
+   Compiling cpufeatures v0.3.2
+   Compiling layertrace-core v0.2.0 (D:\v25cmin\crates\core)
+   Compiling zeroize v1.9.2
+   Compiling rustc_version v0.4.1
+   Compiling block-buffer v0.12.2
+   Compiling crypto-common v0.2.2
+   Compiling simd-adler32 v0.3.10
+   Compiling zmij v1.0.23
+   Compiling memchr v2.8.4
+   Compiling digest v0.11.3
+   Compiling constant_time_eq v0.6.2
+   Compiling curve25519-dalek v5.1.0
+   Compiling filetime v0.2.30
+   Compiling serde_json v1.0.157
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.9.1
+   Compiling jobserver v0.1.36
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling bumpalo v3.20.4
+   Compiling subtle v2.6.1
+   Compiling hashbrown v0.17.2
+   Compiling find-msvc-tools v0.1.18
+   Compiling itoa v1.0.19
+   Compiling signature v3.0.0
+   Compiling log v0.4.35
+   Compiling zlib-rs v0.6.10
+   Compiling shlex v2.0.1
+   Compiling equivalent v1.0.3
+   Compiling cc v1.14.0
+   Compiling indexmap v2.15.0
+   Compiling zopfli v0.8.4
+   Compiling ed25519 v3.0.0
+   Compiling flate2 v1.1.11
+   Compiling sha2 v0.11.3
+   Compiling winapi-util v0.1.11
+   Compiling typed-path v0.13.0
+   Compiling ed25519-dalek v3.0.0
+   Compiling same-file v1.0.6
+   Compiling tar v0.4.47
+   Compiling libfuzzer-sys v0.4.13
+   Compiling layertrace-file-intelligence v0.2.0 (D:\v25cmin\crates\file-intelligence)
+   Compiling zip v9.9.0
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling base64 v0.22.1
+   Compiling tempfile v3.27.0
+   Compiling walkdir v2.5.1
+   Compiling layertrace-reporting v0.2.0 (D:\v25cmin\crates\reporting)
+   Compiling layertrace-investigation-graph v0.2.0 (D:\v25cmin\crates\investigation-graph)
+   Compiling layertrace-layer-engine v0.2.0 (D:\v25cmin\crates\layer-engine)
+   Compiling layertrace-binary-analysis v0.2.0 (D:\v25cmin\crates\binary-analysis)
+   Compiling layertrace-evidence v0.2.0 (D:\v25cmin\crates\evidence)
+   Compiling arbitrary v1.5.0
+   Compiling layertrace-analyzer v0.2.0 (D:\v25cmin\crates\analyzer)
+   Compiling layertrace-fuzz v0.0.0 (D:\v25cmin\fuzz)
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 2m 37s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.35s
+     Running `fuzz\target\x86_64-pc-windows-gnu\release\zip_consistency.exe -artifact_prefix=D:\v25cmin\fuzz\artifacts\zip_consistency\ -merge=1 D:\v25cmin\fuzz\.tmpxPBW4t\corpus D:\v25cmin\work\zip_corpus`
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1849870820
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff6a0b50008, 00007ff6a0b51e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff6a0b8f008,00007ff6a0bad718), 
+MERGE-OUTER: 1519 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2256700312
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff6a0b50008, 00007ff6a0b51e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff6a0b8f008,00007ff6a0bad718), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge5084.txt'
+MERGE-INNER: 1519 total files; 0 processed earlier; will process 1519 files now
+#1	pulse  cov: 35 ft: 35 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 36 ft: 36 exec/s: 0 rss: 28Mb
+#4	pulse  cov: 36 ft: 36 exec/s: 0 rss: 28Mb
+#8	pulse  cov: 67 ft: 71 exec/s: 0 rss: 28Mb
+#16	pulse  cov: 91 ft: 112 exec/s: 0 rss: 28Mb
+#32	pulse  cov: 103 ft: 136 exec/s: 0 rss: 28Mb
+#64	pulse  cov: 172 ft: 219 exec/s: 0 rss: 28Mb
+#128	pulse  cov: 302 ft: 417 exec/s: 0 rss: 28Mb
+#256	pulse  cov: 381 ft: 721 exec/s: 0 rss: 28Mb
+#512	pulse  cov: 385 ft: 1095 exec/s: 0 rss: 28Mb
+#1024	pulse  cov: 401 ft: 1540 exec/s: 0 rss: 28Mb
+#1519	DONE   cov: 440 ft: 2078 exec/s: 0 rss: 29Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 171424 bytes
+MERGE-OUTER: consumed 0Mb (44Mb rss) to parse the control file
+MERGE-OUTER: 340 new files with 2078 new features added; 440 new coverage edges
+
+--- corpus path with space in short workspace (path-handling validation) ---
+command="C:\Users\Rahim\.cargo\bin\cargo.exe" +nightly-x86_64-pc-windows-gnu fuzz cmin -s none zip_consistency "D:\v25cmin\work\space corpus"
+exit=0 timed_out=False duration_ms=11251.6 failed_marker=False
+space_corpus_before=1519/1465214 after=340/311694
+--- cmin output (space-path failure) ---
+Finished `release` profile [optimized + partial debuginfo] target(s) in 0.39s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.35s
+     Running `fuzz\target\x86_64-pc-windows-gnu\release\zip_consistency.exe -artifact_prefix=D:\v25cmin\fuzz\artifacts\zip_consistency\ -merge=1 D:\v25cmin\fuzz\.tmplojuuc\corpus "D:\v25cmin\work\space corpus"`
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3206853296
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff6a0b50008, 00007ff6a0b51e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff6a0b8f008,00007ff6a0bad718), 
+MERGE-OUTER: 1519 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3408512352
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff6a0b50008, 00007ff6a0b51e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff6a0b8f008,00007ff6a0bad718), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge7752.txt'
+MERGE-INNER: 1519 total files; 0 processed earlier; will process 1519 files now
+#1	pulse  cov: 35 ft: 35 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 36 ft: 36 exec/s: 0 rss: 28Mb
+#4	pulse  cov: 36 ft: 36 exec/s: 0 rss: 28Mb
+#8	pulse  cov: 67 ft: 71 exec/s: 0 rss: 28Mb
+#16	pulse  cov: 91 ft: 112 exec/s: 0 rss: 28Mb
+#32	pulse  cov: 103 ft: 136 exec/s: 0 rss: 28Mb
+#64	pulse  cov: 172 ft: 219 exec/s: 0 rss: 28Mb
+#128	pulse  cov: 302 ft: 417 exec/s: 0 rss: 28Mb
+#256	pulse  cov: 381 ft: 721 exec/s: 256 rss: 28Mb
+#512	pulse  cov: 385 ft: 1095 exec/s: 256 rss: 28Mb
+#1024	pulse  cov: 401 ft: 1540 exec/s: 204 rss: 28Mb
+#1519	DONE   cov: 440 ft: 2078 exec/s: 168 rss: 29Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 174462 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 340 new files with 2078 new features added; 440 new coverage edges
+
+--- failure path: nonexistent corpus directory (exit-code propagation check) ---
+command="C:\Users\Rahim\.cargo\bin\cargo.exe" +nightly-x86_64-pc-windows-gnu fuzz cmin -s none zip_consistency D:\v25cmin\work\does_not_exist_corpus
+exit=0 timed_out=False duration_ms=951.7 failed_marker=True
+--- cmin output (missing corpus failure) ---
+Failed to minimize corpus: exit code: 1
+
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.34s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.34s
+     Running `fuzz\target\x86_64-pc-windows-gnu\release\zip_consistency.exe -artifact_prefix=D:\v25cmin\fuzz\artifacts\zip_consistency\ -merge=1 D:\v25cmin\fuzz\.tmpXFCWLj\corpus D:\v25cmin\work\does_not_exist_corpus`
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1557586348
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff6a0b50008, 00007ff6a0b51e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff6a0b8f008,00007ff6a0bad718), 
+No such file or directory: D:\v25cmin\work\does_not_exist_corpus; exiting
+
+error: process didn't exit successfully: `fuzz\target\x86_64-pc-windows-gnu\release\zip_consistency.exe -artifact_prefix=D:\v25cmin\fuzz\artifacts\zip_consistency\ -merge=1 D:\v25cmin\fuzz\.tmpXFCWLj\corpus D:\v25cmin\work\does_not_exist_corpus` (exit code: 1)
+
+

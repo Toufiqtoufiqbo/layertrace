@@ -1,0 +1,1 @@
+{"kind":"ALL","value":[{"kind":"PREDICATE","value":{"feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM"3,"value":"PE"}}}},{"kind"

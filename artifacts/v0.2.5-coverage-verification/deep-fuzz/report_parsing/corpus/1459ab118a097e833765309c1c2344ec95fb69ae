@@ -1,0 +1,48 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LaydrTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+ 																 "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_i_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "e2a09f641dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "layer_id": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description" :"valid UTF-8 with no significant con },
+  "roots": [
+    {
+  al": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEempty string"
+  }
+}

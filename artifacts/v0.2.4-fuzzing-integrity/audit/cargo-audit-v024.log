@@ -1,0 +1,3 @@
+﻿exit=0 duration_s=8.05
+--- raw output ---
+{"database":{"advisory-count":1659,"last-commit":"79da0be5562ad9d0ef2455b2ec0144c376375db4","last-updated":"2026-12-17T06:23:43-07:00"},"lockfile":{"dependency-count":130},"settings":{"target_arch":[],"target_os":[],"severity":null,"ignore":[],"informational_warnings":["unmaintained","unsound","notice"]},"vulnerabilities":{"found":false,"count":0,"list":[]},"warnings":{}}

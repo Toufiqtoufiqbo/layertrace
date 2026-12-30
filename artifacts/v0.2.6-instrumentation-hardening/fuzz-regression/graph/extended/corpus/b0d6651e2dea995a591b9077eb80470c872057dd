@@ -1,0 +1,16 @@
+{  "schema_version": "layertrace.graph.export.v1",  "source": {    "case_id": "fuzz-graph-seed",    "report_schema_version": "layertrace.report.v1",    "report_integrity_sha256": "d31e64f7ff2f07cf64635bdcd2ab0fb60b5166d67605da23c0360a8560176550",    "report_sealed": true,    "authenticated": false,    "note": "the export document is unsigned; authenticity derives only from the sealed source report"  },  "graph": {    "schema_version": "layertrace.graph.v1",    "case_id": "fuzz-graph-seed",    "report_schema_version": "layertrace.report.v1",    "tool": {      "name": "LayerTrace",      "version":["´"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ùùùùù- "24da9e8358851473006d26585d3e751e801d2aa63285ce413865445d2b37eb34",    "nodes": [      {        "node_id"yer_id": "L0005",        "tool_version": "0.1.3",        "status": "COMPLETED",        "entry_name": "seed.txt"      },      {        "node_id": "nd-c1232390d0562cc91beb0cf7753a0448a91d80668bbe35b799e9ea618d8bcb62",        "node_type": "ARTIFACT",   ±    "artifact_sha256": "d264157408d6f35261f05f26339a983f3467a11cd624a53abb66fac18c6a5d7d",        "file_kind": "UTF8_TEXT",        "size": 53,        "origin": "ORIGINAL",        "artifact_id": "sha256:d264157408d6f35261f05f26339a983f3467a11cd624a53abb66fac18c6a5d7d"      },      {        "node_id": "nd-cdb094a57a61957302cdba4a3f68811cf16c91f27b132db5a49235327eb,      {        "node_id": "nd-eb268ff3668"e6740048d13e4c4118bb7c2ef3a67f8279dfbf70e0a208dc7a32",        "node_type": "ARTIFACT",        "artifact_sha256": "99c91ecdd474936377 39,        "origin": "ORIGINAL",        "artifact_id": "sha256:f70e58ceda2542ad6af2f519e1f03aea03db11cedf3bb1db9c775a7c521f7af5"      },      {        "node_id": "nd-80b4f7dec3fbdd34e637f2096d4cd7220e0779db8c2bae4d8a931e05406f8420",        "node_type": "EVIDENCE",    ": "nd-296ent_evidence_id": "ev-334c0a76093730a1"      },   a807e57c85   ad{

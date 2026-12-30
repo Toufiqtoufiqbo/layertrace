@@ -16,6 +16,7 @@ layertrace-core = { workspace = true }
 layertrace-analyzer = { workspace = true }
 layertrace-reporting = { workspace = true }
 layertrace-investigation-graph = { workspace = true }
+layertrace-similarity = { workspace = true }
 clap = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

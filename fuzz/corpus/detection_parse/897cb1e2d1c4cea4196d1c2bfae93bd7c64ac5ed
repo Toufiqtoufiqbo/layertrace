@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_version":1,"name":"synthetic deterministic benchmark rule","description":"Synthetic deterministic bedes","operator":"SET_CONTAIlS","expected":{"kind":"SCALAR","value":{"kind":"STRING","value":"@E_SECDICATE"race.detection.engine.v1«","min_feature_model_version":"layertracÿÿÿÿe.detection.features.v1"},"status":"ACTIVE"}

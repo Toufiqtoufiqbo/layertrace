@@ -1,0 +1,79 @@
+schema=layertrace.v0342.r03-portable-script-tests.v1
+captured=2026-12-25T12:39:56.8549375-08:00
+repo_root=D:\layertrace
+space_path_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+temp_working_dir=C:\Users\Rahim\AppData\Local\Temp\
+integrity_output=D:\layertrace\artifacts\v0342-r03-autotest-20261225-123956-integrity-inside
+f07_output=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-f07-external-junction
+manifest_output=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-manifest-external-junction
+=== CASE integrity_dryrun_inside_repo ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-DryRun -OutputDir artifacts\v0342-r03-autotest-20261225-123956-dryrun-should-not-exist
+DRY_RUN repo_root=D:\layertrace
+DRY_RUN output_dir=D:\layertrace\artifacts\v0342-r03-autotest-20261225-123956-dryrun-should-not-exist
+DRY_RUN read=D:\layertrace\artifacts\v0.3.3-large-corpus-validation\checksums\v033-deliverables.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\revision2-investigation\manifest.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\independent-review-r1\manifest.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\v0341-repair\manifest.sha256
+DRY_RUN read=D:\layertrace\artifacts\v0.3.1-similarity-evaluation\dataset\dataset-manifest.json
+DRY_RUN write=D:\layertrace\artifacts\v0342-r03-autotest-20261225-123956-dryrun-should-not-exist\integrity-verification.json
+DRY_RUN write=D:\layertrace\artifacts\v0342-r03-autotest-20261225-123956-dryrun-should-not-exist\manifest.sha256
+exit_code=0
+=== CASE f07_whatif_outside_repo_space_path ===
+script=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\recompute-f07-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\
+args=-WhatIf -OutputDir C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-whatif-should-not-exist
+DRY_RUN repo_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+DRY_RUN output_dir=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-whatif-should-not-exist
+DRY_RUN read=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\revision2-investigation\filter-v2-rootcause.json
+DRY_RUN write=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-whatif-should-not-exist\f07-recomputed-values.json
+DRY_RUN write=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-whatif-should-not-exist\f07-documentation-corrections.csv
+DRY_RUN write=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-whatif-should-not-exist\manifest.sha256
+exit_code=0
+=== CASE integrity_actual_inside_repo ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\v0342-r03-autotest-20261225-123956-integrity-inside
+repo_root=D:\layertrace
+output_dir=D:\layertrace\artifacts\v0342-r03-autotest-20261225-123956-integrity-inside
+v033 checked=3462 mismatches=0 missing=0 unreadable=0 excluded_in_manifest=4 absent_expected=1
+revision2 checked=85 mismatches=0 missing=0
+review_r1 checked=34 mismatches=0
+repair checked=66 mismatches=0
+external samples=83 bytes=218378108 mismatches=0 missing=0
+output_manifest=D:\layertrace\artifacts\v0342-r03-autotest-20261225-123956-integrity-inside\manifest.sha256
+overall=PASS
+exit_code=0
+=== CASE f07_actual_outside_repo_space_path ===
+script=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\recompute-f07-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\
+args=-OutputDir C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-f07-external-junction
+repo_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+output_dir=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-f07-external-junction
+skipped=93 kept=27
+chunks min=6 max=23 mean=9.8
+descJ50 min=0.16 max=0.8947 n=64
+descJ75 min=0.7143 max=0.8947 n=26
+kept_kinds chunk_only=13 chunk_desc=8 desc_only=6
+output_manifest=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-f07-external-junction\manifest.sha256
+overall=PASS
+exit_code=0
+=== CASE manifest_actual_outside_repo_space_path ===
+script=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-manifest-portable-v2.ps1
+cwd=C:\Users\Rahim\AppData\Local\Temp\
+args=-Manifest C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-f07-external-junction\manifest.sha256 -BaseRoot C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-f07-external-junction -OutputDir C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-manifest-external-junction
+repo_root=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space
+manifest=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-f07-external-junction\manifest.sha256
+checked=2 mismatches=0 missing=0 unreadable=0 malformed=0
+output_dir=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-manifest-external-junction
+output_manifest=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace space\artifacts\v0342-r03-autotest-20261225-123956-manifest-external-junction\manifest.sha256
+overall=PASS
+exit_code=0
+=== CASE reject_existing_output_dir ===
+script=D:\layertrace\artifacts\v0.3.4-similarity-correctness-closure\residual-closure-r1\scripts\verify-integrity-portable-v2.ps1
+cwd=D:\layertrace
+args=-OutputDir artifacts\v0342-r03-autotest-20261225-123956-integrity-inside
+=== DRIVER FAILURE ===
+Refusing OutputDir 'D:\layertrace\artifacts\v0342-r03-autotest-20261225-123956-integrity-inside': artifacts entry 
+overall=FAIL

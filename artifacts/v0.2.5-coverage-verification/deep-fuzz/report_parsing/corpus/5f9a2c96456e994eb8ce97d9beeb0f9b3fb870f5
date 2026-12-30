@@ -1,0 +1,29 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidei-e_id":  "ev-cF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layr_id": "L0001",
+      "depth": 0,
+      "artiafct_sha256": "ef09a6241dk822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f3b149d4d",
+      "siz&": 35,
+       "eviden-e_id":  "ev-cF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "P]BLE"tection_description": "valid UTF-8 with no significant control charac   "extnt (UTF-8 text)",
+      "0.1.3"
+                   }
+           
+]    }

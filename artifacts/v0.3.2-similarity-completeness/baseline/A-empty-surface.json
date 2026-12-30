@@ -1,0 +1,105 @@
+{
+  "engine_versions": {
+    "algorithm": "layertrace.similarity.weighted-jaccard.v1",
+    "corpus_schema": "layertrace.similarity.corpus.v1",
+    "fingerprint": "layertrace.fingerprint.v1"
+  },
+  "fixture_corpus": {
+    "bounded_token_note": "candidate tokens are bounded by section descriptors/imports/exports/retained content chunks (max_content_chunks default 512 in baseline); fallback adds at most 8 tokens.",
+    "candidate_pairs_legacy_field": 196,
+    "displayed_limit_1000": 196,
+    "empty_surface_candidate_tokens": [
+      {
+        "candidate_token_count": 2,
+        "candidate_tokens": [
+          "desc:.empty|r-x|sz=0|rel=0|v2r=both_zero|ent=0",
+          "name:.empty"
+        ],
+        "content_chunks": 0,
+        "format": "PE",
+        "sample": "empty-sections-a.exe",
+        "sections": 1
+      },
+      {
+        "candidate_token_count": 2,
+        "candidate_tokens": [
+          "desc:.empty|r-x|sz=0|rel=0|v2r=both_zero|ent=0",
+          "name:.empty"
+        ],
+        "content_chunks": 0,
+        "format": "PE",
+        "sample": "empty-sections-b.exe",
+        "sections": 1
+      },
+      {
+        "candidate_token_count": 6,
+        "candidate_tokens": [
+          "empty_surface:arch=x86-64",
+          "empty_surface:bits=64",
+          "empty_surface:endian=little",
+          "empty_surface:entry_present=false",
+          "empty_surface:format=PE",
+          "empty_surface=1"
+        ],
+        "content_chunks": 0,
+        "format": "PE",
+        "sample": "zero-sections-a.exe",
+        "sections": 0
+      },
+      {
+        "candidate_token_count": 6,
+        "candidate_tokens": [
+          "empty_surface:arch=x86-64",
+          "empty_surface:bits=64",
+          "empty_surface:endian=little",
+          "empty_surface:entry_present=false",
+          "empty_surface:format=PE",
+          "empty_surface=1"
+        ],
+        "content_chunks": 0,
+        "format": "PE",
+        "sample": "zero-sections-b.exe",
+        "sections": 0
+      }
+    ],
+    "empty_surface_fallback_deterministic": true,
+    "empty_surface_pair_found": true,
+    "excluded_detail": [
+      [
+        "tiny-invalid.bin",
+        "UNSUPPORTED_FORMAT"
+      ],
+      [
+        "corrupt-truncated.exe",
+        "MALFORMED_BINARY"
+      ],
+      [
+        "corrupt-bad-magic.exe",
+        "MALFORMED_BINARY"
+      ],
+      [
+        "corrupt-truncated.elf",
+        "MALFORMED_BINARY"
+      ],
+      [
+        "corrupt-truncated.macho",
+        "MALFORMED_BINARY"
+      ],
+      [
+        "random.bin",
+        "UNSUPPORTED_FORMAT"
+      ]
+    ],
+    "excluded_files": 6,
+    "high_score_ge_0_75_pairs": 107,
+    "high_score_ge_0_75_recall": 1.0,
+    "indexed_files": 30,
+    "input_files": 36,
+    "max_candidate_token_count": 42,
+    "missed_high_score_pairs": [],
+    "pairs_evaluated": 196,
+    "possible_comparable_same_format_pairs": 282,
+    "total_matches_min_score_0": 196
+  },
+  "reproduction": "A_empty_surface_fallback"
+}

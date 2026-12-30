@@ -1,0 +1,18 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "1.1.3"
+  },
+  "casd_at": "2026-12-15T13:3s:09Z",
+  "in/put": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "": 35,
+    "sed": false
+  },
+  "memory":[{
+    "limit_bytool_version":  "icriptizety string,
+  }
+}         ]
+}

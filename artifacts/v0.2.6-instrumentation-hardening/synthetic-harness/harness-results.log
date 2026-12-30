@@ -1,0 +1,310 @@
+﻿=== V0.2.6 Independent Reference: Synthetic libFuzzer Harness ===
+captured=2026-12-18T13:26:54.3417590-08:00
+exe=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\synthetic-harness\fuzz\target\x86_64-pc-windows-gnu\release\synth.exe
+exe_sha256=f5318128285c44ad7173270fe9c253470cce7fd3a8725cba0367bfca649cba18 exe_bytes=18176798
+source=artifacts/v0.2.5-coverage-verification/independent-reference/harness/fuzz/fuzz_targets/synth.rs (outside production crates)
+runtime=V0.2.6 hardened libFuzzer archive; cargo-fuzz 0.13.2; nightly-x86_64-pc-windows-gnu; -s none; RUSTFLAGS=-C link-arg=-Wl,--no-gc-sections
+note=per-input cov/ft are covered-PC/feature counts, not set identity; distinct paths with equal cardinality are verified by corpus-union and -merge=1 checks.
+
+--- label=empty input_hex= exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=zero input_hex=00 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=18 init_ft=18 done_cov=18 done_ft=18
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=bit0 input_hex=01 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=bit1 input_hex=02 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=bit0_bit1 input_hex=03 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=20 init_ft=20 done_cov=20 done_ft=20
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=nested_false input_hex=04 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=nested_true input_hex=0c exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=loop_zero input_hex=10 00 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=20 init_ft=20 done_cov=20 done_ft=20
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=loop_two input_hex=10 02 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=20 init_ft=20 done_cov=20 done_ft=20
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=loop_four input_hex=10 04 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=21 init_ft=21 done_cov=21 done_ft=21
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=pattern_miss input_hex=00 50 33 54 00 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=18 init_ft=18 done_cov=18 done_ft=18
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=pattern_zero input_hex=00 50 34 54 00 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=pattern_one input_hex=00 50 34 54 01 exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+--- label=pattern_other input_hex=00 50 34 54 7f exit=0 ---
+counters=542 pcs=542 excess=0 extra_counters=32 init_cov=19 init_ft=19 done_cov=19 done_ft=19
+counter_range=[00007ff73a415008,00007ff73a415226) pc_range=[00007ff73a444008,00007ff73a4461e8)
+
+=== Per-input summary (rep 1) ===
+empty          cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+zero           cov= 18 ft= 18 counters=542 pcs=542 excess=0 extra=32 exit=0
+bit0           cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+bit1           cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+bit0_bit1      cov= 20 ft= 20 counters=542 pcs=542 excess=0 extra=32 exit=0
+nested_false   cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+nested_true    cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+loop_zero      cov= 20 ft= 20 counters=542 pcs=542 excess=0 extra=32 exit=0
+loop_two       cov= 20 ft= 20 counters=542 pcs=542 excess=0 extra=32 exit=0
+loop_four      cov= 21 ft= 21 counters=542 pcs=542 excess=0 extra=32 exit=0
+pattern_miss   cov= 18 ft= 18 counters=542 pcs=542 excess=0 extra=32 exit=0
+pattern_zero   cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+pattern_one    cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+pattern_other  cov= 19 ft= 19 counters=542 pcs=542 excess=0 extra=32 exit=0
+
+=== Reproducibility checks (3 reps per input) ===
+empty         : reps=3 identical=True exit0=True timeout_any=False
+zero          : reps=3 identical=True exit0=True timeout_any=False
+bit0          : reps=3 identical=True exit0=True timeout_any=False
+bit1          : reps=3 identical=True exit0=True timeout_any=False
+bit0_bit1     : reps=3 identical=True exit0=True timeout_any=False
+nested_false  : reps=3 identical=True exit0=True timeout_any=False
+nested_true   : reps=3 identical=True exit0=True timeout_any=False
+loop_zero     : reps=3 identical=True exit0=True timeout_any=False
+loop_two      : reps=3 identical=True exit0=True timeout_any=False
+loop_four     : reps=3 identical=True exit0=True timeout_any=False
+pattern_miss  : reps=3 identical=True exit0=True timeout_any=False
+pattern_zero  : reps=3 identical=True exit0=True timeout_any=False
+pattern_one   : reps=3 identical=True exit0=True timeout_any=False
+pattern_other : reps=3 identical=True exit0=True timeout_any=False
+reproducibility_failures=0 
+
+=== Corpus union measurements (separate process per set, 2 reps) ===
+single_empty             inputs=[empty] cov= 19 ft= 19 corp=1 exit=0 reps_identical=True
+single_zero              inputs=[zero] cov= 18 ft= 18 corp=1 exit=0 reps_identical=True
+empty_zero               inputs=[empty,zero] cov= 18 ft= 18 corp=1 exit=0 reps_identical=True
+zero_bit0                inputs=[zero,bit0] cov= 20 ft= 20 corp=2 exit=0 reps_identical=True
+zero_bit1                inputs=[zero,bit1] cov= 20 ft= 20 corp=2 exit=0 reps_identical=True
+bit0_bit1                inputs=[bit0,bit1] cov= 22 ft= 22 corp=2 exit=0 reps_identical=True
+zero_both                inputs=[zero,bit0_bit1] cov= 22 ft= 22 corp=2 exit=0 reps_identical=True
+nested_false_true        inputs=[nested_false,nested_true] cov= 21 ft= 21 corp=2 exit=0 reps_identical=True
+zero_nested_false        inputs=[zero,nested_false] cov= 20 ft= 20 corp=2 exit=0 reps_identical=True
+zero_nested_true         inputs=[zero,nested_true] cov= 20 ft= 20 corp=2 exit=0 reps_identical=True
+loop_zero_two            inputs=[loop_zero,loop_two] cov= 21 ft= 21 corp=2 exit=0 reps_identical=True
+loop_two_four            inputs=[loop_two,loop_four] cov= 22 ft= 22 corp=2 exit=0 reps_identical=True
+loop_zero_two_four       inputs=[loop_zero,loop_two,loop_four] cov= 23 ft= 23 corp=3 exit=0 reps_identical=True
+miss_pattern_zero        inputs=[pattern_miss,pattern_zero] cov= 20 ft= 20 corp=2 exit=0 reps_identical=True
+pattern_zero_one         inputs=[pattern_zero,pattern_one] cov= 21 ft= 21 corp=2 exit=0 reps_identical=True
+pattern_zero_one_other   inputs=[pattern_zero,pattern_one,pattern_other] cov= 23 ft= 23 corp=3 exit=0 reps_identical=True
+zero_loop_four           inputs=[zero,loop_four] cov= 22 ft= 22 corp=2 exit=0 reps_identical=True
+zero_pattern_miss        inputs=[zero,pattern_miss] cov= 19 ft= 19 corp=2 exit=0 reps_identical=True
+zero_pattern_zero        inputs=[zero,pattern_zero] cov= 20 ft= 20 corp=2 exit=0 reps_identical=True
+zero_pattern_one         inputs=[zero,pattern_one] cov= 20 ft= 20 corp=2 exit=0 reps_identical=True
+dup_zero                 inputs=[zero,zero] cov= 18 ft= 18 corp=1 exit=0 reps_identical=True
+CHECK harness/all_runs_exit0: PASS (runs=42 all exit 0/no timeout)
+CHECK harness/reproducible: PASS (failures=[])
+CHECK harness/padding_trimmed_counters_equal_pcs: PASS (excess_values=0)
+CHECK harness/extra_counters_32: PASS (extra_counters=32)
+CHECK harness/cov_le_pc_table_entries: PASS (max_cov=21 <= pcs=542)
+CHECK union/all_reps_identical: PASS (union sets=21)
+CHECK single/empty_and_zero_distinct_branch: PASS (empty=19/19 zero=18/18; libFuzzer skips 0-byte corpus files so a single corpus dir cannot hold both; gcov shows distinct branch edge (L114#1 vs L114#0))
+CHECK union/branch_a_adds_coverage: PASS (zero=18 zero+bit0=20)
+CHECK union/branch_b_adds_coverage: PASS (zero=18 zero+bit1=20)
+CHECK union/branches_a_b_distinct: PASS (bit0=19 bit1=19 union=22)
+CHECK union/nested_distinct: PASS (zero=18 zero+false=20 zero+true=20 false+true=21)
+CHECK union/loop_boundary_distinct: PASS (loop0=20 loop2=20 loop4=21 union0+2=21 union2+4=22)
+CHECK union/pattern_gate_and_critical_byte_distinct: PASS (zero=18 zero+miss=19 zero+p0=20 zero+p1=20 p0+p1=21)
+CHECK union/duplicate_zero_no_new_coverage: PASS (dup_zero=18/18 == zero 18/18)
+
+=== libFuzzer -merge=1 behavioral distinctness checks (copy dirs; temp no-space exe copy sha256=f5318128285c44ad7173270fe9c253470cce7fd3a8725cba0367bfca649cba18) ===
+CHECK merge/bit_distinct: PASS (kept=[bit0,bit1] expected_all=[bit0,bit1] exit=0)
+--- merge=bit_distinct input=[bit0,bit1] kept=[bit0,bit1] kept_files=2 exit=0 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+MERGE-OUTER: 2 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge3980.txt'
+MERGE-INNER: 2 total files; 0 processed earlier; will process 2 files now
+#1	pulse  cov: 23 ft: 23 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 27 ft: 27 exec/s: 0 rss: 28Mb
+#2	DONE   cov: 27 ft: 27 exec/s: 0 rss: 28Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 293 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 2 new files with 27 new features added; 27 new coverage edges
+
+CHECK merge/nested_distinct: PASS (kept=[nested_true,nested_false] expected_all=[nested_false,nested_true] exit=0)
+--- merge=nested_distinct input=[nested_false,nested_true] kept=[nested_true,nested_false] kept_files=2 exit=0 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+MERGE-OUTER: 2 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge6660.txt'
+MERGE-INNER: 2 total files; 0 processed earlier; will process 2 files now
+#1	pulse  cov: 23 ft: 23 exec/s: 0 rss: 27Mb
+#2	pulse  cov: 26 ft: 26 exec/s: 0 rss: 28Mb
+#2	DONE   cov: 26 ft: 26 exec/s: 0 rss: 28Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 301 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 2 new files with 26 new features added; 26 new coverage edges
+
+CHECK merge/loop_distinct: PASS (kept=[loop_four,loop_zero,loop_two] expected_all=[loop_zero,loop_two,loop_four] exit=0)
+--- merge=loop_distinct input=[loop_zero,loop_two,loop_four] kept=[loop_four,loop_zero,loop_two] kept_files=3 exit=0 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+MERGE-OUTER: 3 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge5144.txt'
+MERGE-INNER: 3 total files; 0 processed earlier; will process 3 files now
+#1	pulse  cov: 25 ft: 25 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 27 ft: 27 exec/s: 0 rss: 28Mb
+#3	DONE   cov: 28 ft: 28 exec/s: 0 rss: 28Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 353 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 3 new files with 28 new features added; 28 new coverage edges
+
+CHECK merge/pattern_critical_byte: PASS (kept=[pattern_other,pattern_zero,pattern_one] expected_all=[pattern_zero,pattern_one,pattern_other] exit=0)
+--- merge=pattern_critical_byte input=[pattern_zero,pattern_one,pattern_other] kept=[pattern_other,pattern_zero,pattern_one] kept_files=3 exit=0 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+MERGE-OUTER: 3 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge3828.txt'
+MERGE-INNER: 3 total files; 0 processed earlier; will process 3 files now
+#1	pulse  cov: 23 ft: 23 exec/s: 0 rss: 27Mb
+#2	pulse  cov: 26 ft: 26 exec/s: 0 rss: 28Mb
+#3	DONE   cov: 28 ft: 28 exec/s: 0 rss: 28Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 363 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 3 new files with 28 new features added; 28 new coverage edges
+
+CHECK merge/pattern_gate: PASS (kept=[pattern_miss,pattern_zero] expected_all=[pattern_miss,pattern_zero] exit=0)
+--- merge=pattern_gate input=[pattern_miss,pattern_zero] kept=[pattern_miss,pattern_zero] kept_files=2 exit=0 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+MERGE-OUTER: 2 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge4280.txt'
+MERGE-INNER: 2 total files; 0 processed earlier; will process 2 files now
+#1	pulse  cov: 22 ft: 22 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 25 ft: 25 exec/s: 0 rss: 28Mb
+#2	DONE   cov: 25 ft: 25 exec/s: 0 rss: 28Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 295 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 2 new files with 25 new features added; 25 new coverage edges
+
+CHECK merge/duplicate_identical_retained_once: PASS (kept_count=1 exit=0)
+--- merge=duplicate_zero input=[zero_a,zero_b identical] kept_count=1 exit=0 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+MERGE-OUTER: 2 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (542 inline 8-bit counters): 542 [00007ff7faf05008, 00007ff7faf05226), 
+INFO: Loaded 1 PC tables (542 PCs): 542 [00007ff7faf34008,00007ff7faf361e8), 
+INFO: 32 Extra Counters
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge8792.txt'
+MERGE-INNER: 2 total files; 0 processed earlier; will process 2 files now
+#1	pulse  cov: 22 ft: 22 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 23 ft: 23 exec/s: 0 rss: 28Mb
+#2	DONE   cov: 23 ft: 23 exec/s: 0 rss: 28Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 269 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 2 new files with 23 new features added; 23 new coverage edges
+
+checks_total=20 checks_failed=0 repro_failures=0
+=== FINAL SYNTHETIC HARNESS RESULT: PASSED ===

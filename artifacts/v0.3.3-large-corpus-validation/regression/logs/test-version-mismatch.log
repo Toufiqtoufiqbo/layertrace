@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.34s
+     Running tests\v033_cursor_determinism.rs (D:\v30target\debug\build\layertrace-similarity/b68829a84013eabd\out\v033_cursor_determinism-b68829a84013eabd.exe)
+
+running 1 test
+test cursor_and_snapshot_reject_filter_and_fingerprint_version_mismatch ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.36s
+

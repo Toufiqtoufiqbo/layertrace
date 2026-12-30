@@ -1,0 +1,10 @@
+{
+  "schema_version": "la30T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+     "f_id": "L0001",
+      "pa_h": "input\\note.txt",
+      "size": 33dd03",
+  "sit_sgnat

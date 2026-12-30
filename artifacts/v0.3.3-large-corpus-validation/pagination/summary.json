@@ -1,0 +1,340 @@
+{
+  "all_checks_ok": true,
+  "candidate_pairs_v2": 820,
+  "chains": [
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 83,
+        "fingerprint_bytes_read_sum": 218378108,
+        "fingerprinted_files_sum": 83,
+        "snapshot_statuses": {
+          "CREATED": 1,
+          "REUSED": 129
+        },
+        "total_verification_sha256_files": 10707,
+        "verification_bytes_read_sum": 28170775932,
+        "verification_sha256_files_sum": 10707,
+        "verified_files_sum": 10707
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page10.json",
+      "first_page_ms": 11595.884,
+      "mode": "complete",
+      "page_size": 10,
+      "pages": 130,
+      "subsequent_page_mean_ms": 4106.613,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 541349.007
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 65
+        },
+        "total_verification_sha256_files": 5395,
+        "verification_bytes_read_sum": 14194577020,
+        "verification_sha256_files_sum": 5395,
+        "verified_files_sum": 5395
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page20.json",
+      "first_page_ms": 4815.081,
+      "mode": "complete",
+      "page_size": 20,
+      "pages": 65,
+      "subsequent_page_mean_ms": 4258.351,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 277349.52
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 26
+        },
+        "total_verification_sha256_files": 2158,
+        "verification_bytes_read_sum": 5677830808,
+        "verification_sha256_files_sum": 2158,
+        "verified_files_sum": 2158
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page50.json",
+      "first_page_ms": 4123.977,
+      "mode": "complete",
+      "page_size": 50,
+      "pages": 26,
+      "subsequent_page_mean_ms": 4212.535,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 109437.344
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 13
+        },
+        "total_verification_sha256_files": 1079,
+        "verification_bytes_read_sum": 2838915404,
+        "verification_sha256_files_sum": 1079,
+        "verified_files_sum": 1079
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 1291
+      },
+      "detail_file": "pagination/real-complete-page100.json",
+      "first_page_ms": 4523.214,
+      "mode": "complete",
+      "page_size": 100,
+      "pages": 13,
+      "subsequent_page_mean_ms": 4490.304,
+      "total_matches_collected": 1291,
+      "total_wall_ms": 58406.868
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 82
+        },
+        "total_verification_sha256_files": 6806,
+        "verification_bytes_read_sum": 17907004856,
+        "verification_sha256_files_sum": 6806,
+        "verified_files_sum": 6806
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page10.json",
+      "first_page_ms": 3514.105,
+      "mode": "indexed",
+      "page_size": 10,
+      "pages": 82,
+      "subsequent_page_mean_ms": 3744.574,
+      "total_matches_collected": 820,
+      "total_wall_ms": 306824.58
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 41
+        },
+        "total_verification_sha256_files": 3403,
+        "verification_bytes_read_sum": 8953502428,
+        "verification_sha256_files_sum": 3403,
+        "verified_files_sum": 3403
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page20.json",
+      "first_page_ms": 3539.912,
+      "mode": "indexed",
+      "page_size": 20,
+      "pages": 41,
+      "subsequent_page_mean_ms": 3610.826,
+      "total_matches_collected": 820,
+      "total_wall_ms": 147972.936
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 17
+        },
+        "total_verification_sha256_files": 1411,
+        "verification_bytes_read_sum": 3712427836,
+        "verification_sha256_files_sum": 1411,
+        "verified_files_sum": 1411
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page50.json",
+      "first_page_ms": 3493.375,
+      "mode": "indexed",
+      "page_size": 50,
+      "pages": 17,
+      "subsequent_page_mean_ms": 3566.696,
+      "total_matches_collected": 820,
+      "total_wall_ms": 60560.518
+    },
+    {
+      "aggregate_execution": {
+        "candidate_tokens_computed_files_sum": 0,
+        "fingerprint_bytes_read_sum": 0,
+        "fingerprinted_files_sum": 0,
+        "snapshot_statuses": {
+          "REUSED": 9
+        },
+        "total_verification_sha256_files": 747,
+        "verification_bytes_read_sum": 1965402972,
+        "verification_sha256_files_sum": 747,
+        "verified_files_sum": 747
+      },
+      "checks": {
+        "all_match_keys_unique": true,
+        "all_ok": true,
+        "direct_field_mismatches": 0,
+        "duplicate_pair_occurrences": 0,
+        "every_page_same_candidate_count": true,
+        "expected_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "final_complete_search": true,
+        "final_pairs_evaluated_equals_candidate_count": true,
+        "ranks_correct": true,
+        "sequence_equals_expected_order": true,
+        "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+        "unique_pair_set_equals_expected": true,
+        "unique_pairs": 820
+      },
+      "detail_file": "pagination/real-indexed-page100.json",
+      "first_page_ms": 3829.992,
+      "mode": "indexed",
+      "page_size": 100,
+      "pages": 9,
+      "subsequent_page_mean_ms": 3546.66,
+      "total_matches_collected": 820,
+      "total_wall_ms": 32203.27
+    }
+  ],
+  "corpus_label": "real_v031_documented_corpus",
+  "corpus_root": "D:\\v031-corpus\\samples",
+  "files": 83,
+  "mode_determinism": {
+    "complete": {
+      "all_page_sizes_agree_with_direct": true,
+      "identical_sequence_hash_across_page_sizes": true,
+      "page_sizes": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0"
+    },
+    "indexed": {
+      "all_page_sizes_agree_with_direct": true,
+      "identical_sequence_hash_across_page_sizes": true,
+      "page_sizes": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d"
+    }
+  },
+  "note": "All COMPLETE and INDEXED page-size chains share one reusable snapshot: the first page of the first chain CREATED it and every later page REUSED it (verified by contract per page). This measures full-pagination pagination correctness and steady-state reuse cost; cold index cost is measured separately under snapshots/.",
+  "page_sizes": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "possible_same_format_pairs": 1291,
+  "schema_version": "layertrace.v033.pagination-summary.v1",
+  "snapshot_work_dir": "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\real-snapshots-work"
+}

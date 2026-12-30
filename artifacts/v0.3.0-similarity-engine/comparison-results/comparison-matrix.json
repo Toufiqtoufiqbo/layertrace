@@ -1,0 +1,757 @@
+[
+  {
+    "pair_id": "identical",
+    "group": "positive",
+    "file_a": "identical-a.exe",
+    "file_b": "identical-b.exe",
+    "expectation": "exact identity true, score 1.0",
+    "status": "IDENTICAL_BYTES",
+    "comparable": true,
+    "exact_identical": true,
+    "overall_score": 1.0,
+    "component_scores": {
+      "content": 1.0,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 5,
+      "imports_exports": 8,
+      "metadata": 11,
+      "sections": 15
+    },
+    "component_different_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 32,
+    "different_feature_count": 0,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 0,
+    "raw_field_differences": [],
+    "comparison_id": "sim-54ebeac82ec1f50321737527fb67a05976386b1d84f7e4a699390800a5c8b4d0",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be"
+  },
+  {
+    "pair_id": "metadata-only",
+    "group": "positive",
+    "file_a": "metadata-only-a.exe",
+    "file_b": "metadata-only-b.exe",
+    "expectation": "score 1.0, exact false, raw timestamp/image_base explained",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 1.0,
+    "component_scores": {
+      "content": 1.0,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 5,
+      "imports_exports": 8,
+      "metadata": 11,
+      "sections": 15
+    },
+    "component_different_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 32,
+    "different_feature_count": 0,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 2,
+    "raw_field_differences": [
+      "raw.file_metadata.image_base",
+      "raw.file_metadata.pe_timestamp"
+    ],
+    "comparison_id": "sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be"
+  },
+  {
+    "pair_id": "similar-sections",
+    "group": "positive",
+    "file_a": "similar-sections-a.exe",
+    "file_b": "similar-sections-b.exe",
+    "expectation": "score >= 0.75, exact false, content explanation",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.857143,
+    "component_scores": {
+      "content": 0.428571,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 3,
+      "imports_exports": 8,
+      "metadata": 11,
+      "sections": 15
+    },
+    "component_different_counts": {
+      "content": 4,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 32,
+    "different_feature_count": 4,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 3,
+    "raw_field_differences": [
+      "raw.sections[0].entropy_scaled",
+      "raw.sections[1].entropy_scaled",
+      "raw.content_chunks"
+    ],
+    "comparison_id": "sim-2bba36b4930f662196e61627e358b75e625937ce056ef5d9aa7b777f013b7b03",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "a2c85e7b43e5c022d0cf9020087d1cc68d39f7c5f919b0d8badf1f1032f82a06"
+  },
+  {
+    "pair_id": "section-order",
+    "group": "positive",
+    "file_a": "section-order-a.exe",
+    "file_b": "section-order-b.exe",
+    "expectation": "score >= 0.75, order difference listed",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.922917,
+    "component_scores": {
+      "content": 1.0,
+      "imports_exports": 1.0,
+      "metadata": 0.833333,
+      "sections": 0.875
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 5,
+      "imports_exports": 8,
+      "metadata": 10,
+      "sections": 14
+    },
+    "component_different_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 2,
+      "sections": 2
+    },
+    "shared_feature_count": 32,
+    "different_feature_count": 4,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 12,
+    "raw_field_differences": [
+      "raw.sections[0].name",
+      "raw.sections[0].virtual_size",
+      "raw.sections[0].file_size",
+      "raw.sections[0].entropy_scaled",
+      "raw.sections[0].permissions",
+      "raw.sections[1].file_offset",
+      "raw.sections[2].name",
+      "raw.sections[2].virtual_size",
+      "raw.sections[2].file_offset",
+      "raw.sections[2].file_size",
+      "raw.sections[2].entropy_scaled",
+      "raw.sections[2].permissions"
+    ],
+    "comparison_id": "sim-a933f4faac60f4a9f4e0d507c43f867bf2bb0d637a24ba8be4cb07447af26e20",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "89d5da9626e030ba70dbc146dac48136164ca0d8e36d9d85061c867cfca3b37c"
+  },
+  {
+    "pair_id": "different-sha-shared-structure",
+    "group": "positive",
+    "file_a": "different-sha-a.exe",
+    "file_b": "different-sha-b.exe",
+    "expectation": "different SHA, score >= 0.75",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.857143,
+    "component_scores": {
+      "content": 0.428571,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 3,
+      "imports_exports": 8,
+      "metadata": 11,
+      "sections": 15
+    },
+    "component_different_counts": {
+      "content": 4,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 32,
+    "different_feature_count": 4,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 3,
+    "raw_field_differences": [
+      "raw.sections[0].entropy_scaled",
+      "raw.sections[1].entropy_scaled",
+      "raw.content_chunks"
+    ],
+    "comparison_id": "sim-0c569c38e49172852440838d4b1b9e6a2507fcefda035490cce2e15d5fd4eab3",
+    "fingerprint_a_sha256": "f7524cf0ede8df6dce9b4e57e4efed5f5e9144646fd6dee94674e9c1501b193a",
+    "fingerprint_b_sha256": "30eb4cf6e1438e93cf8fcdbc7b60cec23a620938834011fd03c097868fa84395"
+  },
+  {
+    "pair_id": "zero-sections",
+    "group": "positive",
+    "file_a": "zero-sections-a.exe",
+    "file_b": "zero-sections-b.exe",
+    "expectation": "score 1.0, exact false, content unavailable",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 1.0,
+    "component_scores": {
+      "content": null,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": false,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 11,
+      "sections": 2
+    },
+    "component_different_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 13,
+    "different_feature_count": 0,
+    "unavailable_feature_count": 1,
+    "raw_field_difference_count": 1,
+    "raw_field_differences": [
+      "raw.file_metadata.pe_timestamp"
+    ],
+    "comparison_id": "sim-2f6b4d4c2e883c311ae11621c043121c4e865dcb03de4d2df7dcbe1af6363e17",
+    "fingerprint_a_sha256": "e2dfd1c8e1de042da759ee03622cd4ac82b3003721330a3372aa8f563d396947",
+    "fingerprint_b_sha256": "e2dfd1c8e1de042da759ee03622cd4ac82b3003721330a3372aa8f563d396947"
+  },
+  {
+    "pair_id": "empty-sections",
+    "group": "positive",
+    "file_a": "empty-sections-a.exe",
+    "file_b": "empty-sections-b.exe",
+    "expectation": "score >= 0.75, content unavailable listed",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 1.0,
+    "component_scores": {
+      "content": null,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": false,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 11,
+      "sections": 5
+    },
+    "component_different_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 16,
+    "different_feature_count": 0,
+    "unavailable_feature_count": 1,
+    "raw_field_difference_count": 1,
+    "raw_field_differences": [
+      "raw.file_metadata.pe_timestamp"
+    ],
+    "comparison_id": "sim-6fec49f820144823bad48ddde5e8ad8fb2fda4e794dc0e06d0075b5aa9247aa3",
+    "fingerprint_a_sha256": "22bfeea255478e74cafee24905ede5d0949933feacd1972fdbfbae6041156fd7",
+    "fingerprint_b_sha256": "22bfeea255478e74cafee24905ede5d0949933feacd1972fdbfbae6041156fd7"
+  },
+  {
+    "pair_id": "elf-similar",
+    "group": "positive",
+    "file_a": "elf-similar-a.elf",
+    "file_b": "elf-similar-b.elf",
+    "expectation": "ELF same-format score >= 0.75",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.9,
+    "component_scores": {
+      "content": 0.6,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 3,
+      "imports_exports": 0,
+      "metadata": 11,
+      "sections": 14
+    },
+    "component_different_counts": {
+      "content": 2,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 28,
+    "different_feature_count": 2,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 2,
+    "raw_field_differences": [
+      "raw.sections[0].entropy_scaled",
+      "raw.content_chunks"
+    ],
+    "comparison_id": "sim-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9",
+    "fingerprint_a_sha256": "b4f7e0e297b0dfd00201dd2663beb8babd20ca47bdb4daa3b6b8a8c1988a0150",
+    "fingerprint_b_sha256": "0166d573ab6d719a915b4a947a3a01a82254ae2d4a896606dda56a55336617a8"
+  },
+  {
+    "pair_id": "macho-similar",
+    "group": "positive",
+    "file_a": "macho-similar-a.macho",
+    "file_b": "macho-similar-b.macho",
+    "expectation": "Mach-O same-format score >= 0.75",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.875,
+    "component_scores": {
+      "content": 0.5,
+      "imports_exports": 1.0,
+      "metadata": 1.0,
+      "sections": 1.0
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 2,
+      "imports_exports": 1,
+      "metadata": 11,
+      "sections": 11
+    },
+    "component_different_counts": {
+      "content": 2,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 25,
+    "different_feature_count": 2,
+    "unavailable_feature_count": 2,
+    "raw_field_difference_count": 2,
+    "raw_field_differences": [
+      "raw.sections[0].entropy_scaled",
+      "raw.content_chunks"
+    ],
+    "comparison_id": "sim-921dd1603fc77e54234ec5e55dad2e47b9479a2f56efa1905eb004c6822ab127",
+    "fingerprint_a_sha256": "ba0f40bc1003c2910e4b14ca05c64408f1cbe7ef2915c51e6d25ea46d3dba4f3",
+    "fingerprint_b_sha256": "42cbe285a26ca1d3f0d96d902c183ee5b0bb8cbabdd0015a3567baee770bfec3"
+  },
+  {
+    "pair_id": "similar-imports",
+    "group": "component",
+    "file_a": "similar-imports-a.exe",
+    "file_b": "similar-imports-b.exe",
+    "expectation": "imports_exports component >= 0.7 with shared import tokens and differing exports",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.443371,
+    "component_scores": {
+      "content": 0.125,
+      "imports_exports": 0.75,
+      "metadata": 0.833333,
+      "sections": 0.272727
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 1,
+      "imports_exports": 6,
+      "metadata": 10,
+      "sections": 6
+    },
+    "component_different_counts": {
+      "content": 7,
+      "imports_exports": 2,
+      "metadata": 2,
+      "sections": 16
+    },
+    "shared_feature_count": 23,
+    "different_feature_count": 27,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 24,
+    "raw_field_differences": [
+      "raw.file_metadata.file_size",
+      "raw.file_metadata.pe_timestamp",
+      "raw.file_metadata.overlay_size",
+      "raw.file_metadata.section_count",
+      "raw.sections.count",
+      "raw.sections[0].name",
+      "raw.sections[0].virtual_size",
+      "raw.sections[0].file_size",
+      "raw.sections[0].entropy_scaled",
+      "raw.sections[1].name",
+      "raw.sections[1].virtual_size",
+      "raw.sections[1].file_offset",
+      "raw.sections[1].file_size",
+      "raw.sections[1].entropy_scaled",
+      "raw.sections[2].name",
+      "raw.sections[2].virtual_size",
+      "raw.sections[2].file_offset",
+      "raw.sections[2].file_size",
+      "raw.sections[2].entropy_scaled",
+      "raw.sections[3].file_offset",
+      "raw.exports",
+      "raw.content_chunks",
+      "raw.content_bytes_sampled",
+      "raw.content_chunks_total"
+    ],
+    "comparison_id": "sim-15d367fdc35878ffb27429bd217bd955059e538223d08f492b89565c350acedd",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "7d87b85a6837f7170ee039a822399326e7c2c348ea1245ae3285b38268b244ec"
+  },
+  {
+    "pair_id": "unrelated-same-format",
+    "group": "negative",
+    "file_a": "unrelated-a.exe",
+    "file_b": "unrelated-b.exe",
+    "expectation": "score < 0.75, content/imports differ",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.113889,
+    "component_scores": {
+      "content": 0.0,
+      "imports_exports": 0.0,
+      "metadata": 0.375,
+      "sections": 0.111111
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 6,
+      "sections": 2
+    },
+    "component_different_counts": {
+      "content": 6,
+      "imports_exports": 8,
+      "metadata": 10,
+      "sections": 16
+    },
+    "shared_feature_count": 8,
+    "different_feature_count": 32,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 18,
+    "raw_field_differences": [
+      "raw.file_metadata.architecture",
+      "raw.file_metadata.machine_type",
+      "raw.file_metadata.bits",
+      "raw.file_metadata.file_size",
+      "raw.file_metadata.image_base",
+      "raw.file_metadata.overlay_size",
+      "raw.file_metadata.section_count",
+      "raw.sections.count",
+      "raw.sections[0].virtual_size",
+      "raw.sections[0].file_offset",
+      "raw.sections[0].file_size",
+      "raw.sections[0].entropy_scaled",
+      "raw.import_libraries",
+      "raw.imported_functions",
+      "raw.exports",
+      "raw.content_chunks",
+      "raw.content_bytes_sampled",
+      "raw.content_chunks_total"
+    ],
+    "comparison_id": "sim-288a515a4ccabd956e32c512e9466ee6a35da25fce848e7c536a53935e97b433",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "3794acfd70004203351f0fe7510ff3a95e3c2f0bd4aec497c3922474dbb00534"
+  },
+  {
+    "pair_id": "shallow-overlap",
+    "group": "negative",
+    "file_a": "shallow-overlap-a.exe",
+    "file_b": "shallow-overlap-b.exe",
+    "expectation": "score < 0.75, content low, metadata differs",
+    "status": "STRUCTURALLY_COMPARED",
+    "comparable": true,
+    "exact_identical": false,
+    "overall_score": 0.541917,
+    "component_scores": {
+      "content": 0.1,
+      "imports_exports": 1.0,
+      "metadata": 0.571429,
+      "sections": 0.578947
+    },
+    "component_available": {
+      "content": true,
+      "imports_exports": true,
+      "metadata": true,
+      "sections": true
+    },
+    "component_shared_counts": {
+      "content": 1,
+      "imports_exports": 8,
+      "metadata": 8,
+      "sections": 11
+    },
+    "component_different_counts": {
+      "content": 9,
+      "imports_exports": 0,
+      "metadata": 6,
+      "sections": 8
+    },
+    "shared_feature_count": 28,
+    "different_feature_count": 23,
+    "unavailable_feature_count": 0,
+    "raw_field_difference_count": 13,
+    "raw_field_differences": [
+      "raw.file_metadata.architecture",
+      "raw.file_metadata.machine_type",
+      "raw.file_metadata.bits",
+      "raw.file_metadata.image_base",
+      "raw.sections[0].entropy_scaled",
+      "raw.sections[1].entropy_scaled",
+      "raw.sections[2].entropy_scaled",
+      "raw.sections[3].virtual_size",
+      "raw.sections[3].file_size",
+      "raw.sections[3].entropy_scaled",
+      "raw.content_chunks",
+      "raw.content_bytes_sampled",
+      "raw.content_chunks_total"
+    ],
+    "comparison_id": "sim-0722e74e3569706d039802940040295c524365d20fc6012a7c0450a2c57c8ad7",
+    "fingerprint_a_sha256": "ab6d30a34d3dc01548bd99a3cb2bf222bb7c3da2f97da67b6b4e90e24303a1c7",
+    "fingerprint_b_sha256": "4c65c67b5ba1e392b40703cf0621e6d94573f812a44c21df73a9c754106af58b"
+  },
+  {
+    "pair_id": "pe-vs-elf",
+    "group": "negative",
+    "file_a": "cross-pe.exe",
+    "file_b": "cross-elf.elf",
+    "expectation": "not comparable, format mismatch explicit",
+    "status": "FORMAT_MISMATCH",
+    "comparable": false,
+    "exact_identical": false,
+    "overall_score": null,
+    "component_scores": {
+      "content": null,
+      "imports_exports": null,
+      "metadata": null,
+      "sections": null
+    },
+    "component_available": {
+      "content": false,
+      "imports_exports": false,
+      "metadata": false,
+      "sections": false
+    },
+    "component_shared_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "component_different_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 0,
+    "different_feature_count": 0,
+    "unavailable_feature_count": 1,
+    "raw_field_difference_count": 32,
+    "raw_field_differences": [
+      "raw.file_metadata.format",
+      "raw.file_metadata.machine_type",
+      "raw.file_metadata.entry_point",
+      "raw.file_metadata.entry_point_kind",
+      "raw.file_metadata.file_size",
+      "raw.file_metadata.image_base",
+      "raw.file_metadata.pe_timestamp",
+      "raw.file_metadata.section_alignment",
+      "raw.file_metadata.file_alignment",
+      "raw.file_metadata.overlay_size",
+      "raw.file_metadata.section_count",
+      "raw.sections.count",
+      "raw.sections[0].virtual_address",
+      "raw.sections[0].file_offset",
+      "raw.sections[1].name",
+      "raw.sections[1].virtual_address",
+      "raw.sections[1].file_offset",
+      "raw.sections[2].virtual_address",
+      "raw.sections[2].file_offset",
+      "raw.sections[3].name",
+      "raw.sections[3].virtual_address",
+      "raw.sections[3].virtual_size",
+      "raw.sections[3].file_offset",
+      "raw.sections[3].file_size",
+      "raw.sections[3].entropy_scaled",
+      "raw.sections[3].permissions",
+      "raw.import_libraries",
+      "raw.imported_functions",
+      "raw.exports",
+      "raw.content_chunks",
+      "raw.content_bytes_sampled",
+      "raw.content_chunks_total"
+    ],
+    "comparison_id": "sim-cda24b3bbf0496143944706493ff8094675c5c84c0a18016ec12ac9da5659b2c",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f87bc6a"
+  },
+  {
+    "pair_id": "pe-vs-macho",
+    "group": "negative",
+    "file_a": "cross-pe.exe",
+    "file_b": "cross-macho.macho",
+    "expectation": "not comparable, format mismatch explicit",
+    "status": "FORMAT_MISMATCH",
+    "comparable": false,
+    "exact_identical": false,
+    "overall_score": null,
+    "component_scores": {
+      "content": null,
+      "imports_exports": null,
+      "metadata": null,
+      "sections": null
+    },
+    "component_available": {
+      "content": false,
+      "imports_exports": false,
+      "metadata": false,
+      "sections": false
+    },
+    "component_shared_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "component_different_counts": {
+      "content": 0,
+      "imports_exports": 0,
+      "metadata": 0,
+      "sections": 0
+    },
+    "shared_feature_count": 0,
+    "different_feature_count": 0,
+    "unavailable_feature_count": 1,
+    "raw_field_difference_count": 27,
+    "raw_field_differences": [
+      "raw.file_metadata.format",
+      "raw.file_metadata.machine_type",
+      "raw.file_metadata.entry_point",
+      "raw.file_metadata.entry_point_kind",
+      "raw.file_metadata.file_size",
+      "raw.file_metadata.image_base",
+      "raw.file_metadata.pe_timestamp",
+      "raw.file_metadata.section_alignment",
+      "raw.file_metadata.file_alignment",
+      "raw.file_metadata.overlay_size",
+      "raw.file_metadata.section_count",
+      "raw.sections.count",
+      "raw.sections[0].name",
+      "raw.sections[0].virtual_address",
+      "raw.sections[0].file_offset",
+      "raw.sections[1].name",
+      "raw.sections[1].virtual_address",
+      "raw.sections[1].file_offset",
+      "raw.sections[2].name",
+      "raw.sections[2].virtual_address",
+      "raw.sections[2].file_offset",
+      "raw.import_libraries",
+      "raw.imported_functions",
+      "raw.exports",
+      "raw.content_chunks",
+      "raw.content_bytes_sampled",
+      "raw.content_chunks_total"
+    ],
+    "comparison_id": "sim-256286c4ae4c120891872fe637af52936f21e6923e20e07c1cd4ddc3e532260e",
+    "fingerprint_a_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be",
+    "fingerprint_b_sha256": "3f4d2dd7ec1f8b73faca3ed25d389c1b66f30720c30316ad7053e1b936917b71"
+  }
+]

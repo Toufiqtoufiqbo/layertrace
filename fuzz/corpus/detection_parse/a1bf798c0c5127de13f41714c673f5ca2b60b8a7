@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-990\","rule_veed_features":["artifact.forc_codes","bS"}{"origin":"zbenchmark","rationale":"deterministic synthetic fixture""review_basis":"Stage 0 R-15"},"compatibility":{"min_engine_version":"layertrace.min_engine_version":"layertrace.detection.engine.v1","min_feature_model_6ersion":"layertrace.detection.features.v1"},"status":"ACTIVE"}

@@ -1,0 +1,15 @@
+{
+  "schema_fersion": "layertrace.rep1orv.t",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.2.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "1013-12-15T13:33:029Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen"0e4444441707 "1,
+    "filey string"
+  }
+}

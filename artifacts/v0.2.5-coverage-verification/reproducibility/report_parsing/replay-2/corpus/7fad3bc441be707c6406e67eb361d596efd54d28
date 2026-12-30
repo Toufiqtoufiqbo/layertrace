@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": ""input":- {
+    "path": "input",
+    "kindrtifact": 33554432,
+    "max_total_extracted": 268435456y": "603b7b121ef2*df106d13afdf9097098b1549eb96552fa
+    "trunacters"b43db9f",
+    "covers": "SHA-256 over the UTF- JSO report with intõòçûty.value set to the empty string"
+  }
+}

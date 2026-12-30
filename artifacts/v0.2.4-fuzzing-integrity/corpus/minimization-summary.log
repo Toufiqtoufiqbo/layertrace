@@ -1,0 +1,386 @@
+﻿=== V0.2.4 Corpus Minimization on Copies (libFuzzer -merge=1 equivalent to cargo-fuzz cmin) ===
+captured=2026-12-17T08:41:41.8694199-08:00
+Note: cargo-fuzz 0.13.2 supports cmin; direct cargo-fuzz cmin on this workspace path failed due to spaces in generated temp/exe paths (see cmin-zip_consistency.log), so the same underlying libFuzzer -merge=1 operation was run on copies with a no-space temp copy of each already-built target binary and relative paths.
+
+--- target=pe merge_exit=0 duration_ms=29830.5 before=4158 files/2120155 B after=862 files/587064 B before_cov=765 before_ft=3624 after_cov=765 after_ft=3624 retains=True reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1277597776
+INFO: Loaded 1 modules   (3112 inline 8-bit counters): 3112 [00007ff730bda008, 00007ff730bdac30), 
+INFO: Loaded 1 PC tables (3109 PCs): 3109 [00007ff730c0b008,00007ff730c17258), 
+MERGE-OUTER: 4158 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1558706080
+INFO: Loaded 1 modules   (3112 inline 8-bit counters): 3112 [00007ff730bda008, 00007ff730bdac30), 
+INFO: Loaded 1 PC tables (3109 PCs): 3109 [00007ff730c0b008,00007ff730c17258), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge6308.txt'
+MERGE-INNER: 4158 total files; 0 processed earlier; will process 4158 files now
+#1	pulse  cov: 97 ft: 97 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 98 ft: 98 exec/s: 0 rss: 28Mb
+#4	pulse  cov: 109 ft: 113 exec/s: 0 rss: 28Mb
+#8	pulse  cov: 204 ft: 225 exec/s: 0 rss: 28Mb
+#16	pulse  cov: 214 ft: 262 exec/s: 0 rss: 28Mb
+#32	pulse  cov: 227 ft: 323 exec/s: 0 rss: 28Mb
+#64	pulse  cov: 253 ft: 441 exec/s: 0 rss: 28Mb
+#128	pulse  cov: 270 ft: 534 exec/s: 0 rss: 28Mb
+#256	pulse  cov: 376 ft: 828 exec/s: 256 rss: 28Mb
+#512	pulse  cov: 392 ft: 993 exec/s: 170 rss: 28Mb
+#1024	pulse  cov: 631 ft: 1496 exec/s: 170 rss: 29Mb
+#2048	pulse  cov: 754 ft: 2450 exec/s: 157 rss: 29Mb
+#4096	pulse  cov: 770 ft: 3481 exec/s: 151 rss: 30Mb
+#4158	DONE   cov: 770 ft: 3629 exec/s: 148 rss: 30Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 395085 bytes
+MERGE-OUTER: consumed 0Mb (29Mb rss) to parse the control file
+MERGE-OUTER: 862 new files with 3629 new features added; 770 new coverage edges
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (3112 inline 8-bit counters): 3112 [00007ff730bda008, 00007ff730bdac30), 
+INFO: Loaded 1 PC tables (3109 PCs): 3109 [00007ff730c0b008,00007ff730c17258), 
+INFO:     4158 files found in input-copy
+INFO: seed corpus: files: 4158 min: 1b max: 4093b total: 2120155b rss: 28Mb
+#4159	INITED cov: 765 ft: 3624 corp: 864/572Kb exec/s: 4159 rss: 30Mb
+#4159	DONE   cov: 765 ft: 3624 corp: 864/572Kb lim: 4093 exec/s: 4159 rss: 30Mb
+Done 4159 runs in 1 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (3112 inline 8-bit counters): 3112 [00007ff730bda008, 00007ff730bdac30), 
+INFO: Loaded 1 PC tables (3109 PCs): 3109 [00007ff730c0b008,00007ff730c17258), 
+INFO:      862 files found in minimized
+INFO: seed corpus: files: 862 min: 1b max: 4093b total: 587064b rss: 27Mb
+#863	INITED cov: 765 ft: 3624 corp: 857/571Kb exec/s: 0 rss: 30Mb
+#863	DONE   cov: 765 ft: 3624 corp: 857/571Kb lim: 4093 exec/s: 0 rss: 30Mb
+Done 863 runs in 0 second(s)
+
+--- target=elf merge_exit=0 duration_ms=28629.5 before=4136 files/857542 B after=777 files/243455 B before_cov=645 before_ft=3196 after_cov=645 after_ft=3196 retains=True reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 857020544
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7ddabb008, 00007ff7ddabbc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7ddaec008,00007ff7ddaf8318), 
+MERGE-OUTER: 4136 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1125020348
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7ddabb008, 00007ff7ddabbc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7ddaec008,00007ff7ddaf8318), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge7040.txt'
+MERGE-INNER: 4136 total files; 0 processed earlier; will process 4136 files now
+#1	pulse  cov: 138 ft: 138 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 139 ft: 139 exec/s: 0 rss: 28Mb
+#4	pulse  cov: 144 ft: 149 exec/s: 0 rss: 28Mb
+#8	pulse  cov: 151 ft: 163 exec/s: 0 rss: 28Mb
+#16	pulse  cov: 256 ft: 277 exec/s: 0 rss: 28Mb
+#32	pulse  cov: 282 ft: 337 exec/s: 0 rss: 28Mb
+#64	pulse  cov: 295 ft: 400 exec/s: 0 rss: 28Mb
+#128	pulse  cov: 315 ft: 547 exec/s: 0 rss: 28Mb
+#256	pulse  cov: 330 ft: 640 exec/s: 256 rss: 28Mb
+#512	pulse  cov: 366 ft: 922 exec/s: 256 rss: 28Mb
+#1024	pulse  cov: 465 ft: 1219 exec/s: 170 rss: 28Mb
+#2048	pulse  cov: 596 ft: 2083 exec/s: 170 rss: 29Mb
+#4096	pulse  cov: 650 ft: 3096 exec/s: 157 rss: 29Mb
+#4136	DONE   cov: 650 ft: 3201 exec/s: 153 rss: 29Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 388698 bytes
+MERGE-OUTER: consumed 0Mb (29Mb rss) to parse the control file
+MERGE-OUTER: 777 new files with 3201 new features added; 650 new coverage edges
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7ddabb008, 00007ff7ddabbc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7ddaec008,00007ff7ddaf8318), 
+INFO:     4136 files found in input-copy
+INFO: seed corpus: files: 4136 min: 1b max: 3271b total: 857542b rss: 28Mb
+#4137	INITED cov: 645 ft: 3196 corp: 771/237Kb exec/s: 4137 rss: 30Mb
+#4137	DONE   cov: 645 ft: 3196 corp: 771/237Kb lim: 3271 exec/s: 4137 rss: 30Mb
+Done 4137 runs in 1 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7ddabb008, 00007ff7ddabbc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7ddaec008,00007ff7ddaf8318), 
+INFO:      777 files found in minimized
+INFO: seed corpus: files: 777 min: 1b max: 3271b total: 243455b rss: 28Mb
+#778	INITED cov: 645 ft: 3196 corp: 766/237Kb exec/s: 0 rss: 29Mb
+#778	DONE   cov: 645 ft: 3196 corp: 766/237Kb lim: 3271 exec/s: 0 rss: 29Mb
+Done 778 runs in 0 second(s)
+
+--- target=macho merge_exit=0 duration_ms=24328.1 before=3588 files/527090 B after=620 files/200431 B before_cov=476 before_ft=2129 after_cov=476 after_ft=2129 retains=True reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1972856220
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7a414b008, 00007ff7a414bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7a417c008,00007ff7a4188318), 
+MERGE-OUTER: 3588 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2223626372
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7a414b008, 00007ff7a414bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7a417c008,00007ff7a4188318), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge10984.txt'
+MERGE-INNER: 3588 total files; 0 processed earlier; will process 3588 files now
+#1	pulse  cov: 101 ft: 101 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 102 ft: 107 exec/s: 0 rss: 28Mb
+#4	pulse  cov: 108 ft: 113 exec/s: 0 rss: 28Mb
+#8	pulse  cov: 111 ft: 121 exec/s: 0 rss: 28Mb
+#16	pulse  cov: 113 ft: 129 exec/s: 0 rss: 28Mb
+#32	pulse  cov: 227 ft: 299 exec/s: 0 rss: 28Mb
+#64	pulse  cov: 244 ft: 358 exec/s: 0 rss: 28Mb
+#128	pulse  cov: 267 ft: 491 exec/s: 0 rss: 28Mb
+#256	pulse  cov: 282 ft: 590 exec/s: 256 rss: 28Mb
+#512	pulse  cov: 311 ft: 865 exec/s: 256 rss: 28Mb
+#1024	pulse  cov: 366 ft: 1067 exec/s: 170 rss: 28Mb
+#2048	pulse  cov: 391 ft: 1304 exec/s: 170 rss: 28Mb
+#3588	DONE   cov: 481 ft: 2134 exec/s: 163 rss: 29Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 331974 bytes
+MERGE-OUTER: consumed 0Mb (29Mb rss) to parse the control file
+MERGE-OUTER: 620 new files with 2134 new features added; 481 new coverage edges
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7a414b008, 00007ff7a414bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7a417c008,00007ff7a4188318), 
+INFO:     3588 files found in input-copy
+INFO: seed corpus: files: 3588 min: 1b max: 3735b total: 527090b rss: 28Mb
+#3589	INITED cov: 476 ft: 2129 corp: 611/195Kb exec/s: 0 rss: 29Mb
+#3589	DONE   cov: 476 ft: 2129 corp: 611/195Kb lim: 3735 exec/s: 0 rss: 29Mb
+Done 3589 runs in 0 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7a414b008, 00007ff7a414bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7a417c008,00007ff7a4188318), 
+INFO:      620 files found in minimized
+INFO: seed corpus: files: 620 min: 1b max: 3735b total: 200431b rss: 27Mb
+#621	INITED cov: 476 ft: 2129 corp: 601/195Kb exec/s: 0 rss: 28Mb
+#621	DONE   cov: 476 ft: 2129 corp: 601/195Kb lim: 3735 exec/s: 0 rss: 28Mb
+Done 621 runs in 0 second(s)
+
+--- target=layer-engine merge_exit=0 duration_ms=34929.9 before=4236 files/784207 B after=1902 files/437890 B before_cov=2190 before_ft=11591 after_cov=2190 after_ft=11589 retains=False reps_identical=False/False ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2983051872
+INFO: Loaded 1 modules   (30252 inline 8-bit counters): 30252 [00007ff740099008, 00007ff7400a0634), 
+INFO: Loaded 1 PC tables (30252 PCs): 30252 [00007ff740101008,00007ff7401772c8), 
+MERGE-OUTER: 4236 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3295054548
+INFO: Loaded 1 modules   (30252 inline 8-bit counters): 30252 [00007ff740099008, 00007ff7400a0634), 
+INFO: Loaded 1 PC tables (30252 PCs): 30252 [00007ff740101008,00007ff7401772c8), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge10208.txt'
+MERGE-INNER: 4236 total files; 0 processed earlier; will process 4236 files now
+#1	pulse  cov: 105 ft: 105 exec/s: 0 rss: 29Mb
+#2	pulse  cov: 126 ft: 126 exec/s: 0 rss: 29Mb
+#4	pulse  cov: 133 ft: 133 exec/s: 0 rss: 29Mb
+#8	pulse  cov: 144 ft: 149 exec/s: 0 rss: 29Mb
+#16	pulse  cov: 150 ft: 169 exec/s: 0 rss: 29Mb
+#32	pulse  cov: 200 ft: 264 exec/s: 0 rss: 29Mb
+#64	pulse  cov: 323 ft: 421 exec/s: 0 rss: 29Mb
+#128	pulse  cov: 362 ft: 537 exec/s: 0 rss: 29Mb
+#256	pulse  cov: 545 ft: 996 exec/s: 256 rss: 29Mb
+#512	pulse  cov: 659 ft: 1426 exec/s: 256 rss: 29Mb
+#1024	pulse  cov: 1032 ft: 2617 exec/s: 170 rss: 30Mb
+#2048	pulse  cov: 1798 ft: 6077 exec/s: 157 rss: 30Mb
+#4096	pulse  cov: 2193 ft: 11235 exec/s: 136 rss: 31Mb
+#4236	DONE   cov: 2197 ft: 11597 exec/s: 136 rss: 31Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 459245 bytes
+MERGE-OUTER: consumed 0Mb (29Mb rss) to parse the control file
+MERGE-OUTER: 1902 new files with 11597 new features added; 2197 new coverage edges
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (30252 inline 8-bit counters): 30252 [00007ff740099008, 00007ff7400a0634), 
+INFO: Loaded 1 PC tables (30252 PCs): 30252 [00007ff740101008,00007ff7401772c8), 
+INFO:     4236 files found in input-copy
+INFO: seed corpus: files: 4236 min: 1b max: 1786b total: 784207b rss: 29Mb
+#4237	INITED cov: 2190 ft: 11591 corp: 1906/427Kb exec/s: 2118 rss: 32Mb
+#4237	DONE   cov: 2190 ft: 11591 corp: 1906/427Kb lim: 1786 exec/s: 2118 rss: 32Mb
+Done 4237 runs in 2 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (30252 inline 8-bit counters): 30252 [00007ff740099008, 00007ff7400a0634), 
+INFO: Loaded 1 PC tables (30252 PCs): 30252 [00007ff740101008,00007ff7401772c8), 
+INFO:     1902 files found in minimized
+INFO: seed corpus: files: 1902 min: 1b max: 1786b total: 437890b rss: 28Mb
+#1903	INITED cov: 2190 ft: 11589 corp: 1862/419Kb exec/s: 0 rss: 31Mb
+#1903	DONE   cov: 2190 ft: 11589 corp: 1862/419Kb lim: 1786 exec/s: 0 rss: 31Mb
+Done 1903 runs in 0 second(s)
+
+--- target=zip_consistency merge_exit=0 duration_ms=10019.1 before=1107 files/1027971 B after=334 files/305760 B before_cov=434 before_ft=2051 after_cov=434 after_ft=2051 retains=True reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2386176584
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff747840008, 00007ff747841e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff74787f008,00007ff74789d718), 
+MERGE-OUTER: 1107 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2492828868
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff747840008, 00007ff747841e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff74787f008,00007ff74789d718), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge9880.txt'
+MERGE-INNER: 1107 total files; 0 processed earlier; will process 1107 files now
+#1	pulse  cov: 35 ft: 35 exec/s: 0 rss: 28Mb
+#2	pulse  cov: 36 ft: 36 exec/s: 0 rss: 28Mb
+#4	pulse  cov: 36 ft: 36 exec/s: 0 rss: 28Mb
+#8	pulse  cov: 39 ft: 39 exec/s: 0 rss: 28Mb
+#16	pulse  cov: 91 ft: 112 exec/s: 0 rss: 28Mb
+#32	pulse  cov: 96 ft: 131 exec/s: 0 rss: 28Mb
+#64	pulse  cov: 188 ft: 235 exec/s: 0 rss: 28Mb
+#128	pulse  cov: 341 ft: 479 exec/s: 0 rss: 28Mb
+#256	pulse  cov: 381 ft: 737 exec/s: 256 rss: 28Mb
+#512	pulse  cov: 401 ft: 1195 exec/s: 128 rss: 28Mb
+#1024	pulse  cov: 439 ft: 1996 exec/s: 128 rss: 29Mb
+#1107	DONE   cov: 439 ft: 2056 exec/s: 123 rss: 29Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 109746 bytes
+MERGE-OUTER: consumed 0Mb (28Mb rss) to parse the control file
+MERGE-OUTER: 334 new files with 2056 new features added; 439 new coverage edges
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff747840008, 00007ff747841e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff74787f008,00007ff74789d718), 
+INFO:     1107 files found in input-copy
+INFO: seed corpus: files: 1107 min: 1b max: 3956b total: 1027971b rss: 28Mb
+#1108	INITED cov: 434 ft: 2051 corp: 334/298Kb exec/s: 0 rss: 29Mb
+#1108	DONE   cov: 434 ft: 2051 corp: 334/298Kb lim: 3655 exec/s: 0 rss: 29Mb
+Done 1108 runs in 0 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff747840008, 00007ff747841e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff74787f008,00007ff74789d718), 
+INFO:      334 files found in minimized
+INFO: seed corpus: files: 334 min: 1b max: 3655b total: 305760b rss: 27Mb
+#335	INITED cov: 434 ft: 2051 corp: 330/297Kb exec/s: 0 rss: 29Mb
+#335	DONE   cov: 434 ft: 2051 corp: 330/297Kb lim: 3655 exec/s: 0 rss: 29Mb
+Done 335 runs in 0 second(s)
+
+--- target=report_parsing merge_exit=0 duration_ms=44818.6 before=6003 files/3287847 B after=1904 files/987445 B before_cov=3530 before_ft=6942 after_cov=3530 after_ft=6938 retains=False reps_identical=True/False ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3601669160
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff789d0b008, 00007ff789d23428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff789de5008,00007ff789f691f8), 
+MERGE-OUTER: 6003 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3976828384
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff789d0b008, 00007ff789d23428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff789de5008,00007ff789f691f8), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge1440.txt'
+MERGE-INNER: 6003 total files; 0 processed earlier; will process 6003 files now
+#1	pulse  cov: 55 ft: 55 exec/s: 0 rss: 29Mb
+#2	pulse  cov: 67 ft: 67 exec/s: 0 rss: 29Mb
+#4	pulse  cov: 103 ft: 104 exec/s: 0 rss: 29Mb
+#8	pulse  cov: 155 ft: 172 exec/s: 0 rss: 29Mb
+#16	pulse  cov: 182 ft: 201 exec/s: 0 rss: 29Mb
+#32	pulse  cov: 225 ft: 255 exec/s: 0 rss: 29Mb
+#64	pulse  cov: 301 ft: 361 exec/s: 0 rss: 29Mb
+#128	pulse  cov: 352 ft: 443 exec/s: 0 rss: 29Mb
+#256	pulse  cov: 528 ft: 744 exec/s: 256 rss: 29Mb
+#512	pulse  cov: 827 ft: 1568 exec/s: 256 rss: 30Mb
+#1024	pulse  cov: 1031 ft: 2388 exec/s: 170 rss: 30Mb
+#2048	pulse  cov: 1283 ft: 3300 exec/s: 157 rss: 30Mb
+#4096	pulse  cov: 2094 ft: 4863 exec/s: 157 rss: 31Mb
+#6003	DONE   cov: 3539 ft: 6948 exec/s: 146 rss: 31Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 601230 bytes
+MERGE-OUTER: consumed 0Mb (30Mb rss) to parse the control file
+MERGE-OUTER: 1904 new files with 6948 new features added; 3539 new coverage edges
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff789d0b008, 00007ff789d23428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff789de5008,00007ff789f691f8), 
+INFO:     6003 files found in input-copy
+INFO: seed corpus: files: 6003 min: 1b max: 3228b total: 3287847b rss: 29Mb
+#6004	INITED cov: 3530 ft: 6942 corp: 1914/981Kb exec/s: 3002 rss: 33Mb
+#6004	DONE   cov: 3530 ft: 6942 corp: 1914/981Kb lim: 3228 exec/s: 3002 rss: 33Mb
+Done 6004 runs in 2 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff789d0b008, 00007ff789d23428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff789de5008,00007ff789f691f8), 
+INFO:     1904 files found in minimized
+INFO: seed corpus: files: 1904 min: 1b max: 3228b total: 987445b rss: 28Mb
+#1905	INITED cov: 3530 ft: 6938 corp: 1885/961Kb exec/s: 0 rss: 32Mb
+#1905	DONE   cov: 3530 ft: 6938 corp: 1885/961Kb lim: 3228 exec/s: 0 rss: 32Mb
+Done 1905 runs in 0 second(s)
+
+--- target=graph merge_exit=0 duration_ms=50779.3 before=5541 files/32209086 B after=1952 files/10957071 B before_cov=6520 before_ft=19403 after_cov=6520 after_ft=19391 retains=False reps_identical=False/False ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3466468248
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff7ac398008, 00007ff7ac39ea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff7ac3ea008,00007ff7ac454818), 
+MERGE-OUTER: 5541 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3931736432
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff7ac398008, 00007ff7ac39ea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff7ac3ea008,00007ff7ac454818), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\Rahim\AppData\Local\Temp\\libFuzzerTemp.Merge2776.txt'
+MERGE-INNER: 5541 total files; 0 processed earlier; will process 5541 files now
+#1	pulse  cov: 257 ft: 257 exec/s: 0 rss: 29Mb
+#2	pulse  cov: 264 ft: 331 exec/s: 0 rss: 29Mb
+#4	pulse  cov: 1406 ft: 1625 exec/s: 0 rss: 30Mb
+#8	pulse  cov: 1457 ft: 2438 exec/s: 0 rss: 30Mb
+#16	pulse  cov: 1494 ft: 2522 exec/s: 0 rss: 30Mb
+#32	pulse  cov: 1684 ft: 2894 exec/s: 0 rss: 30Mb
+#64	pulse  cov: 1802 ft: 3411 exec/s: 0 rss: 30Mb
+#128	pulse  cov: 1992 ft: 3929 exec/s: 0 rss: 30Mb
+#256	pulse  cov: 2106 ft: 4212 exec/s: 256 rss: 30Mb
+#512	pulse  cov: 2418 ft: 4795 exec/s: 256 rss: 30Mb
+#1024	pulse  cov: 2777 ft: 5925 exec/s: 170 rss: 30Mb
+#2048	pulse  cov: 3756 ft: 8171 exec/s: 157 rss: 31Mb
+#4096	pulse  cov: 5813 ft: 15151 exec/s: 132 rss: 32Mb
+#5541	DONE   cov: 6535 ft: 19413 exec/s: 117 rss: 33Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 660342 bytes
+MERGE-OUTER: consumed 0Mb (30Mb rss) to parse the control file
+MERGE-OUTER: 1952 new files with 19413 new features added; 6535 new coverage edges
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff7ac398008, 00007ff7ac39ea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff7ac3ea008,00007ff7ac454818), 
+INFO:     5541 files found in input-copy
+INFO: seed corpus: files: 5541 min: 1b max: 20920b total: 32209086b rss: 29Mb
+#5542	INITED cov: 6520 ft: 19403 corp: 1956/10855Kb exec/s: 1385 rss: 46Mb
+#5542	DONE   cov: 6520 ft: 19403 corp: 1956/10855Kb lim: 20920 exec/s: 1385 rss: 46Mb
+Done 5542 runs in 4 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff7ac398008, 00007ff7ac39ea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff7ac3ea008,00007ff7ac454818), 
+INFO:     1952 files found in minimized
+INFO: seed corpus: files: 1952 min: 1b max: 20920b total: 10957071b rss: 28Mb
+#1953	INITED cov: 6520 ft: 19391 corp: 1911/10412Kb exec/s: 1953 rss: 46Mb
+#1953	DONE   cov: 6520 ft: 19391 corp: 1911/10412Kb lim: 20920 exec/s: 1953 rss: 46Mb
+Done 1953 runs in 1 second(s)
+

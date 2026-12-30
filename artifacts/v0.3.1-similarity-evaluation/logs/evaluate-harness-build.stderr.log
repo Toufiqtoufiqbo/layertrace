@@ -1,0 +1,57 @@
+   Compiling layertrace-similarity v0.2.0 (C:\Users\Rahim\Documents\Default Project\layertrace\crates\similarity)
+warning: unused import: `std::time::Instant`
+  --> crates\similarity\examples\evaluate_v031.rs:15:5
+   |
+15 | use std::time::Instant;
+   |     ^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `RelationshipType`
+  --> crates\similarity\examples\evaluate_v031.rs:17:64
+   |
+17 | use layertrace_investigation_graph::{GraphLimits, NodePayload, RelationshipType};
+   |                                                                ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `SyntheticPeSection`, `SyntheticPeSpec`, `build_pe`, `patterned_bytes`, and `pseudo_random_bytes`
+  --> crates\similarity\examples\evaluate_v031.rs:19:5
+   |
+19 |     SyntheticPeSection, SyntheticPeSpec, build_pe, patterned_bytes, pseudo_random_bytes,
+   |     ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `fingerprint_bytes`
+  --> crates\similarity\examples\evaluate_v031.rs:24:5
+   |
+24 |     fingerprint_bytes, fingerprint_file, search_corpus, validate_comparison,
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: constant `V030_FIXTURE_REL` is never used
+  --> crates\similarity\examples\evaluate_v031.rs:31:7
+   |
+31 | const V030_FIXTURE_REL: &str = "artifact/v0.3.0-similarity-engine";
+   |       ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `architecture_expected` and `license` are never read
+  --> crates\similarity\examples\evaluate_v031.rs:43:5
+   |
+35 | struct Sample {
+   |        ------ fields in this struct
+...
+43 |     architecture_expected: String,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+...
+47 |     license: String,
+   |     ^^^^^^^
+   |
+   = note: `Sample` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `round6` is never used
+   --> crates\similarity\examples\evaluate_v031.rs:152:4
+    |
+152 | fn round6(value: f64) -> f64 {
+    |    ^^^^^^
+
+warning: `layertrace-similarity` (example "evaluate_v031") generated 7 warnings (run `cargo fix --example "evaluate_v031" -p layertrace-similarity` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 1m 06s

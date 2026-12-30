@@ -1,0 +1,71 @@
+{
+  "schema_version": "layertrace.v040.stage1.findings-disposition.v1",
+  "stage": "Stage 1 - Phase 1.2 Residual Hardening (R-11, R-12, R-15)",
+  "timestamp_utc": "2026-12-28T23:15:00Z",
+  "scope": "Only R-11, R-12, R-15 residuals plus fuzz-discovered defect; no Phase 1.3 review or Phase 2 work.",
+  "findings": [
+    {
+      "id": "R-11",
+      "severity": "LOW",
+      "title": "Conservative memory accounting is not OS-level enforcement; validation/input/container overhead not all accounted",
+      "disposition": "PARTIALLY FIXED",
+      "evidence": [
+        "Audited accounting in crates/detection/src/evaluate.rs and limits.rs: estimated memory, accounted MemoryAccount budget, and actual OS/process limit explicitly separated in evidence/limitations.",
+        "Strengthened estimates: feature cache includes collection/item/value/provenance overhead; RuleEvaluationResult metadata charged before result construction; finding retained bytes charged before finding allocation while canonical scratch is held; condition-result bytes charged before allocation; all estimates use saturating arithmetic and MemoryAccount::charge uses checked_add/rejects unchanged.",
+        "Added tests: exact/just-below/above/zero memory budgets, partial evaluation retaining first finding, repeated determinism, MemoryAccount overflow/rejection unchanged, large payload scaling.",
+        "Evidence files: validation-report.md, test-results.log, stage1_residual_hardening.rs, limits.rs unit tests."
+      ],
+      "remaining_limitations": [
+        "No hard OS/process memory cap is implemented by detection crate; external supervisor/OS limits remain the actual enforcement boundary.",
+        "Accounting estimates are conservative heuristics, not exact allocator/working-set measurements; validation diagnostics, caller-owned input context storage, container/allocator overhead, and portions of outcome/result construction are bounded by structural limits but not full OS measurement.",
+        "On memory rejection a started rule's partial condition results are dropped and disclosed via bounded not_evaluated MEMORY_BUDGET (exact total/truncation), never silent MATCH/NO_MATCH; prior findings retained."
+      ]
+    },
+    {
+      "id": "R-12",
+      "severity": "LOW",
+      "title": "External DTO recursive parsing/destruction and unbounded parse-time allocation hazard",
+      "disposition": "FIXED",
+      "evidence": [
+        "New bounded Deserialize implementations for Condition/ExpectedValue/FeatureValue/FeatureKey/FeatureProvenance/FeatureObservation/FeatureSpec/FeatureContext/RuleId/RuleProvenance/RuleCompatibility/RuleSpec/ConditionResult/EvaluationErrorInfo/RuleEvaluationResult/DetectionFinding/RuleValidationReport/MemoryBudgetExceeded.",
+        "Condition parsing enforces depth <=16, nodes <=256, operand strings <=4096 bytes, collections <=256 items and accumulated payload <=65536 bytes during parsing; wide child arrays abort before full stack push; iterative Condition Drop handles 100,000-node nested programmatic tree; tests cover max depth, depth+1, 20,000-deep repeated failures, max nodes/node+1, 5,000-wide, malformed, cleanup, successful destruction, FeatureContext 1024/1025 observations, duplicate keys, finding/result/outcome collection bounds.",
+        "All existing plus new DTO round-trip tests pass, including all five official RuleSpecs and all FeatureValue variants (U_INT canonical tag regression fixed)."
+      ],
+      "defined_limits": [
+        "Condition logical depth max 16, AST nodes max 256, string max 4096 bytes, collection max 256 items, accumulated condition operand payload max 65536 bytes; FeatureContext max 1024 observations and 65536 payload bytes; findings/results max 256 condition results; outcome max 256 results/findings and 4096 not_evaluated records; validation report max 256 issues.",
+        "Canonical wire field order for Condition/ExpectedValue/FeatureValue maps is kind before value (matching serde serialization); malformed/reversed/unknown/duplicate fields are rejected deterministically.",
+        "Generic serde Deserialize cannot inspect raw transport byte length before parsing; caller/transport must cap raw serialized input (fuzz harness caps 256 KiB; benchmark/fixtures bounded). No alternative unvalidated deserialization path was added.",
+        "External/dynamic rule loading remains out of scope; unvalidated arbitrary JSON should not be treated as trusted DTO; deep programmatic trees are safe to validate/drop but Clone/serialization of such unvalidated programmatic trees is not claimed hardened."
+      ]
+    },
+    {
+      "id": "R-15",
+      "severity": "INFO",
+      "title": "Fuzzing and benchmark evidence previously plan-only",
+      "disposition": "FIXED",
+      "evidence": [
+        "Added focused fuzz targets detection_parse and detection_eval with reviewed synthetic seeds and CI/README wiring.",
+        "Executed reproducible bounded Windows x86-64 GNU/libFuzzer campaigns using V0.2.6 hardened libFuzzer archive (SHA-256 b9b23...c72b): detection_parse final 234,832 runs / 31s internal / 32.499s wall / exit 0 / 0 crash artifacts / 37MB peak RSS; detection_eval final 95,255 runs / 31s internal / 32.604s wall / exit 0 / 0 crash artifacts / 32MB peak RSS.",
+        "Fuzzing discovered S1-F01 (UINT vs U_INT tag mismatch); fixed with canonical U_INT parser, regression test and new fuzz seed; failed pre-fix log preserved and post-fix reruns passed.",
+        "Added deterministic release benchmark harness and three independent runs; recorded command/profile/environment/fixture sizes/repetitions/median and ranges in benchmark-results.log/benchmark-summary."
+      ],
+      "remaining_limitations": [
+        "Campaigns are bounded 30-second Windows GNU runs with -s none and local hardened libFuzzer; no Linux/ASan/UBSan/MSVC campaign, no coverage-exhaustion or long-duration claim.",
+        "Benchmark is a synthetic single-host baseline (provisional limits remain uncalibrated); no production calibration/threshold/accuracy claim."
+      ]
+    },
+    {
+      "id": "S1-F01",
+      "severity": "MEDIUM",
+      "origin": "Fuzz-discovered during Stage 1 detection_eval campaign",
+      "title": "Custom FeatureValue Deserialize expected UINT while derived SCREAMING_SNAKE_CASE serialization emits U_INT, breaking UInt round-trip",
+      "disposition": "FIXED",
+      "evidence": [
+        "detection_eval failed pre-fix log: artifacts/v0.4.0-stage1-residual-hardening/fuzz/detection_eval-30s-failed.log (unknown variant U_INT).",
+        "Fix: FeatureValue parser accepts canonical U_INT tag matching derived serialization; added all-variant FeatureValue round-trip regression test and feature-value-uint.json fuzz seed; post-fix fuzz campaign exit 0 with 95,255 runs."
+      ]
+    }
+  ],
+  "prior_findings_regression": "R-01..R-10, R-13, R-14 remain fixed; prior detection tests (102) and new Stage 1 tests (6) pass; all five official rules remain APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW with official active count 0 and frozen digest unchanged.",
+  "stage1_verdict": "RESIDUALS CLOSED WITH LIMITATIONS"
+}

@@ -1,0 +1,19 @@
+{
+  "schem*a_versiontrtruncated": false
+  },
+    {5770ca7e7fec41a6a45f4cca",
+        "perm:r--",
+        "perm:r-x",
+        "perm:rw-"
+      ],
+      "different_features": [],
+      "unavailable_reason": null
+      "available": true,
+   user32.dll!messageboxa",
+        "exp:entry",
+        "exp:helper",
+    ,
+    "evaluation is structural only; it is not malware family dectteion or attribution",
+    "relocation-sensitive section bytes are not masked; see normalization records"
+  ]
+}

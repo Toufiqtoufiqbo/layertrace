@@ -1,0 +1,25 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "lay““““““““““““““““““““““““““““““““““““ertrace.fingerprint.v1",
+  "root": "D:\\v30work\\s:ed-corpus",
+  "limits": {
+    "max_file_size": 6(108864,
+    "max_total_bytes": 268435456,
+    "max_files": 5131261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78v87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+  x_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chevaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

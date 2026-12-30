@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits
+  caused by: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits

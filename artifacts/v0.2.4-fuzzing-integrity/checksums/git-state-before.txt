@@ -1,0 +1,52 @@
+﻿captured=2026-12-17T07:15:20.7675341-08:00
+cwd=C:\Users\Rahim\Documents\Default Project\layertrace
+branch=feature/v0.2-evidence-graph
+head=fc97d1e32ee88b0691fb2b3da16050f8213c58a2
+main=ce6d0ca0d593e33cbc561d96863e040db0e3f8f2
+--- git status --short ---
+ M .github/workflows/ci.yml
+ M apps/layertrace-cli/tests/graph_cli_cases.rs
+ M crates/investigation-graph/src/build.rs
+ M crates/investigation-graph/src/export.rs
+ M crates/investigation-graph/src/model.rs
+ M crates/investigation-graph/src/query.rs
+ M crates/investigation-graph/src/validate.rs
+ M crates/investigation-graph/tests/properties.rs
+ M fuzz/README.md
+ M fuzz/fuzz_targets/graph.rs
+?? artifacts/
+?? crates/investigation-graph/examples/
+?? crates/investigation-graph/tests/independent_reproof_v022.rs
+?? crates/investigation-graph/tests/security_audit_v021.rs
+?? docs/V0.2.1_SECURITY_VALIDATION.md
+?? docs/V0.2.2_VALIDATION_CLOSURE.md
+?? docs/V0.2.3_LINUX_FUZZ_VALIDATION.md
+?? docs/V0.2.3_WINDOWS_VALIDATION.md
+?? fuzz/seeds/graph/graph-empty-metadata.json
+?? fuzz/seeds/graph/graph-export-tampered-source.json
+?? fuzz/seeds/graph/graph-invalid-endpoint.json
+--- git status --short --ignored (relevant top-level) ---
+!! artifacts/v0.2.3-linux-validation-bundle/layertrace/audit/
+!! artifacts/v0.2.3-linux-validation-bundle/layertrace/fuzz/Cargo.lock
+!! artifacts/v0.2.3-windows-validation/cargo-audit.log
+!! artifacts/v0.2.3-windows-validation/clippy.log
+!! artifacts/v0.2.3-windows-validation/compatibility-tests.log
+!! artifacts/v0.2.3-windows-validation/fmt.log
+!! artifacts/v0.2.3-windows-validation/fuzz-build-all.log
+!! artifacts/v0.2.3-windows-validation/fuzz-build-final-graph.log
+!! artifacts/v0.2.3-windows-validation/fuzz-build-nogc-graph.log
+!! artifacts/v0.2.3-windows-validation/fuzz-build-rustflags-test.log
+!! artifacts/v0.2.3-windows-validation/fuzz-build-tracepc-graph.log
+!! artifacts/v0.2.3-windows-validation/fuzz/
+!! artifacts/v0.2.3-windows-validation/release-build.log
+!! artifacts/v0.2.3-windows-validation/release-tests.log
+!! artifacts/v0.2.3-windows-validation/resource-tests.log
+!! artifacts/v0.2.3-windows-validation/security-tests.log
+!! artifacts/v0.2.3-windows-validation/smoke-graph.log
+!! artifacts/v0.2.3-windows-validation/toolchain-check.log
+!! artifacts/v0.2.3-windows-validation/tools/libfuzzer-build.log
+!! artifacts/v0.2.3-windows-validation/workspace-tests.log
+!! audit/
+!! fuzz/corpus/
+!! fuzz/target/
+!! target/

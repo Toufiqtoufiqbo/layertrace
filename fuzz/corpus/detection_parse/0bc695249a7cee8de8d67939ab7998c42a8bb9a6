@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_version":1,"name":"Synthetic deterministic benáhmbrk rule","description":"Synthetic deterministic benchmark rule; not a production rule.","category":{"finding_id":"df-2418fd0951e8e81dca17dcb48c""FORMAT_INTEGRITY","supported_formats":["PE"],"required_features":["arti,"rule_set_fact.format","pe.aprove

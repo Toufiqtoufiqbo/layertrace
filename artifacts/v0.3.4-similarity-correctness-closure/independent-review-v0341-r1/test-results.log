@@ -1,0 +1,98 @@
+V0.3.4.1 Independent Adversarial Revalidation — Test Reproducibility Log
+Reviewed revision: V0.3.4.1 repair (repair manifest 66 entries verified 0 mismatches)
+Repository location during review: D:\layertrace (moved in full from C:\Users\Rahim\Documents\Default Project\layertrace at user request before test rerun; Git branch/HEAD/status preserved; repair manifest 66/0 verified after move)
+Platform: Windows x86-64 GNU
+Toolchain: rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1 (3acc79c0c 2026-11-05)
+Host triple: x86_64-pc-windows-gnu
+See tests/toolchain.txt for full rustc -vV.
+
+IMPORTANT relocation note:
+- After moving the repository to D:, the moved `target` cache contained binaries compiled with C:\ absolute paths (CARGO_MANIFEST_DIR/CARGO_BIN_EXE). First test attempt using it produced failures (fixtures/CLI path NotFound); these logs are preserved with suffix .stale-moved-target.log and are NOT source defects.
+- No old cache was deleted/cleaned. All authoritative reruns used fresh CARGO_TARGET_DIR=D:\v0341-review-cargo-target (similarity/CLI/workspace) and D:\v0341-review-probe-target (independent probe).
+
+Mode: read-only wrt production/test source, historical evidence, external corpus. New evidence only under independent-review-v0341-r1.
+
+1. F-01 unit tests (work estimate + fake-clock deadline + work-budget rows)
+Command: cargo test -p layertrace-similarity --lib v0341_tests
+Exit code: 0; 1 suite, 3 passed, 0 failed, 0 ignored; duration 74.5 s (fresh target compile)
+Log: tests/v0341_unit.log
+
+2. F-02/F-05/F-06/F-03 regression tests
+Command: cargo test -p layertrace-similarity --test v0341_filter_v4
+Exit code: 0; 1 suite, 8 passed, 0 failed, 0 ignored; duration 16.9 s
+Log: tests/v0341_filter_v4.log
+
+3. Similarity crate
+Command: cargo test -p layertrace-similarity
+Exit code: 0; 11 suites, 77 passed, 0 failed, 0 ignored; duration 103.2 s
+Log: tests/similarity_crate.log
+
+4. CLI compatibility v0.3.2
+Command: cargo test -p layertrace-cli --test similarity_cli_v032
+Exit code: 0; 1 suite, 3 passed, 0 failed, 0 ignored; duration 88.8 s
+Log: tests/cli_v032.log
+
+5. CLI compatibility v0.3.3
+Command: cargo test -p layertrace-cli --test similarity_cli_v033
+Exit code: 0; 1 suite, 4 passed, 0 failed, 0 ignored; duration 6.0 s
+Log: tests/cli_v033.log
+
+6. Workspace tests
+Command: cargo test --workspace
+Environment: CARGO_TARGET_DIR=D:\v0341-review-cargo-target
+Exit code: 0; 50 suites, 418 passed, 0 failed, 3 ignored; duration 298.1 s
+Log: tests/workspace.log; tests/workspace-results.json
+Comparison: matches repair reported 50/418/0/3.
+
+7. Independent dataset recalculation (11 datasets, v2/v3/v4 exhaustive comparison)
+Command: cargo run -q -p layertrace-similarity --example evaluate_v0341 -- "D:\v031-corpus\samples" "artifacts\v0.3.3-large-corpus-validation\compiler-diversity\binaries" "artifacts\v0.3.4-similarity-correctness-closure\independent-review-v0341-r1\dataset-recalculation.json"
+Exit code: 0; duration 241.2 s; 11 datasets; 0 metric diffs vs v0341-repair/filter-evaluation-after-repair.json
+Log: dataset-recalculation.log; output: dataset-recalculation.json
+
+8. Independent release probe (work budget boundaries, cap channel cases, F-01 performance)
+Build: cargo build --release in review probe, CARGO_TARGET_DIR=D:\v0341-review-probe-target
+Exit code: 0; duration 43.90 s
+Run: probe-results.jsonl (raw JSONL; work_boundary pairs_value uses Rust debug notation on those lines; perf lines strict JSON)
+Key results:
+- 300/1000: v2 123.844 ms, v4 470.281 ms, 44,850 pairs, 46,096,650 units, complete
+- 512/5000: v2 1093.738 ms, v4 2237.446 ms, 18,241 pairs, 99,095,839 units, work_exhausted=true, cap=false
+- 512/1shared: v2 6.378 ms, v4 12.907 ms, 0 pairs, 289,792 units
+- 1001 low Jaccard: v2 14.893 ms, v4 25.477 ms, 0 pairs, 1,056,055 units
+- cap100 300/1000: v4 273.441 ms, 100 pairs, cap_truncated=true, 1,201,800 units
+- budget1000 300/1000: v4 0.006 ms, 0 pairs, work_exhausted=true, 300 units
+- work boundary 2 files/1 token budgets 0..20: clean transitions, exact total 15 units, no units > budget, overflow budgets safe
+- cap channel: case C pairs [(0,4),(1,5)] false; v2 exact cap no extra false; v2 cap + Jaccard extra true; all six exact false; malformed lengths empty no panic
+CSV: f01-independent-performance-results.csv
+
+9. Independent CLI / snapshot / cursor compatibility
+Binary: D:\v0341-review-cargo-target\debug\layertrace.exe (fresh D-path build)
+- v4 snapshot create on real corpus: exit 0, 116.27 s, CREATED, peak 77,761,000 B, 820/820, skipped 471, basis INDEXED_V4_EVIDENCE_BLOCKS, filter v4, complete=true, exhaustive=false, work units 780,656
+- v4 snapshot reuse: exit 0, 36.14 s, REUSED, peak 77,763,332 B
+- old v2 snapshot: exit 4, INVALID_SNAPSHOT version mismatch; SHA 13493b84... unchanged
+- old v3 snapshot (926bb740...): exit 4, INVALID_SNAPSHOT version mismatch; SHA 926bb740... unchanged
+- archived v3 cursor against v4 snapshot: exit 4, INVALID_CURSOR different search mode/threshold/filter version/limits
+- memory budget 1: exit 6, MemoryBudgetExceeded walk_corpus_entries 16021 > 1
+- historical report seeds v032/v033: exit 0 both
+Evidence: validation/; historical-compatibility-results.json
+Note: reviewer's first old-v3 snapshot script mistakenly used the v4 snapshot (exit 0 reuse); corrected to actual v3 snapshot 926bb740... and reran exit 4; correction noted in historical-compatibility-results.json.
+
+10. Independent integrity verification
+Command: powershell -NoProfile -ExecutionPolicy Bypass -File artifacts\v0.3.4-similarity-correctness-closure\independent-review-v0341-r1\verify-integrity-review.ps1
+Exit code: 0
+- v033 manifest: checked 3462, mismatches 0, missing 0, unreadable 0 (excluded 4 manifest-present expected changed files; v032_regressions absent from V0.3.3 manifest)
+- old 4-file claim reproduction: 3463 checked / 1 mismatch (apps/layertrace-cli/src/similarity_cli.rs)
+- revision2 preserved: checked 85, mismatches 0, missing 0
+- independent-review-r1 preserved: checked 34, mismatches 0, missing 0
+- v0341-repair manifest: checked 66, mismatches 0, missing 0
+- external corpus: 83 files, 218,378,108 bytes, 0 mismatches/missing
+- repair f04 consistent with independent recompute: True
+Output: f04-integrity-reverification.json
+
+11. Independent fuzz audit rerun
+Command: powershell -NoProfile -ExecutionPolicy Bypass -File artifacts\v0.3.4-similarity-correctness-closure\independent-review-v0341-r1\run-fuzz-review.ps1
+- Smoke 500 runs: exit 0, 4.21 s, 0 artifacts, directed seed present
+- Campaign 120 s: exit 0, 121.21 s, 19,192 executions, 158 exec/s, 0 crashes/timeouts/OOM/artifacts, directed seed present
+- Directed cap input (cap=1, 6 files same profile): fuzz binary -runs=1 exit 0, 0 artifacts
+Binary SHA-256: 545e742a12029b3def1a2ab698b29e7041fbe869459ad21424c25430fb252d6a (matches repair and D build target; contains candidate-filter.v4 string)
+Tools platform: Windows x86-64 GNU only; no Linux/ASan/MSVC claim.
+Logs: fuzz/*.log; fuzz-results-independent.json

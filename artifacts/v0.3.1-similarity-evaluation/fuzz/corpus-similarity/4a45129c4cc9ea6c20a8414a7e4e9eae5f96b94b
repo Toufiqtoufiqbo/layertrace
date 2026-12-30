@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithle_size": 34217728,
+    "max_tota1_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sections": 256,
+    "max_symbols": 2048.
+    "max_string_bytes": 256,
+    "max_explanation_uncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "    "size_bytes": 448,
+      "format":rsion": "layertrace.similarity.corped": false
+}

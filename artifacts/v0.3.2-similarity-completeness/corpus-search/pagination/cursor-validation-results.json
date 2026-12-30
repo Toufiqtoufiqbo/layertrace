@@ -1,0 +1,58 @@
+{
+  "all_rejections_correct": true,
+  "cursor_bound_to": [
+    "snapshot_identity",
+    "query_identity(mode,min_score,candidate_filter_version,algorithm,fingerprint,effective_limits_except_page_size)",
+    "candidate_count",
+    "candidate_ordinal_state",
+    "page_counters"
+  ],
+  "cursor_version": "layertrace.similarity.cursor.v1",
+  "schema_version": "layertrace.v032.cursor-validation.v1",
+  "tests": [
+    {
+      "accepted": true,
+      "case": "valid_cursor_roundtrip",
+      "cursor_matches_snapshot_query": true,
+      "next_cursor_present": true,
+      "page_repeat_identical": true,
+      "snapshot_id": "0e35e79870bed59f96a50d44205fac0744bfbd9fb091620ecea418a1ede9caa7"
+    },
+    {
+      "case": "invalid_cursor",
+      "error": "invalid similarity cursor: cursor is not in ltc1.<payload>.<checksum> format",
+      "error_code": "INVALID_CURSOR",
+      "rejected": true
+    },
+    {
+      "case": "tampered_cursor_checksum",
+      "error_code": "INVALID_CURSOR",
+      "rejected": true
+    },
+    {
+      "case": "cursor_from_different_corpus",
+      "error_code": "STALE_CURSOR",
+      "rejected_as_stale": true
+    },
+    {
+      "case": "cursor_with_different_threshold",
+      "error_code": "INVALID_CURSOR",
+      "rejected_as_invalid": true
+    },
+    {
+      "case": "cursor_with_different_mode",
+      "error_code": "INVALID_CURSOR",
+      "rejected_as_invalid": true
+    },
+    {
+      "case": "file_changed_between_pages",
+      "error_code": "STALE_CURSOR",
+      "rejected_as_stale": true
+    },
+    {
+      "case": "file_deleted_between_pages",
+      "error_code": "STALE_CURSOR",
+      "rejected_as_stale": true
+    }
+  ]
+}

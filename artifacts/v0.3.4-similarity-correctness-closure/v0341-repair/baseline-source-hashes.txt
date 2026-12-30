@@ -1,0 +1,8 @@
+Pre-repair source/doc hashes (from revision2-investigation/manifest.sha256, captured before V0.3.4.1 edits):
+bd59f23cc62d4dc95a204f67d617fff291b05805f576431e55ac895039fc8cbf  crates/similarity/src/corpus.rs
+a7db0b77489b4ec5c310fb2ecca9bd7a1f6e9b736ce3f7ddfb74b5ebbce0d45e  crates/similarity/src/lib.rs
+e605808975db12f8f7bd3466dc82de539e19e55b9a35333bac3ccd6b7f96f058  crates/similarity/tests/v032_regressions.rs
+74da3c31cbb5e935471913a56e3d39adc46dfb3446f89249ab3580d326099ef7  crates/similarity/tests/v034_filter_v3.rs
+69b998ea8b5e3d085a6f1858a5b9e76b76ff212f6f489b21a70aecaf27107ab1  fuzz/fuzz_targets/similarity.rs
+d653d1197a5346c824cf522384d92fdfc3d456f88b20e05cb986207152854159  apps/layertrace-cli/src/similarity_cli.rs
+13fca272450d86e67bfec99b36cbbddc7df909ef976d9da441aae65b136bf633  docs/V0.3.4_SIMILARITY_CORRECTNESS_CLOSURE.md

@@ -1,0 +1,2 @@
+error: similarity error: unsupported input 'D:\v031-corpus\cli tests\notes.txt': no PE/ELF/Mach-O header recognized
+  caused by: unsupported input 'D:\v031-corpus\cli tests\notes.txt': no PE/ELF/Mach-O header recognized

@@ -1,0 +1,2 @@
+error: similarity error: stale similarity cursor: cursor was issued for a different corpus snapshot (files changed, deleted or added)
+  caused by: stale similarity cursor: cursor was issued for a different corpus snapshot (files changed, deleted or added)

@@ -1,0 +1,22 @@
+{
+  "schema_vl": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "gneeratedkind_at": "2026-12-15T13:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_singleax_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records"  "layers": [
+    
+ {   [],
+  #binari}

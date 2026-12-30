@@ -1,0 +1,139 @@
+{
+  "schema_version": "layertrace.v0342.residual.findings-after-closure.v1",
+  "date": "2026-12-25",
+  "scope": "V0.3.4.2 residual findings closure R-01..R-05 for V0.3.4.1; no V0.3.5/V0.4.0 work",
+  "previous_findings": [
+    {
+      "id": "R-01",
+      "original_severity": "MEDIUM",
+      "original_summary": "Engine-level work-budget-exhausted result path had no executable test; work budget was fixed/non-injectable.",
+      "status": "RESOLVED",
+      "resolution": "Added internal non-public work-budget plumbing (search_corpus_page_with_work_budget -> execute_search_page -> build_candidate_basis -> select_candidate_pairs_v4_core) while public search_corpus_page keeps DEFAULT_CANDIDATE_WORK_BUDGET = 100000000 and no CLI/public API change. Added engine-level tests for tiny-budget exhaustion, near-budget partial exhaustion, default-budget compatibility, and independent cap/work/memory/deadline stop reasons.",
+      "tests": [
+        "corpus::v0342_tests::r01_engine_work_budget_exhaustion_is_explicit_partial_and_separate_from_cap",
+        "corpus::v0342_tests::r01_independent_stop_reasons_are_distinct"
+      ],
+      "evidence": [
+        "r01-engine-budget-regression.log",
+        "r01-partial-result-validation.json",
+        "crates/similarity/src/corpus.rs"
+      ],
+      "observed": {
+        "small_budget": {"budget": 16, "work_units": 6, "search_status": "PARTIAL", "reason": "CANDIDATE_WORK_BUDGET", "skipped_pairs": null, "candidate_enumeration_truncated": false, "exhaustive_search": false},
+        "near_budget": {"budget": 710, "work_units": 693, "search_status": "PARTIAL", "reason": "CANDIDATE_WORK_BUDGET", "skipped_pairs": null, "candidate_enumeration_truncated": false, "exhaustive_search": false},
+        "default_budget_unchanged": true
+      }
+    },
+    {
+      "id": "R-02",
+      "original_severity": "LOW",
+      "original_summary": "V0.3.4.1 report wording said '5-file exclusion' although only 4 expected changed files exist in the V0.3.3 manifest; 3462/0/0 count was correct.",
+      "status": "RESOLVED",
+      "resolution": "Added r02-integrity-wording-correction.md explaining that the expected-change list has 5 paths but only 4 are present in the V0.3.3 manifest (v032_regressions.rs is absent). Historical reports/manifests untouched; independent re-verification confirms 3462 checked / 0 mismatches / 0 missing / 0 unreadable and excluded_in_manifest length 4.",
+      "tests": [
+        "verify-integrity-portable-v2.ps1 (independent SHA-256 manifest verification)"
+      ],
+      "evidence": [
+        "r02-integrity-wording-correction.md",
+        "integrity-report.json"
+      ]
+    },
+    {
+      "id": "R-03",
+      "original_severity": "LOW",
+      "original_summary": "Repair reproduction scripts hardcoded C: paths and wrote into historical v0341-repair evidence; relocation to D: broke commands and risked overwriting historical evidence.",
+      "status": "RESOLVED",
+      "resolution": "Added new portable, safe-by-default scripts verify-integrity-portable-v2.ps1, recompute-f07-portable-v2.ps1, verify-manifest-portable-v2.ps1 and docs/V0.3.4.2_REPRODUCTION_GUIDE.md. Root is resolved dynamically from $PSScriptRoot repository markers; OutputDir must be an explicit new top-level directory under artifacts/; existing/historical/outside/traversal paths are rejected before any write; DryRun/-WhatIf supported; no force/delete/clean; no SilentlyContinue. Old scripts untouched.",
+      "tests": [
+        "run-r03-portable-script-tests.ps1 (15 cases: inside/outside/space-path/dry-run/rejections/no-overwrite/missing inputs/root failure)"
+      ],
+      "evidence": [
+        "r03-portable-script-tests.log",
+        "r03-script-safety-validation.json",
+        "scripts/",
+        "docs/V0.3.4.2_REPRODUCTION_GUIDE.md"
+      ],
+      "observed": {"cases": 15, "passed": 15, "overall": "PASS", "historical_manifests_unchanged": true}
+    },
+    {
+      "id": "R-04",
+      "original_severity": "LOW",
+      "original_summary": "DEFAULT_CANDIDATE_WORK_BUDGET source comment described a narrower work-unit definition than the actual charged phases; 99,095,839 decomposition was not documented.",
+      "status": "RESOLVED",
+      "resolution": "Corrected source comment to describe charged work actually performed across all nine v4 phases, reservation-vs-charged distinction, checked_add budget cap, work-budget vs candidate-cap separation, memory separation, and reference docs/V0.3.4.2_WORK_UNITS.md. No algorithm/semantics change.",
+      "tests": [
+        "r05/r01 v0342 tests + full similarity/workspace regression"
+      ],
+      "evidence": [
+        "r04-work-units-comment-validation.md",
+        "docs/V0.3.4.2_WORK_UNITS.md",
+        "crates/similarity/src/corpus.rs"
+      ]
+    },
+    {
+      "id": "R-05",
+      "original_severity": "INFO",
+      "original_summary": "format_total unchecked sum; bounded deadline gaps in touched evaluation and BTreeSet-to-Vec conversion; external Working Set/Private Bytes not measured.",
+      "status": "RESOLVED",
+      "documented_bounds": true,
+      "resolution": "Replaced format_total unchecked sum with checked_format_total_entries returning explicit SimilarityError::LimitExceeded on entry/sum overflow and added hostile overflow test. Reviewed both deadline-bounded phases, added touched-stop and 500k conversion tests, measured release conversion 14.7 ms (debug 64.0 ms) at hard cap, and documented why current bounded design plus post-build deadline check is retained (no misleading complete result).",
+      "tests": [
+        "corpus::v0342_tests::r05_checked_format_total_rejects_overflow",
+        "corpus::v0342_tests::r05_touched_evaluation_deadline_stop_is_explicit_and_bounded",
+        "corpus::v0342_tests::r05_btreeset_to_vec_conversion_at_hard_cap_is_sorted_and_bounded"
+      ],
+      "evidence": [
+        "r05-arithmetic-review.md",
+        "r05-deadline-review.md",
+        "r01-engine-budget-regression.log",
+        "r05-release-conversion-measure.log"
+      ],
+      "observed": {
+        "format_overflow_reachable_in_production": false,
+        "touched_eval_max_iterations": 4095,
+        "conversion_release_ms_at_500000_pairs": 14.6973,
+        "conversion_debug_ms_at_500000_pairs": 64.0092,
+        "post_build_deadline_check": true,
+        "conversion_adds_work_units": false
+      }
+    }
+  ],
+  "new_findings": [],
+  "residual_limitations": [
+    {
+      "id": "L-01",
+      "severity": "INFO",
+      "summary": "Touched-pair evaluation loop has no inner per-iteration deadline check; bounded at <=4095 cheap iterations and followed by row-boundary/post-build deadline checks. Documented and accepted in r05-deadline-review.md."
+    },
+    {
+      "id": "L-02",
+      "severity": "INFO",
+      "summary": "BTreeSet-to-Vec conversion at the absolute 500000-pair hard cap has no inner deadline check; measured 14.7 ms release (64.0 ms debug), covered by memory charge, followed immediately by production deadline check returning Timeout. Documented and accepted in r05-deadline-review.md."
+    },
+    {
+      "id": "L-03",
+      "severity": "INFO",
+      "summary": "format_total overflow is unreachable under bounded parser labels/hard limits (<=4096*(1024+48) = 4,390,912 units); checked helper and overflow test are defensive."
+    },
+    {
+      "id": "L-04",
+      "severity": "INFO",
+      "summary": "Validation remains Windows x86-64 GNU only; external Working Set/Private Bytes and Linux/ASan/MSVC are not tested; synthetic ELF recall constraint is unchanged and outside R-01..R-05 scope; fuzz does not inject wall-clock deadlines (covered by deterministic unit/engine tests)."
+    }
+  ],
+  "historical_evidence_preserved": true,
+  "source_changes": [
+    "crates/similarity/src/corpus.rs (R-01 internal budget plumbing/tests, R-04 comment, R-05 checked format total/tests)",
+    "docs/V0.3.4.2_WORK_UNITS.md (new documentation)",
+    "docs/V0.3.4.2_REPRODUCTION_GUIDE.md (new documentation)",
+    "artifacts/v0.3.4-similarity-correctness-closure/residual-closure-r1/ (new evidence only)"
+  ],
+  "verification_summary": {
+    "similarity_tests": {"result_groups": 11, "passed": 82, "failed": 0, "ignored": 0, "exit_code": 0},
+    "cli_compatibility": {"similarity_cli_v032_passed": 3, "similarity_cli_v033_passed": 4, "failed": 0, "exit_code": 0},
+    "workspace_tests": {"result_groups": 50, "passed": 423, "failed": 0, "ignored": 3, "exit_code": 0},
+    "fuzz": {"binary_sha256": "177028539d7559ae5575a8f5e02a5b4a9327e1dc4d9a9f280ca5b08a81ec9ca6", "smoke_runs": 500, "smoke_artifacts": 0, "campaign_seconds": 120, "campaign_duration_s": 121.44, "executions": 15294, "exec_per_sec": 126, "crashes": 0, "timeouts": 0, "oom": 0, "artifacts": 0, "status": "PASSED"},
+    "r03_script_selftest": {"cases": 15, "passed": 15, "overall": "PASS"}
+  },
+  "overall": "RESIDUALS CLOSED WITH LIMITATIONS"
+}

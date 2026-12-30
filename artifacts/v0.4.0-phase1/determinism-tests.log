@@ -1,0 +1,19 @@
+﻿PHASE1_COMMAND_LOG
+COMMAND: cargo test -p layertrace-detection --test determinism_tests
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests\determinism_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/9f451b1ec2089b54\out\determinism_tests-9f451b1ec2089b54.exe)
+
+running 8 tests
+test not_evaluated_sample_is_bounded_sorted_and_deterministic ... ok
+test finding_id_is_deterministic_sha256_and_changes_with_version_or_artifact ... ok
+test context_insertion_order_does_not_change_result ... ok
+test outcome_and_findings_roundtrip_and_contain_no_floats_or_forbidden_fields ... ok
+test registry_sorts_rules_and_outputs_deterministically_regardless_of_input_order ... ok
+test serialized_unknown_reason_and_not_applicable_are_explicit ... ok
+test repeated_runs_are_structurally_and_byte_identical ... ok
+test status_ranks_are_stable_when_serialized ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT_CODE=0

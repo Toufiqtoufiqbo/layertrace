@@ -474,8 +474,9 @@ pub struct InvestigationGraph {
 }
 
 impl InvestigationGraph {
-    /// Serialized body used for `graph_id`: everything except the id itself.
-    fn identity_body(&self) -> GraphResult<Vec<u8>> {
+    /// Recompute `graph_id` from the canonical JSON of the graph body,
+    /// streamed directly into SHA-256 without materializing a large buffer.
+    pub fn compute_id(&self) -> GraphResult<String> {
         #[derive(Serialize)]
         struct Body<'a> {
             schema_version: &'a str,
@@ -485,19 +486,35 @@ impl InvestigationGraph {
             nodes: &'a [GraphNode],
             edges: &'a [GraphEdge],
         }
-        Ok(serde_json::to_vec(&Body {
-            schema_version: &self.schema_version,
-            case_id: &self.case_id,
-            report_schema_version: &self.report_schema_version,
-            tool: &self.tool,
-            nodes: &self.nodes,
-            edges: &self.edges,
-        })?)
-    }
 
-    /// Recompute `graph_id` from the document content.
-    pub fn compute_id(&self) -> GraphResult<String> {
-        Ok(layertrace_core::sha256_hex(&self.identity_body()?))
+        struct HashWriter(sha2::Sha256);
+
+        impl std::io::Write for HashWriter {
+            fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+                use sha2::Digest as _;
+                self.0.update(bytes);
+                Ok(bytes.len())
+            }
+
+            fn flush(&mut self) -> std::io::Result<()> {
+                Ok(())
+            }
+        }
+
+        let mut writer = HashWriter(sha2::Sha256::new());
+        serde_json::to_writer(
+            &mut writer,
+            &Body {
+                schema_version: &self.schema_version,
+                case_id: &self.case_id,
+                report_schema_version: &self.report_schema_version,
+                tool: &self.tool,
+                nodes: &self.nodes,
+                edges: &self.edges,
+            },
+        )?;
+        use sha2::Digest as _;
+        Ok(layertrace_core::to_hex(&writer.0.finalize()))
     }
 
     /// Fill `graph_id` from the content.

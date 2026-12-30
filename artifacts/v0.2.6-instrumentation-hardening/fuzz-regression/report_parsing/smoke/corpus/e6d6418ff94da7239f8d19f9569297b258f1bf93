@@ -1,0 +1,41 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+   "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "th": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,     "mime": "tbxt/plain",
+   "048,fact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03eplain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "e*xtension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected conte03e9e4f8a7a23b149d4d",
+      "l,ayer_id": "L0001",
+      "path": "input\\Eote.txt",
+      "size": 35,
+      "kind": "UTF9_TEXT",
+      "mime": "tb 444444444.44244444xt/plain",
+      "detection_description": "valid UTF-8 with no signreport.v1",
+  "048,fact_sha256eav_rsion": "layertrŸ˜e.report.v1",
+  "048,fact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03eplain",
+      "detection_descryption": "valid UTF-6 with no signtrol cha0b43db9f",
+  : "  "colayervet

@@ -1,0 +1,29 @@
+{
+  "content_large_8mib": {
+    "fingerprint_time_ms": 307.31829999999997,
+    "throughput_mib_per_s": 26.033230957121656
+  },
+  "core": {
+    "real_candidate_filter_pure_ms": 287.2539,
+    "real_candidate_reduction": 0.36483346243222303,
+    "real_comparable_pairs": 1291,
+    "real_complete_search_pages": 2,
+    "real_complete_search_pages_ms": 23824.343500000003,
+    "real_exhaustive_reference_1291_pairs_ms": 2844.9151,
+    "real_exhaustive_reference_per_pair_ms": 2.2036522850503486,
+    "real_fingerprint_load_ms": 17985.983799999998,
+    "real_indexed_candidate_pairs": 820,
+    "real_indexed_search_ms": 11553.6032,
+    "schema_version": "layertrace.v032.performance-core.v1"
+  },
+  "dataset_bytes": 218378108,
+  "dataset_files": 83,
+  "host_note": "Single Windows x86-64 GNU host, warm release build; storage-cache and host load sensitive. Timings are descriptive, not cross-platform guarantees. V0.3.1 cold-loop outlier was documented separately.",
+  "memory_measurement_note": "Peak working set is measured externally by scripts/run-bench-v032.ps1 and stored in performance/memory-results-v032.json; no claim is made when the file is absent.",
+  "pre_v031_reference": {
+    "benchmark_results_sha256": "f299eb6b947ddb8d356e535d517e7864da5e435aee2cabd258eb90015d586baf",
+    "source": "artifacts/v0.3.1-similarity-evaluation/benchmarks/benchmark-results.json",
+    "summary": null
+  },
+  "schema_version": "layertrace.v032.performance-summary.v1"
+}

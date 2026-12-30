@@ -1,0 +1,13 @@
+﻿=== V0.2.5 Section/Marker Layout Audit ===
+captured=2026-12-18T07:34:44.6431640-08:00
+nm=C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\nm.exe
+objdump=C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\objdump.exe
+
+pe              counters 3120 (derived 3112, runtime 3112) | pcs 49752 (derived 3109, runtime 3109) | excess 3 | extra span 16 derived 0 | extra_start%16=0 stop%4=0
+elf             counters 3132 (derived 3124, runtime 3124) | pcs 49944 (derived 3121, runtime 3121) | excess 3 | extra span 16 derived 0 | extra_start%16=0 stop%4=0
+macho           counters 3132 (derived 3124, runtime 3124) | pcs 49944 (derived 3121, runtime 3121) | excess 3 | extra span 16 derived 0 | extra_start%16=0 stop%4=0
+layer-engine    counters 30260 (derived 30252, runtime 30252) | pcs 484040 (derived 30252, runtime 30252) | excess 0 | extra span 16 derived 0 | extra_start%16=0 stop%4=0
+zip_consistency counters 7804 (derived 7796, runtime 7796) | pcs 124696 (derived 7793, runtime 7793) | excess 3 | extra span 16 derived 0 | extra_start%16=0 stop%4=0
+report_parsing  counters 99368 (derived 99360, runtime 99360) | pcs 1589752 (derived 99359, runtime 99359) | excess 1 | extra span 16 derived 0 | extra_start%16=0 stop%4=0
+graph           counters 27276 (derived 27268, runtime 27268) | pcs 436248 (derived 27265, runtime 27265) | excess 3 | extra span 16 derived 0 | extra_start%16=0 stop%4=0
+synth           counters 552 (derived 544, runtime 544) | pcs 8680 (derived 542, runtime 542) | excess 2 | extra span 48 derived 32 | extra_start%16=0 extra_begin%16=0

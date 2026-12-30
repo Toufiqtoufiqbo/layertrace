@@ -1,0 +1,65 @@
+﻿{
+    "schema_version":  "layertrace.v0342.r03-script-safety-validation.v1",
+    "captured":  "2026-12-25T12:40:12.5034057-08:00",
+    "repo_root":  "D:\\layertrace",
+    "space_path_root":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space",
+    "temp_working_dir":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\",
+    "outputs":  {
+                    "integrity":  "D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-123956-integrity-inside",
+                    "f07":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-f07-external-junction",
+                    "manifest":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-manifest-external-junction"
+                },
+    "historical_manifests_before":  {
+                                        "D:\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\checksums\\v033-deliverables.sha256":  "8abc1f87f36d868fedd0301545463e165c0db2a885cfa7115da7518f163a4b82",
+                                        "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\manifest.sha256":  "66c0dda681d8ca87584e3b9a47c95cf178ab49acb16de4439644290ace23947b",
+                                        "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-r1\\manifest.sha256":  "bd0066b0801975a21198421e4f85c4e95ae60a7ff8c78eeb72fe3b6ef0d7ed57",
+                                        "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\manifest.sha256":  "6eb354cbe70074569166afcdc5434775d9d0b9ec731275ea166e2ddce85eab45"
+                                    },
+    "historical_manifests_after":  {
+
+                                   },
+    "cases":  [
+                  {
+                      "id":  "C01",
+                      "description":  "Integrity DryRun inside repository creates no output",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, DRY_RUN printed, output dir absent",
+                      "output":  "DRY_RUN repo_root=D:\\layertrace\nDRY_RUN output_dir=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-123956-dryrun-should-not-exist\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\checksums\\v033-deliverables.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\manifest.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-r1\\manifest.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\manifest.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\dataset\\dataset-manifest.json\nDRY_RUN write=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-123956-dryrun-should-not-exist\\integrity-verification.json\nDRY_RUN write=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-123956-dryrun-should-not-exist\\manifest.sha256"
+                  },
+                  {
+                      "id":  "C02",
+                      "description":  "F-07 -WhatIf alias outside repository via space path creates no output",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, DRY_RUN printed, output dir absent",
+                      "output":  "DRY_RUN repo_root=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\nDRY_RUN output_dir=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-whatif-should-not-exist\nDRY_RUN read=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\filter-v2-rootcause.json\nDRY_RUN write=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-whatif-should-not-exist\\f07-recomputed-values.json\nDRY_RUN write=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-whatif-should-not-exist\\f07-documentation-corrections.csv\nDRY_RUN write=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-whatif-should-not-exist\\manifest.sha256"
+                  },
+                  {
+                      "id":  "C03",
+                      "description":  "Integrity actual run inside repository with explicit new OutputDir",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, expected counts, PASS, report and manifest written",
+                      "output":  "repo_root=D:\\layertrace\noutput_dir=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-123956-integrity-inside\nv033 checked=3462 mismatches=0 missing=0 unreadable=0 excluded_in_manifest=4 absent_expected=1\nrevision2 checked=85 mismatches=0 missing=0\nreview_r1 checked=34 mismatches=0\nrepair checked=66 mismatches=0\nexternal samples=83 bytes=218378108 mismatches=0 missing=0\noutput_manifest=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-123956-integrity-inside\\manifest.sha256\noverall=PASS"
+                  },
+                  {
+                      "id":  "C04",
+                      "description":  "F-07 actual recomputation from outside repository through path with spaces",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, expected recomputed values, PASS, report and manifest written",
+                      "output":  "repo_root=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\noutput_dir=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-f07-external-junction\nskipped=93 kept=27\nchunks min=6 max=23 mean=9.8\ndescJ50 min=0.16 max=0.8947 n=64\ndescJ75 min=0.7143 max=0.8947 n=26\nkept_kinds chunk_only=13 chunk_desc=8 desc_only=6\noutput_manifest=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-f07-external-junction\\manifest.sha256\noverall=PASS"
+                  },
+                  {
+                      "id":  "C05",
+                      "description":  "Manifest generation and hash verification outside repository through path with spaces",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, 2 entries checked, 0 mismatches, PASS, report/manifest written",
+                      "output":  "repo_root=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\nmanifest=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-f07-external-junction\\manifest.sha256\nchecked=2 mismatches=0 missing=0 unreadable=0 malformed=0\noutput_dir=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-manifest-external-junction\noutput_manifest=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-123956-manifest-external-junction\\manifest.sha256\noverall=PASS"
+                  }
+              ],
+    "driver_failure":  "Refusing OutputDir \u0027D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-123956-integrity-inside\u0027: artifacts entry ",
+    "overall":  "FAIL"
+}

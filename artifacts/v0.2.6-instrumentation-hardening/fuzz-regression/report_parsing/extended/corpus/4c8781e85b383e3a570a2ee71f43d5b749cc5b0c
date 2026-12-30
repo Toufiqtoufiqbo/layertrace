@@ -1,0 +1,29 @@
+{
+  "schema_versio": [],
+  "diagnostics": [],
+  "summary": {
+    "files_analyzed": 1,
+    "layers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "conf,rmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_byte": 35,
+    "truncated_or_limittracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_Candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_sdence_records": 050000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      ed_or_{
+  "schema_version": "layertrace.signature.v1",
+  "algor

@@ -1,0 +1,15 @@
+{
+  "schema_version": "la:09Z",
+  "input": {
+    "path": "input",
+    "kin(d": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "filesseen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits":_skipped": 0
+  },
+  "limits": {
+    "max_input_file_s

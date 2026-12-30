@@ -1,0 +1,606 @@
+﻿diff --git "a/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.3-windows-validation\\tools\\libfuzzer\\FuzzerTracePC.cpp" "b/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\candidate-patches\\tracepc\\FuzzerTracePC.cpp"
+index f961a3d..9b976c7 100644
+--- "a/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.3-windows-validation\\tools\\libfuzzer\\FuzzerTracePC.cpp"	
++++ "b/C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\candidate-patches\\tracepc\\FuzzerTracePC.cpp"	
+@@ -22,7 +22,13 @@
+ #include "FuzzerPlatform.h"
+ #include "FuzzerUtil.h"
+ #include "FuzzerValueBitMap.h"
++#include "HardenedRangeValidation.h"
++#include <new>
+ #include <set>
++#include <vector>
++#if LIBFUZZER_WINDOWS
++#include <windows.h>
++#endif
+ 
+ // Used by -fsanitize-coverage=stack-depth to track stack depth
+ ATTRIBUTES_INTERFACE_TLS_INITIAL_EXEC uintptr_t __sancov_lowest_stack;
+@@ -36,51 +42,338 @@ size_t TracePC::GetTotalPCCoverage() {
+ }
+ 
+ 
++namespace {
++
++inline bool CheckedAddSize(size_t A, size_t B, size_t &Out) {
++  if (A > SIZE_MAX - B) return false;
++  Out = A + B;
++  return true;
++}
++
++inline uintptr_t AddrOf(const void *P) {
++  return reinterpret_cast<uintptr_t>(P);
++}
++
++// Address validity check: ensure every byte in [Start, Stop) belongs to
++// committed Windows pages with suitable protection. Pure numeric validation
++// cannot prove an address is mapped; this check prevents dereferencing or
++// clearing fabricated/unmapped ranges on the supported platform.
++bool IsAddressRangeUsable(uintptr_t Start, uintptr_t Stop, bool Writable) {
++  if (Start == Stop) return true;
++  if (Stop <= Start) return false;
++#if LIBFUZZER_WINDOWS
++  uintptr_t Cur = Start;
++  while (Cur < Stop) {
++    MEMORY_BASIC_INFORMATION MBI;
++    SIZE_T Got = VirtualQuery(reinterpret_cast<LPCVOID>(Cur), &MBI, sizeof(MBI));
++    if (Got == 0) return false;
++    if (MBI.State != MEM_COMMIT) return false;
++    DWORD Prot = MBI.Protect & 0xFF;
++    if (MBI.Protect & (PAGE_GUARD | PAGE_NOACCESS)) return false;
++    bool Readable = (Prot == PAGE_READONLY || Prot == PAGE_READWRITE ||
++                     Prot == PAGE_WRITECOPY || Prot == PAGE_EXECUTE_READ ||
++                     Prot == PAGE_EXECUTE_READWRITE ||
++                     Prot == PAGE_EXECUTE_WRITECOPY);
++    bool WritableProt = (Prot == PAGE_READWRITE || Prot == PAGE_WRITECOPY ||
++                         Prot == PAGE_EXECUTE_READWRITE ||
++                         Prot == PAGE_EXECUTE_WRITECOPY);
++    if (!Readable) return false;
++    if (Writable && !WritableProt) return false;
++    uintptr_t RegionBase = reinterpret_cast<uintptr_t>(MBI.BaseAddress);
++    uintptr_t RegionEnd = RegionBase + MBI.RegionSize;
++    if (RegionEnd <= Cur) return false; // malformed query/non-progress
++    if (RegionEnd >= Stop) return true;
++    Cur = RegionEnd;
++  }
++  return true;
++#else
++  (void)Writable;
++  return true; // non-Windows contract is defined by caller instrumentation
++#endif
++}
++
++} // namespace
++
++// Validate that module regions form a contiguous, ordered, non-empty partition
++// of [base, base + totalLength) without pointer relational comparisons.
++bool TracePC::ValidateModuleRegions(const Module &M, uintptr_t &OutStart,
++                                   uintptr_t &OutStop, size_t &OutSize) {
++  if (!M.Regions || M.NumRegions == 0 ||
++      M.NumRegions > v26::kMaxRegionsPerModule)
++    return false;
++  uintptr_t Base = AddrOf(M.Regions[0].Start);
++  size_t Offset = 0;
++  for (size_t r = 0; r < M.NumRegions; r++) {
++    uintptr_t RS = AddrOf(M.Regions[r].Start);
++    uintptr_t RE = AddrOf(M.Regions[r].Stop);
++    if (RS == 0 || RE <= RS) return false;
++    uintptr_t Expected = Base + Offset;
++    if (Expected < Base || RS != Expected) return false; // overflow/order/gap
++    size_t Len = static_cast<size_t>(RE - RS);
++    size_t Next = 0;
++    if (!CheckedAddSize(Offset, Len, Next)) return false;
++    if (Next > v26::kMaxCounterRangeBytes) return false;
++    Offset = Next;
++  }
++  uintptr_t End = Base + Offset;
++  if (End < Base) return false;
++  OutStart = Base;
++  OutStop = End;
++  OutSize = Offset;
++  return true;
++}
++
++const char *TracePC::LayoutErrorText() const {
++  return v26::RangeStatusName(LayoutError);
++}
++
+ void TracePC::HandleInline8bitCountersInit(uint8_t *Start, uint8_t *Stop) {
+-  if (Start == Stop) return;
+-  if (NumModules &&
+-      Modules[NumModules - 1].Start() == Start)
++  uintptr_t S = AddrOf(Start);
++  uintptr_t E = AddrOf(Stop);
++  if (S == E) return; // empty registration is a safe no-op
++  if (LayoutError != 0) return; // already rejected; keep first error
++  if (LayoutFinalized) {
++    if (!LayoutValid) return;
++    LayoutError = v26::RS_ERR_INIT_ORDER;
++    LayoutValid = false;
++    return;
++  }
++  if (NumModules >= v26::kMaxModules) {
++    LayoutError = v26::RS_ERR_TOO_MANY_MODULES;
++    return;
++  }
++  if (NumModules > 0) {
++    uintptr_t LastS = AddrOf(Modules[NumModules - 1].Start());
++    uintptr_t LastE = AddrOf(Modules[NumModules - 1].Stop());
++    if (LastS == S && LastE == E) return; // identical duplicate callback
+git.exe : warning: in the working copy of 'C:\Users\Rahim\Documents\Default 
+Project\layertrace\artifacts\v0.2.3-windows-validation\tools\libfuzzer\FuzzerTracePC.cpp', LF will be replaced by CRLF 
+the next time Git touches it
+At line:5 char:68
++ ... ring]$out) { $o = & git diff --no-index -- "$old" "$new" 2>&1 | Out-S ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'C:\Users\Rahim\Documents\Default 
+Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\tracepc\FuzzerTracePC.cpp', LF will be 
+replaced by CRLF the next time Git touches it
++    if (LastS == S) { LayoutError = v26::RS_ERR_INIT_ORDER; return; }
++  }
++  v26::CounterRangePlan Plan;
++  int Status = v26::ValidateCounterRange(S, E, PageSize(), Plan);
++  if (Status != v26::RS_OK) { LayoutError = Status; return; }
++  if (Plan.empty) return;
++  if (!IsAddressRangeUsable(S, E, /*Writable=*/true)) {
++    LayoutError = v26::RS_ERR_UNMAPPED_RANGE;
+     return;
+-  assert(NumModules <
+-         sizeof(Modules) / sizeof(Modules[0]));
+-  auto &M = Modules[NumModules++];
+-  uint8_t *AlignedStart = RoundUpByPage(Start);
+-  uint8_t *AlignedStop  = RoundDownByPage(Stop);
+-  size_t NumFullPages = AlignedStop > AlignedStart ?
+-                        (AlignedStop - AlignedStart) / PageSize() : 0;
+-  bool NeedFirst = Start < AlignedStart || !NumFullPages;
+-  bool NeedLast  = Stop > AlignedStop && AlignedStop >= AlignedStart;
+-  M.NumRegions = NumFullPages + NeedFirst + NeedLast;;
+-  assert(M.NumRegions > 0);
+-  M.Regions = new Module::Region[M.NumRegions];
+-  assert(M.Regions);
++  }
++
++  Module &M = Modules[NumModules];
++  Module::Region *Regions = new (std::nothrow) Module::Region[Plan.regionCount];
++  if (!Regions) { LayoutError = v26::RS_ERR_REGION_COUNT; return; }
+   size_t R = 0;
+-  if (NeedFirst)
+-    M.Regions[R++] = {Start, std::min(Stop, AlignedStart), true, false};
+-  for (uint8_t *P = AlignedStart; P < AlignedStop; P += PageSize())
+-    M.Regions[R++] = {P, P + PageSize(), true, true};
+-  if (NeedLast)
+-    M.Regions[R++] = {AlignedStop, Stop, true, false};
+-  assert(R == M.NumRegions);
+-  assert(M.Size() == (size_t)(Stop - Start));
+-  assert(M.Stop() == Stop);
+-  assert(M.Start() == Start);
+-  NumInline8bitCounters += M.Size();
++  size_t Off = 0;
++  auto AddRegion = [&](size_t Len, bool Full) {
++    uint8_t *RS = Start + Off;
++    Regions[R++] = {RS, RS + Len, true, Full};
++    Off += Len;
++  };
++  bool FirstFull = (Plan.firstLen == Plan.pageSize) &&
++                   (static_cast<size_t>(S % Plan.pageSize) == 0);
++  AddRegion(Plan.firstLen, FirstFull);
++  for (size_t P = 0; P < Plan.fullPages; P++) AddRegion(Plan.pageSize, true);
++  if (Plan.lastLen) AddRegion(Plan.lastLen, false);
++  if (R != Plan.regionCount || Off != Plan.length) {
++    delete[] Regions;
++    LayoutError = v26::RS_ERR_REGION_LIST;
++    return;
++  }
++  size_t NewTotal = 0;
++  if (!CheckedAddSize(NumInline8bitCounters, Plan.length, NewTotal)) {
++    delete[] Regions;
++    LayoutError = v26::RS_ERR_RANGE_TOO_LARGE;
++    return;
++  }
++  M.Regions = Regions;
++  M.NumRegions = R;
++  NumInline8bitCounters = NewTotal;
++  NumModules++;
+ }
+ 
+ void TracePC::HandlePCsInit(const uintptr_t *Start, const uintptr_t *Stop) {
+-  if (Start == Stop) {
++  uintptr_t S = AddrOf(Start);
++  uintptr_t E = AddrOf(Stop);
++  if (S == E) return; // empty registration is a safe no-op
++  if (LayoutError != 0) return;
++  if (LayoutFinalized) {
++    if (!LayoutValid) return;
++    LayoutError = v26::RS_ERR_INIT_ORDER;
++    LayoutValid = false;
++    return;
++  }
++  if (NumPCTables >= v26::kMaxPCTables) {
++    LayoutError = v26::RS_ERR_TOO_MANY_PCTABLES;
++    return;
++  }
++  if (NumPCTables > 0 &&
++      AddrOf(ModulePCTable[NumPCTables - 1].Start) == S) {
++    if (AddrOf(ModulePCTable[NumPCTables - 1].Stop) == E) return;
++    LayoutError = v26::RS_ERR_INIT_ORDER;
++    return;
++  }
++  v26::PCRangePlan Plan;
++  int Status = v26::ValidatePCRange(S, E, Plan);
++  if (Status != v26::RS_OK) { LayoutError = Status; return; }
++  if (Plan.empty) return;
++  if (!IsAddressRangeUsable(S, E, /*Writable=*/false)) {
++    LayoutError = v26::RS_ERR_UNMAPPED_RANGE;
++    return;
++  }
++  size_t NewTotal = 0;
++  if (!CheckedAddSize(NumPCsInPCTables, Plan.entries, NewTotal)) {
++    LayoutError = v26::RS_ERR_PC_TOO_LARGE;
+     return;
+   }
+-  const PCTableEntry *B = reinterpret_cast<const PCTableEntry *>(Start);
+-  const PCTableEntry *E = reinterpret_cast<const PCTableEntry *>(Stop);
+-  if (NumPCTables && ModulePCTable[NumPCTables - 1].Start == B) return;
+-  assert(NumPCTables < sizeof(ModulePCTable) / sizeof(ModulePCTable[0]));
+-  ModulePCTable[NumPCTables++] = {B, E};
+-  NumPCsInPCTables += E - B;
++  ModulePCTable[NumPCTables].Start =
++      reinterpret_cast<const PCTableEntry *>(Start);
++  ModulePCTable[NumPCTables].Stop =
++      reinterpret_cast<const PCTableEntry *>(Stop);
++  NumPCTables++;
++  NumPCsInPCTables = NewTotal;
++}
++
++bool TracePC::FinalizeLayout() {
++  if (LayoutFinalized) return LayoutValid;
++  LayoutFinalized = true;
++  LayoutValid = false;
++  if (LayoutError != 0) return false;
++  if (NumModules == 0 && NumPCTables == 0) {
++    LayoutValid = true;
++    return true;
++  }
++  // Layout contract: modules and PC tables are paired one-to-one.
++  if (NumModules != NumPCTables || NumModules > v26::kMaxModules ||
++      NumPCTables > v26::kMaxPCTables) {
++    LayoutError = v26::RS_ERR_MODULE_TABLE_MISMATCH;
++    return false;
++  }
++  std::vector<size_t> Excess(NumModules, 0);
++  std::vector<size_t> RawSizes(NumModules, 0);
++  // Validation pass: no mutations until every module pair is proven valid.
++  for (size_t i = 0; i < NumModules; i++) {
++    Module &M = Modules[i];
++    uintptr_t RawStart = 0, RawStop = 0;
++    size_t RawSize = 0;
++    if (!ValidateModuleRegions(M, RawStart, RawStop, RawSize)) {
++      LayoutError = v26::RS_ERR_REGION_LIST;
++      return false;
++    }
++    uintptr_t PS = AddrOf(ModulePCTable[i].Start);
++    uintptr_t PE = AddrOf(ModulePCTable[i].Stop);
++    if (PS == 0 || PE <= PS || ((PE - PS) % 16) != 0) {
++      LayoutError = v26::RS_ERR_MODULE_TABLE_MISMATCH;
++      return false;
++    }
++    size_t PCEntries = static_cast<size_t>((PE - PS) / 16);
++    if (PCEntries > v26::kMaxPCTableEntries) {
++      LayoutError = v26::RS_ERR_PC_TOO_LARGE;
++      return false;
++    }
++    v26::PaddingPlan Pad;
++    int Status = v26::ValidateGnuLdPaddingContract(
++        RawStart, RawStop, RawSize, PCEntries, Pad);
++    if (Status != v26::RS_OK) {
++      LayoutError = Status;
++      return false;
++    }
++    if (Pad.hasPadding) {
++      const auto &Last = M.Regions[M.NumRegions - 1];
++      uintptr_t LS = AddrOf(Last.Start);
++      uintptr_t LE = AddrOf(Last.Stop);
++      if (LE <= LS) { LayoutError = v26::RS_ERR_REGION_LIST; return false; }
++      size_t LastLen = static_cast<size_t>(LE - LS);
++      if (LastLen < Pad.excess) {
++        LayoutError = v26::RS_ERR_LAST_REGION_TOO_SMALL;
++        return false;
++      }
++    }
++    Excess[i] = Pad.excess;
++    RawSizes[i] = RawSize;
++  }
++  // Apply validated trims only after all module pairs passed.
++  for (size_t i = 0; i < NumModules; i++) {
++    size_t ExcessBytes = Excess[i];
++    if (ExcessBytes == 0) continue;
++    Module &M = Modules[i];
++    Module::Region &Last = M.Regions[M.NumRegions - 1];
++    uintptr_t LS = AddrOf(Last.Start);
++    uintptr_t LE = AddrOf(Last.Stop);
++    size_t LastLen = static_cast<size_t>(LE - LS);
++    if (ExcessBytes > LastLen) {
++      LayoutError = v26::RS_ERR_LAST_REGION_TOO_SMALL;
++      return false;
++    }
++    if (ExcessBytes == LastLen) {
++      // Zero-length tail region: remove it rather than keeping an empty region.
++      M.NumRegions--;
++    } else {
++      Last.Stop = Last.Start + (LastLen - ExcessBytes);
++    }
++    if (NumInline8bitCounters < ExcessBytes) {
++      LayoutError = v26::RS_ERR_COUNTER_PC_DEFICIT;
++      return false;
++    }
++    NumInline8bitCounters -= ExcessBytes;
++  }
++  // Post-trim verification: every module equals its PC table exactly.
++  size_t TotalCounters = 0;
++  for (size_t i = 0; i < NumModules; i++) {
++    Module &M = Modules[i];
++    uintptr_t RawStart = 0, RawStop = 0;
++    size_t RawSize = 0;
++    if (!ValidateModuleRegions(M, RawStart, RawStop, RawSize)) {
++      LayoutError = v26::RS_ERR_REGION_LIST;
++      return false;
++    }
++    uintptr_t PS = AddrOf(ModulePCTable[i].Start);
++    uintptr_t PE = AddrOf(ModulePCTable[i].Stop);
++    size_t PCEntries = static_cast<size_t>((PE - PS) / 16);
++    if (RawSize != PCEntries) {
++      LayoutError = v26::RS_ERR_MODULE_TABLE_MISMATCH;
++      return false;
++    }
++    if (!CheckedAddSize(TotalCounters, RawSize, TotalCounters)) {
++      LayoutError = v26::RS_ERR_RANGE_TOO_LARGE;
++      return false;
++    }
++  }
++  if (TotalCounters != NumPCsInPCTables ||
++      NumInline8bitCounters != TotalCounters) {
++    LayoutError = v26::RS_ERR_MODULE_TABLE_MISMATCH;
++    return false;
++  }
++  LayoutValid = true;
++  return true;
++}
++
++void TracePC::ResetMaps() {
++  if (!FinalizeLayout()) {
++    RawPrint("ERROR: hardened libFuzzer coverage layout rejected: ");
++    RawPrint(LayoutErrorText());
++    RawPrint("\n");
++    _Exit(1);
++  }
++  if (ExtraCountersValidate() != 0) {
++    RawPrint("ERROR: hardened libFuzzer extra counters rejected: ");
++    RawPrint(ExtraCountersError());
++    RawPrint("\n");
++    _Exit(1);
++  }
++  ValueProfileMap.Reset();
++  ClearExtraCounters();
++  ClearInlineCounters();
+ }
+ 
+ void TracePC::PrintModuleInfo() {
++  if (!FinalizeLayout()) {
++    Printf("ERROR: hardened libFuzzer coverage layout rejected: %s\n",
++           LayoutErrorText());
++    _Exit(1);
++  }
++  if (ExtraCountersValidate() != 0) {
++    Printf("ERROR: hardened libFuzzer extra counters rejected: %s\n",
++           ExtraCountersError());
++    _Exit(1);
++  }
+   if (NumModules) {
+     Printf("INFO: Loaded %zd modules   (%zd inline 8-bit counters): ",
+            NumModules, NumInline8bitCounters);
+@@ -93,32 +386,14 @@ void TracePC::PrintModuleInfo() {
+     Printf("INFO: Loaded %zd PC tables (%zd PCs): ", NumPCTables,
+            NumPCsInPCTables);
+     for (size_t i = 0; i < NumPCTables; i++) {
+-      Printf("%zd [%p,%p), ", ModulePCTable[i].Stop - ModulePCTable[i].Start,
+-             ModulePCTable[i].Start, ModulePCTable[i].Stop);
++      size_t Entries = static_cast<size_t>(
++          (AddrOf(ModulePCTable[i].Stop) - AddrOf(ModulePCTable[i].Start)) / 16);
++      Printf("%zd [%p,%p), ", Entries, ModulePCTable[i].Start,
++             ModulePCTable[i].Stop);
+     }
+     Printf("\n");
+-
+-    // MinGW/COFF portability patch (V0.2.3 Windows validation): GNU ld aligns
+-    // the .SCOV$CZ end marker to a 4-byte boundary, so up to 3 padding bytes
+-    // after the last counter are included in the counters section. Trim them
+-    // when they exactly account for the size difference with the PC table.
+-    if (NumPCTables == 1 && NumModules == 1 &&
+-        NumInline8bitCounters > NumPCsInPCTables &&
+-        NumInline8bitCounters - NumPCsInPCTables <= 3) {
+-      size_t Excess = NumInline8bitCounters - NumPCsInPCTables;
+-      Modules[0].Regions[Modules[0].NumRegions - 1].Stop -= Excess;
+-      NumInline8bitCounters -= Excess;
+-    }
+-    if (NumInline8bitCounters && NumInline8bitCounters != NumPCsInPCTables) {
+-      Printf("ERROR: The size of coverage PC tables does not match the\n"
+-             "number of instrumented PCs. This might be a compiler bug,\n"
+-             "please contact the libFuzzer developers.\n"
+-             "Also check https://bugs.llvm.org/show_bug.cgi?id=34636\n"
+-             "for possible workarounds (tl;dr: don't use the old GNU ld)\n");
+-      _Exit(1);
+-    }
+   }
+-  if (size_t NumExtraCounters = ExtraCountersEnd() - ExtraCountersBegin())
++  if (size_t NumExtraCounters = ExtraCountersLogicalCount())
+     Printf("INFO: %zd Extra Counters\n", NumExtraCounters);
+ 
+   size_t MaxFeatures = CollectFeatures([](uint32_t) {});
+@@ -172,6 +447,7 @@ ALWAYS_INLINE uintptr_t TracePC::GetNextInstructionPc(uintptr_t PC) {
+ }
+ 
+ void TracePC::UpdateObservedPCs() {
++  if (!FinalizeLayout() || !LayoutValid) return;
+   std::vector<uintptr_t> CoveredFuncs;
+   auto ObservePC = [&](const PCTableEntry *TE) {
+     if (ObservedPCs.insert(TE).second && DoPrintNewPCs) {
+@@ -188,18 +464,30 @@ void TracePC::UpdateObservedPCs() {
+     ObservePC(TE);
+   };
+ 
+-  if (NumPCsInPCTables) {
+-    if (NumInline8bitCounters == NumPCsInPCTables) {
+-      for (size_t i = 0; i < NumModules; i++) {
+-        auto &M = Modules[i];
+-        assert(M.Size() ==
+-               (size_t)(ModulePCTable[i].Stop - ModulePCTable[i].Start));
+-        for (size_t r = 0; r < M.NumRegions; r++) {
+-          auto &R = M.Regions[r];
+-          if (!R.Enabled) continue;
+-          for (uint8_t *P = R.Start; P < R.Stop; P++)
+-            if (*P)
+-              Observe(&ModulePCTable[i].Start[M.Idx(P)]);
++  if (NumPCsInPCTables && NumInline8bitCounters == NumPCsInPCTables) {
++    const size_t NumPairs = Min(NumModules, NumPCTables);
++    for (size_t i = 0; i < NumPairs; i++) {
++      auto &M = Modules[i];
++      const auto &T = ModulePCTable[i];
++      uintptr_t TS = AddrOf(T.Start);
++      uintptr_t TE = AddrOf(T.Stop);
++      if (TE <= TS || ((TE - TS) % 16) != 0) continue;
++      size_t PCEntries = static_cast<size_t>((TE - TS) / 16);
++      uintptr_t MS = AddrOf(M.Start());
++      size_t MSize = M.Size();
++      if (MSize != PCEntries) continue; // validated layout should match
++      for (size_t r = 0; r < M.NumRegions; r++) {
++        auto &R = M.Regions[r];
++        if (!R.Enabled) continue;
++        uintptr_t RS = AddrOf(R.Start);
++        uintptr_t RE = AddrOf(R.Stop);
++        if (RE <= RS) continue;
++        for (uintptr_t P = RS; P < RE; P++) {
++          uint8_t *Byte = reinterpret_cast<uint8_t *>(P);
++          if (*Byte) {
++            size_t Idx = static_cast<size_t>(P - MS);
++            if (Idx < PCEntries) Observe(T.Start + Idx);
++          }
+         }
+       }
+     }
+@@ -214,21 +502,31 @@ void TracePC::UpdateObservedPCs() {
+ }
+ 
+ uintptr_t TracePC::PCTableEntryIdx(const PCTableEntry *TE) {
++  if (!LayoutValid) return 0;
++  uintptr_t Target = AddrOf(TE);
+   size_t TotalTEs = 0;
+   for (size_t i = 0; i < NumPCTables; i++) {
+-    auto &M = ModulePCTable[i];
+-    if (TE >= M.Start && TE < M.Stop)
+-      return TotalTEs + TE - M.Start;
+-    TotalTEs += M.Stop - M.Start;
++    const auto &M = ModulePCTable[i];
++    uintptr_t S = AddrOf(M.Start);
++    uintptr_t E = AddrOf(M.Stop);
++    if (E <= S) continue;
++    size_t Size = static_cast<size_t>((E - S) / 16);
++    if (Target >= S && Target < E) {
++      return TotalTEs + static_cast<size_t>((Target - S) / 16);
++    }
++    TotalTEs += Size;
+   }
+-  assert(0);
+   return 0;
+ }
+ 
+ const TracePC::PCTableEntry *TracePC::PCTableEntryByIdx(uintptr_t Idx) {
++  if (!LayoutValid) return nullptr;
+   for (size_t i = 0; i < NumPCTables; i++) {
+     auto &M = ModulePCTable[i];
+-    size_t Size = M.Stop - M.Start;
++    uintptr_t S = AddrOf(M.Start);
++    uintptr_t E = AddrOf(M.Stop);
++    if (E <= S) continue;
++    size_t Size = static_cast<size_t>((E - S) / 16);
+     if (Idx < Size) return &M.Start[Idx];
+     Idx -= Size;
+   }
+@@ -247,17 +545,24 @@ static std::string GetModuleName(uintptr_t PC) {
+ 
+ template<class CallBack>
+ void TracePC::IterateCoveredFunctions(CallBack CB) {
++  if (!FinalizeLayout() || !LayoutValid) return;
+   for (size_t i = 0; i < NumPCTables; i++) {
+     auto &M = ModulePCTable[i];
+-    assert(M.Start < M.Stop);
++    uintptr_t S = AddrOf(M.Start);
++    uintptr_t E = AddrOf(M.Stop);
++    if (E <= S || ((E - S) % 16) != 0) continue;
++    size_t Entries = static_cast<size_t>((E - S) / 16);
++    if (Entries == 0) continue;
+     auto ModuleName = GetModuleName(M.Start->PC);
+-    for (auto NextFE = M.Start; NextFE < M.Stop; ) {
+-      auto FE = NextFE;
+-      assert(PcIsFuncEntry(FE) && "Not a function entry point");
++    size_t NextIdx = 0;
++    while (NextIdx < Entries) {
++      size_t FeIdx = NextIdx;
++      const PCTableEntry *FE = M.Start + FeIdx;
++      if (!PcIsFuncEntry(FE)) { NextIdx++; continue; }
+       do {
+-        NextFE++;
+-      } while (NextFE < M.Stop && !(PcIsFuncEntry(NextFE)));
+-      CB(FE, NextFE, ObservedFuncs[FE->PC]);
++        NextIdx++;
++      } while (NextIdx < Entries && !(PcIsFuncEntry(M.Start + NextIdx)));
++      CB(FE, M.Start + NextIdx, ObservedFuncs[FE->PC]);
+     }
+   }
+ }
+@@ -269,15 +574,20 @@ void TracePC::SetFocusFunction(const std::string &FuncName) {
+   // that means the auto focus functionality failed.
+   if (FuncName.empty() || FuncName == "auto")
+     return;
+-  for (size_t M = 0; M < NumModules; M++) {
++  const size_t NumPairs = Min(NumModules, NumPCTables);
++  for (size_t M = 0; M < NumPairs; M++) {
+     auto &PCTE = ModulePCTable[M];
+-    size_t N = PCTE.Stop - PCTE.Start;
++    uintptr_t S = AddrOf(PCTE.Start);
++    uintptr_t E = AddrOf(PCTE.Stop);
++    if (E <= S || ((E - S) % 16) != 0) continue;
++    size_t N = static_cast<size_t>((E - S) / 16);
+     for (size_t I = 0; I < N; I++) {
+       if (!(PcIsFuncEntry(&PCTE.Start[I]))) continue;  // not a function entry.
+       auto Name = DescribePC("%F", GetNextInstructionPc(PCTE.Start[I].PC));
+-      if (Name[0] == 'i' && Name[1] == 'n' && Name[2] == ' ')
++      if (Name.size() >= 3 && Name[0] == 'i' && Name[1] == 'n' && Name[2] == ' ')
+         Name = Name.substr(3, std::string::npos);
+       if (FuncName != Name) continue;
++      if (M >= NumModules || I >= Modules[M].Size()) continue;
+       Printf("INFO: Focus function is set to '%s'\n", Name.c_str());
+       FocusFunctionCounterPtr = Modules[M].Start() + I;
+       return;
+@@ -423,9 +733,15 @@ static size_t InternalStrnlen2(const char *S1, const char *S2) {
+ }
+ 
+ void TracePC::ClearInlineCounters() {
+-  IterateCounterRegions([](const Module::Region &R){
+-    if (R.Enabled)
+-      memset(R.Start, 0, R.Stop - R.Start);
++  if (!LayoutFinalized || !LayoutValid) return; // never clear unvalidated metadata
++  IterateCounterRegions([](const Module::Region &R) {
++    if (!R.Enabled) return;
++    uintptr_t S = reinterpret_cast<uintptr_t>(R.Start);
++    uintptr_t E = reinterpret_cast<uintptr_t>(R.Stop);
++    if (E <= S) return; // empty region: no write
++    size_t Len = static_cast<size_t>(E - S);
++    if (Len > v26::kMaxCounterRangeBytes) return; // defensive: never huge clear
++    memset(R.Start, 0, Len);
+   });
+ }
+ 
+

@@ -1,0 +1,33 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "maX_input_file_size": 268435456,
+    "max_pped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ    "max_singLe_artifact": 33554432,
+    "max_total_extractcandidates": 16,
+    "max_strings_per_artifact": 2000,
+    "mµax_string_length": 512,
+    "max_evidence_r"peak_live_bytes"arent and child buffers are counted"
+ (},
+  "integrity": {
+    "algorithm": "sha256",
+    "value": "c4a4bf86bf  },
+ grity.value set to the empty string"
+  }
+}

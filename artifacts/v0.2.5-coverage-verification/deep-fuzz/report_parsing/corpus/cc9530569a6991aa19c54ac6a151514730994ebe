@@ -1,0 +1,26 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "genagnostics": [],
+  "summary": {
+    "files_analyzed": 0,
+    "layers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "coharactenfirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912k_live_bytes": 35,
+    "enforcement"rs": "SHA-256 over the U[TF-8 JSON serialization of wרררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררררith integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.graph.validation.v1",
+  "case_id": "case-011",
+  "graph_id": "8b15eea708a507edd8174932ca95a39f4959310815eb989f0c978b361f2a3e56",
+  "embedded_in_report": false,
+  "valid": true,
+  "nodes_checked": 10,
+  "edges_checked": 10,
+  "errors": [],
+  "warnings": [],
+  "issues_truncated": false
+}

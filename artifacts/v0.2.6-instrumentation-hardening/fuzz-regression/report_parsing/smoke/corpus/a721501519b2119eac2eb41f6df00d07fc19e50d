@@ -1,0 +1,23 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at"    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evi",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29e6b1663832c3798b8240d06170ac5692c8566cf211614561620b43db9f",
+    "covers": "SHA-256 over the FTU -8JSON serialization of this report with integrity.value set to the empty string"
+  }
+}

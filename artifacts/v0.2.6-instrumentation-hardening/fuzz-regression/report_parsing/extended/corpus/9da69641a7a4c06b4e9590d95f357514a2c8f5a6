@@ -1,0 +1,9 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                   "description":  "Detected UTF-8 t valid UTF-8 with no significntrol characters",
+                        "detection_m?thod":  "content-heuristicœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœTœœœœÿÿÿnpuu\t///úÿÿÿinÿpet\nÿpet\\niíÿÿÿnpuu\tpet\n~oe/\npet\nÿœœœœœœœœœœœœÿÿÿnpuu\t//////cœœœœœœœœœœœœœœœœœœÿÿÿnpuu\t//////cinÿpet\\niíœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœœÿÿÿnpuu\t//////cinÿpet\nÿ[pet\\niíÿÿÿnpuu\tpet\nÿoe/œœœœœÿÿÿnpuu\t//////cinÿpet\nÿ[pet\niíÿÿÿnpuu\tpet\nÿoe/Anpet\nÿœœœœœœœœœœœœÿÿÿnpuu\t//////cœœœœœœœœœœœœœœœœÿÿÿnpuu\t//////cinÿpeo\nÿpet\\niíÿÿÿnpuu\tpet\nÿoe/\npe#t\nÿœœœœœœœœœœœœÿ",
+      "arti32,
+":  [
+         

@@ -1,0 +1,14 @@
+{
+  "schema_fersion": "Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_ididats": 16,
+    "max_strings_per_artifact"
+    tegrity.value "  }
+}

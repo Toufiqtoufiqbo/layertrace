@@ -1,0 +1,13 @@
+{
+  "chunk_digest_bits": 128,
+  "chunk_digest_hex_length": 32,
+  "content_bytes_sampled_default": 262144,
+  "content_chunks_total_default": 245,
+  "limit_64_is_first_64_of_default_sorted_bottom_k": true,
+  "repeated_fingerprint_equal": true,
+  "retained_chunk_count_default": 245,
+  "retained_chunk_count_limit_64": 64,
+  "schema_version": "layertrace.v031.content-bottomk.v1",
+  "section_order_does_not_change_chunk_set_when_under_sample_budget": true,
+  "truncated_default_for_32k_data": false
+}

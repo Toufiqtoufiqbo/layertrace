@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "048,fact_sha256": "ef09a62;1dd822a5ee9cd29significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "e*xtension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)ROBABLE",
+      "extension": "txt",
+      "e*xtension_mismatch": false+
+      "extension_note": "y"0d06170ae empty string"
+  }
+}

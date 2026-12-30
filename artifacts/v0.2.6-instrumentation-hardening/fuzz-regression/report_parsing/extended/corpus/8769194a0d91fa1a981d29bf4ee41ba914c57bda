@@ -1,0 +1,14 @@
+{
+   " tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidei-e_id":  "ev-cF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no signidficant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+       "extension_mismatch": false,
+      "extension_note": "extension '.ttx' matches detected text)",
+      "modified_unix": 1797341588,
+ 
+]   . }

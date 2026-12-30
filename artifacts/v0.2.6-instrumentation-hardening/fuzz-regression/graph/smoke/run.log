@@ -1,0 +1,46 @@
+﻿=== V0.2.6 Hardened Instrumentation smoke Campaign ===
+target=graph
+binary=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\fuzz-regression\build-target\x86_64-pc-windows-gnu\release\graph.exe
+binary_sha256=5f29b622c421c69d58004f1ae381a934deedabe354996a23150732fa10e70d6f
+libfuzzer_hardened_sha256=b9b23edfc2ab8dbcb240b7aa863bf863a1869a65a5390471c5d386a8d7e3c72b
+command="C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\fuzz-regression\build-target\x86_64-pc-windows-gnu\release\graph.exe" -max_total_time=60 -print_final_stats=1 -rss_limit_mb=2048 -timeout=25 -artifact_prefix="C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\fuzz-regression\crashes\graph-" "C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\fuzz-regression\graph\smoke\corpus"
+started_utc=2026-12-18T21:38:00.1099326Z
+limits=max_total_time=60s timeout=25s rss_limit=2048MB monitor_ceiling=1536MB
+--- stdout ---
+
+--- stderr ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 838348724
+INFO: Loaded 1 modules   (27265 inline 8-bit counters): 27265 [00007ff7aeb1c008, 00007ff7aeb22a89), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff7aeb6e008,00007ff7aebd8818), 
+INFO:    12464 files found in C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\fuzz-regression\graph\smoke\corpus
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 20920 bytes
+INFO: seed corpus: files: 12464 min: 1b max: 20920b total: 51130166b rss: 33Mb
+#256	pulse  cov: 2213 ft: 4301 corp: 159/612b exec/s: 128 rss: 33Mb
+#512	pulse  cov: 2313 ft: 4612 corp: 246/1409b exec/s: 170 rss: 33Mb
+#1024	pulse  cov: 2608 ft: 5283 corp: 412/4362b exec/s: 146 rss: 33Mb
+#2048	pulse  cov: 2903 ft: 6196 corp: 699/14956b exec/s: 136 rss: 33Mb
+#4096	pulse  cov: 3705 ft: 8617 corp: 1197/74Kb exec/s: 132 rss: 33Mb
+#8192	pulse  cov: 5782 ft: 14256 corp: 2032/1101Kb exec/s: 124 rss: 36Mb
+#12465	INITED cov: 7233 ft: 22518 corp: 3072/12760Kb exec/s: 111 rss: 52Mb
+#12465	DONE   cov: 7233 ft: 22518 corp: 3072/12760Kb lim: 20920 exec/s: 111 rss: 52Mb
+Done 12465 runs in 112 second(s)
+stat::number_of_executed_units: 12465
+stat::average_exec_per_sec:     111
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              52
+
+finished_utc=2026-12-18T21:39:53.7266757Z
+duration_s=113.62
+exit_code=0
+kill_reason=
+peak_working_set_mb=51.9
+peak_cpu_pct_system=11.9
+corpus_after_files=12464 corpus_after_bytes=51130166 new_entries=0
+cov=7233 ft=22518 init_cov=7233 init_ft=22518 counters=27265 pcs=27265 extra=0
+executions=12465 exec/s=111 new_units=0 libfuzzer_peak_rss_mb=52 seed=838348724
+crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED

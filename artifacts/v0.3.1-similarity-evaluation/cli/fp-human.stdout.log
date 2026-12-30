@@ -1,0 +1,17 @@
+file: D:\v031-corpus\cli tests\sample with spaces.exe
+exact identity: sha256=6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1 size=5120 bytes
+format: PE architecture=x86-64 machine=34404 bits=64 endian=little
+entry point: present=true section=.text (raw value=Some(4096), kind=pe_rva)
+fingerprint version: layertrace.fingerprint.v1 (schema layertrace.similarity.fingerprint.v1)
+raw fingerprint sha256: ff466b2e91b01f3b00e74f8f04041a017e7758d19e10d1e1c17edcc1eddd7c3d
+normalized fingerprint sha256: 078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be
+sections: 5 (shown up to 16)
+  [0] .text raw_size=1536 raw_vaddr=0x1000 raw_offset=0x400 entropy=4.5235 perms=r-x
+  [1] .rdata raw_size=768 raw_vaddr=0x2000 raw_offset=0xa00 entropy=4.5234 perms=r--
+  [2] .data raw_size=512 raw_vaddr=0x3000 raw_offset=0xe00 entropy=4.5233 perms=rw-
+  [3] .idata raw_size=191 raw_vaddr=0x4000 raw_offset=0x1000 entropy=3.0050 perms=rw-
+  [4] .edata raw_size=86 raw_vaddr=0x5000 raw_offset=0x1200 entropy=3.0436 perms=r--
+imports: 2 libraries, 4 function(s); exports: 2
+content chunks: retained=5 total=5 sampled_bytes=3093 truncated=false
+normalizations documented: 16 (use --json for full raw and normalized forms)
+

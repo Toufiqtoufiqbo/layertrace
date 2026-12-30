@@ -1,0 +1,1009 @@
+libFuzzer build 2026-12-17T01:45:34.0267660-08:00
+g++: g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+OK FuzzerCrossOver.cpp
+OK FuzzerDataFlowTrace.cpp
+OK FuzzerDriver.cpp
+OK FuzzerExtFunctionsDlsym.cpp
+OK FuzzerExtFunctionsWeak.cpp
+FAILED FuzzerExtFunctionsWindows.cpp exit=1
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:17:1: note: in expansion of macro 'EXT_FUNC'
+   17 | EXT_FUNC(LLVMFuzzerInitialize, int, (int *argc, char ***argv), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:18:1: note: in expansion of macro 'EXT_FUNC'
+   18 | EXT_FUNC(LLVMFuzzerCustomMutator, size_t,
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:21:1: note: in expansion of macro 'EXT_FUNC'
+   21 | EXT_FUNC(LLVMFuzzerCustomCrossOver, size_t,
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:28:1: note: in expansion of macro 'EXT_FUNC'
+   28 | EXT_FUNC(__lsan_enable, void, (), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:29:1: note: in expansion of macro 'EXT_FUNC'
+   29 | EXT_FUNC(__lsan_disable, void, (), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:30:1: note: in expansion of macro 'EXT_FUNC'
+   30 | EXT_FUNC(__lsan_do_recoverable_leak_check, int, (), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:31:1: note: in expansion of macro 'EXT_FUNC'
+   31 | EXT_FUNC(__sanitizer_acquire_crash_state, int, (), true);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:32:1: note: in expansion of macro 'EXT_FUNC'
+   32 | EXT_FUNC(__sanitizer_install_malloc_and_free_hooks, int,
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:36:1: note: in expansion of macro 'EXT_FUNC'
+   36 | EXT_FUNC(__sanitizer_log_write, void, (const char *buf, size_t len), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:37:1: note: in expansion of macro 'EXT_FUNC'
+   37 | EXT_FUNC(__sanitizer_purge_allocator, void, (), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:38:1: note: in expansion of macro 'EXT_FUNC'
+   38 | EXT_FUNC(__sanitizer_print_memory_profile, void, (size_t, size_t), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:39:1: note: in expansion of macro 'EXT_FUNC'
+   39 | EXT_FUNC(__sanitizer_print_stack_trace, void, (), true);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:40:1: note: in expansion of macro 'EXT_FUNC'
+   40 | EXT_FUNC(__sanitizer_symbolize_pc, void,
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:42:1: note: in expansion of macro 'EXT_FUNC'
+   42 | EXT_FUNC(__sanitizer_get_module_and_offset_for_pc, int,
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:45:1: note: in expansion of macro 'EXT_FUNC'
+   45 | EXT_FUNC(__sanitizer_set_death_callback, void, (void (*)(void)), true);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:46:1: note: in expansion of macro 'EXT_FUNC'
+   46 | EXT_FUNC(__sanitizer_set_report_fd, void, (void*), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:47:1: note: in expansion of macro 'EXT_FUNC'
+   47 | EXT_FUNC(__msan_scoped_disable_interceptor_checks, void, (), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:48:1: note: in expansion of macro 'EXT_FUNC'
+   48 | EXT_FUNC(__msan_scoped_enable_interceptor_checks, void, (), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:49:1: note: in expansion of macro 'EXT_FUNC'
+   49 | EXT_FUNC(__msan_unpoison, void, (const volatile void *, size_t size), false);
+      | ^~~~~~~~
+FuzzerExtFunctionsWindows.cpp:41:11: error: expected constructor, destructor, or type conversion before '(' token
+   41 |   __pragma(comment(linker, "/alternatename:" WIN_SYM_PREFIX STRINGIFY(         \
+      |           ^
+FuzzerExtFunctionsWindows.cpp:50:3: note: in expansion of macro 'EXTERNAL_FUNC'
+   50 |   EXTERNAL_FUNC(NAME, NAME##Def) RETURN_TYPE NAME FUNC_SIG
+      |   ^~~~~~~~~~~~~
+FuzzerExtFunctions.def:50:1: note: in expansion of macro 'EXT_FUNC'
+   50 | EXT_FUNC(__msan_unpoison_param, void, (size_t n), false);
+      | ^~~~~~~~
+FuzzerExtFunctions.def: In constructor 'fuzzer::ExternalFunctions::ExternalFunctions()':
+FuzzerExtFunctions.def:17:10: error: '::LLVMFuzzerInitialize' has not been declared; did you mean 'LLVMFuzzerInitializeDef'?
+   17 | EXT_FUNC(LLVMFuzzerInitialize, int, (int *argc, char ***argv), false);
+      |          ^~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:17:10: error: '::LLVMFuzzerInitialize' has not been declared; did you mean 'LLVMFuzzerInitializeDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [21], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:17:1: note: in expansion of macro 'EXT_FUNC'
+   17 | EXT_FUNC(LLVMFuzzerInitialize, int, (int *argc, char ***argv), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       17 | EXT_FUNC(LLVMFuzzerInitialize, int, (int *argc, char ***argv), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             17 | EXT_FUNC(LLVMFuzzerInitialize, int, (int *argc, char ***argv), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:18:10: error: '::LLVMFuzzerCustomMutator' has not been declared; did you mean 'LLVMFuzzerCustomMutatorDef'?
+   18 | EXT_FUNC(LLVMFuzzerCustomMutator, size_t,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:18:10: error: '::LLVMFuzzerCustomMutator' has not been declared; did you mean 'LLVMFuzzerCustomMutatorDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [24], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:18:1: note: in expansion of macro 'EXT_FUNC'
+   18 | EXT_FUNC(LLVMFuzzerCustomMutator, size_t,
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       18 | EXT_FUNC(LLVMFuzzerCustomMutator, size_t,
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             18 | EXT_FUNC(LLVMFuzzerCustomMutator, size_t,
+                | ^~~~~~~~
+FuzzerExtFunctions.def:21:10: error: '::LLVMFuzzerCustomCrossOver' has not been declared; did you mean 'LLVMFuzzerCustomCrossOverDef'?
+   21 | EXT_FUNC(LLVMFuzzerCustomCrossOver, size_t,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:21:10: error: '::LLVMFuzzerCustomCrossOver' has not been declared; did you mean 'LLVMFuzzerCustomCrossOverDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [26], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:21:1: note: in expansion of macro 'EXT_FUNC'
+   21 | EXT_FUNC(LLVMFuzzerCustomCrossOver, size_t,
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       21 | EXT_FUNC(LLVMFuzzerCustomCrossOver, size_t,
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             21 | EXT_FUNC(LLVMFuzzerCustomCrossOver, size_t,
+                | ^~~~~~~~
+FuzzerExtFunctions.def:28:10: error: '::__lsan_enable' has not been declared; did you mean '__lsan_enableDef'?
+   28 | EXT_FUNC(__lsan_enable, void, (), false);
+      |          ^~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:28:10: error: '::__lsan_enable' has not been declared; did you mean '__lsan_enableDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [14], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:28:1: note: in expansion of macro 'EXT_FUNC'
+   28 | EXT_FUNC(__lsan_enable, void, (), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       28 | EXT_FUNC(__lsan_enable, void, (), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             28 | EXT_FUNC(__lsan_enable, void, (), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:29:10: error: '::__lsan_disable' has not been declared; did you mean '__lsan_disableDef'?
+   29 | EXT_FUNC(__lsan_disable, void, (), false);
+      |          ^~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:29:10: error: '::__lsan_disable' has not been declared; did you mean '__lsan_disableDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [15], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:29:1: note: in expansion of macro 'EXT_FUNC'
+   29 | EXT_FUNC(__lsan_disable, void, (), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       29 | EXT_FUNC(__lsan_disable, void, (), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             29 | EXT_FUNC(__lsan_disable, void, (), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:30:10: error: '::__lsan_do_recoverable_leak_check' has not been declared; did you mean '__lsan_do_recoverable_leak_checkDef'?
+   30 | EXT_FUNC(__lsan_do_recoverable_leak_check, int, (), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:30:10: error: '::__lsan_do_recoverable_leak_check' has not been declared; did you mean '__lsan_do_recoverable_leak_checkDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [33], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:30:1: note: in expansion of macro 'EXT_FUNC'
+   30 | EXT_FUNC(__lsan_do_recoverable_leak_check, int, (), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       30 | EXT_FUNC(__lsan_do_recoverable_leak_check, int, (), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             30 | EXT_FUNC(__lsan_do_recoverable_leak_check, int, (), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:31:10: error: '::__sanitizer_acquire_crash_state' has not been declared; did you mean '__sanitizer_acquire_crash_stateDef'?
+   31 | EXT_FUNC(__sanitizer_acquire_crash_state, int, (), true);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:31:10: error: '::__sanitizer_acquire_crash_state' has not been declared; did you mean '__sanitizer_acquire_crash_stateDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [32], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:31:1: note: in expansion of macro 'EXT_FUNC'
+   31 | EXT_FUNC(__sanitizer_acquire_crash_state, int, (), true);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       31 | EXT_FUNC(__sanitizer_acquire_crash_state, int, (), true);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             31 | EXT_FUNC(__sanitizer_acquire_crash_state, int, (), true);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:32:10: error: '::__sanitizer_install_malloc_and_free_hooks' has not been declared; did you mean '__sanitizer_install_malloc_and_free_hooksDef'?
+   32 | EXT_FUNC(__sanitizer_install_malloc_and_free_hooks, int,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:32:10: error: '::__sanitizer_install_malloc_and_free_hooks' has not been declared; did you mean '__sanitizer_install_malloc_and_free_hooksDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [42], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:32:1: note: in expansion of macro 'EXT_FUNC'
+   32 | EXT_FUNC(__sanitizer_install_malloc_and_free_hooks, int,
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       32 | EXT_FUNC(__sanitizer_install_malloc_and_free_hooks, int,
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             32 | EXT_FUNC(__sanitizer_install_malloc_and_free_hooks, int,
+                | ^~~~~~~~
+FuzzerExtFunctions.def:36:10: error: '::__sanitizer_log_write' has not been declared; did you mean '__sanitizer_log_writeDef'?
+   36 | EXT_FUNC(__sanitizer_log_write, void, (const char *buf, size_t len), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:36:10: error: '::__sanitizer_log_write' has not been declared; did you mean '__sanitizer_log_writeDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [22], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:36:1: note: in expansion of macro 'EXT_FUNC'
+   36 | EXT_FUNC(__sanitizer_log_write, void, (const char *buf, size_t len), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       36 | EXT_FUNC(__sanitizer_log_write, void, (const char *buf, size_t len), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             36 | EXT_FUNC(__sanitizer_log_write, void, (const char *buf, size_t len), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:37:10: error: '::__sanitizer_purge_allocator' has not been declared; did you mean '__sanitizer_purge_allocatorDef'?
+   37 | EXT_FUNC(__sanitizer_purge_allocator, void, (), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:37:10: error: '::__sanitizer_purge_allocator' has not been declared; did you mean '__sanitizer_purge_allocatorDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [28], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:37:1: note: in expansion of macro 'EXT_FUNC'
+   37 | EXT_FUNC(__sanitizer_purge_allocator, void, (), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       37 | EXT_FUNC(__sanitizer_purge_allocator, void, (), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             37 | EXT_FUNC(__sanitizer_purge_allocator, void, (), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:38:10: error: '::__sanitizer_print_memory_profile' has not been declared; did you mean '__sanitizer_print_memory_profileDef'?
+   38 | EXT_FUNC(__sanitizer_print_memory_profile, void, (size_t, size_t), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:38:10: error: '::__sanitizer_print_memory_profile' has not been declared; did you mean '__sanitizer_print_memory_profileDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [33], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:38:1: note: in expansion of macro 'EXT_FUNC'
+   38 | EXT_FUNC(__sanitizer_print_memory_profile, void, (size_t, size_t), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       38 | EXT_FUNC(__sanitizer_print_memory_profile, void, (size_t, size_t), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             38 | EXT_FUNC(__sanitizer_print_memory_profile, void, (size_t, size_t), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:39:10: error: '::__sanitizer_print_stack_trace' has not been declared; did you mean '__sanitizer_print_stack_traceDef'?
+   39 | EXT_FUNC(__sanitizer_print_stack_trace, void, (), true);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:39:10: error: '::__sanitizer_print_stack_trace' has not been declared; did you mean '__sanitizer_print_stack_traceDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [30], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:39:1: note: in expansion of macro 'EXT_FUNC'
+   39 | EXT_FUNC(__sanitizer_print_stack_trace, void, (), true);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       39 | EXT_FUNC(__sanitizer_print_stack_trace, void, (), true);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             39 | EXT_FUNC(__sanitizer_print_stack_trace, void, (), true);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:40:10: error: '::__sanitizer_symbolize_pc' has not been declared; did you mean '__sanitizer_symbolize_pcDef'?
+   40 | EXT_FUNC(__sanitizer_symbolize_pc, void,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:40:10: error: '::__sanitizer_symbolize_pc' has not been declared; did you mean '__sanitizer_symbolize_pcDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [25], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:40:1: note: in expansion of macro 'EXT_FUNC'
+   40 | EXT_FUNC(__sanitizer_symbolize_pc, void,
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       40 | EXT_FUNC(__sanitizer_symbolize_pc, void,
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             40 | EXT_FUNC(__sanitizer_symbolize_pc, void,
+                | ^~~~~~~~
+FuzzerExtFunctions.def:42:10: error: '::__sanitizer_get_module_and_offset_for_pc' has not been declared; did you mean '__sanitizer_get_module_and_offset_for_pcDef'?
+   42 | EXT_FUNC(__sanitizer_get_module_and_offset_for_pc, int,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:42:10: error: '::__sanitizer_get_module_and_offset_for_pc' has not been declared; did you mean '__sanitizer_get_module_and_offset_for_pcDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [41], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:42:1: note: in expansion of macro 'EXT_FUNC'
+   42 | EXT_FUNC(__sanitizer_get_module_and_offset_for_pc, int,
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       42 | EXT_FUNC(__sanitizer_get_module_and_offset_for_pc, int,
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             42 | EXT_FUNC(__sanitizer_get_module_and_offset_for_pc, int,
+                | ^~~~~~~~
+FuzzerExtFunctions.def:45:10: error: '::__sanitizer_set_death_callback' has not been declared; did you mean '__sanitizer_set_death_callbackDef'?
+   45 | EXT_FUNC(__sanitizer_set_death_callback, void, (void (*)(void)), true);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:45:10: error: '::__sanitizer_set_death_callback' has not been declared; did you mean '__sanitizer_set_death_callbackDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [31], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:45:1: note: in expansion of macro 'EXT_FUNC'
+   45 | EXT_FUNC(__sanitizer_set_death_callback, void, (void (*)(void)), true);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       45 | EXT_FUNC(__sanitizer_set_death_callback, void, (void (*)(void)), true);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             45 | EXT_FUNC(__sanitizer_set_death_callback, void, (void (*)(void)), true);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:46:10: error: '::__sanitizer_set_report_fd' has not been declared; did you mean '__sanitizer_set_report_fdDef'?
+   46 | EXT_FUNC(__sanitizer_set_report_fd, void, (void*), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:46:10: error: '::__sanitizer_set_report_fd' has not been declared; did you mean '__sanitizer_set_report_fdDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [26], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:46:1: note: in expansion of macro 'EXT_FUNC'
+   46 | EXT_FUNC(__sanitizer_set_report_fd, void, (void*), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       46 | EXT_FUNC(__sanitizer_set_report_fd, void, (void*), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             46 | EXT_FUNC(__sanitizer_set_report_fd, void, (void*), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:47:10: error: '::__msan_scoped_disable_interceptor_checks' has not been declared; did you mean '__msan_scoped_disable_interceptor_checksDef'?
+   47 | EXT_FUNC(__msan_scoped_disable_interceptor_checks, void, (), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:47:10: error: '::__msan_scoped_disable_interceptor_checks' has not been declared; did you mean '__msan_scoped_disable_interceptor_checksDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [41], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:47:1: note: in expansion of macro 'EXT_FUNC'
+   47 | EXT_FUNC(__msan_scoped_disable_interceptor_checks, void, (), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       47 | EXT_FUNC(__msan_scoped_disable_interceptor_checks, void, (), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             47 | EXT_FUNC(__msan_scoped_disable_interceptor_checks, void, (), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:48:10: error: '::__msan_scoped_enable_interceptor_checks' has not been declared; did you mean '__msan_scoped_enable_interceptor_checksDef'?
+   48 | EXT_FUNC(__msan_scoped_enable_interceptor_checks, void, (), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:48:10: error: '::__msan_scoped_enable_interceptor_checks' has not been declared; did you mean '__msan_scoped_enable_interceptor_checksDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [40], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:48:1: note: in expansion of macro 'EXT_FUNC'
+   48 | EXT_FUNC(__msan_scoped_enable_interceptor_checks, void, (), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       48 | EXT_FUNC(__msan_scoped_enable_interceptor_checks, void, (), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             48 | EXT_FUNC(__msan_scoped_enable_interceptor_checks, void, (), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:49:10: error: '::__msan_unpoison' has not been declared; did you mean '__msan_unpoisonDef'?
+   49 | EXT_FUNC(__msan_unpoison, void, (const volatile void *, size_t size), false);
+      |          ^~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:49:10: error: '::__msan_unpoison' has not been declared; did you mean '__msan_unpoisonDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [16], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:49:1: note: in expansion of macro 'EXT_FUNC'
+   49 | EXT_FUNC(__msan_unpoison, void, (const volatile void *, size_t size), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       49 | EXT_FUNC(__msan_unpoison, void, (const volatile void *, size_t size), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             49 | EXT_FUNC(__msan_unpoison, void, (const volatile void *, size_t size), false);
+                | ^~~~~~~~
+FuzzerExtFunctions.def:50:10: error: '::__msan_unpoison_param' has not been declared; did you mean '__msan_unpoison_paramDef'?
+   50 | EXT_FUNC(__msan_unpoison_param, void, (size_t n), false);
+      |          ^~~~~~~~~~~~~~~~~~~~~
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctions.def:50:10: error: '::__msan_unpoison_param' has not been declared; did you mean '__msan_unpoison_paramDef'?
+FuzzerExtFunctionsWindows.cpp:72:36: note: in definition of macro 'EXT_FUNC'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                                    ^~~~
+FuzzerExtFunctionsWindows.cpp:72:42: error: no matching function for call to 'GetFnPtr<<expression error> >(void*, void*, const char [22], bool)'
+   72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+      |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   74 |                                           #NAME, WARN);
+      |                                           ~~~~~~~~~~~~
+FuzzerExtFunctions.def:50:1: note: in expansion of macro 'EXT_FUNC'
+   50 | EXT_FUNC(__msan_unpoison_param, void, (size_t n), false);
+      | ^~~~~~~~
+  G求 there is 1 candidate
+  G求 in expansion of macro 'EXT_FUNC'
+       50 | EXT_FUNC(__msan_unpoison_param, void, (size_t n), false);
+          | ^~~~~~~~
+    G求 candidate 1: 'template<class T> T* GetFnPtr(void*, void*, const char*, bool)'
+      FuzzerExtFunctionsWindows.cpp:58:11:
+         58 | static T *GetFnPtr(void *Fun, void *FunDef, const char *FnName,
+            |           ^~~~~~~~
+      G求 template argument deduction/substitution failed:
+        G求 error: template argument 1 is invalid
+          FuzzerExtFunctionsWindows.cpp:72:42:
+             72 |   this->NAME = GetFnPtr<decltype(::NAME)>(GET_FUNCTION_ADDRESS(::NAME),        \
+                |                ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             73 |                                           GET_FUNCTION_ADDRESS(::NAME##Def),   \
+                |                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+             74 |                                           #NAME, WARN);
+                |                                           ~~~~~~~~~~~~
+        G求 in expansion of macro 'EXT_FUNC'
+             50 | EXT_FUNC(__msan_unpoison_param, void, (size_t n), false);
+                | ^~~~~~~~
+OK FuzzerExtraCounters.cpp
+OK FuzzerExtraCountersDarwin.cpp
+OK FuzzerExtraCountersWindows.cpp
+OK FuzzerFork.cpp
+OK FuzzerInterceptors.cpp
+OK FuzzerIO.cpp
+OK FuzzerIOPosix.cpp
+OK FuzzerIOWindows.cpp
+OK FuzzerLoop.cpp
+OK FuzzerMain.cpp
+OK FuzzerMerge.cpp
+OK FuzzerMutate.cpp
+OK FuzzerSHA1.cpp
+OK FuzzerTracePC.cpp
+OK FuzzerUtil.cpp
+OK FuzzerUtilDarwin.cpp
+OK FuzzerUtilFuchsia.cpp
+OK FuzzerUtilLinux.cpp
+OK FuzzerUtilPosix.cpp
+OK FuzzerUtilWindows.cpp

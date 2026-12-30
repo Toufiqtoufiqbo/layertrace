@@ -1,0 +1,10 @@
+{
+ 
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "trunacters",
+        "detection_method": "content-heca256 over the UTF-8 JSON rsion": "0.1.3"
+}

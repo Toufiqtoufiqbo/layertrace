@@ -1,0 +1,15 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "t ": {
+    "max_input_file_size": 268435456,
+    "matriesce_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 0,
+      "path": "input\\note.txt",
+      "layer_id"
+6: "L74n79ddc44fc9b4c03e19d to the empty string"
+  }
+}

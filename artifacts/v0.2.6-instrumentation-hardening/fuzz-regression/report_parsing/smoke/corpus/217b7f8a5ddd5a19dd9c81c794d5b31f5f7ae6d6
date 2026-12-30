@@ -1,0 +1,11 @@
+{
+    "riOetool_version": [],
+  "binaries": [{
+  "schel": {
+    "name": "Layeÿ1rTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "sT13:0393:Z",
+  "inpath": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": 9cd29ef65274f79ddc44fc9b4c03e9e4f8a7aiagnosticsn

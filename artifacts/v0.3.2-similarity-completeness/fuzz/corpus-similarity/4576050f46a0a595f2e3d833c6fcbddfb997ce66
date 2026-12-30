@@ -1,0 +1,79 @@
+{
+  "schema_version": "layertrace.similarityc.orpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "max_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_string_bytes": 256,
+    "max_explanation_features": 32,
+    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0.99,
+  "entries": [
+    {
+      "path": "a.exeb332a8eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78v87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+     
+     {"path": "note.txt",
+  {
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_itentity": {
+    "sha256": "d53c9092db9302c655    "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candidate_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_tr}ncat01beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+    ed": false,
+  "total_matches": 0,
+  "matches": [],
+    "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 536870912"matches_0,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+    truncated": false
+  "fileOalignment": 1,
+      "overlay_size}": 0,
+      "section_count": 1
+    },

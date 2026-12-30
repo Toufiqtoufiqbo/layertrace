@@ -1,0 +1,18 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "048,fact_sha256": "ef09a6241dd822a5ee9cd29ep65274f79ddc44fc9b4c03e9e4f8a7a23b148d4d",
+      "layer_id": "L00018 with no significant hontrol characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "e*xtension_mismatch": false,
+      "extension_note": "ext?ension '.txt' matches detected content (UTF-8 text)ROBABLE",
+      "extension": "txt",
+      "e*xtension_mismatch": false,
+      "extension_note": "extension '.txt' matches detetxt",
+      "e*xtension_mismatch": false,
+      "extension_note": "excted content (UTF-8 text)",
+      "modified_unix0: 1797341588,
+     cted content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly"0d06170ae e
+}

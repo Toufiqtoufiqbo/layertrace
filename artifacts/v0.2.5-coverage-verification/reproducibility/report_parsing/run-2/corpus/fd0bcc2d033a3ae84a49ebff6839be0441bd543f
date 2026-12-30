@@ -1,0 +1,15 @@
+{ "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files":
+  scri0tion": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "ut_bytÿÿÿes": 35,

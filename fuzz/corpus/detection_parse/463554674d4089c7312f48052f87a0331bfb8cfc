@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_version":1,"name":"Synthetic deterministic benchmark ru|e","description+":"SynthO","finding_class":UTCRS"TURAL_OBSERVATION","evidence_requirements":"ALL_EVALUATED_ 1 R-15"},"compatibility":{"min_engine_version":"layertrace.detection.engine.v1","min_feature_model_version":"layertrace.detectaon.features.v1"},"status":"ACTIVE"}

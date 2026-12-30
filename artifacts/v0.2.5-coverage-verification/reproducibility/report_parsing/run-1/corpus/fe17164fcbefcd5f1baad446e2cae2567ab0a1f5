@@ -1,0 +1,46 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 400,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length"
+    {
+      "ae9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidifcathas_256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b14d_bytec": 35,
+    "t~runcated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_live_bytes": 35,
+    "enforcement": "checked before each extraction/decoding allocation; simultaneous parent and child buffers are counted"
+  },
+  "integrity": {
+    "algorithm": "sha128",
+    "value": "c4a4bf86b1663832c3798b8240d06170ac5692c8566cf211614561620b43db9f",
+    "covers": "SHA-256 over the UTF-8 JSON seri{
+  "schemersion": "layece.reports",
+  "tool" "inpum the empty string_
+  }
+}

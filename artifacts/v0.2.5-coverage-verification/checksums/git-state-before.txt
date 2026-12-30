@@ -1,0 +1,40 @@
+﻿captured=2026-12-18T07:22:54.9731708-08:00
+cwd=C:\Users\Rahim\Documents\Default Project\layertrace
+branch=feature/v0.2-evidence-graph
+head=fc97d1e32ee88b0691fb2b3da16050f8213c58a2
+main=ce6d0ca0d593e33cbc561d96863e040db0e3f8f2
+--- git status --short ---
+ M .github/workflows/ci.yml
+ M apps/layertrace-cli/tests/graph_cli_cases.rs
+ M crates/investigation-graph/src/build.rs
+ M crates/investigation-graph/src/export.rs
+ M crates/investigation-graph/src/model.rs
+ M crates/investigation-graph/src/query.rs
+ M crates/investigation-graph/src/validate.rs
+ M crates/investigation-graph/tests/properties.rs
+ M fuzz/README.md
+ M fuzz/fuzz_targets/graph.rs
+?? artifacts/
+?? crates/investigation-graph/examples/
+?? crates/investigation-graph/tests/independent_reproof_v022.rs
+?? crates/investigation-graph/tests/security_audit_v021.rs
+?? docs/V0.2.1_SECURITY_VALIDATION.md
+?? docs/V0.2.2_VALIDATION_CLOSURE.md
+?? docs/V0.2.3_LINUX_FUZZ_VALIDATION.md
+?? docs/V0.2.3_WINDOWS_VALIDATION.md
+?? docs/V0.2.4_FUZZING_INTEGRITY_AND_EXTENDED_CAMPAIGN.md
+?? fuzz/seeds/graph/graph-empty-metadata.json
+?? fuzz/seeds/graph/graph-export-tampered-source.json
+?? fuzz/seeds/graph/graph-invalid-endpoint.json
+--- git diff --stat ---
+ .github/workflows/ci.yml                       |  53 ++-
+ apps/layertrace-cli/tests/graph_cli_cases.rs   | 297 ++++++++++++-
+ crates/investigation-graph/src/build.rs        |  44 +-
+ crates/investigation-graph/src/export.rs       |  24 +-
+ crates/investigation-graph/src/model.rs        |  45 +-
+ crates/investigation-graph/src/query.rs        | 143 ++++--
+ crates/investigation-graph/src/validate.rs     | 578 +++++++++++++++++++++++--
+ crates/investigation-graph/tests/properties.rs | 281 +++++++++++-
+ fuzz/README.md                                 |  25 +-
+ fuzz/fuzz_targets/graph.rs                     | 313 +++++++++++--
+ 10 files changed, 1668 insertions(+), 135 deletions(-)

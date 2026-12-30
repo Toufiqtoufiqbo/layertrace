@@ -1,0 +1,28 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kine": "DIRECTORY",
+    "files_see~": 1,
+    "files_analyzed": 1,
+    "files_bable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "trunacters",
+        "d”
+    "confirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input&_bytes": 35,
+    "stored_bytes": ytes": 35,
+ "trunppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp,
+  

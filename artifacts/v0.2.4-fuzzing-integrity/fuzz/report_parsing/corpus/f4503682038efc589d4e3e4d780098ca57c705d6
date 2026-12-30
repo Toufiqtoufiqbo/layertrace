@@ -1,0 +1,10 @@
+  
+ { "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidenc_type":  "FILE_TYPE_DETECTED",
+                        "description":  "D' UWF-4 text: valid UTF-8 with no significant control characters",                      "confidence":BABLE",
+        " ÿÿÿÿÿÿÿÿ              "tool_version":  "5.1.3"
+   
+                ]
+}

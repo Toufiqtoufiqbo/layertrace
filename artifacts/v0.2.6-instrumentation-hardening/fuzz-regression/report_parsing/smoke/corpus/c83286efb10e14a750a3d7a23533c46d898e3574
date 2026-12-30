@@ -1,0 +1,12 @@
+{
+  "schema_version": "lay3:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_fi": 16,
+    "max_strings_per_artifact"  "dence_id": "ev-cicant c o

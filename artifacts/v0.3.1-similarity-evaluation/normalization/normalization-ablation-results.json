@@ -1,0 +1,996 @@
+{
+  "cases": [
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 1.0
+        },
+        "overall": 0.975
+      },
+      "case": "pe_timestamp_only",
+      "comparison_id": "sim-44717e28308178f2eb18d07ed394f6347489ac52a14622d3f17fc42a4cf425fd",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 0,
+        "exact_identical": false,
+        "overall_score": 1.0,
+        "raw_field_difference_count": 1,
+        "raw_field_differences": [
+          "raw.file_metadata.pe_timestamp"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 1 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "PE timestamp changed, all else identical",
+      "field_changed": "pe_timestamp",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "timestamp": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 0.846154,
+            "sections": 1.0
+          },
+          "overall": 0.969231
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 1.0
+        },
+        "overall": 0.975
+      },
+      "case": "image_base_only",
+      "comparison_id": "sim-bb6f85c3d2287ee621e53f59a03181469717ec8d5efeeebd56f69604100087db",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 0,
+        "exact_identical": false,
+        "overall_score": 1.0,
+        "raw_field_difference_count": 1,
+        "raw_field_differences": [
+          "raw.file_metadata.image_base"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 1 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "PE image base changed, all else identical",
+      "field_changed": "image_base",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "image_base": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 0.846154,
+            "sections": 1.0
+          },
+          "overall": 0.969231
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 1.0
+        },
+        "overall": 0.975
+      },
+      "case": "entry_point_offset_only",
+      "comparison_id": "sim-0fc752156b767f3a3e63d309a2e1416333f89de2eb434426da90ca085d3ab2d6",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 0,
+        "exact_identical": false,
+        "overall_score": 1.0,
+        "raw_field_difference_count": 1,
+        "raw_field_differences": [
+          "raw.file_metadata.entry_point"
+        ],
+        "shared_feature_count": 18,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 18 shared, 0 different, 0 unavailable feature group(s); 1 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "entry RVA moved by +0x20 inside the same .text section",
+      "field_changed": "entry_point",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "entry_point": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 0.846154,
+            "sections": 1.0
+          },
+          "overall": 0.969231
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 0.8
+        },
+        "overall": 0.905
+      },
+      "case": "section_addresses_shifted",
+      "comparison_id": "sim-ed6701915e4dd10a96d74f383146939d20c25e4193d5cdbadc6ce6182a525d8e",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 0,
+        "exact_identical": false,
+        "overall_score": 1.0,
+        "raw_field_difference_count": 2,
+        "raw_field_differences": [
+          "raw.file_metadata.entry_point",
+          "raw.sections[0].virtual_address"
+        ],
+        "shared_feature_count": 18,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 18 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "section virtual addresses and entry RVA shifted by +0x2000; file bytes/layout otherwise identical",
+      "field_changed": "section_addresses",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "entry_point": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 0.846154,
+            "sections": 1.0
+          },
+          "overall": 0.969231
+        },
+        "section_addresses": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.714286
+          },
+          "overall": 0.9
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.5,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 0.8
+        },
+        "overall": 0.78
+      },
+      "case": "section_offsets_shifted",
+      "comparison_id": "sim-f5da03e4a945e2afcdf6a2f63b94f734d68fdb988952f69b0e5aaa3ac4b508fe",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 0,
+        "exact_identical": false,
+        "overall_score": 1.0,
+        "raw_field_difference_count": 2,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.sections[0].file_offset"
+        ],
+        "shared_feature_count": 18,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 18 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "section raw offsets shifted by +128 bytes with same section bytes",
+      "field_changed": "section_offsets",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "section_offsets": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.714286
+          },
+          "overall": 0.9
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.333333,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 0.454545
+        },
+        "overall": 0.617424
+      },
+      "case": "section_order_reordered",
+      "comparison_id": "sim-e042130628e1387174d7a6592732572d23b353722bb574973f738a68b5af9e2e",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 0.777778
+        },
+        "different_feature_count": 2,
+        "exact_identical": false,
+        "overall_score": 0.922222,
+        "raw_field_difference_count": 12,
+        "raw_field_differences": [
+          "raw.file_metadata.entry_point",
+          "raw.sections[0].name",
+          "raw.sections[0].virtual_size",
+          "raw.sections[0].file_size",
+          "raw.sections[0].entropy_scaled",
+          "raw.sections[0].permissions",
+          "raw.sections[1].name",
+          "raw.sections[1].virtual_size",
+          "raw.sections[1].file_offset",
+          "raw.sections[1].file_size",
+          "raw.sections[1].entropy_scaled",
+          "raw.sections[1].permissions"
+        ],
+        "shared_feature_count": 20,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.922222 across 4 available component(s); 20 shared, 2 different, 0 unavailable feature group(s); 12 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "same section descriptors/bytes; .text/.data order reversed and entry adjusted to stay in .text",
+      "field_changed": "section_order",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "section_order_insensitive": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 1.0
+          },
+          "overall": 1.0
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.0,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 0.8
+        },
+        "overall": 0.655
+      },
+      "case": "section_size_small_padding_difference",
+      "comparison_id": "sim-9337a41f2cb21e45eb9c133c595da312ed8f270a4982bbac78fd73abdaf8a6d4",
+      "default": {
+        "components": {
+          "content": 0.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 2,
+        "exact_identical": false,
+        "overall_score": 0.75,
+        "raw_field_difference_count": 5,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.sections[0].virtual_size",
+          "raw.sections[0].file_size",
+          "raw.content_chunks",
+          "raw.content_bytes_sampled"
+        ],
+        "shared_feature_count": 16,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.750000 across 4 available component(s); 16 shared, 2 different, 0 unavailable feature group(s); 5 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "section raw size 1500 vs 1520 bytes (same size bucket/band)",
+      "field_changed": "section_sizes_entropy",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "exact_section_sizes_and_entropy": {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.714286
+          },
+          "overall": 0.65
+        },
+        "file_size": {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 1.0,
+            "metadata": 0.846154,
+            "sections": 1.0
+          },
+          "overall": 0.719231
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.0,
+          "imports_exports": 1.0,
+          "metadata": 0.764706,
+          "sections": 0.636364
+        },
+        "overall": 0.575669
+      },
+      "case": "section_size_important_doubling",
+      "comparison_id": "sim-74174865343f6aac39685e3653936fcccbddd625096bc6f8f65aa6f6091b5a5a",
+      "default": {
+        "components": {
+          "content": 0.0,
+          "imports_exports": 1.0,
+          "metadata": 0.833333,
+          "sections": 0.666667
+        },
+        "different_feature_count": 8,
+        "exact_identical": false,
+        "overall_score": 0.6,
+        "raw_field_difference_count": 7,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.sections[0].virtual_size",
+          "raw.sections[0].file_size",
+          "raw.sections[0].entropy_scaled",
+          "raw.content_chunks",
+          "raw.content_bytes_sampled",
+          "raw.content_chunks_total"
+        ],
+        "shared_feature_count": 14,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.600000 across 4 available component(s); 14 shared, 8 different, 0 unavailable feature group(s); 7 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "section raw size 1500 vs 5120 bytes (different size bucket)",
+      "field_changed": "section_sizes_entropy",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": true,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "exact_section_sizes_and_entropy": {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 1.0,
+            "metadata": 0.833333,
+            "sections": 0.5
+          },
+          "overall": 0.541667
+        },
+        "file_size": {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 1.0,
+            "metadata": 0.714286,
+            "sections": 0.666667
+          },
+          "overall": 0.576191
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.333333,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 0.8
+        },
+        "overall": 0.763333
+      },
+      "case": "entropy_same_band_small_change",
+      "comparison_id": "sim-c40b3719c6cb85271e7c6d40941af415846fd4e6946236e1ad73c27714a053a3",
+      "default": {
+        "components": {
+          "content": 0.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 2,
+        "exact_identical": false,
+        "overall_score": 0.75,
+        "raw_field_difference_count": 2,
+        "raw_field_differences": [
+          "raw.sections[0].entropy_scaled",
+          "raw.content_chunks"
+        ],
+        "shared_feature_count": 16,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.750000 across 4 available component(s); 16 shared, 2 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "byte histograms with 16 vs 17 symbols (entropy 4.0 vs 4.09, same 0.5 band)",
+      "field_changed": "section_sizes_entropy",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "exact_section_sizes_and_entropy": {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.714286
+          },
+          "overall": 0.65
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.166667,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 0.636364
+        },
+        "overall": 0.664394
+      },
+      "case": "entropy_important_change",
+      "comparison_id": "sim-a489b4d89691275a5b201429c8615284b9753cd2c737d16aa86f2c3e8dfd0d65",
+      "default": {
+        "components": {
+          "content": 0.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 0.666667
+        },
+        "different_feature_count": 7,
+        "exact_identical": false,
+        "overall_score": 0.633333,
+        "raw_field_difference_count": 3,
+        "raw_field_differences": [
+          "raw.sections[0].entropy_scaled",
+          "raw.content_chunks",
+          "raw.content_chunks_total"
+        ],
+        "shared_feature_count": 15,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.633333 across 4 available component(s); 15 shared, 7 different, 0 unavailable feature group(s); 3 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "16-symbol pattern vs pseudo-random high-entropy section",
+      "field_changed": "section_sizes_entropy",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": true,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "exact_section_sizes_and_entropy": {
+          "components": {
+            "content": 0.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.5
+          },
+          "overall": 0.575
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.818182,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 0.944444
+        },
+        "overall": 0.935101
+      },
+      "case": "section_name_case_only",
+      "comparison_id": "sim-312c28f97d78e1cdbf084b9b5c0ea739dbe133dda1ed2c12b604cf473208e81d",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 0,
+        "exact_identical": false,
+        "overall_score": 1.0,
+        "raw_field_difference_count": 1,
+        "raw_field_differences": [
+          "raw.sections[0].name"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 1 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "section name .text vs .TEXT",
+      "field_changed": "section_name_case",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "case_sensitive_sections": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.904762
+          },
+          "overall": 0.966667
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.818182,
+          "imports_exports": 0.5,
+          "metadata": 1.0,
+          "sections": 0.944444
+        },
+        "overall": 0.835101
+      },
+      "case": "imports_library_path_and_case",
+      "comparison_id": "sim-d616f90bfbfa479679a65b5b9beff74a77c261546443dddbd6d9ee32644562bd",
+      "default": {
+        "components": {
+          "content": 0.666667,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 2,
+        "exact_identical": false,
+        "overall_score": 0.916667,
+        "raw_field_difference_count": 4,
+        "raw_field_differences": [
+          "raw.sections[3].entropy_scaled",
+          "raw.import_libraries",
+          "raw.imported_functions",
+          "raw.content_chunks"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.916667 across 4 available component(s); 32 shared, 2 different, 0 unavailable feature group(s); 4 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "same-length import strings: library path/case and function case differ only",
+      "field_changed": "imports_exports_case_path",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "case_sensitive_imports_exports": {
+          "components": {
+            "content": 0.666667,
+            "imports_exports": 0.454545,
+            "metadata": 1.0,
+            "sections": 1.0
+          },
+          "overall": 0.807576
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.666667,
+          "imports_exports": 0.8,
+          "metadata": 1.0,
+          "sections": 0.944444
+        },
+        "overall": 0.857222
+      },
+      "case": "imports_important_function_change",
+      "comparison_id": "sim-55bc1fea2eb802c8d59043c8be4bfd1dcd224ef4e595a9ab2d6eb8ebfa57ab25",
+      "default": {
+        "components": {
+          "content": 0.666667,
+          "imports_exports": 0.777778,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 4,
+        "exact_identical": false,
+        "overall_score": 0.872222,
+        "raw_field_difference_count": 6,
+        "raw_field_differences": [
+          "raw.sections[3].virtual_size",
+          "raw.sections[3].file_size",
+          "raw.sections[3].entropy_scaled",
+          "raw.imported_functions",
+          "raw.content_chunks",
+          "raw.content_bytes_sampled"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.872222 across 4 available component(s); 32 shared, 4 different, 0 unavailable feature group(s); 6 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "CreateFileA replaced by WriteFile",
+      "field_changed": "imports_exports_case_path",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": true,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "case_sensitive_imports_exports": {
+          "components": {
+            "content": 0.666667,
+            "imports_exports": 0.777778,
+            "metadata": 1.0,
+            "sections": 1.0
+          },
+          "overall": 0.872222
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.818182,
+          "imports_exports": 0.8,
+          "metadata": 1.0,
+          "sections": 0.944444
+        },
+        "overall": 0.895101
+      },
+      "case": "exports_name_case_only",
+      "comparison_id": "sim-b13e0467d5e7178b917eaf23ee6a22af072bc0413cb8af00976d3654930eaeb0",
+      "default": {
+        "components": {
+          "content": 0.666667,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 2,
+        "exact_identical": false,
+        "overall_score": 0.916667,
+        "raw_field_difference_count": 3,
+        "raw_field_differences": [
+          "raw.sections[4].entropy_scaled",
+          "raw.exports",
+          "raw.content_chunks"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.916667 across 4 available component(s); 32 shared, 2 different, 0 unavailable feature group(s); 3 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "export names entry/helper vs ENTRY/Helper",
+      "field_changed": "imports_exports_case_path",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "case_sensitive_imports_exports": {
+          "components": {
+            "content": 0.666667,
+            "imports_exports": 0.777778,
+            "metadata": 1.0,
+            "sections": 1.0
+          },
+          "overall": 0.872222
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.666667,
+          "imports_exports": 0.8,
+          "metadata": 1.0,
+          "sections": 0.891892
+        },
+        "overall": 0.838829
+      },
+      "case": "exports_important_rename",
+      "comparison_id": "sim-97ceade683b2036ff26554e6fd69f7e197a98a31dc226cd098b30e1d0eb29485",
+      "default": {
+        "components": {
+          "content": 0.666667,
+          "imports_exports": 0.777778,
+          "metadata": 1.0,
+          "sections": 0.875
+        },
+        "different_feature_count": 6,
+        "exact_identical": false,
+        "overall_score": 0.828472,
+        "raw_field_difference_count": 7,
+        "raw_field_differences": [
+          "raw.file_metadata.overlay_size",
+          "raw.sections[4].virtual_size",
+          "raw.sections[4].file_size",
+          "raw.sections[4].entropy_scaled",
+          "raw.exports",
+          "raw.content_chunks",
+          "raw.content_bytes_sampled"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.828472 across 4 available component(s); 32 shared, 6 different, 0 unavailable feature group(s); 7 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "helper export renamed to different_export",
+      "field_changed": "imports_exports_case_path",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": true,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "case_sensitive_imports_exports": {
+          "components": {
+            "content": 0.666667,
+            "imports_exports": 0.777778,
+            "metadata": 1.0,
+            "sections": 0.875
+          },
+          "overall": 0.828472
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.818182,
+          "imports_exports": 0.894737,
+          "metadata": 1.0,
+          "sections": 0.944444
+        },
+        "overall": 0.914048
+      },
+      "case": "export_address_only",
+      "comparison_id": "sim-7b3f04c21d982df2a870ed92a133adb41764400a49584a190995a4243e49bc99",
+      "default": {
+        "components": {
+          "content": 0.666667,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 2,
+        "exact_identical": false,
+        "overall_score": 0.916667,
+        "raw_field_difference_count": 3,
+        "raw_field_differences": [
+          "raw.sections[4].entropy_scaled",
+          "raw.exports",
+          "raw.content_chunks"
+        ],
+        "shared_feature_count": 32,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.916667 across 4 available component(s); 32 shared, 2 different, 0 unavailable feature group(s); 3 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "first export function RVA changed by +0x20; names unchanged",
+      "field_changed": "exports_ordinal_address",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "export_ordinals_addresses": {
+          "components": {
+            "content": 0.666667,
+            "imports_exports": 0.818182,
+            "metadata": 1.0,
+            "sections": 1.0
+          },
+          "overall": 0.880303
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.5,
+          "imports_exports": 1.0,
+          "metadata": 0.875,
+          "sections": 0.8
+        },
+        "overall": 0.78
+      },
+      "case": "content_layout_offsets_changed",
+      "comparison_id": "sim-f5da03e4a945e2afcdf6a2f63b94f734d68fdb988952f69b0e5aaa3ac4b508fe",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 1.0
+        },
+        "different_feature_count": 0,
+        "exact_identical": false,
+        "overall_score": 1.0,
+        "raw_field_difference_count": 2,
+        "raw_field_differences": [
+          "raw.file_metadata.file_size",
+          "raw.sections[0].file_offset"
+        ],
+        "shared_feature_count": 18,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 18 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "same section bytes, file offsets shifted by +128",
+      "field_changed": "content_layout",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": false,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "content_with_layout": {
+          "components": {
+            "content": 0.5,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 1.0
+          },
+          "overall": 0.875
+        },
+        "section_offsets": {
+          "components": {
+            "content": 1.0,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.714286
+          },
+          "overall": 0.9
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 0.142857,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 0.636364
+        },
+        "overall": 0.658442
+      },
+      "case": "content_important_change",
+      "comparison_id": "sim-848dd77d8313fa4edcd0dedcd6ca387af828dbb01597cb635d755b670d8b5bbc",
+      "default": {
+        "components": {
+          "content": 0.0,
+          "imports_exports": 1.0,
+          "metadata": 1.0,
+          "sections": 0.666667
+        },
+        "different_feature_count": 8,
+        "exact_identical": false,
+        "overall_score": 0.633333,
+        "raw_field_difference_count": 3,
+        "raw_field_differences": [
+          "raw.sections[0].entropy_scaled",
+          "raw.content_chunks",
+          "raw.content_chunks_total"
+        ],
+        "shared_feature_count": 15,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.633333 across 4 available component(s); 15 shared, 8 different, 0 unavailable feature group(s); 3 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "same section structure/imports/metadata, entirely different section bytes",
+      "field_changed": "content",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": true,
+      "normalization_rule_mentions_field": true,
+      "single_field_ablations": {
+        "content_with_layout": {
+          "components": {
+            "content": 0.142857,
+            "imports_exports": 1.0,
+            "metadata": 1.0,
+            "sections": 0.666667
+          },
+          "overall": 0.669048
+        }
+      }
+    },
+    {
+      "all_normalizations_disabled": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 0.578947,
+          "sections": 1.0
+        },
+        "overall": 0.915789
+      },
+      "case": "architecture_x86_vs_x86_64",
+      "comparison_id": "sim-97f6d1b4735dae0f81f8a19da22060805ca2d67d8b13c9115904d9ae3015b1c3",
+      "default": {
+        "components": {
+          "content": 1.0,
+          "imports_exports": 1.0,
+          "metadata": 0.571429,
+          "sections": 1.0
+        },
+        "different_feature_count": 6,
+        "exact_identical": false,
+        "overall_score": 0.914286,
+        "raw_field_difference_count": 4,
+        "raw_field_differences": [
+          "raw.file_metadata.architecture",
+          "raw.file_metadata.machine_type",
+          "raw.file_metadata.bits",
+          "raw.file_metadata.image_base"
+        ],
+        "shared_feature_count": 14,
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.914286 across 4 available component(s); 14 shared, 6 different, 0 unavailable feature group(s); 4 raw field difference(s) listed",
+        "unavailable_features": []
+      },
+      "description": "PE32 x86 vs PE32+ x86-64 minimal images",
+      "field_changed": "metadata_architecture",
+      "harness_replay_matches_engine": true,
+      "important_change_expected": true,
+      "normalization_rule_mentions_field": false,
+      "single_field_ablations": {}
+    }
+  ],
+  "harness_replay_matches_engine_for_all_cases": true,
+  "important_change_tests_must_not_score_1_0": true,
+  "note": "Ablations are evaluated in this harness by adding back raw-field tokens; production V0.3.0 normalization was not modified. default score is the engine comparison; all_normalizations_disabled represents a raw-field token variant (not a production mode).",
+  "schema_version": "layertrace.v031.normalization-ablation.v1"
+}

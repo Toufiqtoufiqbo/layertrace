@@ -1,0 +1,10 @@
+{
+  "schema_vlimits": {
+  "max_strings_per_artifact": 1000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots":"evidence_id": "e22ebf11bcf5e"
+    }
+  "key_id":c e

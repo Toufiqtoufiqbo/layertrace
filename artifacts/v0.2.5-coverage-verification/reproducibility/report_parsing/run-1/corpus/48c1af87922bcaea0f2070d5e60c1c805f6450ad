@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrace.signv1",
+  "algorithm": "ece.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f0ซ28d5158619b9193666a8810d9916603a2c2",
+  "public_ion": "layb1ะห9eb96552fadf88045900ce13dd03",
+  "signature": "19acbe4d1a3319b9193.signv1",
+  "algorithm": "ece.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f0ซ28d5158619b9193666a8810d9916603a2c2",
+  "public_ion": "layb1549eb96552fadf88045900ce13dd03",
+  "signature": "19acbe4d1a3319b9193666a8810d9916603a2c2",
+  "public_ion": "layb1549eb96552fadf88045900666a8810d9916603a2c2",
+  "public_ion": "layb1549eb96552fadf88045900ce13dd03",
+  d1a33405331a185f5a40187177b4978e8f29087c707023ac3775d4593abe7b63a310b795ab9ea2941438fd6a8a8a47d66b633592eea"0.1.3"
+}

@@ -1,0 +1,150 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "sim-2f6b4d4c2e883c311ae11621c043121c4e865dcb03de4d2df7dcbe1af6363e17",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "artifact_a": {
+    "path": "zero-sections-a.exe",
+    "sha256": "a94ee55e85c7f21c0b72631e3535d469080702c7a359ec7321f7a87ba7cbb8aa",
+    "size_bytes": 512,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 0,
+    "import_library_count": 0,
+    "imported_function_count": 0,
+    "export_count": 0,
+    "content_chunk_count": 0,
+    "raw_fingerprint_sha256": "39cf185003614a46f9e9bf7478cb6b56c5e9084920a59af7b3a35933a22bacfc",
+    "normalized_fingerprint_sha256": "e2dfd1c8e1de042da759ee03622cd4ac82b3003721330a3372aa8f563d396947"
+  },
+  "artifact_b": {
+    "path": "zero-sections-b.exe",
+    "sha256": "1ca086fdf4dadd58acf6645ba58982d7d21417cfbff61460d954677a5b1e0d0a",
+    "size_bytes": 512,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 0,
+    "import_library_count": 0,
+    "imported_function_count": 0,
+    "export_count": 0,
+    "content_chunk_count": 0,
+    "raw_fingerprint_sha256": "47ff87aea2c0d2a5ee102b5c286620ef4ab1895618836969108e887b9dc0bf14",
+    "normalized_fingerprint_sha256": "e2dfd1c8e1de042da759ee03622cd4ac82b3003721330a3372aa8f563d396947"
+  },
+  "status": "STRUCTURALLY_COMPARED",
+  "comparable": true,
+  "exact_identity": {
+    "identical": false,
+    "sha256_a": "a94ee55e85c7f21c0b72631e3535d469080702c7a359ec7321f7a87ba7cbb8aa",
+    "sha256_b": "1ca086fdf4dadd58acf6645ba58982d7d21417cfbff61460d954677a5b1e0d0a",
+    "size_a": 512,
+    "size_b": 512,
+    "explanation": "SHA-256 digest differs; files are not byte-identical"
+  },
+  "overall_score": 1.0,
+  "components": [
+    {
+      "name": "metadata",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.266667,
+      "shared_count": 11,
+      "different_count": 0,
+      "shared_features": [
+        "arch=x86-64",
+        "bits=64",
+        "endian=little",
+        "entry_present=false",
+        "entry_section=none",
+        "file_align=512",
+        "format=PE",
+        "machine=34404",
+        "section_align=4096",
+        "section_count_bucket=0",
+        "size_bucket=10"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    },
+    {
+      "name": "sections",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.35,
+      "effective_weight": 0.466667,
+      "shared_count": 2,
+      "different_count": 0,
+      "shared_features": [
+        "count_bucket=0",
+        "order=8d4466677995102e79dd0c7591877db9"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    },
+    {
+      "name": "imports_exports",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.266667,
+      "shared_count": 0,
+      "different_count": 0,
+      "shared_features": [],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    },
+    {
+      "name": "content",
+      "available": false,
+      "score": null,
+      "weight": 0.25,
+      "effective_weight": 0.0,
+      "shared_count": 0,
+      "different_count": 0,
+      "shared_features": [],
+      "different_features": [],
+      "unavailable_reason": "no section content chunks on either input",
+      "feature_lists_truncated": false
+    }
+  ],
+  "shared_features": [
+    "metadata:arch=x86-64",
+    "metadata:bits=64",
+    "metadata:endian=little",
+    "metadata:entry_present=false",
+    "metadata:entry_section=none",
+    "metadata:file_align=512",
+    "metadata:format=PE",
+    "metadata:machine=34404",
+    "metadata:section_align=4096",
+    "metadata:section_count_bucket=0",
+    "metadata:size_bucket=10",
+    "sections:count_bucket=0",
+    "sections:order=8d4466677995102e79dd0c7591877db9"
+  ],
+  "different_features": [],
+  "unavailable_features": [
+    "content: no section content chunks on either input"
+  ],
+  "feature_lists_truncated": false,
+  "raw_field_differences": [
+    "raw.file_metadata.pe_timestamp"
+  ],
+  "raw_differences_truncated": false,
+  "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 3 available component(s); 13 shared, 0 different, 1 unavailable feature group(s); 1 raw field difference(s) listed",
+  "limitations": [
+    "similarity score is an analytical lead backed by listed features, not proof or probability",
+    "evaluation is structural only; it is not malware family detection or attribution",
+    "relocation-sensitive section bytes are not masked; see normalization records"
+  ]
+}

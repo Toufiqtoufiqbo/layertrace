@@ -1,0 +1,8 @@
+{
+  "schema_version": "layertrace.report.v0",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "iring"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schion": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size":": false
+}

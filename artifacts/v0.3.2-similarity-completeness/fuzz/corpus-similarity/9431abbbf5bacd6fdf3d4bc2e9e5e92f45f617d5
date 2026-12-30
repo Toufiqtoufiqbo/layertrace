@@ -1,0 +1,47 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698b#ac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated"ctural similarity"
+    },
+    {
+      "field": "raw.file_metadata.pe_timestamp",
+      "action": "removed from normalized metadata",
+      "reason": "linker build timestamp is build metadata, not executable structure"
+    },
+    {
+      "field": "raw.file_metadata.entry_point",
+      "action": "replaced by entry_point_present and entry_point_section",
+      "reason": "absolute entry address/RVA is relocation and image-base sensitive"
+    },
+    {
+      "field": "raw.sections[].virtual_address",
+      "action": "removed from normalized sections",
+      "reason": "absolute virtual addresses change under rebasing without changing structural shape"
+    },
+    {
+      "field": "raw.sections[].file_offset",
+      "action": "removed from normalized sections",
+      "reason": "file offsets change with layout and alignment padding"
+    },
+    {
+      "field": "raw.sections[].virtual_size,file_size",
+      "action": "reduced to size buckets and virtual-to-raw relation",
+      "reason": "exact sizes include alignment pad,
+    {
+      "field": "raw.exports[].ordinal,ada47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+}

@@ -1,0 +1,25 @@
+LayerTrace structural similarity comparison
+comparison id: sim-2f6b4d4c2e883c311ae11621c043121c4e865dcb03de4d2df7dcbe1af6363e17
+algorithm: layertrace.similarity.weighted-jaccard.v1 (fingerprint layertrace.fingerprint.v1)
+artifact A: D:\v031-corpus\cli tests\zero a.exe sha256=a94ee55e85c7f21c0b72631e3535d469080702c7a359ec7321f7a87ba7cbb8aa size=512 format=PE
+artifact B: D:\v031-corpus\cli tests\zero b.exe sha256=1ca086fdf4dadd58acf6645ba58982d7d21417cfbff61460d954677a5b1e0d0a size=512 format=PE
+status: STRUCTURALLY_COMPARED (comparable=true)
+exact identity: false (SHA-256 digest differs; files are not byte-identical)
+overall structural similarity: 1.000000
+components:
+  - metadata: 1.000000 weight=0.20 effective_weight=0.27 shared=11 different=0
+      shared: arch=x86-64, bits=64, endian=little, entry_present=false, entry_section=none, file_align=512, format=PE, machine=34404, section_align=4096, section_count_bucket=0, size_bucket=10
+  - sections: 1.000000 weight=0.35 effective_weight=0.47 shared=2 different=0
+      shared: count_bucket=0, order=8d4466677995102e79dd0c7591877db9
+  - imports_exports: 1.000000 weight=0.20 effective_weight=0.27 shared=0 different=0
+  - content: not_comparable weight=0.25 effective_weight=0.00 shared=0 different=0 unavailable=(no section content chunks on either input)
+unavailable features:
+  - content: no section content chunks on either input
+shared features (top 13): metadata:arch=x86-64, metadata:bits=64, metadata:endian=little, metadata:entry_present=false, metadata:entry_section=none, metadata:file_align=512, metadata:format=PE, metadata:machine=34404, metadata:section_align=4096, metadata:section_count_bucket=0, metadata:size_bucket=10, sections:count_bucket=0, sections:order=8d4466677995102e79dd0c7591877db9
+raw field differences (1 shown; truncated=false): raw.file_metadata.pe_timestamp
+summary: exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 3 available component(s); 13 shared, 0 different, 1 unavailable feature group(s); 1 raw field difference(s) listed
+limitations:
+  - similarity score is an analytical lead backed by listed features, not proof or probability
+  - evaluation is structural only; it is not malware family detection or attribution
+  - relocation-sensitive section bytes are not masked; see normalization records
+

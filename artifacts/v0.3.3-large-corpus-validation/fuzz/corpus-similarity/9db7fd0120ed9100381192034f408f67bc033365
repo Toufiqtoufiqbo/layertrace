@@ -1,0 +1,57 @@
+   "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "file_alignment": 1,
+      "overlay_size": 0,
+      "section_count": 1
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 16,
+        "file_offset": 432,
+        "file_size": 16,
+        "entropy_scaled": 0,
+        "executable": true,
+        "writable": false,
+        "readable": true
+      }
+    ],
+    "import_libraries": [],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c89a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "not sizes include alignment padding while coarse shape is structural"
+    },
+    {
+      "field": "raw.sections[].entropy_scaled",
+      "action": "reduced to 0.5 entropy band",
+      "reason": "minor compression/compiler variation should not erase structural agreement"
+    },
+    {
+      "field": "raw.sections[].name",
+      "action": "NUL/whitespace trimmed and ASCII lowercase",
+      "reason": "case-only decoration is non-semantic"
+    },
+    {
+      "field": "raw.section81

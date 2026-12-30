@@ -1,0 +1,25 @@
+{
+  "schema_version": "layertlayertrace.report.v1",
+  "tool": 4444444444444444444.44444444444444444444444444444444444444444444444444444444444": {
+    "path": "input",
+    "kmax_input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 754525793,
+    "ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿmax_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4ee9cd29ef65274f79dd
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_live_bytes": 35,
+    "enforcement": "checked before each extraction/decoding allocation; simultaneous parenth": "input",
+    "kind": "DIRECTORY",
+    "files_sserialization of this report1 with integrity.buffers are countedpty string"
+  }
+}

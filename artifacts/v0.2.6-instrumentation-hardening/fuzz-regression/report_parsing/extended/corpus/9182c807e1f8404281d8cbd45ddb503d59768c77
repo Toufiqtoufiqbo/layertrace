@@ -1,0 +1,12 @@
+{
+  "schema_version": "liyertrace.13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 	68435456,
+    "mlid Ut_sgnat

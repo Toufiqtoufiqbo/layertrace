@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "sim-18c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "artifact_a": {
+    "path": "metadata-only-a.eytical lead backed by listed features, not proof or probability",
+fnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiAbjrcksdltemufnvgowhpai1bjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdlt"desc:.idata|rw-|sz=8|rel=1|v2r=.edata",
+        "name:.idata",
+        "name:.rdata",
+        "name:.text",
+        "order=cc701c7e5770ca7e7fec41a6a45f4cca",
+   ly; it is not malware family detection or attribution",
+    "relocation-sen!itive section bytes are not masked; see normalization records"
+  ]
+}

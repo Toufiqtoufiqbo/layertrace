@@ -1,0 +1,35 @@
+{
+  "all_checks_ok": true,
+  "corpus_label": "real_v031_documented_corpus",
+  "direct_compare_wall_ms": 2484.847,
+  "direct_comparisons": 1291,
+  "direct_comparisons_file": "ground-truth/direct-comparisons-real.json",
+  "expected_complete_sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0",
+  "expected_indexed_sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d",
+  "fingerprint_load_wall_ms": 16742.933,
+  "mode_determinism": {
+    "complete": {
+      "all_page_sizes_agree_with_direct": true,
+      "identical_sequence_hash_across_page_sizes": true,
+      "page_sizes": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "sequence_sha256": "d4ea9a2706bb82820bf8de8c936d7065977ef6543bbbb460e474003a5f54b4b0"
+    },
+    "indexed": {
+      "all_page_sizes_agree_with_direct": true,
+      "identical_sequence_hash_across_page_sizes": true,
+      "page_sizes": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "sequence_sha256": "45f9acc818c7bcf32fe9eda8d26be99f0fa8ea7a2d2c359158eebfac54dcff6d"
+    }
+  },
+  "schema_version": "layertrace.v033.ground-truth-agreement.v1"
+}

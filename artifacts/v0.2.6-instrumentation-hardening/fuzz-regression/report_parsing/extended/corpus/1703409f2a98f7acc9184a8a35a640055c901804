@@ -1,0 +1,16 @@
+{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a×××××××××××××××××××××××××××××××××××××te.txt",
+      "kind": "UTF8_TEX9ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+        "evidence_type": "FILE_TYPE_DET9Z",
+  "input": {
+    "path": "input",
+   ECTORY",
+    "files_seen": 1,
+    "files_analyzed",
+      ki"etection_method": "content-h,
+20be93b4cc1a00bea5ca86a97e9bc0814,
+  "signeharacters",
+      "detection_cnt (UTF-8version": "0.1.3"
+}

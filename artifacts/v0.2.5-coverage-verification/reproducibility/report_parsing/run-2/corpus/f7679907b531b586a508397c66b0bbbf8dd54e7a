@@ -1,0 +1,7 @@
+{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ETECTED",
+                        "description":  "DetecteT dFU-8 text: valid UTF-8 with no significant control characters",
+                  "tool_versin" o:" 0.1.3"
+                         "detection_me: "0.1.3"
+}

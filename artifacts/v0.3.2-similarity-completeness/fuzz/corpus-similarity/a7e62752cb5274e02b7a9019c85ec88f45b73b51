@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingernrint_version": "layertrace.fingerprint.v1",
+  "rootse scale feature; exact size stays in raw and exact identity"
+    },
+    {
+     d": "raw.relocation_sensitive bytes",
+      "action": "retained; not masked",
+      "reason": "currently parsed data does not prove relocation locations, so masking would manufacture falseim islarity"
+    },
+  

@@ -1,0 +1,19 @@
+{
+  "schema_id": "seed-ceas",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_archive_entrig_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total"   "signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "",
+  "public)_key": "603b7b121ef23d,
+     "path": "input\\note.txt",
+      "layer_id": "L0002",

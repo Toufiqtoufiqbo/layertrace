@@ -1,0 +1,9 @@
+﻿[2026-12-18T08:11:59.4401023-08:00] START deep-fuzz targets=pe,elf,macho,zip_consistency,layer-engine,report_parsing,graph
+[2026-12-18T08:17:17.8095799-08:00] DONE target=pe exit=0 dur=302.15s cov=773 ft=3672 exec=1212700 exec/s=4028 new=1559 files=4158->5717 bytes=2120155->2964995 peakWS=37.3MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T08:22:36.9414416-08:00] DONE target=elf exit=0 dur=302.33s cov=660 ft=3262 exec=1652464 exec/s=5489 new=1668 files=4136->5804 bytes=857542->1269165 peakWS=36.1MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T08:28:02.2158331-08:00] DONE target=macho exit=0 dur=302.41s cov=487 ft=2170 exec=1957440 exec/s=6503 new=1328 files=3588->4916 bytes=527090->948333 peakWS=35.4MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T08:33:09.2322408-08:00] DONE target=zip_consistency exit=0 dur=301.9s cov=435 ft=2073 exec=5214655 exec/s=17324 new=412 files=1107->1519 bytes=1027971->1465214 peakWS=32.6MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T08:48:32.2328911-08:00] DONE target=layer-engine exit=0 dur=902.92s cov=2284 ft=12428 exec=3437915 exec/s=3811 new=4702 files=4236->8938 bytes=784207->2161536 peakWS=43.1MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T09:04:11.7895181-08:00] DONE target=report_parsing exit=0 dur=903.25s cov=4280 ft=9384 exec=4517413 exec/s=5008 new=9099 files=6003->15102 bytes=3287847->6537910 peakWS=42.7MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T09:19:49.2111806-08:00] DONE target=graph exit=0 dur=903.27s cov=7233 ft=22531 exec=2238721 exec/s=2481 new=6923 files=5541->12464 bytes=32209086->51130166 peakWS=66.5MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T09:19:49.2191579-08:00] ALL DONE targets=7

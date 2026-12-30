@@ -1,0 +1,291 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v2",
+  "root": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-v032-cli\\corpus with space & unicode-Ù…Ù„Ù",
+  "limits": {
+    "max_file_size": 67108864,
+    "max_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 67108864,
+    "max_content_chunks": 4096,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_string_bytes": 256,
+    "max_explanation_features": 32,
+    "max_results": 2,
+    "max_candidate_pairs": 5,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0.0,
+  "entries": [
+    {
+      "path": "different-sha-a.exe",
+      "sha256": "f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "2d44e49b4981501d360080e38cdd8b776cde8ac0511b97df5f5db75e794e3580"
+    },
+    {
+      "path": "different-sha-b.exe",
+      "sha256": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "4855d53efedf9780af8826a41cf16a1b1b5d101bcbd6dc42543286cde9dfdfcb"
+    },
+    {
+      "path": "identical-a.exe",
+      "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "71bd5e1f886390c853ea44b21c7d0a873320585ad1e36250a330837143f5d3ad"
+    },
+    {
+      "path": "identical-b.exe",
+      "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "71bd5e1f886390c853ea44b21c7d0a873320585ad1e36250a330837143f5d3ad"
+    },
+   
+{       "path": "metadata-only-a.exe",
+      "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "71bd5e1f886390c853ea44b21c7d0a873320585ad1e36250a330837143f5d3ad"
+    },
+    {
+      "path": "metadata-only-b.exe",
+      "sha256": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "71bd5e1f886390c853ea44b21c7d0a873320585ad1e36250a330837143f5d3ad"
+    },
+    {
+      "path": "similar-sections-a.exe",
+      "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "71bd5e1f886390c853ea44b21c7d0a873320585ad1e36250a330837143f5d3ad"
+    },
+    {
+      "path": "similar-sections-b.exe",
+      "sha256": "4a9960bbc3337e1901cc1897797186f82bc8c85cd6d4ff0869ba8eee5958d927",
+      "size_bytes": 5120,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "57e686100a295bb3d92a74493640441afc335b490eab7e3ac0a0a1329be0b88a"
+    }
+  ],
+  "skipped_count": 0,
+  "skipped_sample": [],
+  "candidate_pairs": 5,
+  "pairs_evaluated": 5,
+  "pairs_truncated": true,
+  "total_matches": 5,
+  "matches": [
+    {
+      "rank": 1,
+      "comparison": {
+        "schema_version": "layertrace.similarity.comparison.v1",
+        "comparison_id": "sim-4d30742efe8e40468023414321aa2af192573c6bef9b05c5e0af63fb6fadff60",
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "fingerprint_version": "layertrace.fingerprint.v2",
+        "artifact_a": {
+          "path": "different-sha-a.exe",
+          "sha256": "f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441",
+          "size_bytes": 5120,
+          "format": "PE",
+          "architecture": "x86-64",
+          "machine_type": 34404,
+          "endianness": "little",
+          "bits": 64,
+          "section_count": 5,
+          "import_library_count": 2,
+          "imported_function_count": 4,
+          "export_count": 2,
+          "content_chunk_count": 5,
+          "raw_fingerprint_sha256": "e0baafb02aa00c765479c1ce3923338127a79d904c60d9cb882088d886244c4b",
+          "normalized_fingerprint_sha256": "2d44e49b4981501d360080e38cdd8b776cde8ac0511b97df5f5db75e794e3580"
+        },
+        "artifact_b": {
+          "path": "different-sha-b.exe",
+          "sha256": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+          "size_bytes": 5120,
+          "format": "PE",
+          "architecture": "x86-64",
+          "machine_type": 34404,
+          "endianness": "little",
+          "bits": 64, "different_features": [],
+            "unavailable_reason": null,
+            "feature_lists_truncated": false
+          },
+          {
+            "name": "sections",
+            "available": true,
+            "score": 1.0,
+            "weight": 0.35,
+            "effective_weight": 0.35,
+            "shared_count": 15,
+            "different_count": 0,
+            "shared_features": [
+              "count_bucket=3",
+              "desc:.data|rw-|sz=10|rel=3|v2r=equal|ent=9",
+              "desc:.edata|r--|sz=7|rel=1|v2r=equal|ent=6",
+              "desc:.idata|rw-|sz=8|rel=1|v2r=equal|ent=6",
+              "desc:.rdata|r--|sz=10|rel=5|v2r=equal|ent=9",
+              "desc:.text|r-x|sz=11|rel=10|v2r=equal|ent=9",
+              "name:.data",
+              "name:.edata",
+              "name:.idata",
+              "name:.rdata",
+              "name:.text",
+              "order=cc351c7e5770ca7e7fec41a6a45f4cca",
+              "perm:r--",
+              "perm:r-x",
+              "perm:rw-"
+            ],
+            "different_features": [],
+            "unavailable_reason": null,
+            "feature_lists_truncated": false
+          },
+          {
+            "name": "imports_exports",
+            "available": true,
+            "score": 1.0,
+            "weight": 0.2,
+            "effective_weight": 0.2,
+            "shared_count": 8,
+            "different_count": 0,
+            "shared_features": [
+              "api:kernel32.dll!closehandle",
+              "api:kernel32.dll!createfilea",
+              "api:kernel32.dll!readfile",
+              "api:user32.dll!messageboxa",
+              "exp:entry",
+              "exp:helper",
+              "lib:kernel32.dll",
+              "lib:user32.dll"
+            ],
+            "different_features": [],
+            "unavailable_reason": null,
+            "feature_lists_truncated": false
+          },
+          {
+            "name": "content",
+       "content:chunk:0b462b677e942f0ee1e7b2541d1120e5",
+          "content:chunk:a560f20045322c35f5b1218d713a067e",
+          "content:chunk:a6dbe6fe9b7868d899a315dff4ef9d87",
+          "content:chunk:b9d0cefd3eadea41db24933929158ca4"
+        ],
+        "unavailable_features": [],
+        "feature_lists_truncated": true,
+        "raw_field_differences": [
+          "raw.sections[0].entropy_scaled",
+          "raw.sections[1].entropy_scaled",
+          "raw.content_chunks",
+          "raw.content_coverage"
+        ],
+        "raw_differences_truncated": false,
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.857143 across 4 available component(s); 32 shared, 4 different, 0 unavailable feature group(s); 4 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)",
+        "limitations": [
+          "similarity score is an analytical c1",
+        "format": "PE"
+      },
+      {
+        "candidate_ordinal": 9,
+        "path_a": "different-sha-b.exe",
+        "path_b": "metadata-only-a.exe",
+        "sha256_a": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+        "sha256_b": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "format": "PE"
+      },
+      {
+        "candidate_ordinal": 10,
+        "path_a": "different-sha-b.exe",
+        "path_b": "metadata-only-b.exe",
+        "sha256_a": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+        "sha256_b": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+        "format": "PE"
+      },
+      {
+        "candidate_ordinal": 11,
+        "path_a": "different-sha-b.exe",
+        "path_b": "similar-sections-a.exe",
+        "sha256_a": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+        "sha256_b": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "format": "PE"
+      },
+      {
+        "candidate_ordinal": 12,
+        "path_a": "different-sha-b.exe",
+        "path_b": "similar-sections-b.exe",
+        "sha256_a": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+        "sha256_b": "4a9960bbc3337e1901cc1897797186f82bc8c85cd6d4ff0869ba8eee5958d927",
+        "format": "PE"
+      },
+      {
+        "candidate_ordinal": 13,
+        "path_a": "identical-a.exe",
+        "path_b": "identical-b.exe",
+        "sha256_a": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "sha256_b": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "format": "PE"
+      },
+      {
+        "candidate_ordinal": 14,
+        "path_a": "identical-a.exe",
+        "path_b": "metadata-only-a.exe",
+        "sha256_a": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+      at": "PE"
+      },
+      {
+        "candidate_ordinal": 10,
+        "path_a": "different-sha-b.exe",
+        "path_b": "metadata-only-b.exe",
+        "sha256_a": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+        "sha256_b": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+        "format": "PE"
+      },
+      {
+        "candidate_ordinal": 11,
+        "path_a": "different-sha-b.exe",
+        "path_b": "similar-sections-a.exe",
+        "sha256_a": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+        "sha256_b": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "format": "PE"
+      },
+        {
+        "candidate_ordinal": 20,
+        "path_a": "identical-b.exe",
+        "path_b": "similar-sections-a.exe",
+        "sha256_a": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "sha256_b": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+        "format": "PE"
+      }
+    ],
+    "unexamined_pair_sample_truncated": true,
+    "candidate_enumeration_rule": "indexed-v2: same-format pairs (i,j) sorted by relative path ordinal; selected by rare evidence tokens (df<=max(3,ceil(25% of same-format files))), structural profile buckets, and incomplete-surface safety bucket; sections names alone excluded",
+    "matching_pairs_in_evaluated_batch": 5,
+    "displayed_pairs": 2,
+    "remaining_matching_pairs_in_batch": 3,
+    "display_truncated": true,
+    "display_truncation_reason": "DISPLAY_PAGE_LIMIT",
+    "continuation_available": true,
+    "continuation_action": "NEXT_PAGE",
+    "pagination": {
+      "page_number": 1,
+      "page_size": 2,
+      "matches_emitted_before_page": 0,
+      "match_offset_in_batch": 0,
+      "batch_matches_total": 5,
+      "returned_matches": 2,
+      "remaining_matches_in_batch": 3,
+      "rank_scope": "EVALUATION_BATCH_RANK",
+      "batch_rank_start": 1,
+      "continuation_available": true,
+      "continuation_action": "NEXT_PAGE",
+      "next_cursor": "ltc1.7b22637572736f725f76657273696f6e223a226c6179657274726163652e73696d696c61726974792e637572736f722e7631222c22736e617073686f745f6964223a2230653335653739383730626564353966393661353064343432303566616330373434626662643966623039313632306563656134313861316564653963616137222c2271756572795f6964223a2234363261646564653636633661643532663334636562376239366136656231653562643436636564626564343831613036643339396433386530363333346438222c2263616e6469646174655f636f756e74223a32382c2263616e6469646174655f656e756d65726174696f6e5f7472756e6361746564223a66616c73652c2262617463685f7374617274223a302c2262617463685f656e64223a352c226d617463685f6f6666736574223a322c2270616765735f656d6974746564223a312c226d6174636865735f656d6974746564223a327d.87113f9571a2536c658281eef12b917e0d23f0b7794711afe2778e8f9b7c759d"
+    }
+  }
+}

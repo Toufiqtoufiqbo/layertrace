@@ -1,0 +1,241 @@
+{
+  "fingerprint_version": "layertrace.fingerprint.v2",
+  "note": "Threshold-free ranking quality on preserved V0.3.1 labels using continuously ranked v2 scores. Positive counts per held-out format are tiny; metrics are descriptive, not population claims. No weights or algorithm were changed.",
+  "schema_version": "layertrace.v032.ranking-metrics.v1",
+  "schemes": {
+    "variant_vs_all_other_origin": {
+      "all_splits": {
+        "ELF": {
+          "average_precision": 0.9945054945054945,
+          "insufficient_sample": false,
+          "negatives": 164,
+          "positives": 13,
+          "roc_auc": 0.9995309568480301
+        },
+        "MACH_O": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 12,
+          "positives": 6,
+          "roc_auc": 1.0
+        },
+        "PE": {
+          "average_precision": 0.8993116059132683,
+          "insufficient_sample": false,
+          "negatives": 167,
+          "positives": 17,
+          "roc_auc": 0.9834448749559704
+        }
+      },
+      "calibration": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 40,
+          "positives": 4,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": 1.0,
+          "insufficient_sample": true,
+          "negatives": 4,
+          "positives": 2,
+          "roc_auc": 1.0
+        },
+        "PE": {
+          "average_precision": 1.0,
+          "insufficient_sample": true,
+          "negatives": 26,
+          "positives": 2,
+          "roc_auc": 1.0
+        }
+      },
+      "development": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 88,
+          "positives": 6,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": 1.0,
+          "insufficient_sample": true,
+          "negatives": 4,
+          "positives": 2,
+          "roc_auc": 1.0
+        },
+        "PE": {
+          "average_precision": 0.9676989676989678,
+          "insufficient_sample": false,
+          "negatives": 76,
+          "positives": 12,
+          "roc_auc": 0.9945175438596491
+        }
+      },
+      "development+calibration": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 128,
+          "positives": 10,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 8,
+          "positives": 4,
+          "roc_auc": 1.0
+        },
+        "PE": {
+          "average_precision": 0.9350066342326403,
+          "insufficient_sample": false,
+          "negatives": 102,
+          "positives": 14,
+          "roc_auc": 0.9880952380952381
+        }
+      },
+      "test": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 36,
+          "positives": 3,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": 1.0,
+          "insufficient_sample": true,
+          "negatives": 4,
+          "positives": 2,
+          "roc_auc": 1.0
+        },
+        "PE": {
+          "average_precision": 0.7666666666666666,
+          "insufficient_sample": false,
+          "negatives": 65,
+          "positives": 3,
+          "roc_auc": 0.9641025641025641
+        }
+      }
+    },
+    "variant_vs_different_toolchain": {
+      "all_splits": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 104,
+          "positives": 13,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 4,
+          "positives": 6,
+          "roc_auc": 1.0
+        },
+        "PE": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 110,
+          "positives": 17,
+          "roc_auc": 1.0
+        }
+      },
+      "calibration": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 24,
+          "positives": 4,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": null,
+          "insufficient_sample": true,
+          "negatives": 0,
+          "positives": 2,
+          "roc_auc": null
+        },
+        "PE": {
+          "average_precision": 1.0,
+          "insufficient_sample": true,
+          "negatives": 16,
+          "positives": 2,
+          "roc_auc": 1.0
+        }
+      },
+      "development": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 48,
+          "positives": 6,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": null,
+          "insufficient_sample": true,
+          "negatives": 0,
+          "positives": 2,
+          "roc_auc": null
+        },
+        "PE": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 44,
+          "positives": 12,
+          "roc_auc": 1.0
+        }
+      },
+      "development+calibration": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 72,
+          "positives": 10,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": null,
+          "insufficient_sample": true,
+          "negatives": 0,
+          "positives": 4,
+          "roc_auc": null
+        },
+        "PE": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 60,
+          "positives": 14,
+          "roc_auc": 1.0
+        }
+      },
+      "test": {
+        "ELF": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 32,
+          "positives": 3,
+          "roc_auc": 1.0
+        },
+        "MACH_O": {
+          "average_precision": 1.0,
+          "insufficient_sample": true,
+          "negatives": 4,
+          "positives": 2,
+          "roc_auc": 1.0
+        },
+        "PE": {
+          "average_precision": 1.0,
+          "insufficient_sample": false,
+          "negatives": 50,
+          "positives": 3,
+          "roc_auc": 1.0
+        }
+      }
+    }
+  }
+}

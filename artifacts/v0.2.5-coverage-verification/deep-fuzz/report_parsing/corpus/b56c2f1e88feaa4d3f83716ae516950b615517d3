@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+"layer_i[": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": 																							{
+    "tool_versino":  "0.1.3",
+    "records":  [
+				qqqqqqqqqqqqqqqqqqqqifact  

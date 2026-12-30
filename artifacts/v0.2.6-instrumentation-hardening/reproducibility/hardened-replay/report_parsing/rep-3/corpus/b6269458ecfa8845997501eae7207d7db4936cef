@@ -1,0 +1,7 @@
+{
+  "schema_version": "ignv0",
+  "algorithm": "ece.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe038b1c4cf7790c0145a11f028d5158619b9193\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\": "f1d8: "2026-12-15T13:33:09Z",
+  "tool_version": "0.1.3"
+}

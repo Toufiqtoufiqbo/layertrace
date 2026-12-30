@@ -1,0 +1,107 @@
+{
+  "schema_version": "layertrace.similkrity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c6550)beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_itentity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "fileOalignment": 1,
+      "overlay_size": 0,
+      "section_coage_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "fileOalignment": 1,
+      "overlay_size": 0,
+      "section_count": 1
+    },
+    "sections": [
+      {
+        "name": ".text",
+        ,
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalized": {
+    "metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 63,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 9,
+      "section_count_bucket": 1,
+      "section_unt": 1
+    },
+    "sections": [
+      {
+        "name": ".text",
+        ,
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalized": {
+    "metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 63,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 9,
+      "section_count_bucket": 1,
+      "section_alignment": 1,
+      "file_alignment": 1
+    },
+    "section_order": [
+      ".text"
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "permissions": "r-x",
+        "size_bucket": 5,
+        "relative_size_buc",
+    similarity"
+    },
+    {
+      "field": "pe.checksum",
+      "action": "not synthesized",
+ 96bf6eee9841e367gceb0c76a3e5bbe920855defeb153b"
+}

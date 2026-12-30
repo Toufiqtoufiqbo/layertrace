@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity cursor: cursor payload JSON is invalid
+  caused by: invalid similarity cursor: cursor payload JSON is invalid

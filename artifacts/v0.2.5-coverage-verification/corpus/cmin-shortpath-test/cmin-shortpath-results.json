@@ -1,0 +1,62 @@
+﻿{
+    "captured":  "2026-12-18T09:27:05.5092392-08:00",
+    "original_workspace":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace",
+    "short_workspace":  "D:\\v25cmin",
+    "original_path_has_space":  true,
+    "short_path_has_space":  false,
+    "libfuzzer_sha256":  "f3abc3f125c01dd93f7a542bb3d87657a5622efef021577499b3125d6431bed6",
+    "binary_path":  "D:\\v25cmin\\fuzz\\target\\x86_64-pc-windows-gnu\\release\\zip_consistency.exe",
+    "binary_sha256":  "67bd52e28b28ffcd48871b166d9d3bcf189f8f590b0e5240c96259d5bc23839d",
+    "source_corpus":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\deep-fuzz\\zip_consistency\\corpus",
+    "source_files_before":  1519,
+    "source_bytes_before":  1465214,
+    "source_content_hash_before":  "ce49dddfda57a717cc7119b3f84be9df5400a072dd2ceba4e4e026185e75179a",
+    "source_files_after":  1519,
+    "source_bytes_after":  1465214,
+    "source_content_hash_after":  "ce49dddfda57a717cc7119b3f84be9df5400a072dd2ceba4e4e026185e75179a",
+    "working_copy_before":  {
+                                "files":  1519,
+                                "bytes":  1465214
+                            },
+    "working_copy_after":  {
+                               "files":  340,
+                               "bytes":  311694
+                           },
+    "success_case":  {
+                         "exit_code":  0,
+                         "timed_out":  false,
+                         "duration_ms":  160967.4,
+                         "flags":  {
+                                       "exit_code_zero":  true,
+                                       "child_merge_outer_ran":  true,
+                                       "child_merge_success":  true,
+                                       "failed_marker":  false,
+                                       "no_file_attributes_error":  true,
+                                       "output_dir_replaced":  true,
+                                       "output_changed":  true,
+                                       "temp_cleanup":  true,
+                                       "source_preserved":  true
+                                   }
+                     },
+    "space_path_case":  {
+                            "exit_code":  0,
+                            "timed_out":  false,
+                            "duration_ms":  11251.6,
+                            "failed_marker":  false,
+                            "child_attr_error":  false,
+                            "corpus_unchanged":  false
+                        },
+    "missing_corpus_case":  {
+                                "exit_code":  0,
+                                "timed_out":  false,
+                                "duration_ms":  951.7,
+                                "failed_marker":  true
+                            },
+    "coverage":  {
+                     "before_cov_range":  "435..435",
+                     "after_cov_range":  "435..435",
+                     "before_ft_range":  "2073..2073",
+                     "after_ft_range":  "2073..2073",
+                     "pc_retained":  true
+                 }
+}

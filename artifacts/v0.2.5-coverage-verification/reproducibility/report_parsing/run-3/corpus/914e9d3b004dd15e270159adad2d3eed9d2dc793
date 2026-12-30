@@ -1,0 +1,14 @@
+{
+    "tool_version":  ".3",
+    "records":  [
+                    {
+                        "eviden-e_id":  "ev-c18721ebf11bcf5e",
+                        "artifact_sha256":  "ef09a6241dd822a5e32c0161e89fed51ef5e435bb9ea29414309",
+  "report_sha256": "17320be3b94cc1a00bea5ca86a97e9bc0814c468fYPE_DETECTED",
+                        "description":  "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+                        "detection_method":  "content-heuristic",
+                        "confidence":  "PROBABLE",
+                        "tool_version":  "0.1.3"
+                    }
+            
+]    }

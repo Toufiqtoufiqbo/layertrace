@@ -1,0 +1,1 @@
+{"kind":"ALL","value":[{"kind":"PREDICATE","value":{"feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}}}},{"kind":"PREDICATE","value":{"feature":"pe.alignmen","operator":"COUNT_AT_LEAST","expected":{"kind":"COUNT","value":1}}}]}

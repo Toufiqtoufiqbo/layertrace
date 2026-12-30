@@ -1,0 +1,50 @@
+LayerTrace corpus similarity search
+root: C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.3.3-large-corpus-validation\work\v033-cli\corpus with space & unicode-├ÖΓÇª├ÖΓÇ₧├Ö┬ü
+algorithm: layertrace.similarity.weighted-jaccard.v1 (fingerprint layertrace.fingerprint.v2)
+indexed=8 skipped=0 candidates=5 evaluated=5 pairs_truncated=true min_score=0.000000 total_matches=5 shown=2 matches_truncated=true
+search: mode=BOUNDED candidate_basis=INDEXED_V2_EVIDENCE_BLOCKS candidate_filter_version=layertrace.candidate-filter.v2 search_status=PARTIAL complete_search=false
+identity: snapshot_id=0e35e79870bed59f96a50d44205fac0744bfbd9fb091620ecea418a1ede9caa7 query_id=462adede66c6ad52f34ceb7b96a6eb1e5bd46cedbed481a06d399d38e06334d8 accounting_version=layertrace.similarity.search-accounting.v1 cursor_version=layertrace.similarity.cursor.v1
+file_accounting: input_files=8 indexed_files=8 excluded_files=0
+pair_accounting: total_pairs_all_input_files=28 indexed_unordered_pairs=28 possible_comparable_pairs=28 candidate_pairs_available=28 candidate_enumeration_truncated=false skipped_by_candidate_filter=Some(0) candidate_filter_reduction=Some(0.0)
+evaluation_accounting: batch_start=0 batch_planned_end=5 batch_evaluated_end=5 pairs_evaluated_in_batch=5 pairs_unexamined_in_batch=0 pairs_evaluated_in_session=5 pairs_unexamined=23 unexamined_reason=Some("CANDIDATE_PAIR_BUDGET") search_truncation_reasons=["CANDIDATE_PAIR_BUDGET"]
+match_accounting: matching_pairs_in_evaluated_batch=5 displayed_pairs=2 remaining_matching_pairs_in_batch=3 display_truncated=true display_truncation_reason=Some("DISPLAY_PAGE_LIMIT")
+pagination: page_number=1 page_size=2 matches_emitted_before_page=0 match_offset_in_batch=0 batch_rank_start=1 rank_scope=EVALUATION_BATCH_RANK continuation_available=true continuation_action=NEXT_PAGE
+next_cursor: ltc1.7b22637572736f725f76657273696f6e223a226c6179657274726163652e73696d696c61726974792e637572736f722e7631222c22736e617073686f745f6964223a2230653335653739383730626564353966393661353064343432303566616330373434626662643966623039313632306563656134313861316564653963616137222c2271756572795f6964223a2234363261646564653636633661643532663334636562376239366136656231653562643436636564626564343831613036643339396433386530363333346438222c22636f727075735f6b6579223a2264376433353933336264623639343464643533366437336463653062663863343062356364306664303862613362366230643639653463363833626163336161222c2263616e6469646174655f636f756e74223a32382c2263616e6469646174655f656e756d65726174696f6e5f7472756e6361746564223a66616c73652c2262617463685f7374617274223a302c2262617463685f656e64223a352c226d617463685f6f6666736574223a322c2270616765735f656d6974746564223a312c226d6174636865735f656d6974746564223a327d.71deffc305deff8a7ac04ed3367e106594c57a6ae8f04c21e11a53e61d4daba1
+first_unexamined_pair: ordinal=5 format=PE A=different-sha-a.exe (f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441) B=similar-sections-a.exe (6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1)
+last_evaluated_pair: ordinal=4 format=PE A=different-sha-a.exe B=metadata-only-b.exe
+unexamined_pair_sample: showing=16 truncated=true (deterministic continuation enumeration)
+  - ordinal=5 PE A=different-sha-a.exe B=similar-sections-a.exe
+  - ordinal=6 PE A=different-sha-a.exe B=similar-sections-b.exe
+  - ordinal=7 PE A=different-sha-b.exe B=identical-a.exe
+  - ordinal=8 PE A=different-sha-b.exe B=identical-b.exe
+  - ordinal=9 PE A=different-sha-b.exe B=metadata-only-a.exe
+  - ordinal=10 PE A=different-sha-b.exe B=metadata-only-b.exe
+  - ordinal=11 PE A=different-sha-b.exe B=similar-sections-a.exe
+  - ordinal=12 PE A=different-sha-b.exe B=similar-sections-b.exe
+  - ordinal=13 PE A=identical-a.exe B=identical-b.exe
+  - ordinal=14 PE A=identical-a.exe B=metadata-only-a.exe
+  - ordinal=15 PE A=identical-a.exe B=metadata-only-b.exe
+  - ordinal=16 PE A=identical-a.exe B=similar-sections-a.exe
+  - ordinal=17 PE A=identical-a.exe B=similar-sections-b.exe
+  - ordinal=18 PE A=identical-b.exe B=metadata-only-a.exe
+  - ordinal=19 PE A=identical-b.exe B=metadata-only-b.exe
+  - ordinal=20 PE A=identical-b.exe B=similar-sections-a.exe
+candidate_enumeration_rule: indexed-v2: same-format pairs (i,j) sorted by relative path ordinal; selected by rare evidence tokens (df<=max(3,ceil(25% of same-format files))), structural profile buckets, and incomplete-surface safety bucket; sections names alone excluded
+search status: PARTIAL ΓÇö not all candidate pairs were examined; this page is not an exhaustive search result. Use next_cursor to continue when continuation is available.
+execution: no V0.3.3 snapshot/memory metadata (disabled or legacy document)
+#1 score=0.857143 exact=false status=STRUCTURALLY_COMPARED A=different-sha-a.exe (f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441) B=different-sha-b.exe (5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed) id=sim-4d30742efe8e40468023414321aa2af192573c6bef9b05c5e0af63fb6fadff60
+    components: metadata=1.000000(available=true,eff=0.2000) sections=1.000000(available=true,eff=0.3500) imports_exports=1.000000(available=true,eff=0.2000) content=0.428571(available=true,eff=0.2500)
+    availability_signature: metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000
+    content_coverage: status=FULL fully_examined_content=true scope=FULLY_EXAMINED_SECTION_CONTENT hides_byte_difference=false disclosure=content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.
+    shared: content:chunk:3fbb720d8db6a969a0cb0dbf9a81cb26, content:chunk:d46c52c8331117734d39ae68ae7cabeb, content:chunk:e43c4cb6b6f6c0d8cb8d08759a13cd43, imports_exports:api:kernel32.dll!closehandle, imports_exports:api:kernel32.dll!createfilea, imports_exports:api:kernel32.dll!readfile, imports_exports:api:user32.dll!messageboxa, imports_exports:exp:entry
+    different: content:chunk:0b462b677e942f0ee1e7b2541d1120e5, content:chunk:a560f20045322c35f5b1218d713a067e, content:chunk:a6dbe6fe9b7868d899a315dff4ef9d87, content:chunk:b9d0cefd3eadea41db24933924579ca4
+    summary: exact identity: false (SHA-256 differs); structural similarity = 0.857143 across 4 available component(s); 32 shared, 4 different, 0 unavailable feature group(s); 4 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)
+#2 score=0.812500 exact=false status=STRUCTURALLY_COMPARED A=different-sha-a.exe (f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441) B=identical-a.exe (6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1) id=sim-d214efb4e9a6e7a0aabed45d3a98bbc6fba829b84375d31114f295bbc6f05d34
+    components: metadata=1.000000(available=true,eff=0.2000) sections=1.000000(available=true,eff=0.3500) imports_exports=1.000000(available=true,eff=0.2000) content=0.250000(available=true,eff=0.2500)
+    availability_signature: metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000
+    content_coverage: status=FULL fully_examined_content=true scope=FULLY_EXAMINED_SECTION_CONTENT hides_byte_difference=false disclosure=content score uses all valid declared section bytes and the complete deduplicated chunk-hash set for both inputs; no content sampling or truncation occurred.
+    shared: content:chunk:3fbb720d8db6a969a0cb0dbf9a81cb26, content:chunk:d46c52c8331117734d39ae68ae7cabeb, imports_exports:api:kernel32.dll!closehandle, imports_exports:api:kernel32.dll!createfilea, imports_exports:api:kernel32.dll!readfile, imports_exports:api:user32.dll!messageboxa, imports_exports:exp:entry, imports_exports:exp:helper
+    different: content:chunk:0b462b677e942f0ee1e7b2541d1120e5, content:chunk:3bd0a123bb3df00e17a34f98b56dc8d3, content:chunk:5dd91a85efee07cc450108b16215a2c0, content:chunk:9e2b94fe5b23753d2941ad25db5787ff, content:chunk:a6dbe6fe9b7868d899a315dff4ef9d87, content:chunk:e43c4cb6b6f6c0d8cb8d08759a13cd43
+    summary: exact identity: false (SHA-256 differs); structural similarity = 0.812500 across 4 available component(s); 32 shared, 6 different, 0 unavailable feature group(s); 2 raw field difference(s) listed; content_coverage=FULL (fully_examined_content=true)
+note: this is not the complete match list; see search accounting, display_truncated and continuation fields above
+

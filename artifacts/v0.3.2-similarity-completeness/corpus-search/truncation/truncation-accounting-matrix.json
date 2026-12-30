@@ -1,0 +1,632 @@
+{
+  "fixture_proof": {
+    "all_cursor_tests_passed": true,
+    "bounded_candidates_recovered": 115,
+    "bounded_pages": 6,
+    "cap_pages": 17,
+    "cap_pairs_recovered": 282,
+    "complete_pages": 6,
+    "complete_pairs_recovered": 282,
+    "cursor_validation_cases": 8
+  },
+  "real_cap50": [
+    {
+      "candidate_basis": "ALL_SAME_FORMAT_PAIRS",
+      "candidate_enumeration_rule": "complete: indexed entries sorted by relative path; pairs (i,j) with i<j and same format enumerated in (i,j) ordinal order; no candidate filter",
+      "candidate_pairs_available": 1291,
+      "complete_search": false,
+      "continuation_action": "NEXT_PAGE",
+      "continuation_available": true,
+      "displayed_matches": 5,
+      "first_unexamined_pair": {
+        "candidate_ordinal": 50,
+        "format": "ELF",
+        "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+        "path_b": "ELF/debian_gzip_bullseye_1_10_4_deb11u1_gzip.elf",
+        "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+        "sha256_b": "ba757f55ac46ded64366c7385fdc295e6e54abb2e138eebf960a7bdedcdf937e"
+      },
+      "last_evaluated_pair": {
+        "candidate_ordinal": 49,
+        "format": "ELF",
+        "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+        "path_b": "ELF/debian_gzip_bookworm_1_12_1_gzip.elf",
+        "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+        "sha256_b": "953d326212574b5ad3cbe5f87034b0c142b6e6d71bb619c51eaa3d2ce47f7e24"
+      },
+      "matches_truncated": true,
+      "mode": "COMPLETE",
+      "next_cursor_present": true,
+      "pairs_evaluated_in_batch": 50,
+      "pairs_truncated": true,
+      "pairs_unexamined": 1241,
+      "pairs_unexamined_reason": "CANDIDATE_PAIR_BUDGET",
+      "query_id": "4b4faeceaa3c26719d1add49ebd0638f7f0b389fd402bce8c6f9322979f239b7",
+      "search_status": "PARTIAL",
+      "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+      "total_matches_in_evaluated_batch": 50,
+      "unexamined_are_enumerable_by_rule": true,
+      "unexamined_high_score_ge_0_75_count": 7,
+      "unexamined_high_score_preview": [
+        {
+          "candidate_ordinal": 564,
+          "format": "ELF",
+          "relation": "same_origin_variant",
+          "sample_a": "github_delta_0_24_0_elf",
+          "sample_b": "github_delta_0_25_0_elf",
+          "score": 0.758977
+        },
+        {
+          "candidate_ordinal": 585,
+          "format": "ELF",
+          "relation": "same_origin_variant",
+          "sample_a": "github_fd_v10_5_1_elf",
+          "sample_b": "github_fd_v10_5_2_elf",
+          "score": 0.77031
+        },
+        {
+          "candidate_ordinal": 651,
+          "format": "MACH_O",
+          "relation": "same_origin_variant",
+          "sample_a": "github_fd_v10_5_1_mach_o",
+          "sample_b": "github_fd_v10_5_2_mach_o",
+          "score": 0.75306
+        },
+        {
+          "candidate_ordinal": 730,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "controlled_o2",
+          "sample_b": "controlled_o2_gc",
+          "score": 0.813384
+        },
+        {
+          "candidate_ordinal": 732,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "controlled_o2",
+          "sample_b": "controlled_os",
+          "score": 0.81
+        },
+        {
+          "candidate_ordinal": 764,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "controlled_o2_gc",
+          "sample_b": "controlled_os",
+          "score": 0.755157
+        },
+        {
+          "candidate_ordinal": 913,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "github_delta_0_24_0_pe",
+          "sample_b": "github_delta_0_25_0_pe",
+          "score": 0.767648
+        }
+      ],
+      "unexamined_pair_identities_visible": true,
+      "unexamined_pair_sample": [
+        {
+          "candidate_ordinal": 50,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/debian_gzip_bullseye_1_10_4_deb11u1_gzip.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "ba757f55ac46ded64366c7385fdc295e6e54abb2e138eebf960a7bdedcdf937e"
+        },
+        {
+          "candidate_ordinal": 51,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/debian_sed_bookworm_4_9_1_deb12u1_sed.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "72dcf1ad8560de658e925dfee171565e0c3f3be38236cf725846bc44971cf4b0"
+        },
+        {
+          "candidate_ordinal": 52,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/debian_sed_bullseye_4_7_1_sed.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "6baa01dd34e2b67590865b24b92cc9b6c43a2566e4803ea5630e41b00a846827"
+        },
+        {
+          "candidate_ordinal": 53,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/debian_tar_bookworm_1_34_dfsg_1_2_deb12u1_tar.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "4e11647a9c86fb8857768bd622c43ed0662d7019f60f5bdd12fb15ac5f087070"
+        },
+        {
+          "candidate_ordinal": 54,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/debian_tar_bullseye_1_34_dfsg_1_deb11u1_tar.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "8498b0a43e820b0f8ed5cc61accfdfadffc7bd43ff6b0a91256a09ffc19dad38"
+        },
+        {
+          "candidate_ordinal": 55,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_bat_v0_26_1_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "fe686142ae007618f92a9ece304bf5a83499436447ddb983baa1c144566451d2"
+        },
+        {
+          "candidate_ordinal": 56,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_bat_v0_27_0_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "7cb4dfb5488f2e677c5419b32c71ae5fccb2b8515a26fc1f4d0eaa27acd987c6"
+        },
+        {
+          "candidate_ordinal": 57,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_delta_0_24_0_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "0dcc6eebd7c0de3b59eea96bfe32a4f6b2a5c70337a08291c805463e256f91bc"
+        },
+        {
+          "candidate_ordinal": 58,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_delta_0_25_0_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "290dcf19a46b6c14d116ed78143d29435cf21e8e7803126e4fb34e317262b645"
+        },
+        {
+          "candidate_ordinal": 59,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_fd_v10_5_1_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "86102b09f45e4f63cf1f67f98e8d2f7fd6e9420a9c7d1f77401a1b979004b8b1"
+        },
+        {
+          "candidate_ordinal": 60,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_fd_v10_5_2_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "bd664fa3c5c4919234adf2b489c4b7ec47282e8e926c012e3f67112cf9f8c182"
+        },
+        {
+          "candidate_ordinal": 61,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_hyperfine_v1_21_0_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "46c232abf95daaf4099cafd28f51eace79832383007ebf559faa5428e61ee106"
+        },
+        {
+          "candidate_ordinal": 62,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_hyperfine_v2_0_0_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "eaec69afd9cf7edb2ff1f84af0e8f2d47903f2f956301cd42a80b66a3f629296"
+        },
+        {
+          "candidate_ordinal": 63,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_jq_1_7_1_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "5942c9b0934e510ee61eb3e30273f1b3fe2590df93933a93d7c58b81d19c8ff5"
+        },
+        {
+          "candidate_ordinal": 64,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_jq_1_8_2_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
+        },
+        {
+          "candidate_ordinal": 65,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump.elf",
+          "path_b": "ELF/github_ripgrep_15_1_0_elf.elf",
+          "sha256_a": "19717049e8ecd98cfbb17fd9eb25e9fd896ecec2fc4af6b931f3dd0bc4e903de",
+          "sha256_b": "ebeaf56f8a25e102e9419933423738b3a2a613a444fd749d695e15eba53f71f2"
+        }
+      ],
+      "unexamined_pair_sample_truncated": true,
+      "unexamined_same_origin_variants_count": 36,
+      "unexamined_same_origin_variants_preview": [
+        {
+          "candidate_ordinal": 139,
+          "format": "ELF",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bullseye_8_32_4_b1_cat",
+          "score": 0.674357
+        },
+        {
+          "candidate_ordinal": 227,
+          "format": "ELF",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_ls",
+          "sample_b": "debian_coreutils_bullseye_8_32_4_b1_ls",
+          "score": 0.669495
+        },
+        {
+          "candidate_ordinal": 399,
+          "format": "ELF",
+          "sample_a": "debian_grep_bookworm_3_8_5_grep",
+          "sample_b": "debian_grep_bullseye_3_6_1_deb11u1_grep",
+          "score": 0.623059
+        },
+        {
+          "candidate_ordinal": 440,
+          "format": "ELF",
+          "sample_a": "debian_gzip_bookworm_1_12_1_gzip",
+          "sample_b": "debian_gzip_bullseye_1_10_4_deb11u1_gzip",
+          "score": 0.682146
+        },
+        {
+          "candidate_ordinal": 477,
+          "format": "ELF",
+          "sample_a": "debian_sed_bookworm_4_9_1_deb12u1_sed",
+          "sample_b": "debian_sed_bullseye_4_7_1_sed",
+          "score": 0.662136
+        },
+        {
+          "candidate_ordinal": 510,
+          "format": "ELF",
+          "sample_a": "debian_tar_bookworm_1_34_dfsg_1_2_deb12u1_tar",
+          "sample_b": "debian_tar_bullseye_1_34_dfsg_1_deb11u1_tar",
+          "score": 0.700386
+        },
+        {
+          "candidate_ordinal": 539,
+          "format": "ELF",
+          "sample_a": "github_bat_v0_26_1_elf",
+          "sample_b": "github_bat_v0_27_0_elf",
+          "score": 0.702835
+        },
+        {
+          "candidate_ordinal": 564,
+          "format": "ELF",
+          "sample_a": "github_delta_0_24_0_elf",
+          "sample_b": "github_delta_0_25_0_elf",
+          "score": 0.758977
+        },
+        {
+          "candidate_ordinal": 585,
+          "format": "ELF",
+          "sample_a": "github_fd_v10_5_1_elf",
+          "sample_b": "github_fd_v10_5_2_elf",
+          "score": 0.77031
+        },
+        {
+          "candidate_ordinal": 602,
+          "format": "ELF",
+          "sample_a": "github_hyperfine_v1_21_0_elf",
+          "sample_b": "github_hyperfine_v2_0_0_elf",
+          "score": 0.747084
+        }
+      ]
+    },
+    {
+      "candidate_basis": "INDEXED_V2_EVIDENCE_BLOCKS",
+      "candidate_enumeration_rule": "indexed-v2: same-format pairs (i,j) sorted by relative path ordinal; selected by rare evidence tokens (df<=max(3,ceil(25% of same-format files))), structural profile buckets, and incomplete-surface safety bucket; sections names alone excluded",
+      "candidate_pairs_available": 820,
+      "complete_search": false,
+      "continuation_action": "NEXT_PAGE",
+      "continuation_available": true,
+      "displayed_matches": 5,
+      "first_unexamined_pair": {
+        "candidate_ordinal": 50,
+        "format": "ELF",
+        "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+        "path_b": "ELF/debian_coreutils_bookworm_9_1_1_echo.elf",
+        "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+        "sha256_b": "a049fb47554c6cde2ee452e5d87f6386abb63af7cdcae9cd0dc99fc80e0bcf35"
+      },
+      "last_evaluated_pair": {
+        "candidate_ordinal": 49,
+        "format": "ELF",
+        "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+        "path_b": "ELF/debian_coreutils_bookworm_9_1_1_cat.elf",
+        "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+        "sha256_b": "008f819498fe591f3cc920d543709347d8d14a139bb3482bc2cd8635c1b3162e"
+      },
+      "matches_truncated": true,
+      "mode": "INDEXED",
+      "next_cursor_present": true,
+      "pairs_evaluated_in_batch": 50,
+      "pairs_truncated": true,
+      "pairs_unexamined": 770,
+      "pairs_unexamined_reason": "CANDIDATE_PAIR_BUDGET",
+      "query_id": "ec40e0b5a587782439abdf0e7dcd6943b0cfe2a1e74763802c83b60b25a56209",
+      "search_status": "PARTIAL",
+      "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+      "total_matches_in_evaluated_batch": 50,
+      "unexamined_are_enumerable_by_rule": true,
+      "unexamined_high_score_ge_0_75_count": 7,
+      "unexamined_high_score_preview": [
+        {
+          "candidate_ordinal": 361,
+          "format": "ELF",
+          "relation": "same_origin_variant",
+          "sample_a": "github_delta_0_24_0_elf",
+          "sample_b": "github_delta_0_25_0_elf",
+          "score": 0.758977
+        },
+        {
+          "candidate_ordinal": 382,
+          "format": "ELF",
+          "relation": "same_origin_variant",
+          "sample_a": "github_fd_v10_5_1_elf",
+          "sample_b": "github_fd_v10_5_2_elf",
+          "score": 0.77031
+        },
+        {
+          "candidate_ordinal": 448,
+          "format": "MACH_O",
+          "relation": "same_origin_variant",
+          "sample_a": "github_fd_v10_5_1_mach_o",
+          "sample_b": "github_fd_v10_5_2_mach_o",
+          "score": 0.75306
+        },
+        {
+          "candidate_ordinal": 504,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "controlled_o2",
+          "sample_b": "controlled_o2_gc",
+          "score": 0.813384
+        },
+        {
+          "candidate_ordinal": 506,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "controlled_o2",
+          "sample_b": "controlled_os",
+          "score": 0.81
+        },
+        {
+          "candidate_ordinal": 515,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "controlled_o2_gc",
+          "sample_b": "controlled_os",
+          "score": 0.755157
+        },
+        {
+          "candidate_ordinal": 592,
+          "format": "PE",
+          "relation": "same_origin_variant",
+          "sample_a": "github_delta_0_24_0_pe",
+          "sample_b": "github_delta_0_25_0_pe",
+          "score": 0.767648
+        }
+      ],
+      "unexamined_pair_identities_visible": true,
+      "unexamined_pair_sample": [
+        {
+          "candidate_ordinal": 50,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_coreutils_bookworm_9_1_1_echo.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "a049fb47554c6cde2ee452e5d87f6386abb63af7cdcae9cd0dc99fc80e0bcf35"
+        },
+        {
+          "candidate_ordinal": 51,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_coreutils_bookworm_9_1_1_ls.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "cb30d69b24245bf2ecdc9e7f53bbad19159999970b6d82c0c00c7d32d9e37aa4"
+        },
+        {
+          "candidate_ordinal": 52,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_coreutils_bookworm_9_1_1_sort.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "26d29d4f3f2a9537f9104b0e496c6110ec266682bfd5f00b312a8fff723ffc00"
+        },
+        {
+          "candidate_ordinal": 53,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_coreutils_bullseye_8_32_4_b1_cat.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "e9165e34728e37ee65bf80a2f64cd922adeba2c9f5bef88132e1fc3fd891712b"
+        },
+        {
+          "candidate_ordinal": 54,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_coreutils_bullseye_8_32_4_b1_ls.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "430cdef8f363efe8b7fe0ce4af583b202b77d89f0ded08e3b77ac6aca0a0b304"
+        },
+        {
+          "candidate_ordinal": 55,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_findutils_bookworm_4_9_0_4_find.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "c703b94ad3448bccc79cda80520964c8d371918a39eecc27f8d60f4e8891770a"
+        },
+        {
+          "candidate_ordinal": 56,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_findutils_bookworm_4_9_0_4_xargs.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "d6348606af361a755aabde53f6c367b87850ad44600e2b1f895f3515366b894a"
+        },
+        {
+          "candidate_ordinal": 57,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_grep_bookworm_3_8_5_grep.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "9a9c5a0c3b5d1d78952252f7bcf4a992ab9ea1081c84861381380a835106b817"
+        },
+        {
+          "candidate_ordinal": 58,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_grep_bullseye_3_6_1_deb11u1_grep.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "5212564899a46d5c342f3f49b42587446794a5b06389942db3145154a3fcd5c8"
+        },
+        {
+          "candidate_ordinal": 59,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_gzip_bookworm_1_12_1_gzip.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "953d326212574b5ad3cbe5f87034b0c142b6e6d71bb619c51eaa3d2ce47f7e24"
+        },
+        {
+          "candidate_ordinal": 60,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_gzip_bullseye_1_10_4_deb11u1_gzip.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "ba757f55ac46ded64366c7385fdc295e6e54abb2e138eebf960a7bdedcdf937e"
+        },
+        {
+          "candidate_ordinal": 61,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_sed_bookworm_4_9_1_deb12u1_sed.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "72dcf1ad8560de658e925dfee171565e0c3f3be38236cf725846bc44971cf4b0"
+        },
+        {
+          "candidate_ordinal": 62,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_sed_bullseye_4_7_1_sed.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "6baa01dd34e2b67590865b24b92cc9b6c43a2566e4803ea5630e41b00a846827"
+        },
+        {
+          "candidate_ordinal": 63,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_tar_bookworm_1_34_dfsg_1_2_deb12u1_tar.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "4e11647a9c86fb8857768bd622c43ed0662d7019f60f5bdd12fb15ac5f087070"
+        },
+        {
+          "candidate_ordinal": 64,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/debian_tar_bullseye_1_34_dfsg_1_deb11u1_tar.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "8498b0a43e820b0f8ed5cc61accfdfadffc7bd43ff6b0a91256a09ffc19dad38"
+        },
+        {
+          "candidate_ordinal": 65,
+          "format": "ELF",
+          "path_a": "ELF/debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf.elf",
+          "path_b": "ELF/github_bat_v0_26_1_elf.elf",
+          "sha256_a": "afa25ff2dc25a71b79e853b9e3a9abb7b4e8c83efac17c0a637cbbb687442a4f",
+          "sha256_b": "fe686142ae007618f92a9ece304bf5a83499436447ddb983baa1c144566451d2"
+        }
+      ],
+      "unexamined_pair_sample_truncated": true,
+      "unexamined_same_origin_variants_count": 36,
+      "unexamined_same_origin_variants_preview": [
+        {
+          "candidate_ordinal": 99,
+          "format": "ELF",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_cat",
+          "sample_b": "debian_coreutils_bullseye_8_32_4_b1_cat",
+          "score": 0.674357
+        },
+        {
+          "candidate_ordinal": 157,
+          "format": "ELF",
+          "sample_a": "debian_coreutils_bookworm_9_1_1_ls",
+          "sample_b": "debian_coreutils_bullseye_8_32_4_b1_ls",
+          "score": 0.669495
+        },
+        {
+          "candidate_ordinal": 266,
+          "format": "ELF",
+          "sample_a": "debian_grep_bookworm_3_8_5_grep",
+          "sample_b": "debian_grep_bullseye_3_6_1_deb11u1_grep",
+          "score": 0.623059
+        },
+        {
+          "candidate_ordinal": 289,
+          "format": "ELF",
+          "sample_a": "debian_gzip_bookworm_1_12_1_gzip",
+          "sample_b": "debian_gzip_bullseye_1_10_4_deb11u1_gzip",
+          "score": 0.682146
+        },
+        {
+          "candidate_ordinal": 308,
+          "format": "ELF",
+          "sample_a": "debian_sed_bookworm_4_9_1_deb12u1_sed",
+          "sample_b": "debian_sed_bullseye_4_7_1_sed",
+          "score": 0.662136
+        },
+        {
+          "candidate_ordinal": 323,
+          "format": "ELF",
+          "sample_a": "debian_tar_bookworm_1_34_dfsg_1_2_deb12u1_tar",
+          "sample_b": "debian_tar_bullseye_1_34_dfsg_1_deb11u1_tar",
+          "score": 0.700386
+        },
+        {
+          "candidate_ordinal": 336,
+          "format": "ELF",
+          "sample_a": "github_bat_v0_26_1_elf",
+          "sample_b": "github_bat_v0_27_0_elf",
+          "score": 0.702835
+        },
+        {
+          "candidate_ordinal": 361,
+          "format": "ELF",
+          "sample_a": "github_delta_0_24_0_elf",
+          "sample_b": "github_delta_0_25_0_elf",
+          "score": 0.758977
+        },
+        {
+          "candidate_ordinal": 382,
+          "format": "ELF",
+          "sample_a": "github_fd_v10_5_1_elf",
+          "sample_b": "github_fd_v10_5_2_elf",
+          "score": 0.77031
+        },
+        {
+          "candidate_ordinal": 399,
+          "format": "ELF",
+          "sample_a": "github_hyperfine_v1_21_0_elf",
+          "sample_b": "github_hyperfine_v2_0_0_elf",
+          "score": 0.747084
+        }
+      ]
+    }
+  ],
+  "separate_states": {
+    "input_indexed_excluded_files": "input_files / indexed_files / excluded_files",
+    "pair_compared_below_min_score": "evaluated_in_batch - matching_pairs_in_evaluated_batch (not returned as matches)",
+    "pair_matched_but_not_displayed_on_page": "remaining_matching_pairs_in_batch / display_truncation_reason=DISPLAY_PAGE_LIMIT / next_cursor NEXT_PAGE",
+    "pair_not_compared_unexamined": "pairs_unexamined / first_unexamined_pair / unexamined_pair_sample / search_truncation_reasons",
+    "pair_stages": [
+      "total_pairs_all_input_files",
+      "indexed_unordered_pairs",
+      "possible_comparable_pairs",
+      "candidate_pairs_available",
+      "batch_pairs_evaluated",
+      "matching_pairs_in_evaluated_batch",
+      "displayed_pairs",
+      "pairs_unexamined"
+    ]
+  }
+}

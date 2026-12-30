@@ -1,0 +1,8 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "is report with integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "layertrace.v0342.residual.integrity-report.v1",
+  "captured": "2026-12-25",
+  "repo_root": "D:\\layertrace",
+  "method": "Independent SHA-256 verification against preserved manifests via verify-integrity-portable-v2.ps1 and verify-manifest-portable-v2.ps1; inputs read-only; new outputs only in new explicit directories.",
+  "historical": {
+    "v033_deliverables": {
+      "manifest": "artifacts/v0.3.3-large-corpus-validation/checksums/v033-deliverables.sha256",
+      "entries_total": 3466,
+      "checked": 3462,
+      "excluded_in_manifest": 4,
+      "excluded_paths": [
+        "apps/layertrace-cli/src/similarity_cli.rs",
+        "crates/similarity/src/corpus.rs",
+        "crates/similarity/src/lib.rs",
+        "fuzz/fuzz_targets/similarity.rs"
+      ],
+      "expected_changes_absent_from_manifest": 1,
+      "absent_paths": [
+        "crates/similarity/tests/v032_regressions.rs"
+      ],
+      "mismatches": 0,
+      "missing": 0,
+      "unreadable": 0
+    },
+    "revision2_preserved": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/manifest.sha256",
+      "checked": 85,
+      "mismatches": 0,
+      "missing": 0,
+      "unreadable": 0
+    },
+    "independent_review_r1_preserved": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/manifest.sha256",
+      "checked": 34,
+      "mismatches": 0,
+      "missing": 0,
+      "unreadable": 0
+    },
+    "v0341_repair_manifest": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/manifest.sha256",
+      "checked": 66,
+      "mismatches": 0,
+      "missing": 0,
+      "unreadable": 0
+    },
+    "external_corpus": {
+      "root": "D:\\v031-corpus",
+      "files": 83,
+      "bytes": 218378108,
+      "mismatches": 0,
+      "missing": 0
+    }
+  },
+  "historical_manifests_unchanged": true,
+  "residual_closure_r1": {
+    "directory": "artifacts/v0.3.4-similarity-correctness-closure/residual-closure-r1",
+    "manifest": "artifacts/v0.3.4-similarity-correctness-closure/residual-closure-r1/manifest.sha256",
+    "entries_checked": 39,
+    "mismatches": 0,
+    "missing": 0,
+    "unreadable": 0,
+    "self_excluded_from_manifest": true,
+    "verification_command": "powershell -NoProfile -ExecutionPolicy Bypass -File artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-manifest-portable-v2.ps1 -Manifest artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\manifest.sha256 -OutputDir artifacts\\v0342-final-manifest-verify",
+    "verification_report": "artifacts/v0342-final-manifest-verify/manifest-verification.json"
+  },
+  "source_changes": {
+    "modified": [
+      "crates/similarity/src/corpus.rs"
+    ],
+    "new_documentation": [
+      "docs/V0.3.4.2_WORK_UNITS.md",
+      "docs/V0.3.4.2_REPRODUCTION_GUIDE.md"
+    ],
+    "historical_source_docs_unchanged": true
+  },
+  "overall": "PASS"
+}

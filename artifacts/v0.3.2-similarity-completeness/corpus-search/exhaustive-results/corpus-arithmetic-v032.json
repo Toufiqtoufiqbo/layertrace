@@ -1,0 +1,49 @@
+{
+  "clear_stage_names": {
+    "candidate_pairs_available": "pairs selected by mode candidate basis before batch budget",
+    "displayed_pairs": "matches returned on this page",
+    "excluded_files": "walked inputs skipped (format/size/walk rules)",
+    "indexed_files": "files with a valid supported fingerprint",
+    "indexed_unordered_pairs": "C(indexed_files,2) ignoring format",
+    "input_files": "regular files discovered by walk",
+    "matching_pairs_in_evaluated_batch": "evaluated pairs meeting min_score or exact identity",
+    "pairs_evaluated_in_batch": "pairs actually scored in this batch",
+    "pairs_unexamined": "candidate-basis pairs not yet evaluated",
+    "possible_comparable_same_format_pairs": "same-format indexed unordered pairs",
+    "possible_pairs_all_input_files": "C(input_files,2) regardless of validity/format"
+  },
+  "excluded_files": 6,
+  "indexed_files": 30,
+  "indexed_unordered_pairs": 435,
+  "input_files": 36,
+  "possible_comparable_same_format_pairs": 282,
+  "possible_pairs_all_input_files": 630,
+  "v030_artifact_candidates_legacy_filter": 195,
+  "v030_artifact_displayed_explicit_limit_20": 20,
+  "v030_artifact_matches_at_min_0_5_legacy": 139,
+  "v031_fix_candidates_legacy_filter": 196,
+  "v031_fix_high_score_recall": "107/107",
+  "v032_complete_reference": {
+    "candidate_pairs_available": 282,
+    "complete_vs_direct_reference_differences": 0,
+    "displayed_limit_1000": 282,
+    "pairs_evaluated": 282,
+    "total_matches_min0": 282
+  },
+  "v032_indexed_v2": {
+    "candidate_pairs_available": 115,
+    "candidate_recall": 0.4078014184397163,
+    "candidate_reduction": 0.5921985815602837,
+    "empty_section_pair_candidate": true,
+    "engine_matches_pure_filter": true,
+    "high_score_candidates": 107,
+    "high_score_ge_0_75_total": 107,
+    "high_score_recall": 1.0,
+    "missed_high_score_pairs": [],
+    "missed_zero_or_empty_pairs": [],
+    "pairs_evaluated": 115,
+    "pairs_skipped_by_candidate_filter": 167,
+    "pure_filter_ms": 0.3268,
+    "zero_section_pair_candidate": true
+  }
+}

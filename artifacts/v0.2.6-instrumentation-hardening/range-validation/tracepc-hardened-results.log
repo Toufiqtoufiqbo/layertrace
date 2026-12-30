@@ -1,0 +1,35 @@
+﻿=== V0.2.6 hardened TracePC boundary/memory-safety tests ===
+captured=2026-12-18T13:26:33.6230087-08:00
+exe=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\range-validation\tracepc_hardened_harness.exe sha256=4dbc853003089f7494f9710d5feba668018faa2bb7394fdb92f0b4ec2b2928d0
+method=child process per case; VirtualAlloc canaries/guard pages; -runs=1 -seed=1 -rss_limit_mb=2048
+
+CASE valid_exact_4                            exit=   0 pass=True cov=4/4       err=                         corrupt=False deadly=False
+CASE valid_exact_1                            exit=   0 pass=True cov=1/1       err=                         corrupt=False deadly=False
+CASE valid_pad1                               exit=   0 pass=True cov=3/3       err=                         corrupt=False deadly=False
+CASE valid_pad2                               exit=   0 pass=True cov=2/2       err=                         corrupt=False deadly=False
+CASE valid_pad3                               exit=   0 pass=True cov=1/1       err=                         corrupt=False deadly=False
+CASE valid_pad_unaligned_start                exit=   0 pass=True cov=2/2       err=                         corrupt=False deadly=False
+CASE valid_tail_padding_active                exit=   0 pass=True cov=3/3       err=                         corrupt=False deadly=False
+CASE valid_pagesplit_cross                    exit=   0 pass=True cov=10/10     err=                         corrupt=False deadly=False
+CASE valid_one_full_page                      exit=   0 pass=True cov=4096/4096 err=                         corrupt=False deadly=False
+CASE valid_multi_module_exact                 exit=   0 pass=True cov=6/6       err=                         corrupt=False deadly=False
+CASE valid_empty_both                         exit=   0 pass=True cov=          err=                         corrupt=False deadly=False
+CASE invalid_reversed_range                   exit=   1 pass=True cov=          err=ERR_REVERSED_RANGE       corrupt=False deadly=False
+CASE invalid_diff1_unaligned                  exit=   1 pass=True cov=          err=ERR_PADDING_NOT_PROVEN   corrupt=False deadly=False
+CASE invalid_diff4                            exit=   1 pass=True cov=          err=ERR_PADDING_TOO_LARGE    corrupt=False deadly=False
+CASE invalid_deficit                          exit=   1 pass=True cov=          err=ERR_COUNTER_PC_DEFICIT   corrupt=False deadly=False
+CASE invalid_page_split_underflow             exit=   1 pass=True cov=          err=ERR_PADDING_NOT_PROVEN   corrupt=False deadly=False
+CASE invalid_pc_unaligned                     exit=   1 pass=True cov=          err=ERR_PC_UNALIGNED         corrupt=False deadly=False
+CASE invalid_pc_nonmultiple                   exit=   1 pass=True cov=          err=ERR_PC_NOT_MULTIPLE      corrupt=False deadly=False
+CASE invalid_counters_only                    exit=   1 pass=True cov=          err=ERR_MODULE_TABLE_MISMATCH corrupt=False deadly=False
+CASE invalid_pcs_only                         exit=   1 pass=True cov=          err=ERR_MODULE_TABLE_MISMATCH corrupt=False deadly=False
+CASE invalid_empty_counters_nonempty_pcs      exit=   1 pass=True cov=          err=ERR_MODULE_TABLE_MISMATCH corrupt=False deadly=False
+CASE invalid_nonempty_counters_empty_pcs      exit=   1 pass=True cov=          err=ERR_MODULE_TABLE_MISMATCH corrupt=False deadly=False
+CASE invalid_two_modules_one_table            exit=   1 pass=True cov=          err=ERR_MODULE_TABLE_MISMATCH corrupt=False deadly=False
+CASE invalid_one_module_two_tables            exit=   1 pass=True cov=          err=ERR_MODULE_TABLE_MISMATCH corrupt=False deadly=False
+CASE invalid_multi_module_excess              exit=   1 pass=True cov=          err=ERR_PADDING_NOT_PROVEN   corrupt=False deadly=False
+CASE invalid_unmapped_address                 exit=   1 pass=True cov=          err=ERR_UNMAPPED_RANGE       corrupt=False deadly=False
+CASE invalid_huge_length                      exit=   1 pass=True cov=          err=ERR_RANGE_TOO_LARGE      corrupt=False deadly=False
+CASE invalid_null_range                       exit=   1 pass=True cov=          err=ERR_NULL_ADDRESS         corrupt=False deadly=False
+
+SUMMARY cases=28 fail=0

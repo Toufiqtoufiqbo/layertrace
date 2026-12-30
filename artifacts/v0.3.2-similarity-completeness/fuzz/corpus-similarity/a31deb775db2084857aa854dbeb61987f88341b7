@@ -1,0 +1,50 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_Hetadata": {
+      "format": "PE",
+      ",
+      "reason": "export ordinals and link-time addresses depend on link layout"
+    },
+    {
+      "field": "raw.file_metadata.size",
+      "acti)n": "reduced to bit-length bucket",
+      "reason": "coarse scale feature; exact size stays in raw and exact identity"
+    },
+    {
+      "field": "raw.content_chunks",
+      "action": "hashed from section slice bytes only; offsets/lengths not hashed",
+      "reason": "content features describe bytes independent of file layout"
+    },
+    {
+      "field": "raw.relocation_sensitive bytes",
+      "action": "retained; not masked",
+      "reason": "currently parsed data does not prove relocation locations, so masking would manufacture false similarity"
+    },
+    {
+      "field": "pe.checksum",
+      "action": "not synthesized",
+      "reason": "current parser does not expose a checksum field; no unproven feature is added"
+    }
+  ],
+  "raw_fingerprint_sha256": "6580f44408f612c1cc0218c14f923f6f40f6bbb5f01ef70f28431ea30a532155",
+  "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+}

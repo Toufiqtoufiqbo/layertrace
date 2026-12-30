@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrZ",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_sizet ": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,  "max_embedded_candx_single_artifact": 33554432,
+    "max_total_extracted": 268435ompression_ratio": 200,x

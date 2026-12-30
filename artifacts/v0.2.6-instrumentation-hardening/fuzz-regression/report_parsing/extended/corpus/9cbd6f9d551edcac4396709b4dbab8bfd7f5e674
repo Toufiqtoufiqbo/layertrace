@@ -1,0 +1,13 @@
+{
+  "schemZ_version": "layertrace.report.v1",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "ma_singlees":  512,
+    "max_evidence_records"   
+}

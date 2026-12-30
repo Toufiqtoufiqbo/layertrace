@@ -1,0 +1,8 @@
+﻿"case","files","common_tokens","unique_tokens","possible_pairs","pair_contributions","cap","work_budget","v2_pairs","v2_cap_truncated","v2_ms","v4_pairs","v4_cap_truncated","v4_work_exhausted","v4_deadline_exceeded","v4_work_units","v4_ms","note"
+"stress_300_1000_all_shared","300","1000","1","44850","44850000","500000","100000000","0","False","123.844","44850","False","False","False","46096650","470.281","release probe; same input/cap/budget for v2 and v4; single-run"
+"stress_512_5000_all_shared","512","5000","1","130816","654080000","500000","100000000","0","False","1093.738","18241","False","True","False","99095839","2237.446","release probe; same input/cap/budget for v2 and v4; single-run"
+"stress_512_1shared_10unique","512","1","10","130816","130816","500000","100000000","0","False","6.378","0","False","False","False","289792","12.907","release probe; same input/cap/budget for v2 and v4; single-run"
+"low_jaccard_1001_1shared_10unique","1001","1","10","500500","500500","500000","100000000","0","False","14.893","0","False","False","False","1056055","25.477","release probe; same input/cap/budget for v2 and v4; single-run"
+"cap100_300_1000_all_shared","300","1000","1","44850","44850000","100","100000000","0","False","132.113","100","True","False","False","1201800","273.441","release probe; same input/cap/budget for v2 and v4; single-run"
+"small_budget_300_1000","300","1000","1","44850","44850000","500000","1000","0","False","128.861","0","False","True","False","300","0.006","release probe; same input/cap/budget for v2 and v4; single-run"
+"small_6_1shared_5unique","6","1","5","15","15","14","100000000","0","False","0.044","0","False","False","False","210","0.055","release probe; same input/cap/budget for v2 and v4; single-run"

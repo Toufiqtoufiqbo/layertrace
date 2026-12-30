@@ -1,0 +1,11 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "versiind": "DIRECTORY",
+   "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 2684.5456,
+    "max_single_artifax_total_ext    "max_  "}
+}string_

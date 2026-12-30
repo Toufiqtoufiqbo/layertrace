@@ -1,0 +1,77 @@
+﻿=== coverage retention target=macho exe_sha256=247a3d4a98106461f157f57d5ea6bc36799953accd8bb3168f08456df77462cb ===
+--- before rep=1 exit=0 duration_ms=1403.7 cov=487 ft=2170 counters=3124 pcs=3121 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff6bb72b008, 00007ff6bb72bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff6bb75c008,00007ff6bb768318), 
+INFO:     4916 files found in input-copy
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 4916 min: 1b max: 3752b total: 948333b rss: 28Mb
+#4917	INITED cov: 487 ft: 2170 corp: 648/197Kb exec/s: 4917 rss: 29Mb
+#4917	DONE   cov: 487 ft: 2170 corp: 648/197Kb lim: 3752 exec/s: 4917 rss: 29Mb
+Done 4917 runs in 1 second(s)
+stat::number_of_executed_units: 4917
+stat::average_exec_per_sec:     4917
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              29
+--- after rep=1 exit=0 duration_ms=262.1 cov=487 ft=2170 counters=3124 pcs=3121 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff6bb72b008, 00007ff6bb72bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff6bb75c008,00007ff6bb768318), 
+INFO:      649 files found in minimized
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 649 min: 1b max: 3752b total: 201870b rss: 27Mb
+#650	INITED cov: 487 ft: 2170 corp: 630/196Kb exec/s: 0 rss: 29Mb
+#650	DONE   cov: 487 ft: 2170 corp: 630/196Kb lim: 3752 exec/s: 0 rss: 29Mb
+Done 650 runs in 0 second(s)
+stat::number_of_executed_units: 650
+stat::average_exec_per_sec:     0
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              29
+--- before rep=2 exit=0 duration_ms=1402.4 cov=487 ft=2170 counters=3124 pcs=3121 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff6bb72b008, 00007ff6bb72bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff6bb75c008,00007ff6bb768318), 
+INFO:     4916 files found in input-copy
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 4916 min: 1b max: 3752b total: 948333b rss: 28Mb
+#4917	INITED cov: 487 ft: 2170 corp: 648/197Kb exec/s: 4917 rss: 29Mb
+#4917	DONE   cov: 487 ft: 2170 corp: 648/197Kb lim: 3752 exec/s: 4917 rss: 29Mb
+Done 4917 runs in 1 second(s)
+stat::number_of_executed_units: 4917
+stat::average_exec_per_sec:     4917
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              29
+--- after rep=2 exit=0 duration_ms=259.9 cov=487 ft=2170 counters=3124 pcs=3121 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff6bb72b008, 00007ff6bb72bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff6bb75c008,00007ff6bb768318), 
+INFO:      649 files found in minimized
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 649 min: 1b max: 3752b total: 201870b rss: 27Mb
+#650	INITED cov: 487 ft: 2170 corp: 630/196Kb exec/s: 0 rss: 29Mb
+#650	DONE   cov: 487 ft: 2170 corp: 630/196Kb lim: 3752 exec/s: 0 rss: 29Mb
+Done 650 runs in 0 second(s)
+stat::number_of_executed_units: 650
+stat::average_exec_per_sec:     0
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              29

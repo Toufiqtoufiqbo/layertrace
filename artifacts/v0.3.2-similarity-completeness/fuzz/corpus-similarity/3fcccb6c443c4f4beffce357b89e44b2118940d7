@@ -1,0 +1,24 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "sim-18c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "artifact_a": {
+ (   "path": "metadata-only-a.eytical lead backed by listed features, not proof or probability",
+fnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqcjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrc      "perm:r--",
+        "perm:r-x",
+        "perm:rw-"
+      ],
+      "different_features": [],
+      "unavailable_reason": nul      "lib:kernel32.dll",
+        "lib:user32.dll"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "fity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+  "limitations": [
+    "similarity score is an analytical lead backed by listed features, not proof or probability",
+    "evaluation is structural only; it is not malware family detection or attribution",
+    "relocation-sensitive section bytes are not masked; see normalization records"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "candidate_filter_version": "layertrace.candidate-filter.v1 (legacy candidate_tokens)",
+  "candidate_pairs": 1291,
+  "candidate_pairs_by_format": {
+    "ELF": 630,
+    "MACH_O": 66,
+    "PE": 595
+  },
+  "candidate_recall_all_comparable": 1.0,
+  "candidate_reduction_vs_exhaustive": 0.0,
+  "candidate_selection_replicated_by_pure_filter": true,
+  "dataset_files": 83,
+  "displayed_at_limit_1000": 1000,
+  "engine_walk_order_matches_path_sorted": true,
+  "exhaustive_comparisons": 1291,
+  "format_counts": {
+    "ELF": 36,
+    "MACH_O": 12,
+    "PE": 35
+  },
+  "high_score_ge_0_75_pairs_candidates": 4,
+  "high_score_ge_0_75_pairs_total": 4,
+  "high_score_recall": 1.0,
+  "indexed_files": 83,
+  "matches_truncated": true,
+  "missed_high_score_pairs": [],
+  "missed_same_origin_variants": [],
+  "pairs_evaluated": 1291,
+  "pairs_skipped_by_candidate_filter": 0,
+  "pairs_truncated": false,
+  "positive_pair_recall_same_origin_variants": 1.0,
+  "possible_by_format": {
+    "ELF": 630,
+    "MACH_O": 66,
+    "PE": 595
+  },
+  "possible_comparable_same_format_pairs": 1291,
+  "reproduction": "B_real_world_candidate_filtering",
+  "same_origin_variants_candidates": 36,
+  "same_origin_variants_total": 36,
+  "token_document_frequency_top20": [
+    {
+      "document_frequency": 71,
+      "fraction_of_files": 0.8554216867469879,
+      "token": "name:.data"
+    },
+    {
+      "document_frequency": 71,
+      "fraction_of_files": 0.8554216867469879,
+      "token": "name:.text"
+    },
+    {
+      "document_frequency": 61,
+      "fraction_of_files": 0.7349397590361446,
+      "token": "desc:.bss|rw-|sz=0|rel=0|v2r=raw_zero|ent=0"
+    },
+    {
+      "document_frequency": 61,
+      "fraction_of_files": 0.7349397590361446,
+      "token": "name:.bss"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.data.rel.ro"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.eh_frame"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.fini"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.fini_array"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.got"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.init"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.init_array"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.plt"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.rodata"
+    },
+    {
+      "document_frequency": 36,
+      "fraction_of_files": 0.43373493975903615,
+      "token": "name:.shstrtab"
+    },
+    {
+      "document_frequency": 35,
+      "fraction_of_files": 0.42168674698795183,
+      "token": "lib:kernel32.dll"
+    },
+    {
+      "document_frequency": 35,
+      "fraction_of_files": 0.42168674698795183,
+      "token": "name:.pdata"
+    },
+    {
+      "document_frequency": 35,
+      "fraction_of_files": 0.42168674698795183,
+      "token": "name:.rdata"
+    },
+    {
+      "document_frequency": 35,
+      "fraction_of_files": 0.42168674698795183,
+      "token": "name:.reloc"
+    },
+    {
+      "document_frequency": 34,
+      "fraction_of_files": 0.40963855421686746,
+      "token": "api:kernel32.dll!getmodulehandlea"
+    },
+    {
+      "document_frequency": 34,
+      "fraction_of_files": 0.40963855421686746,
+      "token": "name:.dynamic"
+    }
+  ],
+  "total_matches_at_min_score_0": 1291,
+  "total_unordered_pairs_all_files": 3403,
+  "universal_tokens_in_all_files": [],
+  "why_zero_reduction": "The legacy candidate token set includes raw normalized section names (`name:...`) and descriptors; standard section names such as .text/.data/.rdata/.rodata appear in nearly every file of the same format, so the inverted index connects every same-format pair. In addition, the token union is mostly shared standard names, so a single universal token suffices to make the pair a candidate."
+}

@@ -1,0 +1,15 @@
+{
+  "schemersion": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artix_total_extracued": 268435456,
+    "ma_entries": 4096,
+    "max_depth":   "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_ to the ytmp estring"
+  }
+}

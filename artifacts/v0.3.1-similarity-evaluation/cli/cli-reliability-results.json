@@ -1,0 +1,139 @@
+﻿{
+    "schema_version":  "layertrace.v031.cli-reliability.v1",
+    "total_checks":  26,
+    "passed_checks":  26,
+    "failed_checks":  0,
+    "status":  "PASSED",
+    "checks":  [
+                   {
+                       "name":  "fingerprint_space_json",
+                       "passed":  true,
+                       "detail":  "exit=0 format=PE"
+                   },
+                   {
+                       "name":  "fingerprint_unicode_json",
+                       "passed":  true,
+                       "detail":  "exit=0 path=D:\\v031-corpus\\cli tests\\Ù…Ù„Ù Ø§Ø®ØªØ¨Ø§Ø±.exe"
+                   },
+                   {
+                       "name":  "fingerprint_human_explanation",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "compare_unicode_json",
+                       "passed":  true,
+                       "detail":  "exit=0 score=1.0 rawdiff=2"
+                   },
+                   {
+                       "name":  "compare_human_explains_components",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "source_files_not_modified",
+                       "passed":  true,
+                       "detail":  "hash_same=True"
+                   },
+                   {
+                       "name":  "cross_format_explicit_null",
+                       "passed":  true,
+                       "detail":  "exit=0 status=FORMAT_MISMATCH"
+                   },
+                   {
+                       "name":  "cross_format_human_explicit",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "empty_content_is_null_not_zero",
+                       "passed":  true,
+                       "detail":  "content_available=False score_null=True"
+                   },
+                   {
+                       "name":  "empty_content_human_unavailable",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "unsupported_exit_7",
+                       "passed":  true,
+                       "detail":  "exit=7 stderr=error: similarity error: unsupported input \u0027D:\\v031-corpus\\cli tests\\notes.txt\u0027: no PE/ELF/Mach-O header recognized\n  caused by: unsupported input \u0027D:\\v031-corpus\\cli tests\\notes.txt\u0027: no PE/ELF/Mach-O header recognized"
+                   },
+                   {
+                       "name":  "corrupt_exit_7",
+                       "passed":  true,
+                       "detail":  "exit=7"
+                   },
+                   {
+                       "name":  "large_file_limit_exit_6",
+                       "passed":  true,
+                       "detail":  "exit=6"
+                   },
+                   {
+                       "name":  "insufficient_permissions_controlled_error",
+                       "passed":  true,
+                       "detail":  "exit=1 stderr=error: similarity error: I/O error reading \u0027D:\\v031-corpus\\cli tests\\denied unreadable.exe\u0027: Access is denied. (os error 5)\n  caused by: I/O error reading \u0027D:\\v031-corpus\\cli tests\\denied unreadable.exe\u0027: Access is denied. (os error 5)\n  caused by: Access is denied. (os error 5)"
+                   },
+                   {
+                       "name":  "empty_corpus_clean",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "corpus_json_and_skipped_sample",
+                       "passed":  true,
+                       "detail":  "entries=6 skipped=1 total=2 shown=2 matches_truncated=False"
+                   },
+                   {
+                       "name":  "corpus_human_shows_rank_and_skip",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "corpus_json_deterministic_bytes",
+                       "passed":  true,
+                       "detail":  "same=True"
+                   },
+                   {
+                       "name":  "report_corpus_human",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "invalid_report_exit_4",
+                       "passed":  true,
+                       "detail":  "exit=4"
+                   },
+                   {
+                       "name":  "overwrite_source_refused",
+                       "passed":  true,
+                       "detail":  "exit=1"
+                   },
+                   {
+                       "name":  "corpus_output_inside_refused",
+                       "passed":  true,
+                       "detail":  "exit=1"
+                   },
+                   {
+                       "name":  "cli_results_limit_truncation_flag",
+                       "passed":  true,
+                       "detail":  "exit=0 total=2 shown=1 matches_truncated=True"
+                   },
+                   {
+                       "name":  "cli_pair_cap_flag_visible",
+                       "passed":  true,
+                       "detail":  "exit=0 pairs_truncated=True candidate=1"
+                   },
+                   {
+                       "name":  "cli_pair_cap_human_note",
+                       "passed":  true,
+                       "detail":  "exit=0"
+                   },
+                   {
+                       "name":  "cli_timeout_exit_6",
+                       "passed":  true,
+                       "detail":  "exit=6"
+                   }
+               ]
+}

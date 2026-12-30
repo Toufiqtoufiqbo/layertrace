@@ -1,0 +1,211 @@
+{
+  "schema_version": "layertrace.v040.phase1.integrity-report.v1",
+  "phase": "V0.4.0 Phase 1 - Detection Rule Model & Validation Core",
+  "verdict": "PHASE 1 PASSED WITH LIMITATIONS",
+  "git": {
+    "branch": "feature/v0.2-evidence-graph",
+    "head": "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+    "main": "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+    "baseline_status_entry_count": 53,
+    "final_status_entry_count": 55,
+    "staged_count": 0,
+    "tracked_modified_count": 17,
+    "status_delta": [
+      "?? crates/detection/ (new Phase 1 crate source/tests/Cargo.toml)",
+      "?? docs/V0.4.0_PHASE1_IMPLEMENTATION.md (new Phase 1 documentation)"
+    ],
+    "evidence_location_note": "artifacts/v0.4.0-phase1/ is inside the existing untracked artifacts/ status entry; git status collapses untracked directories.",
+    "git_mutations_performed": false,
+    "commit_push_merge_rebase_reset_clean_checkout_stash_branch_performed": false
+  },
+  "scope_integrity": {
+    "new_crate_path": "crates/detection/",
+    "new_crate_package": "layertrace-detection",
+    "workspace_files_changed_vs_baseline": [
+      "Cargo.toml (added \"crates/detection\" workspace member line only)",
+      "Cargo.lock (added [[package]] layertrace-detection 0.2.0 referencing existing resolved packages only)"
+    ],
+    "no_new_third_party_package_version_added": true,
+    "frozen_v040_docs_modified": false,
+    "historical_evidence_modified": false,
+    "old_tests_modified_or_hidden": false,
+    "old_files_deleted": false,
+    "forbidden_integration_added": false,
+    "forbidden_integration_list": [
+      "Evidence Ledger / EvidenceType::DetectionFeature",
+      "Analyzer bridge/feature extraction",
+      "CaseReport.detections/report sealing/signing",
+      "Graph bridge/schema changes",
+      "CLI detection command/renderers/exit codes",
+      "real binary parsing/feature extraction",
+      "archive-child/derived-layer analysis",
+      "external/dynamic rules, regex, AI/ML/LLM, sandbox/runtime/network, similarity verdicts, thresholds"
+    ],
+    "approved_rules_status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+    "approved_registry_active_rule_count": 0,
+    "production_active_rules": 0,
+    "malware_or_safe_verdict_emitted": false
+  },
+  "frozen_document_manifests": {
+    "decision-closure-r2": {
+      "manifest": "artifacts/v0.4.0-architecture/decision-closure-r2/manifest.sha256",
+      "entries": 15,
+      "mismatches": 0,
+      "missing": 0,
+      "manifest_sha256": "8cf6827c257548c2e473274efd156038887a2d3633c53840db815ee936c3f7c6"
+    },
+    "decision-closure-r1": {
+      "manifest": "artifacts/v0.4.0-architecture/decision-closure-r1/manifest.sha256",
+      "entries": 15,
+      "mismatches": 0,
+      "missing": 0,
+      "manifest_sha256": "ce380b6cc1838b2357710098f6332819ea7e0f48b01ceba1c01f323165953c79"
+    },
+    "v040-architecture": {
+      "manifest": "artifacts/v0.4.0-architecture/manifest.sha256",
+      "entries": 28,
+      "mismatches": 0,
+      "missing": 0,
+      "manifest_sha256": "89ae168ad20044aa3370e4098ab50927bf746d16ff6bc1dbf64b98ceef5d2ac9"
+    },
+    "total_entries_verified": 58,
+    "total_mismatches": 0,
+    "total_missing": 0
+  },
+  "historical_evidence_manifests_unchanged": {
+    "v033_deliverables": {
+      "manifest": "artifacts/v0.3.3-large-corpus-validation/checksums/v033-deliverables.sha256",
+      "manifest_sha256": "8abc1f87f36d868fedd0301545463e165c0db2a885cfa7115da7518f163a4b82"
+    },
+    "v034_revision2": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/manifest.sha256",
+      "manifest_sha256": "66c0dda681d8ca87584e3b9a47c95cf178ab49acb16de4439644290ace23947b"
+    },
+    "v034_independent_review_r1": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/manifest.sha256",
+      "manifest_sha256": "bd0066b0801975a21198421e4f85c4e95ae60a7ff8c78eeb72fe3b6ef0d7ed57"
+    },
+    "v0341_repair": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/manifest.sha256",
+      "manifest_sha256": "6eb354cbe70074569166afcdc5434775d9d0b9ec731275ea166e2ddce85eab45"
+    },
+    "v034_residual_closure_r1": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/residual-closure-r1/manifest.sha256",
+      "manifest_sha256": "7575712c774e295ae521a0f4a321b6448c43d9eef0ec62f18a675e2cc670c057"
+    },
+    "v0341_independent_review": {
+      "manifest": "artifacts/v0.3.4-similarity-correctness-closure/independent-review-v0341-r1/manifest.sha256",
+      "manifest_sha256": "b585dc163cdc1ccd8872a6190565a26aa34e90d1858be9ab6466de5d551e97e1"
+    }
+  },
+  "baseline_dependency_hashes": {
+    "file": "baseline-dependency-hashes.txt",
+    "entries": 21,
+    "unchanged": 19,
+    "changed": ["Cargo.toml", "Cargo.lock"],
+    "missing": 0,
+    "reconstruction_proof": {
+      "Cargo.toml_removing_detection_member_line_matches_baseline_sha256": "78af8c6988683c698802f12761168aa8aaa87948aa43af6ccb0efd76628fa7d7",
+      "Cargo.lock_removing_detection_package_block_matches_baseline_sha256": "4ae122a557cf491383d52f35084ec880fc3cb8c737aab2c12070f3daa5477763"
+    },
+    "frozen_spec_and_architecture_file_hashes_unchanged": true,
+    "existing_source_files_unchanged": true
+  },
+  "tests": {
+    "environment": {
+      "network": "offline (CARGO_NET_OFFLINE=true)",
+      "target_dir": "D:\\layertrace-residual-cargo-target",
+      "platform": "Windows x86-64"
+    },
+    "detection_crate": {
+      "command": "cargo test -p layertrace-detection",
+      "exit_code": 0,
+      "result_suites": 9,
+      "passed": 84,
+      "failed": 0,
+      "ignored": 0,
+      "log": "detection-crate-tests.log",
+      "per_target": {
+        "unit_lib": 11,
+        "rule_model_validation": 17,
+        "three_valued_logic": 8,
+        "operator_tests": 9,
+        "feature_availability_tests": 7,
+        "determinism_tests": 8,
+        "resource_limit_tests": 17,
+        "initial_rule_registry": 7
+      }
+    },
+    "similarity_crate": {
+      "command": "cargo test -p layertrace-similarity",
+      "exit_code": 0,
+      "result_suites": 11,
+      "passed": 82,
+      "failed": 0,
+      "ignored": 0,
+      "log": "similarity-tests.log"
+    },
+    "workspace": {
+      "command": "cargo test --workspace",
+      "exit_code": 0,
+      "result_suites": 59,
+      "passed": 507,
+      "failed": 0,
+      "ignored": 3,
+      "log": "workspace-tests.log",
+      "note": "Pre-existing warnings only in unrelated CLI/similarity test/example files; no layertrace-detection warnings."
+    },
+    "focused_logs": {
+      "rule-model-validation.log": {"passed": 17, "failed": 0},
+      "three-valued-logic-tests.log": {"passed": 19, "failed": 0, "note": "lib unit tests (11) + integration target (8)"},
+      "operator-test-results.log": {"passed": 9, "failed": 0},
+      "feature-availability-tests.log": {"passed": 7, "failed": 0},
+      "determinism-tests.log": {"passed": 8, "failed": 0},
+      "resource-limit-tests.log": {"passed": 17, "failed": 0},
+      "initial-rule-registry-tests.log": {"passed": 7, "failed": 0}
+    }
+  },
+  "deliverables": {
+    "required_in_phase1_evidence_folder": 16,
+    "required_files": [
+      "baseline-git-state.txt",
+      "final-git-state.txt",
+      "V040_PHASE1_FINAL_REPORT.md",
+      "crate-architecture.md",
+      "dependencies-audit.csv",
+      "rule-model-validation.log",
+      "three-valued-logic-tests.log",
+      "operator-test-results.log",
+      "feature-availability-tests.log",
+      "determinism-tests.log",
+      "resource-limit-tests.log",
+      "detection-crate-tests.log",
+      "workspace-tests.log",
+      "findings.json",
+      "integrity-report.json",
+      "manifest.sha256"
+    ],
+    "additional_required_doc_outside_evidence_folder": "docs/V0.4.0_PHASE1_IMPLEMENTATION.md",
+    "extra_files": [
+      "baseline-dependency-hashes.txt",
+      "initial-rule-registry-tests.log",
+      "similarity-tests.log"
+    ]
+  },
+  "manifest_policy": {
+    "file": "manifest.sha256",
+    "format": "<lowercase sha256>  <repo-relative path>",
+    "covers": "every file under artifacts/v0.4.0-phase1/ except manifest.sha256 itself (18 files including this integrity report and all logs/docs/json)",
+    "excluded": ["manifest.sha256 (self)"],
+    "historical_manifests_untouched": true,
+    "generated_after_all_other_phase1_evidence_files": true
+  },
+  "known_limitations_reference": {
+    "docs_section": "docs/V0.4.0_PHASE1_IMPLEMENTATION.md section 14",
+    "findings_file": "findings.json",
+    "counts": {"critical": 0, "high": 0, "medium": 0, "low": 2, "info": 4},
+    "malicious_ground_truth": "NOT AVAILABLE",
+    "benchmark_status": "NOT RUN (Phase 5); DetectionLimits provisional/unbenchmarked",
+    "fuzz_status": "NOT ADDED/RUN (Phase 5 plan documented)"
+  }
+}

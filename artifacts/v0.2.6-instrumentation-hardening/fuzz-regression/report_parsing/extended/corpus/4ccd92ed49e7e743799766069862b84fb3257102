@@ -1,0 +1,13 @@
+{
+  "schema_version": "lay5T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_inhut_fies_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 20045a1  ]

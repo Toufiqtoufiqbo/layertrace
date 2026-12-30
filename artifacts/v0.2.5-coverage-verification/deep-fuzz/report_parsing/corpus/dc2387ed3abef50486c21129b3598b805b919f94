@@ -1,0 +1,15 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidence_id":  "ev-c187ebfA11bcf5e",
+         "artifact_sha256":  "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a2,r149d4d",
+                        "evidence_type":  "FILE_TYPE_DETECTED",
+                        "description":  "Detect-ificant control characters",
+                        "detection_method":  "content-heuristic",
+                        "confidence":  "PROBABLE",
+                        "tool_version":  "0.1.3"
+                    }
+              ]
+}
+}

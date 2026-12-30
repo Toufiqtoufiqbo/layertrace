@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running tests\v033_snapshot.rs (D:\v30target\debug\build\layertrace-similarity/ddcaf70cbcb80151\out\v033_snapshot-ddcaf70cbcb80151.exe)
+
+running 8 tests
+test orphan_temp_cleanup_only_removes_old_engine_temp_files ... ok
+test interrupt_after_temp_creation_is_recovered_by_next_run ... ok
+test execution_metadata_is_optional_and_validated ... ok
+test snapshot_create_reuse_refresh_and_bounds_are_explicit ... ok
+test memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded ... ok
+test snapshot_expiry_removes_valid_snapshot_and_requires_explicit_rebuild ... ok
+test snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_overwrite ... ok
+test snapshot_detects_corpus_changes_same_size_content_and_skipped_files ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+

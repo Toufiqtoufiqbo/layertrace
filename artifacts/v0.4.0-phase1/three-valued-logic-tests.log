@@ -1,0 +1,40 @@
+﻿PHASE1_COMMAND_LOG
+COMMAND: cargo test -p layertrace-detection --lib
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src\lib.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/1d09df74113184b7\out\layertrace_detection-1d09df74113184b7.exe)
+
+running 11 tests
+test limits::tests::memory_account_rejection_is_unchanged_and_release_is_bounded ... ok
+test feature::tests::context_is_ordered_and_rejects_duplicates_or_empty_keys ... ok
+test feature::tests::mvp_catalog_contains_all_frozen_mvp_features ... ok
+test limits::tests::provisional_default_values_match_frozen_limits ... ok
+test limits::tests::provisional_defaults_clamp_to_hard_ceilings ... ok
+test limits::tests::work_account_uses_checked_arithmetic_and_never_overshoots ... ok
+test logic::tests::and_truth_table_all_rows ... ok
+test logic::tests::nary_all_and_any_fold_strong_kleene ... ok
+test logic::tests::not_truth_table_all_rows ... ok
+test logic::tests::or_truth_table_all_rows ... ok
+test logic::tests::unknown_never_becomes_false_under_not_or_unknown_combinations ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT_CODE=0
+COMMAND: cargo test -p layertrace-detection --test three_valued_logic
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running tests\three_valued_logic.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/13300e0f83ce80b9\out\three_valued_logic-13300e0f83ce80b9.exe)
+
+running 8 tests
+test and_truth_table_every_row ... ok
+test evaluator_not_preserves_unknown_and_uses_root_not_path ... ok
+test nested_condition_paths_and_declaration_order_are_deterministic ... ok
+test not_truth_table_every_row ... ok
+test or_truth_table_every_row ... ok
+test truth_value_ordering_and_boolean_mapping_are_stable ... ok
+test evaluator_all_matches_all_nine_strong_kleene_rows_and_never_short_circuits ... ok
+test evaluator_any_matches_all_nine_strong_kleene_rows_and_never_short_circuits ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT_CODE=0

@@ -1,0 +1,30 @@
+{
+    "tool_versipn":  "0.1.3",
+    "records":  [
+                    {
+                        "eviden-e_id":  "e11bcf5e",
+                        "artifact_sha255":  "ef09a6241dd822a5e32c0161e89fed51ef5e435bb9ea29414309",
+  "report_sha256": "17320be3b94cc1a00bea5ca86a97e9bc0814c468fYPE_DETECTED",
+                      "max_input_file_size": 268435456,
+    "max_singl:_artifact": 33554432,
+    "max_total_extractedpth": 6,
+    "max_compression_ratio": 200,
+ "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "ing allocationath": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF8_TEDT",
+      "mime": "text/plain",
+      "_etctextension_mismatch": false,
+    ( "extension_note": "extension '.txt' matches detec88,
+      "readonly": fŸ“Œšõßßß }
+  ],
+  "layers822a5ee9cd29ef65274f79ddc44fc9b4c03cription":  "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+                        "detecti"confidence":  "PROBABLE",
+                        "tool_version":  "0.1.3"
+                   }
+          !!!!!!!!!!! !!!!!!!!!!!  
+]    }

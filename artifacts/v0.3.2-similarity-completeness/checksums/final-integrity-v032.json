@@ -1,0 +1,254 @@
+﻿{
+    "captured":  "2026-12-20T03:22:51.5170637-08:00",
+    "overall_pass":  true,
+    "total_mismatches":  0,
+    "total_missing":  0,
+    "total_malformed":  0,
+    "v032_deliverables_manifest_entries":  3453,
+    "report_hashes":  {
+                          "similarity_completeness":  "300a7c8f2ffe7b4be5d2cb7c578809dea6a5b64ca6c50f0bab31323df8d64dbb",
+                          "content_coverage":  "2f3546c030245818f31813b61c220f9b2aed4b8e0616a2cef69181769a6b2479"
+                      },
+    "expected_source_changes":  {
+                                    "schema_version":  "layertrace.v032.expected-source-changes.v1",
+                                    "reason":  "V0.3.2 completeness/content coverage implementation: fingerprint v2 coverage, candidate filter v2/modes, snapshot-bound cursor pagination/accounting, CLI mode/cursor/exit codes, graph provenance metadata, fuzz target expansion and README update. No prior tests/fixtures/seeds/corpora/docs/artifacts were modified.",
+                                    "expected_change_count":  12,
+                                    "all_expected_files_changed":  true,
+                                    "files":  [
+                                                  {
+                                                      "file":  "apps/layertrace-cli/src/main.rs",
+                                                      "baseline_v030_sha256":  "428cb811de11f96ab2b62e264acee28d492ed082a1643355c1e02c337a00b81a",
+                                                      "current_sha256":  "d32f6e8dba2433f0de58172e93223cdad41c67bde08318a31280323940a25f7a",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "apps/layertrace-cli/src/similarity_cli.rs",
+                                                      "baseline_v030_sha256":  "94c68e6eecc5f32d43ccdfda369720cce4f678ba5a0ade4375707ea450dafe64",
+                                                      "current_sha256":  "b2ea0a9037fe4b8cfb2e5e327509b981ca8f8aa6d8624d13660b09f1ad11d5a5",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/compare.rs",
+                                                      "baseline_v030_sha256":  "eb16a20e51ad5b5560bb3c39609903273fb435cc2732196d2a41fcfc3e6966d3",
+                                                      "current_sha256":  "0dfa6d6d42c1e4d9e080c93c0b900b70e8dcd5c4c1b1719f28b221499982295d",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/corpus.rs",
+                                                      "baseline_v030_sha256":  "4424363ee83d10976b64aa2415a595c314d991538042d76cf0d4f3a60cac3f2a",
+                                                      "current_sha256":  "e9ee5106f32ebe9e41a674037eedf6d9322cd3021c0bf14a8a9ae81e29aabe1e",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/error.rs",
+                                                      "baseline_v030_sha256":  "6c4b518e9b1319a4fac0e704f370cccec1296fdcef62937acc073e8e016f8044",
+                                                      "current_sha256":  "1143334fd21871b4b24f036f7bbbb386b0c8f9b8e9ce2ed48daa2c9c0d636118",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/fingerprint.rs",
+                                                      "baseline_v030_sha256":  "83bb709c066f26f34ccdaac92b44d0c132fd45e592847183fada7f93aef2eaf1",
+                                                      "current_sha256":  "b82d4cef3b29cee250d7e0bab1b09ac57ca216a1a47ca8d46af9cf59d1480ba1",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/graph.rs",
+                                                      "baseline_v030_sha256":  "185d9b3e18415f6e344f624ede9edd3570758c4d46e0758ce9d1ad769c24e99c",
+                                                      "current_sha256":  "1a4d4f28a421cc6cc2c40b8614bffaa47db2016e4dc358a4df4884d30b189846",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/lib.rs",
+                                                      "baseline_v030_sha256":  "5a607340577a1a5f7084c1c97a9afa125b09df2ea508e4df04968d2e83c5bed8",
+                                                      "current_sha256":  "2a81e659b1806515ee82bc36c4db13538d408deebc9be1e9731d47f2d2e76faf",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/limits.rs",
+                                                      "baseline_v030_sha256":  "be5f45da976b622b1eb017f5b00f9bcd81819628092853917e17efb776a626b1",
+                                                      "current_sha256":  "ab40c784de42da0393ce4008f17796318bef6cdfb3ca523415edbc9945dde6e7",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "crates/similarity/src/similarity.rs",
+                                                      "baseline_v030_sha256":  "ad1ee5d70e0a7393ddd54db9ec6a89d9d4d6f52ad76c033422697d374de8e6c7",
+                                                      "current_sha256":  "1f18454dc4f9a9fd3100d9c2e0b806db98a03653a55b5f49a88275f98dd03413",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "fuzz/README.md",
+                                                      "baseline_v030_sha256":  "ad62939a7282124af4ac6dbd729a61fd959f27e000c42a463d01fd2ca9c4ba2a",
+                                                      "current_sha256":  "8d0999fec3445c36d6b0f611f7aa4692bb72053a725df78ea73cad36dfd4f9f7",
+                                                      "changed":  true
+                                                  },
+                                                  {
+                                                      "file":  "fuzz/fuzz_targets/similarity.rs",
+                                                      "baseline_v030_sha256":  "f716d643a96724d394ac6447ac2b2bcfc286da8a9255a86df9043f9494012726",
+                                                      "current_sha256":  "818a7a6ac6d51bcd8722ddf1a150a847181b6e0ef4a560b6bea7fa1152b7456e",
+                                                      "changed":  true
+                                                  }
+                                              ]
+                                },
+    "v030_protected_manifest_entries":  1290,
+    "v031_protected_manifest_entries":  2016,
+    "external_samples":  {
+                             "count":  83,
+                             "bytes":  218378108,
+                             "mismatches":  0,
+                             "missing":  0,
+                             "root":  "D:\\v031-corpus",
+                             "note":  "V0.3.1 dataset samples are external/read-only and verified against preserved manifest SHA-256/size."
+                         },
+    "scopes":  [
+                   {
+                       "name":  "v032_deliverables",
+                       "manifest":  "artifacts/v0.3.2-similarity-completeness/checksums/v032-deliverables.sha256",
+                       "entries":  3453,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "v031_deliverables_protected_excluding_expected_source_changes",
+                       "manifest":  "artifacts/v0.3.2-similarity-completeness/checksums/v032-v031-deliverables-protected.sha256",
+                       "entries":  2016,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "v030_deliverables_protected_excluding_expected_source_changes",
+                       "manifest":  "artifacts/v0.3.2-similarity-completeness/checksums/v032-v030-deliverables-protected.sha256",
+                       "entries":  1290,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "v031_v030_docs_and_artifacts_protected",
+                       "manifest":  "artifacts/v0.3.2-similarity-completeness/checksums/v032-v030-docs-and-artifacts-protected.sha256",
+                       "entries":  1281,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "prior_docs_and_fuzz_binaries_before_v031",
+                       "manifest":  "artifacts/v0.3.1-similarity-evaluation/checksums/prior-docs-and-fuzz-binaries-before.sha256",
+                       "entries":  20,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "prior_fuzz_seeds_v026",
+                       "manifest":  "artifacts/v0.3.1-similarity-evaluation/checksums/prior-fuzz-seeds-v026.sha256",
+                       "entries":  22,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "prior_fuzz_target_sources_v030",
+                       "manifest":  "artifacts/v0.3.0-similarity-engine/checksums/fuzz-targets-before.sha256",
+                       "entries":  7,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "legacy_fixture_v011",
+                       "manifest":  "artifacts/v0.3.1-similarity-evaluation/checksums/legacy-fixture-before.sha256",
+                       "entries":  4,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "v031_reports",
+                       "manifest":  "artifacts/v0.3.1-similarity-evaluation/checksums/v031-reports.sha256",
+                       "entries":  2,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "v031_pre_fix_results_snapshot",
+                       "manifest":  "artifacts/v0.3.1-similarity-evaluation/checksums/pre-fix-results.sha256",
+                       "entries":  21,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "baseline_v032_pre_fix",
+                       "manifest":  "artifacts/v0.3.2-similarity-completeness/checksums/baseline-v032-pre-fix.sha256",
+                       "entries":  11,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   },
+                   {
+                       "name":  "external_samples_v031_manifest_hashes",
+                       "manifest":  "D:\\v031-corpus (external; not inside repo artifacts)",
+                       "entries":  83,
+                       "mismatches":  0,
+                       "missing":  0,
+                       "malformed":  0
+                   }
+               ],
+    "pre_post_comparison":  {
+                                "candidate_filtering_real":  {
+                                                                 "pre_fix_candidates":  1291,
+                                                                 "pre_fix_reduction":  0.0,
+                                                                 "post_fix_candidates":  820,
+                                                                 "post_fix_reduction":  0.36483346243222303,
+                                                                 "post_fix_candidate_recall":  0.635166537567777,
+                                                                 "post_fix_same_origin_recall":  1.0,
+                                                                 "post_fix_high_score_recall":  1.0,
+                                                                 "post_fix_false_negative_candidates":  0
+                                                             },
+                                "candidate_filtering_fixture":  {
+                                                                    "pre_fix_candidates":  196,
+                                                                    "pre_fix_high_score_recall":  1.0,
+                                                                    "post_fix_candidates":  115,
+                                                                    "post_fix_reduction":  0.5921985815602837,
+                                                                    "post_fix_high_score_recall":  1.0,
+                                                                    "post_fix_zero_section_pair_candidate":  true,
+                                                                    "post_fix_empty_section_pair_candidate":  true
+                                                                },
+                                "truncation_cap50":  {
+                                                         "pre_fix_lost_pairs":  1241,
+                                                         "pre_fix_lost_same_origin_variants":  36,
+                                                         "pre_fix_lost_high_score_pairs":  4,
+                                                         "pre_fix_missing_pair_visibility":  "NOT VISIBLE in legacy result: only aggregate flags/counts are exposed; the engine does not return a cursor, first unexamined pair, or per-pair exclusion ledger.",
+                                                         "post_fix_complete_available":  1291,
+                                                         "post_fix_complete_unexamined":  1241,
+                                                         "post_fix_complete_first_unexamined_visible":  true,
+                                                         "post_fix_indexed_unexamined":  770,
+                                                         "post_fix_indexed_first_unexamined_visible":  true,
+                                                         "fixture_cap_continuation_pairs_recovered":  282,
+                                                         "fixture_cap_continuation_pages":  17
+                                                     },
+                                "content_tail_after_1mib":  {
+                                                                "pre_fix_truncated":  true,
+                                                                "pre_fix_content_similarity":  1.0,
+                                                                "pre_fix_overall_score":  1.0,
+                                                                "post_fix_default_budget_content_similarity":  0.998572,
+                                                                "post_fix_default_budget_overall_score":  0.999643,
+                                                                "post_fix_default_budget_coverage":  "FULL",
+                                                                "post_fix_partial_budget_content_similarity":  1.0,
+                                                                "post_fix_partial_budget_coverage":  "PARTIAL",
+                                                                "post_fix_partial_budget_fully_examined":  false,
+                                                                "post_fix_partial_budget_unexamined_bytes":  524288
+                                                            }
+                            },
+    "git":  {
+                "branch_unchanged":  true,
+                "head_unchanged":  true,
+                "main_unchanged":  true,
+                "no_staged_changes":  true,
+                "v032_docs_present":  true,
+                "no_external_sample_binaries_inside_artifacts":  true
+            }
+}

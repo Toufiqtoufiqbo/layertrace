@@ -1,0 +1,28 @@
+LayerTrace structural similarity comparison
+comparison id: sim-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9
+algorithm: layertrace.similarity.weighted-jaccard.v1 (fingerprint layertrace.fingerprint.v1)
+artifact A: elf-similar-a.elf sha256=f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234 size=3424 format=ELF
+artifact B: elf-similar-b.elf sha256=db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900 size=3424 format=ELF
+status: STRUCTURALLY_COMPARED (comparable=true)
+exact identity: false (SHA-256 digest differs; files are not byte-identical)
+overall structural similarity: 0.900000
+availability signature: metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000
+components:
+  - metadata: 1.000000 available=true weight=0.20 effective_weight=0.20 shared=11 different=0
+      shared: arch=x86-64, bits=64, endian=little, entry_present=true, entry_section=.text, file_align=none, format=ELF, machine=62, section_align=none, section_count_bucket=3, size_bucket=12
+  - sections: 1.000000 available=true weight=0.35 effective_weight=0.35 shared=14 different=0
+      shared: count_bucket=3, desc:.data|rw-|sz=10|rel=5|v2r=equal|ent=9, desc:.rodata|r--|sz=10|rel=7|v2r=equal|ent=9, desc:.shstrtab|---|sz=5|rel=0|v2r=equal|ent=7, desc:.text|r-x|sz=11|rel=14|v2r=equal|ent=9, name:.data, name:.rodata, name:.shstrtab, name:.text, order=99bd907acda43e949e35cf68ce806dbf, perm:---, perm:r--, perm:r-x, perm:rw-
+  - imports_exports: 1.000000 available=true weight=0.20 effective_weight=0.20 shared=0 different=0
+  - content: 0.600000 available=true weight=0.25 effective_weight=0.25 shared=3 different=2
+      shared: chunk:a6b081a505fe6a70257a35f847fb1370, chunk:f0ddb03090e98265f9def9caadd661ac, chunk:fdca832215ca39a1e66061ecf0917b4c
+      different: chunk:1396f3fa7a76c88f7be4315a96404860, chunk:539c5d6766348645271f2a3b07d96085
+shared features (top 28): content:chunk:a6b081a505fe6a70257a35f847fb1370, content:chunk:f0ddb03090e98265f9def9caadd661ac, content:chunk:fdca832215ca39a1e66061ecf0917b4c, metadata:arch=x86-64, metadata:bits=64, metadata:endian=little, metadata:entry_present=true, metadata:entry_section=.text, metadata:file_align=none, metadata:format=ELF, metadata:machine=62, metadata:section_align=none, metadata:section_count_bucket=3, metadata:size_bucket=12, sections:count_bucket=3, sections:desc:.data|rw-|sz=10|rel=5|v2r=equal|ent=9, sections:desc:.rodata|r--|sz=10|rel=7|v2r=equal|ent=9, sections:desc:.shstrtab|---|sz=5|rel=0|v2r=equal|ent=7, sections:desc:.text|r-x|sz=11|rel=14|v2r=equal|ent=9, sections:name:.data, sections:name:.rodata, sections:name:.shstrtab, sections:name:.text, sections:order=99bd907acda43e949e35cf68ce806dbf, sections:perm:---, sections:perm:r--, sections:perm:r-x, sections:perm:rw-
+different features (top 2): content:chunk:1396f3fa7a76c88f7be4315a96404860, content:chunk:539c5d6766348645271f2a3b07d96085
+content coverage: absent (legacy comparison document; coverage unspecified)
+raw field differences (2 shown; truncated=false): raw.sections[0].entropy_scaled, raw.content_chunks
+summary: exact identity: false (SHA-256 differs); structural similarity = 0.900000 across 4 available component(s); 28 shared, 2 different, 0 unavailable feature group(s); 2 raw field difference(s) listed
+limitations:
+  - similarity score is an analytical lead backed by listed features, not proof or probability
+  - evaluation is structural only; it is not malware family detection or attribution
+  - relocation-sensitive section bytes are not masked; see normalization records
+

@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "sizetool": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+      "arid": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822aEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "layer_id": "L0001",
+      "path"      ignattre.v1",
+  "algorithm": "ed25_path"    "files_skipped":{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ed25_p‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘txt",
+      "kind": "UTF8_TEXT519"
+  

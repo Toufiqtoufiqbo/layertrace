@@ -1,0 +1,9 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "t`ol": {
+    "namrsiotifars_total": 50000
+  },
+  "roots": [
+    {
+      "oh": "input\\note.txt",
+      "layer_id"

@@ -1,0 +1,31 @@
+{
+  "echema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_vers56": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+      "sha256"b332a8eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "note.txt",
+      "reason": "UNSUPPORTEFD_ORMAT"
+    }
+  ],
+  "candidate_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

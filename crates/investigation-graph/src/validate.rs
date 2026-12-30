@@ -4,20 +4,41 @@
 //! input. Issue collection is capped so a malicious graph cannot exhaust
 //! memory through error messages.
 
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use layertrace_core::is_sha256_hex;
 use serde::{Deserialize, Serialize};
 
 use crate::limits::GraphLimits;
 use crate::model::{
-    BinaryFindingType, GRAPH_SCHEMA_VERSION, GraphEdge, GraphNode, InvestigationGraph, NodePayload,
-    ProvenanceOrigin, RelationshipType, confidence_rank, edge_id_is_canonical,
+    BinaryFindingType, GRAPH_SCHEMA_VERSION, GraphEdge, GraphNode, InvestigationGraph, LayerNode,
+    NodePayload, ProvenanceOrigin, RelationshipType, confidence_rank, edge_id_is_canonical,
     node_id_is_canonical,
 };
 
 /// Maximum number of diagnostics retained per validation.
 pub const MAX_VALIDATION_ISSUES: usize = 1_000;
+
+/// Maximum bytes retained from one diagnostic code.
+const MAX_DIAGNOSTIC_CODE_BYTES: usize = 64;
+/// Maximum bytes retained from one diagnostic message.
+const MAX_DIAGNOSTIC_MESSAGE_BYTES: usize = 512;
+/// Maximum bytes retained from one diagnostic element identifier.
+const MAX_DIAGNOSTIC_ELEMENT_BYTES: usize = 128;
+
+fn truncate_diagnostic(value: &str, max_bytes: usize) -> String {
+    if value.len() <= max_bytes {
+        return value.to_string();
+    }
+    let mut end = max_bytes;
+    while end > 0 && !value.is_char_boundary(end) {
+        end -= 1;
+    }
+    let mut truncated = String::with_capacity(end + 3);
+    truncated.push_str(&value[..end]);
+    truncated.push_str("...");
+    truncated
+}
 
 /// One structured diagnostic.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -80,10 +101,11 @@ impl Issues {
             self.truncated = true;
             return;
         }
+        let message = message.into();
         self.errors.push(ValidationIssue {
-            code: code.to_string(),
-            message: message.into(),
-            element_id: element.map(str::to_string),
+            code: truncate_diagnostic(code, MAX_DIAGNOSTIC_CODE_BYTES),
+            message: truncate_diagnostic(&message, MAX_DIAGNOSTIC_MESSAGE_BYTES),
+            element_id: element.map(|id| truncate_diagnostic(id, MAX_DIAGNOSTIC_ELEMENT_BYTES)),
         });
     }
 
@@ -92,10 +114,11 @@ impl Issues {
             self.truncated = true;
             return;
         }
+        let message = message.into();
         self.warnings.push(ValidationIssue {
-            code: code.to_string(),
-            message: message.into(),
-            element_id: element.map(str::to_string),
+            code: truncate_diagnostic(code, MAX_DIAGNOSTIC_CODE_BYTES),
+            message: truncate_diagnostic(&message, MAX_DIAGNOSTIC_MESSAGE_BYTES),
+            element_id: element.map(|id| truncate_diagnostic(id, MAX_DIAGNOSTIC_ELEMENT_BYTES)),
         });
     }
 }
@@ -124,6 +147,67 @@ pub fn validate_graph(graph: &InvestigationGraph, limits: &GraphLimits) -> Valid
         issues.warning(
             "MISSING_TOOL_INFO",
             "graph tool name or version is empty",
+            None,
+        );
+    }
+    if graph.tool.name.len() > limits.max_string_length {
+        issues.error(
+            "STRING_TOO_LONG",
+            format!(
+                "tool name is {} bytes, over the {} byte limit",
+                graph.tool.name.len(),
+                limits.max_string_length
+            ),
+            None,
+        );
+    }
+    if graph.tool.version.len() > limits.max_string_length {
+        issues.error(
+            "STRING_TOO_LONG",
+            format!(
+                "tool version is {} bytes, over the {} byte limit",
+                graph.tool.version.len(),
+                limits.max_string_length
+            ),
+            None,
+        );
+    }
+    if graph.report_schema_version.is_empty() {
+        issues.error(
+            "INVALID_REPORT_SCHEMA",
+            "graph report schema version is empty",
+            None,
+        );
+    } else if graph.report_schema_version.len() > limits.max_string_length {
+        issues.error(
+            "STRING_TOO_LONG",
+            format!(
+                "report schema version is {} bytes, over the {} byte limit",
+                graph.report_schema_version.len(),
+                limits.max_string_length
+            ),
+            None,
+        );
+    }
+    if !graph
+        .nodes
+        .windows(2)
+        .all(|pair| pair[0].node_id < pair[1].node_id)
+    {
+        issues.error(
+            "NODE_ORDER_NOT_CANONICAL",
+            "nodes are not sorted by strictly ascending node id",
+            None,
+        );
+    }
+    if !graph
+        .edges
+        .windows(2)
+        .all(|pair| pair[0].edge_id < pair[1].edge_id)
+    {
+        issues.error(
+            "EDGE_ORDER_NOT_CANONICAL",
+            "edges are not sorted by strictly ascending edge id",
             None,
         );
     }
@@ -163,26 +247,95 @@ pub fn validate_graph(graph: &InvestigationGraph, limits: &GraphLimits) -> Valid
         }
         node_by_id.insert(node.node_id.as_str(), node);
     }
-    // Lookup indexes so validation stays near-linear on large graphs.
+    // Lookup indexes so validation stays near-linear on large graphs. A second
+    // node claiming a semantic key (digest, evidence/layer/operation id) with
+    // different content is a conflict even though its content-derived node id
+    // differs, so key collisions are reported explicitly.
     let mut artifact_nodes: BTreeMap<&str, &str> = BTreeMap::new();
+    let mut artifact_sizes: BTreeMap<&str, u64> = BTreeMap::new();
     let mut evidence_nodes: BTreeMap<&str, &str> = BTreeMap::new();
+    let mut layer_nodes: BTreeMap<&str, (&str, &LayerNode)> = BTreeMap::new();
+    let mut operation_nodes: BTreeMap<&str, &str> = BTreeMap::new();
+    let mut operation_links: BTreeMap<(&str, &str), Vec<RelationshipType>> = BTreeMap::new();
     for node in node_by_id.values() {
         match &node.payload {
             NodePayload::Artifact(artifact) => {
-                artifact_nodes
-                    .entry(artifact.artifact_sha256.as_str())
-                    .or_insert(node.node_id.as_str());
+                if let Some(first) = artifact_nodes.get(artifact.artifact_sha256.as_str()) {
+                    issues.error(
+                        "DUPLICATE_ARTIFACT_DIGEST",
+                        format!(
+                            "artifact digest '{}' is claimed by more than one node (first '{}')",
+                            artifact.artifact_sha256, first
+                        ),
+                        Some(&node.node_id),
+                    );
+                } else {
+                    artifact_nodes.insert(artifact.artifact_sha256.as_str(), node.node_id.as_str());
+                    artifact_sizes.insert(artifact.artifact_sha256.as_str(), artifact.size);
+                }
             }
             NodePayload::Evidence(evidence) => {
-                evidence_nodes
-                    .entry(evidence.evidence_id.as_str())
-                    .or_insert(node.node_id.as_str());
+                if let Some(first) = evidence_nodes.get(evidence.evidence_id.as_str()) {
+                    issues.error(
+                        "DUPLICATE_EVIDENCE_ID",
+                        format!(
+                            "evidence id '{}' is claimed by more than one node (first '{}')",
+                            evidence.evidence_id, first
+                        ),
+                        Some(&node.node_id),
+                    );
+                } else {
+                    evidence_nodes.insert(evidence.evidence_id.as_str(), node.node_id.as_str());
+                }
             }
-            _ => {}
+            NodePayload::Layer(layer) => {
+                if let Some(first) = layer_nodes.get(layer.layer_id.as_str()) {
+                    issues.error(
+                        "DUPLICATE_LAYER_ID",
+                        format!(
+                            "layer id '{}' is claimed by more than one node (first '{}')",
+                            layer.layer_id, first.0
+                        ),
+                        Some(&node.node_id),
+                    );
+                } else {
+                    layer_nodes.insert(layer.layer_id.as_str(), (node.node_id.as_str(), layer));
+                }
+            }
+            NodePayload::Operation(operation) => {
+                if let Some(first) = operation_nodes.get(operation.operation_id.as_str()) {
+                    issues.error(
+                        "DUPLICATE_OPERATION_ID",
+                        format!(
+                            "operation id '{}' is claimed by more than one node (first '{}')",
+                            operation.operation_id, first
+                        ),
+                        Some(&node.node_id),
+                    );
+                } else {
+                    operation_nodes.insert(operation.operation_id.as_str(), node.node_id.as_str());
+                }
+                operation_links
+                    .entry((
+                        operation.input_artifact_sha256.as_str(),
+                        operation.output_artifact_sha256.as_str(),
+                    ))
+                    .or_default()
+                    .push(lineage_relationship(&operation.operation_type));
+            }
+            NodePayload::BinaryFinding(_) => {}
         }
     }
     for node in node_by_id.values() {
-        validate_node(node, &limits, &artifact_nodes, &evidence_nodes, &mut issues);
+        validate_node(
+            node,
+            &limits,
+            &artifact_nodes,
+            &artifact_sizes,
+            &evidence_nodes,
+            &layer_nodes,
+            &mut issues,
+        );
     }
 
     // ------------------------------------------------------------- edges
@@ -199,7 +352,14 @@ pub fn validate_graph(graph: &InvestigationGraph, limits: &GraphLimits) -> Valid
         edge_by_id.insert(edge.edge_id.as_str(), edge);
     }
     for edge in edge_by_id.values() {
-        validate_edge(edge, &limits, &node_by_id, &evidence_nodes, &mut issues);
+        validate_edge(
+            edge,
+            &limits,
+            &node_by_id,
+            &evidence_nodes,
+            &operation_links,
+            &mut issues,
+        );
     }
 
     // --------------------------------------------- cross-record provenance
@@ -227,17 +387,19 @@ pub fn validate_graph(graph: &InvestigationGraph, limits: &GraphLimits) -> Valid
     detect_provenance_cycles(&node_by_id, &edge_by_id, &limits, &mut issues);
 
     // ------------------------------------------------------- serialized size
-    match serde_json::to_vec(graph) {
-        Ok(bytes) if bytes.len() > limits.max_serialized_bytes => issues.error(
+    // Count bytes through a sink instead of materializing the whole document,
+    // so an over-sized hostile graph cannot force a large extra allocation.
+    let mut counter = SerializedSizeCounter::default();
+    match serde_json::to_writer(&mut counter, graph) {
+        Ok(()) if counter.bytes > limits.max_serialized_bytes => issues.error(
             "LIMIT_SERIALIZED_SIZE",
             format!(
                 "serialized graph is {} bytes, over the {} byte limit",
-                bytes.len(),
-                limits.max_serialized_bytes
+                counter.bytes, limits.max_serialized_bytes
             ),
             None,
         ),
-        Ok(_) => {}
+        Ok(()) => {}
         Err(error) => issues.error(
             "SERIALIZATION_FAILED",
             format!("graph cannot be serialized: {error}"),
@@ -284,7 +446,9 @@ fn validate_node(
     node: &GraphNode,
     limits: &GraphLimits,
     artifact_nodes: &BTreeMap<&str, &str>,
+    artifact_sizes: &BTreeMap<&str, u64>,
     evidence_nodes: &BTreeMap<&str, &str>,
+    layer_nodes: &BTreeMap<&str, (&str, &LayerNode)>,
     issues: &mut Issues,
 ) {
     if !node_id_is_canonical(&node.node_id) {
@@ -343,6 +507,19 @@ fn validate_node(
                         Some(&node.node_id),
                     );
                 }
+                if layer.depth == 0 {
+                    issues.error(
+                        "INVALID_LAYER_DEPTH",
+                        "a derived layer cannot have depth 0",
+                        Some(&node.node_id),
+                    );
+                }
+            } else if layer.depth != 0 {
+                issues.error(
+                    "INVALID_LAYER_DEPTH",
+                    "a root layer must have depth 0",
+                    Some(&node.node_id),
+                );
             }
             if !artifact_nodes.contains_key(layer.artifact_sha256.as_str()) {
                 issues.error(
@@ -395,6 +572,88 @@ fn validate_node(
                         Some(&node.node_id),
                     );
                 }
+            }
+            if let Some(expected) = artifact_sizes.get(operation.input_artifact_sha256.as_str()) {
+                if *expected != operation.input_size {
+                    issues.error(
+                        "OPERATION_SIZE_MISMATCH",
+                        format!(
+                            "operation input size {} does not match its input artifact size {expected}",
+                            operation.input_size
+                        ),
+                        Some(&node.node_id),
+                    );
+                }
+            }
+            if let Some(expected) = artifact_sizes.get(operation.output_artifact_sha256.as_str()) {
+                if *expected != operation.output_size {
+                    issues.error(
+                        "OPERATION_SIZE_MISMATCH",
+                        format!(
+                            "operation output size {} does not match its output artifact size {expected}",
+                            operation.output_size
+                        ),
+                        Some(&node.node_id),
+                    );
+                }
+            }
+            match layer_nodes.get(operation.parent_layer_id.as_str()).copied() {
+                Some((_, parent_layer)) => {
+                    if parent_layer.artifact_sha256 != operation.input_artifact_sha256 {
+                        issues.error(
+                            "INVALID_OPERATION",
+                            "operation input artifact does not match its parent layer",
+                            Some(&node.node_id),
+                        );
+                    }
+                }
+                None => issues.error(
+                    "INVALID_NODE_REFERENCE",
+                    format!(
+                        "operation parent layer '{}' does not exist",
+                        operation.parent_layer_id
+                    ),
+                    Some(&node.node_id),
+                ),
+            }
+            match layer_nodes.get(operation.layer_id.as_str()).copied() {
+                Some((_, output_layer)) => {
+                    if output_layer.artifact_sha256 != operation.output_artifact_sha256 {
+                        issues.error(
+                            "INVALID_OPERATION",
+                            "operation output artifact does not match its output layer",
+                            Some(&node.node_id),
+                        );
+                    }
+                    if output_layer.parent_artifact_sha256.as_deref()
+                        != Some(operation.input_artifact_sha256.as_str())
+                    {
+                        issues.error(
+                            "INVALID_OPERATION",
+                            "operation output layer does not record the operation input as parent artifact",
+                            Some(&node.node_id),
+                        );
+                    }
+                    if let Some((_, parent_layer)) =
+                        layer_nodes.get(operation.parent_layer_id.as_str()).copied()
+                    {
+                        if parent_layer.depth.checked_add(1) != Some(output_layer.depth) {
+                            issues.error(
+                                "INVALID_LAYER_DEPTH",
+                                "operation output layer depth is not parent layer depth + 1",
+                                Some(&node.node_id),
+                            );
+                        }
+                    }
+                }
+                None => issues.error(
+                    "INVALID_NODE_REFERENCE",
+                    format!(
+                        "operation output layer '{}' does not exist",
+                        operation.layer_id
+                    ),
+                    Some(&node.node_id),
+                ),
             }
         }
         NodePayload::Evidence(evidence) => {
@@ -481,6 +740,7 @@ fn validate_edge(
     limits: &GraphLimits,
     node_by_id: &BTreeMap<&str, &GraphNode>,
     evidence_nodes: &BTreeMap<&str, &str>,
+    operation_links: &BTreeMap<(&str, &str), Vec<RelationshipType>>,
     issues: &mut Issues,
 ) {
     if !edge_id_is_canonical(&edge.edge_id) {
@@ -618,6 +878,12 @@ fn validate_edge(
                         "layer DERIVED_FROM edge does not match the recorded parent artifact",
                         Some(&edge.edge_id),
                     );
+                } else if parent.depth.checked_add(1) != Some(child.depth) {
+                    issues.error(
+                        "INVALID_LAYER_DEPTH",
+                        "DERIVED_FROM layer depth is not parent depth + 1",
+                        Some(&edge.edge_id),
+                    );
                 }
             }
             (NodePayload::Artifact(child), NodePayload::Artifact(parent)) => {
@@ -625,6 +891,17 @@ fn validate_edge(
                     issues.error(
                         "INVALID_PROVENANCE_REFERENCE",
                         "artifact DERIVED_FROM edge is self-referential",
+                        Some(&edge.edge_id),
+                    );
+                } else if !artifact_lineage_is_backed(
+                    operation_links,
+                    RelationshipType::DerivedFrom,
+                    &child.artifact_sha256,
+                    &parent.artifact_sha256,
+                ) {
+                    issues.error(
+                        "INVALID_PROVENANCE_REFERENCE",
+                        "artifact DERIVED_FROM edge has no matching recorded operation",
                         Some(&edge.edge_id),
                     );
                 }
@@ -637,7 +914,20 @@ fn validate_edge(
         },
         RelationshipType::ExtractedFrom | RelationshipType::DecodedFrom => {
             match (&source.payload, &destination.payload) {
-                (NodePayload::Artifact(_), NodePayload::Artifact(_)) => {}
+                (NodePayload::Artifact(child), NodePayload::Artifact(parent)) => {
+                    if !artifact_lineage_is_backed(
+                        operation_links,
+                        edge.relationship,
+                        &child.artifact_sha256,
+                        &parent.artifact_sha256,
+                    ) {
+                        issues.error(
+                            "INVALID_PROVENANCE_REFERENCE",
+                            "artifact lineage edge has no matching recorded operation",
+                            Some(&edge.edge_id),
+                        );
+                    }
+                }
                 _ => issues.error(
                     "INVALID_PROVENANCE_REFERENCE",
                     "lineage edge must connect artifact->artifact",
@@ -698,7 +988,15 @@ fn validate_edge(
             ),
         },
         RelationshipType::AnalyzedBy => match (&source.payload, &destination.payload) {
-            (NodePayload::Artifact(_), NodePayload::BinaryFinding(_)) => {}
+            (NodePayload::Artifact(artifact), NodePayload::BinaryFinding(finding)) => {
+                if artifact.artifact_sha256 != finding.artifact_sha256 {
+                    issues.error(
+                        "INVALID_PROVENANCE_REFERENCE",
+                        "ANALYZED_BY edge does not connect matching artifact and finding",
+                        Some(&edge.edge_id),
+                    );
+                }
+            }
             _ => issues.error(
                 "INVALID_PROVENANCE_REFERENCE",
                 "ANALYZED_BY edge must connect artifact->binary finding",
@@ -706,8 +1004,24 @@ fn validate_edge(
             ),
         },
         RelationshipType::LocatedIn => match (&source.payload, &destination.payload) {
-            (NodePayload::Evidence(_), NodePayload::Artifact(_))
-            | (NodePayload::BinaryFinding(_), NodePayload::Artifact(_)) => {}
+            (NodePayload::Evidence(evidence), NodePayload::Artifact(artifact)) => {
+                if evidence.source_artifact_sha256 != artifact.artifact_sha256 {
+                    issues.error(
+                        "INVALID_PROVENANCE_REFERENCE",
+                        "LOCATED_IN evidence edge does not match its source artifact",
+                        Some(&edge.edge_id),
+                    );
+                }
+            }
+            (NodePayload::BinaryFinding(finding), NodePayload::Artifact(artifact)) => {
+                if finding.artifact_sha256 != artifact.artifact_sha256 {
+                    issues.error(
+                        "INVALID_PROVENANCE_REFERENCE",
+                        "LOCATED_IN finding edge does not match its analyzed artifact",
+                        Some(&edge.edge_id),
+                    );
+                }
+            }
             _ => issues.error(
                 "INVALID_PROVENANCE_REFERENCE",
                 "LOCATED_IN edge must connect evidence/finding->artifact",
@@ -715,7 +1029,15 @@ fn validate_edge(
             ),
         },
         RelationshipType::References => match (&source.payload, &destination.payload) {
-            (NodePayload::Evidence(_), NodePayload::Artifact(_)) => {}
+            (NodePayload::Evidence(evidence), NodePayload::Artifact(artifact)) => {
+                if evidence.source_artifact_sha256 != artifact.artifact_sha256 {
+                    issues.error(
+                        "INVALID_PROVENANCE_REFERENCE",
+                        "REFERENCES edge does not match the evidence source artifact",
+                        Some(&edge.edge_id),
+                    );
+                }
+            }
             _ => issues.error(
                 "INVALID_PROVENANCE_REFERENCE",
                 "REFERENCES edge must connect evidence->artifact",
@@ -1053,6 +1375,132 @@ fn node_confidence(node: &GraphNode) -> Option<layertrace_core::Confidence> {
     }
 }
 
+#[derive(Default)]
+struct SerializedSizeCounter {
+    bytes: usize,
+}
+
+impl std::io::Write for SerializedSizeCounter {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        self.bytes = self.bytes.saturating_add(buf.len());
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+/// Measure serialized graph JSON size without allocating the document.
+pub(crate) fn serialized_size(graph: &InvestigationGraph) -> Result<usize, serde_json::Error> {
+    let mut counter = SerializedSizeCounter::default();
+    serde_json::to_writer(&mut counter, graph)?;
+    Ok(counter.bytes)
+}
+
+fn lineage_relationship(transform: &str) -> RelationshipType {
+    match transform {
+        "base64-decode" | "hex-decode" => RelationshipType::DecodedFrom,
+        "zip-entry" | "tar-entry" | "gzip-decompress" | "embedded-container" => {
+            RelationshipType::ExtractedFrom
+        }
+        _ => RelationshipType::DerivedFrom,
+    }
+}
+
+fn artifact_lineage_is_backed(
+    operation_links: &BTreeMap<(&str, &str), Vec<RelationshipType>>,
+    relationship: RelationshipType,
+    child_artifact_sha256: &str,
+    parent_artifact_sha256: &str,
+) -> bool {
+    operation_links
+        .get(&(parent_artifact_sha256, child_artifact_sha256))
+        .is_some_and(|relationships| relationships.contains(&relationship))
+}
+
+/// Longest provenance chain length, or `None` when the hierarchy has a cycle
+/// or a dangling provenance endpoint. Used by the builder only when final
+/// validation reports an over-long chain, to report the actual length.
+pub(crate) fn max_provenance_chain_length(graph: &InvestigationGraph) -> Option<usize> {
+    let node_ids: BTreeSet<&str> = graph
+        .nodes
+        .iter()
+        .map(|node| node.node_id.as_str())
+        .collect();
+    let mut adjacency: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    for edge in &graph.edges {
+        if !edge.relationship.is_provenance() {
+            continue;
+        }
+        if !node_ids.contains(edge.source_node_id.as_str())
+            || !node_ids.contains(edge.destination_node_id.as_str())
+        {
+            continue;
+        }
+        adjacency
+            .entry(edge.source_node_id.as_str())
+            .or_default()
+            .push(edge.destination_node_id.as_str());
+    }
+    for neighbors in adjacency.values_mut() {
+        neighbors.sort_unstable();
+        neighbors.dedup();
+    }
+    let mut indegree: BTreeMap<&str, usize> = BTreeMap::new();
+    for node in &node_ids {
+        if adjacency.contains_key(node) {
+            indegree.entry(node).or_insert(0);
+        }
+    }
+    for neighbors in adjacency.values() {
+        for next in neighbors {
+            *indegree.entry(next).or_insert(0) += 1;
+        }
+    }
+    let mut queue: std::collections::VecDeque<&str> = indegree
+        .iter()
+        .filter(|(_, degree)| **degree == 0)
+        .map(|(node, _)| *node)
+        .collect();
+    let mut order: Vec<&str> = Vec::new();
+    let mut degrees = indegree;
+    while let Some(node) = queue.pop_front() {
+        order.push(node);
+        if let Some(neighbors) = adjacency.get(node) {
+            for next in neighbors {
+                if let Some(degree) = degrees.get_mut(next) {
+                    *degree -= 1;
+                    if *degree == 0 {
+                        queue.push_back(next);
+                    }
+                }
+            }
+        }
+    }
+    if order.len() != degrees.len() {
+        return None;
+    }
+    let mut longest: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut max_length = 0usize;
+    for node in order.iter().rev() {
+        let best = adjacency
+            .get(node)
+            .map(|neighbors| {
+                neighbors
+                    .iter()
+                    .filter_map(|next| longest.get(next).copied())
+                    .max()
+                    .unwrap_or(0)
+            })
+            .unwrap_or(0);
+        let length = best.saturating_add(1);
+        max_length = max_length.max(length);
+        longest.insert(node, length);
+    }
+    Some(max_length)
+}
+
 fn check_digest(issues: &mut Issues, element: &str, what: &str, digest: &str) {
     if !is_sha256_hex(digest) {
         issues.error(
@@ -1077,8 +1525,78 @@ fn check_text(issues: &mut Issues, element: &str, field: &str, value: &str, limi
     }
 }
 
+/// First string or metadata limit violation in a graph, if any.
+pub(crate) fn first_string_limit_violation(
+    graph: &InvestigationGraph,
+    limits: &GraphLimits,
+) -> Option<(String, usize, usize)> {
+    let check = |what: &str, value: &str| -> Option<(String, usize, usize)> {
+        (value.len() > limits.max_string_length).then(|| {
+            (
+                format!("string length ({what})"),
+                value.len(),
+                limits.max_string_length,
+            )
+        })
+    };
+    for (what, value) in [
+        ("case_id", graph.case_id.as_str()),
+        (
+            "report_schema_version",
+            graph.report_schema_version.as_str(),
+        ),
+        ("tool.name", graph.tool.name.as_str()),
+        ("tool.version", graph.tool.version.as_str()),
+    ] {
+        if let Some(violation) = check(what, value) {
+            return Some(violation);
+        }
+    }
+    for node in &graph.nodes {
+        for (field, value) in node_text_fields(&node.payload) {
+            if let Some(violation) = check(field, value) {
+                return Some(violation);
+            }
+        }
+        if let NodePayload::BinaryFinding(finding) = &node.payload {
+            if finding.metadata.len() > limits.max_metadata_entries {
+                return Some((
+                    "metadata entries".to_string(),
+                    finding.metadata.len(),
+                    limits.max_metadata_entries,
+                ));
+            }
+            for (key, value) in &finding.metadata {
+                if let Some(violation) = check("metadata key", key) {
+                    return Some(violation);
+                }
+                if let Some(violation) = check("metadata value", value) {
+                    return Some(violation);
+                }
+            }
+        }
+    }
+    for edge in &graph.edges {
+        for (what, value) in [
+            ("provenance.record_id", edge.provenance.record_id.as_str()),
+            ("provenance.detail", edge.provenance.detail.as_str()),
+            ("creation_method", edge.creation_method.as_str()),
+        ] {
+            if let Some(violation) = check(what, value) {
+                return Some(violation);
+            }
+        }
+        for evidence_id in &edge.supporting_evidence_ids {
+            if let Some(violation) = check("supporting_evidence_ids", evidence_id) {
+                return Some(violation);
+            }
+        }
+    }
+    None
+}
+
 /// Fixed textual fields of a node payload (metadata is checked separately).
-fn node_text_fields(payload: &NodePayload) -> Vec<(&'static str, &str)> {
+pub(crate) fn node_text_fields(payload: &NodePayload) -> Vec<(&'static str, &str)> {
     match payload {
         NodePayload::Artifact(node) => vec![
             ("artifact_sha256", node.artifact_sha256.as_str()),

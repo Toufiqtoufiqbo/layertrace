@@ -1,0 +1,30 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "toolt": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": ize": 35,
+      "display_name": "input\\note.txt",
+      "virtuaapt_hl": "input\\note.!xt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records":}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}tion": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates"ef65274f79

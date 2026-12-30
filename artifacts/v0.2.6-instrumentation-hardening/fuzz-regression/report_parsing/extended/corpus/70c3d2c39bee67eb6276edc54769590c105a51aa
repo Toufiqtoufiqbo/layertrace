@@ -1,0 +1,34 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "toole_id": "seed-case",
+  "generated_at": "202ûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûû6-12-15T13:33:09Z",
+  "input": {
+    "path": "i‘ut",
+    "kind": "DIRECTORY",
+    "filut_file_s_recorbs": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "oextension_mismatch": false,
+  
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha12rtual_path": "input\\note.txt",
+      "kind": "t_shUTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  
+      }
+    ]
+  },
+  "operations": he empty string"
+  }
+}

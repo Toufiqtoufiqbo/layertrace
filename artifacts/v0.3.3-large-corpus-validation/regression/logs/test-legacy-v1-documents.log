@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running tests\v032_regressions.rs (D:\v30target\debug\build\layertrace-similarity/4cfd4ba827d09ff9\out\v032_regressions-4cfd4ba827d09ff9.exe)
+
+running 1 test
+test legacy_v1_documents_remain_readable_verifiable_and_graphable ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.24s
+

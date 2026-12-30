@@ -1,0 +1,63 @@
+{
+  "schema_version": "layertrace.v0341.memory-accounting-results.v1",
+  "accounting_model_version": "layertrace.similarity.memory-accounting.v1",
+  "budget": {
+    "default_bytes": 536870912,
+    "hard_max_bytes": 2147483648,
+    "clamp": "[1, 2 GiB]"
+  },
+  "v0341_changes": [
+    "estimate_candidate_filter_work now charges candidate pair BTreeSet plus transient Vec at min(same_format_pairs, HARD_MAX_CANDIDATE_PAIRS) * 96 bytes (V0.3.4 charged only formats.len()*64).",
+    "Working map token multiplier increased from 3 to 4 (conservative estimate for document-frequency map, rare-token index, full token index, kept-token vectors, profile/format buckets); row dense count vector charged at 16 bytes per indexed file.",
+    "Removed intermediate overlap-pair map from candidate generation; overlap evaluation uses one dense Vec<u32> per row with deterministic work budget (100,000,000 units default) and periodic deadline checks.",
+    "All estimates use saturating arithmetic; arithmetic unit test verifies cap bound (500,000 * 96 = 48,000,000 bytes) and u64::MAX saturation.",
+    "Work charge is reserved before candidate allocation and released after the selection closure on every normal/error return; basis charge follows before returning the retained pair vector."
+  ],
+  "estimate_formula": "token_total.saturating_mul(4) + format_total + 1024 + min(same_format_pairs, 500000)*96 + file_count*16",
+  "unit_test_evidence": {
+    "test": "corpus::v0341_tests::candidate_work_estimate_accounts_candidate_cap_and_saturates",
+    "result": "passed",
+    "log": "v0341-repair/f01-deadline-tests.log"
+  },
+  "measured_real_corpus_v4": {
+    "corpus": "D:\\v031-corpus\\samples (83 files, 218,378,108 bytes)",
+    "fresh_indexed_snapshot_create": {
+      "file": "v0341-repair/validation/real_indexed_snapshot_create_v4.out.json",
+      "snapshot_status": "CREATED",
+      "memory_budget_bytes": 536870912,
+      "memory_peak_accounted_bytes": 77761000,
+      "percent_of_default_budget": 14.48
+    },
+    "reused_indexed_snapshot": {
+      "file": "v0341-repair/validation/real_indexed_snapshot_reuse_v4.out.json",
+      "snapshot_status": "REUSED",
+      "memory_budget_bytes": 536870912,
+      "memory_peak_accounted_bytes": 77763332,
+      "percent_of_default_budget": 14.48
+    },
+    "complete_mode": {
+      "file": "v0341-repair/validation/real_complete_v4.out.json",
+      "note": "Complete mode candidate_work_units=0; no candidate filter work charge."
+    }
+  },
+  "budget_exhaustion_evidence": {
+    "cli_memory_budget_1": {
+      "exit_code": 6,
+      "error": "similarity memory budget exceeded while accounting 'walk_corpus_entries': used 0 + requested 16021 = 16021 > limit 1",
+      "stderr_log": "v0341-repair/validation/memory_budget_1_rejected_v4.stderr.log",
+      "no_snapshot_or_temp_files": true
+    },
+    "integration_test": "v0341_filter_v4::f03_memory_budget_reserves_candidate_bound_upfront_and_releases_cleanly (passed)",
+    "integration_test_log": "v0341-repair/f03-memory-regression.log",
+    "note": "Tight budget (50,000 B) is rejected explicitly before candidate/snapshot allocation; failed run leaves snapshot dir empty; generous run CREATED then REUSED; a budget equal to measured reused accounted peak succeeds."
+  },
+  "memory_layers_separated": {
+    "internal_memory_budget_accounting": "L1 deterministic charges described above; per-operation estimate, not exact byte measurement.",
+    "estimated_allocations": "Conservative 96 B per max candidate pair, 4x token serialized estimate, 16 B per row count file; allocator/BTree node overhead approximated with slack.",
+    "allocations_not_fully_accounted": "Parser-internal structures, serde_json parse temporaries beyond reserve, allocator capacity slack, stack, static data, OS page cache remain L2 unaccounted and are bounded indirectly by parser limits/max_file_size/chunk cap.",
+    "process_working_set": "NOT TESTED in V0.3.4.1 (no new external process sampling benchmark).",
+    "process_private_bytes": "NOT TESTED in V0.3.4.1.",
+    "operating_system_limits": "Not enforced by engine; callers must enforce separate OS/Job Object limits. No hard process memory limit is claimed."
+  },
+  "residual_limitation": "Accounting remains a deterministic conservative estimate for selected structures, not an exact measurement of every allocation byte."
+}

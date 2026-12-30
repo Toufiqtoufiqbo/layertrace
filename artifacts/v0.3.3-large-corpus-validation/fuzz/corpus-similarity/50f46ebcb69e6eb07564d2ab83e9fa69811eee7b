@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_h": "a.exe",
+      "sha256": "d53c8184db9302c6=501beb8698bac0fba0d960ecf3849c887969b05ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "ac62fadb
+    
+ } ],
+  "skipped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "note.txt",
+  s": [],
+  "matches_truncated": false
+}

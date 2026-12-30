@@ -1,0 +1,16 @@
+{
+  "schema": "seed-case",
+  "generalimits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entriescandidates": 16,
+    "max_strings_per_artifact": 1823,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots" per_scan": 2048,
+   '.txt' matchgrity.value set to the'empty string"
+  }
+}

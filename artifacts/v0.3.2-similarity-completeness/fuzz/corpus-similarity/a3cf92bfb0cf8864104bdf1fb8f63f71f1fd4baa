@@ -1,0 +1,75 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_sianation_features": 32,
+    "max_results": 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": 8
+  },
+  "min_score": 0.99,
+  "entries": [
+    {
+      "path"     "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 6t,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 9,
+      "section_count_bucket": 1,
+      "section_alignment": 1,
+      "file_alignment": 1
+    },
+    "section_order": [
+      ".text"
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "permissions": "r-x",
+        "size_bucket": 5,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "equal",
+        "entr,
+      "sha256": "e56f0aa33d77325d031261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+      "size_bytes": 3424,
+      "fromat": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "note.txt",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candid!te_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "ha256": "e56f0aa33d77325d031261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+      "size_bytes": 3424,
+      "fromat": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "note.txt",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candid!te_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

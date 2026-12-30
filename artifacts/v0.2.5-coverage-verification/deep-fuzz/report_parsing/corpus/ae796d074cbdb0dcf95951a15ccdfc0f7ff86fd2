@@ -1,0 +1,20 @@
+{
+  "sat": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_filedepth":  100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+   "layer_id": "L0001",
+      "artifact_sha256"{
+{
+  "bin  "schema_version": "layertrace.report. 1
+aries"  v","tool": {

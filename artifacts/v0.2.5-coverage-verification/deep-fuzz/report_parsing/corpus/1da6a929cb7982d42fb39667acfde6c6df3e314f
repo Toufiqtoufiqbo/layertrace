@@ -1,0 +1,12 @@
+{
+ "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.ORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_size"    2a5ee9cd2 empty string"
+  }
+}

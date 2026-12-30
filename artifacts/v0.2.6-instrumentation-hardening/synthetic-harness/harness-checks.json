@@ -1,0 +1,102 @@
+﻿[
+    {
+        "check":  "harness/all_runs_exit0",
+        "pass":  true,
+        "detail":  "runs=42 all exit 0/no timeout"
+    },
+    {
+        "check":  "harness/reproducible",
+        "pass":  true,
+        "detail":  "failures=[]"
+    },
+    {
+        "check":  "harness/padding_trimmed_counters_equal_pcs",
+        "pass":  true,
+        "detail":  "excess_values=0"
+    },
+    {
+        "check":  "harness/extra_counters_32",
+        "pass":  true,
+        "detail":  "extra_counters=32"
+    },
+    {
+        "check":  "harness/cov_le_pc_table_entries",
+        "pass":  true,
+        "detail":  "max_cov=21 \u003c= pcs=542"
+    },
+    {
+        "check":  "union/all_reps_identical",
+        "pass":  true,
+        "detail":  "union sets=21"
+    },
+    {
+        "check":  "single/empty_and_zero_distinct_branch",
+        "pass":  true,
+        "detail":  "empty=19/19 zero=18/18; libFuzzer skips 0-byte corpus files so a single corpus dir cannot hold both; gcov shows distinct branch edge (L114#1 vs L114#0)"
+    },
+    {
+        "check":  "union/branch_a_adds_coverage",
+        "pass":  true,
+        "detail":  "zero=18 zero+bit0=20"
+    },
+    {
+        "check":  "union/branch_b_adds_coverage",
+        "pass":  true,
+        "detail":  "zero=18 zero+bit1=20"
+    },
+    {
+        "check":  "union/branches_a_b_distinct",
+        "pass":  true,
+        "detail":  "bit0=19 bit1=19 union=22"
+    },
+    {
+        "check":  "union/nested_distinct",
+        "pass":  true,
+        "detail":  "zero=18 zero+false=20 zero+true=20 false+true=21"
+    },
+    {
+        "check":  "union/loop_boundary_distinct",
+        "pass":  true,
+        "detail":  "loop0=20 loop2=20 loop4=21 union0+2=21 union2+4=22"
+    },
+    {
+        "check":  "union/pattern_gate_and_critical_byte_distinct",
+        "pass":  true,
+        "detail":  "zero=18 zero+miss=19 zero+p0=20 zero+p1=20 p0+p1=21"
+    },
+    {
+        "check":  "union/duplicate_zero_no_new_coverage",
+        "pass":  true,
+        "detail":  "dup_zero=18/18 == zero 18/18"
+    },
+    {
+        "check":  "merge/bit_distinct",
+        "pass":  true,
+        "detail":  "kept=[bit0,bit1] expected_all=[bit0,bit1] exit=0"
+    },
+    {
+        "check":  "merge/nested_distinct",
+        "pass":  true,
+        "detail":  "kept=[nested_true,nested_false] expected_all=[nested_false,nested_true] exit=0"
+    },
+    {
+        "check":  "merge/loop_distinct",
+        "pass":  true,
+        "detail":  "kept=[loop_four,loop_zero,loop_two] expected_all=[loop_zero,loop_two,loop_four] exit=0"
+    },
+    {
+        "check":  "merge/pattern_critical_byte",
+        "pass":  true,
+        "detail":  "kept=[pattern_other,pattern_zero,pattern_one] expected_all=[pattern_zero,pattern_one,pattern_other] exit=0"
+    },
+    {
+        "check":  "merge/pattern_gate",
+        "pass":  true,
+        "detail":  "kept=[pattern_miss,pattern_zero] expected_all=[pattern_miss,pattern_zero] exit=0"
+    },
+    {
+        "check":  "merge/duplicate_identical_retained_once",
+        "pass":  true,
+        "detail":  "kept_count=1 exit=0"
+    }
+]

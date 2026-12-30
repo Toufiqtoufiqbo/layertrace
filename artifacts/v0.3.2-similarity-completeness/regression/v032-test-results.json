@@ -1,0 +1,52 @@
+﻿{
+    "schema_version":  "layertrace.v032.test-results.v1",
+    "workspace":  {
+                      "exit_code":  0,
+                      "log":  "regression/workspace-tests-v032.log",
+                      "ignored":  3,
+                      "passed":  384,
+                      "command":  "cargo test --workspace",
+                      "note":  "3 ignored are the pre-existing existing ignored tests; 384 passed = V0.3.1 371 + 10 new v032_regressions + 3 new similarity_cli_v032.",
+                      "suites":  45,
+                      "failed":  0
+                  },
+    "new_similarity_regressions":  {
+                                       "log":  "logs/test-v032-1.log",
+                                       "tests":  10,
+                                       "failed":  0,
+                                       "passed":  10
+                                   },
+    "new_cli_regressions":  {
+                                "log":  "logs/test-cli-v032.log",
+                                "tests":  3,
+                                "failed":  0,
+                                "passed":  3
+                            },
+    "existing_cli_tests":  {
+                               "log":  "logs/test-cli-existing.log",
+                               "tests":  3,
+                               "failed":  0,
+                               "passed":  3
+                           },
+    "cli_reliability":  {
+                            "result":  "cli/cli-reliability-v032.json",
+                            "all_passed":  true,
+                            "cases":  22,
+                            "failed":  0,
+                            "passed":  22
+                        },
+    "fuzz":  {
+                 "timeouts":  0,
+                 "result":  "fuzz/similarity-fuzz-results.json",
+                 "executions":  70302,
+                 "crashes":  0,
+                 "oom":  0,
+                 "status":  "PASSED",
+                 "seconds":  300
+             },
+    "cargo_audit":  {
+                        "no_new_dependencies":  true,
+                        "log":  "security/cargo-audit-v032.log",
+                        "exit_code":  0
+                    }
+}

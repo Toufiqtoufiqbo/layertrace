@@ -1,0 +1,15 @@
+{
+  "schema_versiid": "seed-case",
+  "generated_at": "2026-12-1:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": 
+  {  "max_input_file_size": {
+      "ordinal": 1,
+      "pat_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fnce": atch": false,
+      "exzension_enote": "extension '.ion '.tx

@@ -1,0 +1,158 @@
+﻿=== V0.2.4 Corpus Minimization on Copies (libFuzzer -merge=1 equivalent to cargo-fuzz cmin) ===
+captured=2026-12-17T08:36:25.7333450-08:00
+Note: cargo-fuzz 0.13.2 supports cmin; direct cargo-fuzz cmin on this workspace path failed due to spaces in generated temp/exe paths (see cmin-zip_consistency.log), so the same underlying libFuzzer -merge=1 operation was run on copies with a no-space temp copy of each already-built target binary and relative paths.
+
+--- target=pe merge_exit=1 duration_ms=398 before=4158 files/2120155 B after=0 files/0 B before_cov=765 before_ft=3624 after_cov=92 after_ft=92 retains=False reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (3112 inline 8-bit counters): 3112 [00007ff7dda7a008, 00007ff7dda7ac30), 
+INFO: Loaded 1 PC tables (3109 PCs): 3109 [00007ff7ddaab008,00007ff7ddab7258), 
+INFO:     4158 files found in input-copy
+INFO: seed corpus: files: 4158 min: 1b max: 4093b total: 2120155b rss: 28Mb
+#4159	INITED cov: 765 ft: 3624 corp: 864/572Kb exec/s: 148 rss: 30Mb
+#4159	DONE   cov: 765 ft: 3624 corp: 864/572Kb lim: 4093 exec/s: 148 rss: 30Mb
+Done 4159 runs in 28 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (3112 inline 8-bit counters): 3112 [00007ff7dda7a008, 00007ff7dda7ac30), 
+INFO: Loaded 1 PC tables (3109 PCs): 3109 [00007ff7ddaab008,00007ff7ddab7258), 
+INFO:        0 files found in minimized
+#2	INITED cov: 92 ft: 92 corp: 1/1b exec/s: 0 rss: 27Mb
+#2	DONE   cov: 92 ft: 92 corp: 1/1b lim: 4 exec/s: 0 rss: 27Mb
+Done 2 runs in 0 second(s)
+
+--- target=elf merge_exit=1 duration_ms=395.3 before=4136 files/857542 B after=0 files/0 B before_cov=645 before_ft=3196 after_cov=134 after_ft=134 retains=False reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff72861b008, 00007ff72861bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff72864c008,00007ff728658318), 
+INFO:     4136 files found in input-copy
+INFO: seed corpus: files: 4136 min: 1b max: 3271b total: 857542b rss: 28Mb
+#4137	INITED cov: 645 ft: 3196 corp: 771/237Kb exec/s: 159 rss: 30Mb
+#4137	DONE   cov: 645 ft: 3196 corp: 771/237Kb lim: 3271 exec/s: 159 rss: 30Mb
+Done 4137 runs in 26 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff72861b008, 00007ff72861bc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff72864c008,00007ff728658318), 
+INFO:        0 files found in minimized
+#2	INITED cov: 134 ft: 134 corp: 1/1b exec/s: 0 rss: 28Mb
+#2	DONE   cov: 134 ft: 134 corp: 1/1b lim: 4 exec/s: 0 rss: 28Mb
+Done 2 runs in 0 second(s)
+
+--- target=macho merge_exit=1 duration_ms=383.2 before=3588 files/527090 B after=0 files/0 B before_cov=476 before_ft=2129 after_cov=90 after_ft=90 retains=False reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7b4abb008, 00007ff7b4abbc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7b4aec008,00007ff7b4af8318), 
+INFO:     3588 files found in input-copy
+INFO: seed corpus: files: 3588 min: 1b max: 3735b total: 527090b rss: 28Mb
+#3589	INITED cov: 476 ft: 2129 corp: 611/195Kb exec/s: 163 rss: 29Mb
+#3589	DONE   cov: 476 ft: 2129 corp: 611/195Kb lim: 3735 exec/s: 163 rss: 29Mb
+Done 3589 runs in 22 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (3124 inline 8-bit counters): 3124 [00007ff7b4abb008, 00007ff7b4abbc3c), 
+INFO: Loaded 1 PC tables (3121 PCs): 3121 [00007ff7b4aec008,00007ff7b4af8318), 
+INFO:        0 files found in minimized
+#2	INITED cov: 90 ft: 90 corp: 1/1b exec/s: 0 rss: 28Mb
+#2	DONE   cov: 90 ft: 90 corp: 1/1b lim: 4 exec/s: 0 rss: 28Mb
+Done 2 runs in 0 second(s)
+
+--- target=layer-engine merge_exit=1 duration_ms=533.3 before=4236 files/784207 B after=0 files/0 B before_cov=2190 before_ft=11588 after_cov=112 after_ft=112 retains=False reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (30252 inline 8-bit counters): 30252 [00007ff75ec79008, 00007ff75ec80634), 
+INFO: Loaded 1 PC tables (30252 PCs): 30252 [00007ff75ece1008,00007ff75ed572c8), 
+INFO:     4236 files found in input-copy
+INFO: seed corpus: files: 4236 min: 1b max: 1786b total: 784207b rss: 29Mb
+#4237	INITED cov: 2190 ft: 11588 corp: 1911/428Kb exec/s: 141 rss: 32Mb
+#4237	DONE   cov: 2190 ft: 11588 corp: 1911/428Kb lim: 1786 exec/s: 141 rss: 32Mb
+Done 4237 runs in 30 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (30252 inline 8-bit counters): 30252 [00007ff75ec79008, 00007ff75ec80634), 
+INFO: Loaded 1 PC tables (30252 PCs): 30252 [00007ff75ece1008,00007ff75ed572c8), 
+INFO:        0 files found in minimized
+#2	INITED cov: 112 ft: 112 corp: 1/1b exec/s: 0 rss: 28Mb
+#2	DONE   cov: 112 ft: 112 corp: 1/1b lim: 4 exec/s: 0 rss: 28Mb
+Done 2 runs in 0 second(s)
+
+--- target=zip_consistency merge_exit=1 duration_ms=456.2 before=1107 files/1027971 B after=0 files/0 B before_cov=434 before_ft=2051 after_cov=31 after_ft=31 retains=False reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff627810008, 00007ff627811e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff62784f008,00007ff62786d718), 
+INFO:     1107 files found in input-copy
+INFO: seed corpus: files: 1107 min: 1b max: 3956b total: 1027971b rss: 28Mb
+#1108	INITED cov: 434 ft: 2051 corp: 334/298Kb exec/s: 138 rss: 29Mb
+#1108	DONE   cov: 434 ft: 2051 corp: 334/298Kb lim: 3655 exec/s: 138 rss: 29Mb
+Done 1108 runs in 8 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (7796 inline 8-bit counters): 7796 [00007ff627810008, 00007ff627811e7c), 
+INFO: Loaded 1 PC tables (7793 PCs): 7793 [00007ff62784f008,00007ff62786d718), 
+INFO:        0 files found in minimized
+#2	INITED cov: 31 ft: 31 corp: 1/1b exec/s: 0 rss: 27Mb
+#2	DONE   cov: 31 ft: 31 corp: 1/1b lim: 4 exec/s: 0 rss: 27Mb
+Done 2 runs in 0 second(s)
+
+--- target=report_parsing merge_exit=1 duration_ms=592.4 before=6003 files/3287847 B after=0 files/0 B before_cov=3530 before_ft=6943 after_cov=45 after_ft=45 retains=False reps_identical=True/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff6308eb008, 00007ff630903428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff6309c5008,00007ff630b491f8), 
+INFO:     6003 files found in input-copy
+INFO: seed corpus: files: 6003 min: 1b max: 3228b total: 3287847b rss: 29Mb
+#6004	INITED cov: 3530 ft: 6943 corp: 1903/979Kb exec/s: 142 rss: 33Mb
+#6004	DONE   cov: 3530 ft: 6943 corp: 1903/979Kb lim: 3228 exec/s: 142 rss: 33Mb
+Done 6004 runs in 42 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff6308eb008, 00007ff630903428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff6309c5008,00007ff630b491f8), 
+INFO:        0 files found in minimized
+#2	INITED cov: 45 ft: 45 corp: 1/1b exec/s: 0 rss: 28Mb
+#2	DONE   cov: 45 ft: 45 corp: 1/1b lim: 4 exec/s: 0 rss: 28Mb
+Done 2 runs in 0 second(s)
+
+--- target=graph merge_exit=1 duration_ms=470.5 before=5541 files/32209086 B after=0 files/0 B before_cov=6520 before_ft=19400 after_cov=232 after_ft=232 retains=False reps_identical=False/True ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+before_rep1_output_tail:
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff749bd8008, 00007ff749bdea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff749c2a008,00007ff749c94818), 
+INFO:     5541 files found in input-copy
+INFO: seed corpus: files: 5541 min: 1b max: 20920b total: 32209086b rss: 29Mb
+#5542	INITED cov: 6520 ft: 19400 corp: 1954/10799Kb exec/s: 128 rss: 46Mb
+#5542	DONE   cov: 6520 ft: 19400 corp: 1954/10799Kb lim: 20920 exec/s: 128 rss: 46Mb
+Done 5542 runs in 43 second(s)
+after_rep1_output_tail:
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff749bd8008, 00007ff749bdea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff749c2a008,00007ff749c94818), 
+INFO:        0 files found in minimized
+#2	INITED cov: 232 ft: 232 corp: 1/1b exec/s: 0 rss: 28Mb
+#2	DONE   cov: 232 ft: 232 corp: 1/1b lim: 4 exec/s: 0 rss: 28Mb
+Done 2 runs in 0 second(s)
+

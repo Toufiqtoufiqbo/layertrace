@@ -1,0 +1,63 @@
+﻿{
+    "schema_version":  "layertrace.v034.revision2.validation.v1",
+    "captured":  "2026-12-25T02:55:29.5713206-08:00",
+    "platform":  "Windows x86-64 GNU debug CLI",
+    "cases":  [
+                  {
+                      "case":  "real_indexed_v3",
+                      "expected_exit":  0,
+                      "observed_exit":  0,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "compiler_indexed_v3",
+                      "expected_exit":  0,
+                      "observed_exit":  0,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "compiler_complete_v3",
+                      "expected_exit":  0,
+                      "observed_exit":  0,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "real_indexed_snapshot_create_v3",
+                      "expected_exit":  0,
+                      "observed_exit":  0,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "real_indexed_snapshot_reuse_v3",
+                      "expected_exit":  0,
+                      "observed_exit":  0,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "old_v2_snapshot_rejected",
+                      "expected_exit":  4,
+                      "observed_exit":  4,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  "layertrace.exe : error: similarity error: invalid similarity snapshot: snapshot \r\nengine/fingerprint/normalization/filter/query binding version mismatch\r\nAt line:1 char:453\r\n+ ... 1]; $outArg=@(\u0027--out\u0027,$out); \u0026 $exe @pre @outArg $dir 2\u003e $err | Out-N ...\r\n+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...ersion mismatch:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: invalid similarity snapshot: snapshot engine/fingerprint/normalization/filter/query binding version \r\nmismatch"
+                  },
+                  {
+                      "case":  "old_v033_seed_cursor_rejected",
+                      "expected_exit":  4,
+                      "observed_exit":  4,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  "layertrace.exe : error: similarity error: stale similarity cursor: cursor was issued for a different corpus snapshot \r\n(files changed, deleted or added)\r\nAt line:1 char:236\r\n+ ... aw).Trim(); \u0026 target\\debug\\layertrace.exe similarity corpus --mode in ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...leted or added):String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: stale similarity cursor: cursor was issued for a different corpus snapshot (files changed, deleted or \r\nadded)"
+                  },
+                  {
+                      "case":  "memory_budget_1_rejected",
+                      "expected_exit":  6,
+                      "observed_exit":  6,
+                      "observed_exit_basis":  "captured from CLI invocation in this run",
+                      "stderr_excerpt":  "layertrace.exe : error: similarity error: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: \r\nused 0 + requested 16021 = 16021 \u003e limit 1\r\nAt line:1 char:453\r\n+ ... 1]; $outArg=@(\u0027--out\u0027,$out); \u0026 $exe @pre @outArg $dir 2\u003e $err | Out-N ...\r\n+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...16021 \u003e limit 1:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: used 0 + requested 16021 = \r\n16021 \u003e limit 1"
+                  }
+              ]
+}

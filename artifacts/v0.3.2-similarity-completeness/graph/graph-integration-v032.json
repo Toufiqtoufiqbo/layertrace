@@ -1,0 +1,543 @@
+{
+  "all_passed": true,
+  "note": "Uses existing graph node/relationship types only via the additive build_with_similarity_facts path; standalone graphs are not embedded in sealed CaseReports. Exact identity remains CONFIRMED; structural similarity remains UNVERIFIED evidence and never attribution/family detection.",
+  "results": [
+    {
+      "case": "structural_metadata_only_new_v2",
+      "comparison_id_swap_invariant": true,
+      "graph_repeat_deterministic": true,
+      "graph_swap_invariant": true,
+      "invariants": {
+        "edges": 11,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 7,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "metadata": {
+        "comparison_findings": [
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-6c016143f120b98e78571431cc1c576aaa2990e050e1e2c517eb56a367afe1a9",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": "false"
+          },
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-6c016143f120b98e78571431cc1c576aaa2990e050e1e2c517eb56a367afe1a9",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": "false"
+          }
+        ],
+        "fingerprint_findings": [
+          {
+            "content_bytes_examined": "3093",
+            "content_bytes_unexamined": "0",
+            "content_chunk_retention_status": "FULL",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "fingerprint_version": "layertrace.fingerprint.v2"
+          },
+          {
+            "content_bytes_examined": "3093",
+            "content_bytes_unexamined": "0",
+            "content_chunk_retention_status": "FULL",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "fingerprint_version": "layertrace.fingerprint.v2"
+          }
+        ]
+      }
+    },
+    {
+      "case": "exact_identity_copy_confirmed",
+      "exact_identical": true,
+      "graph_evidence_confirmed": true,
+      "invariants": {
+        "edges": 9,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 5,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "metadata": {
+        "comparison_findings": [
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-3581b251469e51cb8b4af3558295ac732aefb841b5cdbb937cdf42e2b5cc5af1",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": "false"
+          },
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-3581b251469e51cb8b4af3558295ac732aefb841b5cdbb937cdf42e2b5cc5af1",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": "false"
+          }
+        ],
+        "fingerprint_findings": [
+          {
+            "content_bytes_examined": "3093",
+            "content_bytes_unexamined": "0",
+            "content_chunk_retention_status": "FULL",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "fingerprint_version": "layertrace.fingerprint.v2"
+          }
+        ]
+      },
+      "status": "IDENTICAL_BYTES"
+    },
+    {
+      "case": "comparison_partial_content_coverage",
+      "invariants": {
+        "edges": 11,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 7,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "metadata": {
+        "comparison_findings": [
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-7dfecf26f348a5a7199c2d144797a044cad566e5ae947035d5f8e914cef6b083",
+            "content_coverage_status": "PARTIAL",
+            "content_fully_examined": "false",
+            "content_similarity_scope": "PARTIAL_BYTES_EXAMINED_BOUNDED_CHUNKS",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": "false"
+          },
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-7dfecf26f348a5a7199c2d144797a044cad566e5ae947035d5f8e914cef6b083",
+            "content_coverage_status": "PARTIAL",
+            "content_fully_examined": "false",
+            "content_similarity_scope": "PARTIAL_BYTES_EXAMINED_BOUNDED_CHUNKS",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": "false"
+          }
+        ],
+        "fingerprint_findings": [
+          {
+            "content_bytes_examined": "1048576",
+            "content_bytes_unexamined": "524288",
+            "content_chunk_retention_status": "FULL",
+            "content_coverage_status": "PARTIAL",
+            "content_fully_examined": "false",
+            "fingerprint_version": "layertrace.fingerprint.v2"
+          },
+          {
+            "content_bytes_examined": "1048576",
+            "content_bytes_unexamined": "524288",
+            "content_chunk_retention_status": "FULL",
+            "content_coverage_status": "PARTIAL",
+            "content_fully_examined": "false",
+            "fingerprint_version": "layertrace.fingerprint.v2"
+          }
+        ]
+      }
+    },
+    {
+      "case": "format_mismatch_explicit_non_comparison",
+      "invariants": {
+        "edges": 11,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 7,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "metadata": {
+        "comparison_findings": [
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:unavailable:reason=not evaluated: format mismatch (ELF vs PE)|sections:unavailable:reason=not evaluated: format mismatch (ELF vs PE)|imports_exports:unavailable:reason=not evaluated: format mismatch (ELF vs PE)|content:unavailable:reason=not evaluated: format mismatch (ELF vs PE)",
+            "comparison_id": "sim-bca4b848ec0b32adb8a95c8a0341c354fc1085beea952727b40f4fafacbe6acc",
+            "content_coverage_status": "NOT_EVALUATED",
+            "content_fully_examined": "false",
+            "content_similarity_scope": "NOT_EVALUATED",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "not_comparable",
+            "sampled_score_hides_byte_difference": "false"
+          },
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:unavailable:reason=not evaluated: format mismatch (ELF vs PE)|sections:unavailable:reason=not evaluated: format mismatch (ELF vs PE)|imports_exports:unavailable:reason=not evaluated: format mismatch (ELF vs PE)|content:unavailable:reason=not evaluated: format mismatch (ELF vs PE)",
+            "comparison_id": "sim-bca4b848ec0b32adb8a95c8a0341c354fc1085beea952727b40f4fafacbe6acc",
+            "content_coverage_status": "NOT_EVALUATED",
+            "content_fully_examined": "false",
+            "content_similarity_scope": "NOT_EVALUATED",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v2",
+            "overall_score": "not_comparable",
+            "sampled_score_hides_byte_difference": "false"
+          }
+        ],
+        "fingerprint_findings": [
+          {
+            "content_bytes_examined": "3093",
+            "content_bytes_unexamined": "0",
+            "content_chunk_retention_status": "FULL",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "fingerprint_version": "layertrace.fingerprint.v2"
+          },
+          {
+            "content_bytes_examined": "2847",
+            "content_bytes_unexamined": "0",
+            "content_chunk_retention_status": "FULL",
+            "content_coverage_status": "FULL",
+            "content_fully_examined": "true",
+            "fingerprint_version": "layertrace.fingerprint.v2"
+          }
+        ]
+      }
+    },
+    {
+      "case": "corpus_complete_fixture_new_v2",
+      "comparison_finding_count": 286,
+      "deterministic_repeat": true,
+      "graph_case_id": "similarity-corpus-a9d812e101a0fe45",
+      "invariants": {
+        "edges": 1047,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 475,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "metadata_sample": [
+        {
+          "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+          "availability_signature": "metadata:available:eff=0.266667|sections:available:eff=0.466667|imports_exports:available:eff=0.266667|content:unavailable:reason=content chunks absent on at least one input",
+          "comparison_id": "sim-bc2b938bad830ab3b366af5238dde849d20b8068fb15cec759721e18715ba477",
+          "content_coverage_status": "NONE",
+          "content_fully_examined": "false",
+          "content_similarity_scope": "UNAVAILABLE_NO_CONTENT_CHUNKS",
+          "corpus_candidate_basis": "ALL_SAME_FORMAT_PAIRS",
+          "corpus_candidate_filter_version": "layertrace.candidate-filter.complete.v1",
+          "corpus_complete_search": "true",
+          "corpus_continuation_available": "false",
+          "corpus_page_number": "1",
+          "corpus_pairs_unexamined": "0",
+          "corpus_query_id": "069588e4e2e053e525f957d4ac314b9d70b391f6b96d4f71db68d075d6b99f41",
+          "corpus_search_mode": "COMPLETE",
+          "corpus_search_status": "COMPLETE",
+          "corpus_snapshot_id": "62662a1ad94a937cc6a37ef07e290d1ff0eb1debd7771e9ae5849ef4d7e00024",
+          "fingerprint_version": "layertrace.fingerprint.v2",
+          "overall_score": "0.102993",
+          "sampled_score_hides_byte_difference": "false"
+        },
+        {
+          "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+          "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+          "comparison_id": "sim-b0a9a719d88e01de337e12b9f3150071304235f00bb4f67178d10b9d9c38e41f",
+          "content_coverage_status": "FULL",
+          "content_fully_examined": "true",
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "corpus_candidate_basis": "ALL_SAME_FORMAT_PAIRS",
+          "corpus_candidate_filter_version": "layertrace.candidate-filter.complete.v1",
+          "corpus_complete_search": "true",
+          "corpus_continuation_available": "false",
+          "corpus_page_number": "1",
+          "corpus_pairs_unexamined": "0",
+          "corpus_query_id": "069588e4e2e053e525f957d4ac314b9d70b391f6b96d4f71db68d075d6b99f41",
+          "corpus_search_mode": "COMPLETE",
+          "corpus_search_status": "COMPLETE",
+          "corpus_snapshot_id": "62662a1ad94a937cc6a37ef07e290d1ff0eb1debd7771e9ae5849ef4d7e00024",
+          "fingerprint_version": "layertrace.fingerprint.v2",
+          "overall_score": "0.443371",
+          "sampled_score_hides_byte_difference": "false"
+        }
+      ]
+    },
+    {
+      "case": "corpus_partial_real_cap50_page1",
+      "comparison_finding_count": 10,
+      "continuation_available": true,
+      "graph_case_id": "similarity-corpus-3eea27d348cf0c62",
+      "invariants": {
+        "edges": 49,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 105,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "metadata_sample": [
+        {
+          "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+          "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+          "comparison_id": "sim-f37e10125b5a6ba3aebbff7e0025a24a97e6dd31b49087031c9f3e254ccd4621",
+          "content_coverage_status": "FULL",
+          "content_fully_examined": "true",
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "corpus_candidate_basis": "ALL_SAME_FORMAT_PAIRS",
+          "corpus_candidate_filter_version": "layertrace.candidate-filter.complete.v1",
+          "corpus_complete_search": "false",
+          "corpus_continuation_available": "true",
+          "corpus_page_number": "1",
+          "corpus_pairs_unexamined": "1241",
+          "corpus_query_id": "4b4faeceaa3c26719d1add49ebd0638f7f0b389fd402bce8c6f9322979f239b7",
+          "corpus_search_mode": "COMPLETE",
+          "corpus_search_status": "PARTIAL",
+          "corpus_snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+          "fingerprint_version": "layertrace.fingerprint.v2",
+          "overall_score": "0.458735",
+          "sampled_score_hides_byte_difference": "false"
+        },
+        {
+          "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+          "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+          "comparison_id": "sim-f37e10125b5a6ba3aebbff7e0025a24a97e6dd31b49087031c9f3e254ccd4621",
+          "content_coverage_status": "FULL",
+          "content_fully_examined": "true",
+          "content_similarity_scope": "FULLY_EXAMINED_SECTION_CONTENT",
+          "corpus_candidate_basis": "ALL_SAME_FORMAT_PAIRS",
+          "corpus_candidate_filter_version": "layertrace.candidate-filter.complete.v1",
+          "corpus_complete_search": "false",
+          "corpus_continuation_available": "true",
+          "corpus_page_number": "1",
+          "corpus_pairs_unexamined": "1241",
+          "corpus_query_id": "4b4faeceaa3c26719d1add49ebd0638f7f0b389fd402bce8c6f9322979f239b7",
+          "corpus_search_mode": "COMPLETE",
+          "corpus_search_status": "PARTIAL",
+          "corpus_snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1",
+          "fingerprint_version": "layertrace.fingerprint.v2",
+          "overall_score": "0.458735",
+          "sampled_score_hides_byte_difference": "false"
+        }
+      ],
+      "pairs_unexamined": 1241,
+      "search_status": "PARTIAL",
+      "snapshot_id": "0b5647e0ed1224e20a96ddd61c357785f476acbd0faabd35c398a99e6ffec1b1"
+    },
+    {
+      "case": "legacy_v030_comparison_and_corpus_documents",
+      "legacy_comparison_fingerprint_version": "layertrace.fingerprint.v1",
+      "legacy_comparison_invariants": {
+        "edges": 11,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 7,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "legacy_comparison_metadata": {
+        "comparison_findings": [
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+            "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+            "content_fully_examined": "legacy_v1_unspecified",
+            "content_similarity_scope": "LEGACY_V1_UNSPECIFIED_COVERAGE",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v1",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": null
+          },
+          {
+            "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+            "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+            "comparison_id": "sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+            "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+            "content_fully_examined": "legacy_v1_unspecified",
+            "content_similarity_scope": "LEGACY_V1_UNSPECIFIED_COVERAGE",
+            "corpus_candidate_basis": null,
+            "corpus_candidate_filter_version": null,
+            "corpus_complete_search": null,
+            "corpus_continuation_available": null,
+            "corpus_page_number": null,
+            "corpus_pairs_unexamined": null,
+            "corpus_query_id": null,
+            "corpus_search_mode": null,
+            "corpus_search_status": null,
+            "corpus_snapshot_id": null,
+            "fingerprint_version": "layertrace.fingerprint.v1",
+            "overall_score": "1.000000",
+            "sampled_score_hides_byte_difference": null
+          }
+        ],
+        "fingerprint_findings": [
+          {
+            "content_bytes_examined": null,
+            "content_bytes_unexamined": null,
+            "content_chunk_retention_status": null,
+            "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+            "content_fully_examined": "legacy_v1_unspecified",
+            "fingerprint_version": "layertrace.fingerprint.v1"
+          },
+          {
+            "content_bytes_examined": null,
+            "content_bytes_unexamined": null,
+            "content_chunk_retention_status": null,
+            "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+            "content_fully_examined": "legacy_v1_unspecified",
+            "fingerprint_version": "layertrace.fingerprint.v1"
+          }
+        ]
+      },
+      "legacy_corpus_invariants": {
+        "edges": 9,
+        "errors": [],
+        "exact_identity_confirmed_rule": true,
+        "export_roundtrip_revalidates": true,
+        "no_attribution_or_family_keys": true,
+        "nodes": 27,
+        "only_existing_node_types": true,
+        "only_existing_relationships": true,
+        "structural_similarity_unverified_rule": true,
+        "validation_valid": true
+      },
+      "legacy_corpus_search_accounting_absent": true
+    }
+  ],
+  "schema_version": "layertrace.v032.graph-integration.v1",
+  "sealed_case_report_schema_or_sealing_changed": false,
+  "similarity_graphs_embedded_in_sealed_case_reports": false
+}

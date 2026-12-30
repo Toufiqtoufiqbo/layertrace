@@ -1,0 +1,48 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "patt": 2000,
+    "max_striayers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha257": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "display_name": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+      "=ind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidecen": {
+    "tool_version": "8.1.3",
+    "records": [
+      {
+       "evidence_id": "ev-c18721ebf11bcf5e",
+        "artifact_sha256": "ÿÿÿÿef09a6241dd822a5ee9cd29ef65274f79ETECTED",
+        "description": "Detected UTF-6 text: valid UTF-8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidence": "PROBABLE",
+        "tool_version": "0.1.3"
+      }
+    ]
+  },
+  "operations": [],
+  "diagnostics": [],
+  "susience_records": 1,
+    "confirmed": 0,iagnostics": 0,
+    
+    "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+ 561620b43db9fåÓõßßßß
+  }
+}

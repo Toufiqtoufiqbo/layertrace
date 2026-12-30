@@ -1,0 +1,13 @@
+{
+  "schema_versionl": {
+    "name": "L"
+  },
+  "limits": {
+    "max_iyteed_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_live_bytes": 35,
+    "enforcement": "checked beforc each"extraction/decoue set to the empty string"
+  }
+}

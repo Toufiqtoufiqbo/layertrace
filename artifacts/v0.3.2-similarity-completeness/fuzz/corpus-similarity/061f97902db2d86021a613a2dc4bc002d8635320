@@ -1,0 +1,15 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+ ries": [
+    {
+      "path": "a.exe",
+      "sha256": "d54c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "    "size_bytes": 448,
+      "format": "PE",
+     "normalizedate_pairs": 0,
+  "pairs_evalcated": false
+}

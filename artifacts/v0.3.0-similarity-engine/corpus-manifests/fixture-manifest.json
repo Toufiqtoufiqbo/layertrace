@@ -1,0 +1,290 @@
+[
+  {
+    "name": "identical-a.exe",
+    "category": "01-identical",
+    "description": "PE32+ baseline synthetic fixture",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "identical bytes"
+  },
+  {
+    "name": "identical-b.exe",
+    "category": "01-identical",
+    "description": "byte-identical copy of identical-a.exe",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "identical bytes"
+  },
+  {
+    "name": "metadata-only-a.exe",
+    "category": "02-metadata-only",
+    "description": "PE32+ baseline with timestamp 0x65000000 image base 0x140000000",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "structural 1.0, exact false"
+  },
+  {
+    "name": "metadata-only-b.exe",
+    "category": "02-metadata-only",
+    "description": "same PE with timestamp and image base changed only",
+    "size": 5120,
+    "sha256": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+    "expected": "structural 1.0, exact false"
+  },
+  {
+    "name": "similar-sections-a.exe",
+    "category": "03-similar-sections",
+    "description": "PE baseline seed 1",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "high structural similarity"
+  },
+  {
+    "name": "similar-sections-b.exe",
+    "category": "03-similar-sections",
+    "description": "same structure with small section data patches",
+    "size": 5120,
+    "sha256": "4a9960bbc3337e1901cc1897797186f82bc8c85cd6d4ff0869ba8eee5958d927",
+    "expected": "high structural similarity, lower content"
+  },
+  {
+    "name": "section-order-a.exe",
+    "category": "04-reordered-sections",
+    "description": "PE baseline section order .text,.rdata,.data",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "high structural similarity with order difference"
+  },
+  {
+    "name": "section-order-b.exe",
+    "category": "04-reordered-sections",
+    "description": "same sections in reversed order",
+    "size": 5120,
+    "sha256": "0cf21fd934598d3d6d531c2e202041c3b6c5069d399c2d79e958e4ca27039b66",
+    "expected": "high structural similarity with order difference"
+  },
+  {
+    "name": "similar-imports-a.exe",
+    "category": "05-similar-imports",
+    "description": "PE baseline with kernel32/user32 imports and two exports",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "imports_exports >= 0.9, overall mixed"
+  },
+  {
+    "name": "similar-imports-b.exe",
+    "category": "05-similar-imports",
+    "description": "same imports/exports, different sections and content",
+    "size": 5632,
+    "sha256": "80c1de10d81e5e1cebe0cf25b7058831e026a9c5e4a87e3d3706cf857a441eb0",
+    "expected": "imports_exports >= 0.9, overall mixed"
+  },
+  {
+    "name": "unrelated-a.exe",
+    "category": "06-unrelated",
+    "description": "PE32+ with imports/exports",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "low structural similarity"
+  },
+  {
+    "name": "unrelated-b.exe",
+    "category": "06-unrelated",
+    "description": "minimal PE32 x86 with no imports/exports",
+    "size": 1024,
+    "sha256": "7235cff3a23ea6e62179d1444ccd1d13ff6f733792ff8b09f333585761a724b8",
+    "expected": "low structural similarity"
+  },
+  {
+    "name": "cross-pe.exe",
+    "category": "07-08-cross-format",
+    "description": "synthetic PE32+ fixture",
+    "size": 5120,
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "expected": "cross-format not comparable"
+  },
+  {
+    "name": "cross-elf.elf",
+    "category": "07-08-cross-format",
+    "description": "synthetic ELF64 fixture",
+    "size": 3424,
+    "sha256": "e56f0aa33d77325d031261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+    "expected": "cross-format not comparable"
+  },
+  {
+    "name": "cross-macho.macho",
+    "category": "07-08-cross-format",
+    "description": "synthetic Mach-O 64 fixture",
+    "size": 3384,
+    "sha256": "631157ba8c790634e16c3e17b9ad747a0d4737e93da36ce224c462a9922e5f2a",
+    "expected": "cross-format not comparable"
+  },
+  {
+    "name": "different-sha-a.exe",
+    "category": "09-different-sha-shared-structure",
+    "description": "PE baseline seed 31",
+    "size": 5120,
+    "sha256": "f10d300f3dd40703110bd57143d99f3d217307882bfdfad2502c307bb79fe441",
+    "expected": "different SHA, shared structural features"
+  },
+  {
+    "name": "different-sha-b.exe",
+    "category": "09-different-sha-shared-structure",
+    "description": "same structure with small content patches",
+    "size": 5120,
+    "sha256": "5ba00e29127b195c3993fdbf556c5dcbb758c9a9f26d3254d92bea43316387ed",
+    "expected": "different SHA, shared structural features"
+  },
+  {
+    "name": "tiny-valid-pe.exe",
+    "category": "10-tiny",
+    "description": "small valid PE32+ with section/file alignment 1",
+    "size": 448,
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "expected": "fingerprint succeeds"
+  },
+  {
+    "name": "tiny-invalid.bin",
+    "category": "10-tiny",
+    "description": "five arbitrary bytes",
+    "size": 5,
+    "sha256": "8b0d2e8462549b1ae1f983f661e676d1ec8ab0d59ca395389460ae1afce438ee",
+    "expected": "unsupported format rejection"
+  },
+  {
+    "name": "corrupt-truncated.exe",
+    "category": "11-corrupt",
+    "description": "PE header truncated before optional header",
+    "size": 144,
+    "sha256": "146ae1d4e3612a73d87718fbcfcc4a30aad79cb6c4d2bf643e6cdd140fa7da9c",
+    "expected": "controlled malformed rejection"
+  },
+  {
+    "name": "corrupt-bad-magic.exe",
+    "category": "11-corrupt",
+    "description": "PE optional header magic set to 0x0000",
+    "size": 5120,
+    "sha256": "108682da3a78c778e4d5446d07d574d8dbc502b37d3da3a0c9275a3920de5295",
+    "expected": "controlled malformed rejection"
+  },
+  {
+    "name": "corrupt-truncated.elf",
+    "category": "11-corrupt",
+    "description": "ELF identification plus 4 bytes (20 total)",
+    "size": 20,
+    "sha256": "be545f141006f3df3092d8edd3f569aae2c5cdd5a9989fcbbd534e0dda061830",
+    "expected": "controlled malformed rejection"
+  },
+  {
+    "name": "corrupt-truncated.macho",
+    "category": "11-corrupt",
+    "description": "Mach-O magic plus 4 bytes (8 total)",
+    "size": 8,
+    "sha256": "4f210580f7ae6cb620647d0b42f65525dfe2d0dcfc5960140e9b1dc73efed94a",
+    "expected": "controlled malformed rejection"
+  },
+  {
+    "name": "unusual-size.exe",
+    "category": "12-unusual-size",
+    "description": "PE with 300,000-byte code section and 4096-byte overlay",
+    "size": 310272,
+    "sha256": "f79409473ba8c677878488c9ffc6e2c2fc6f1da96b6323a9cf27c589f2b2e6ba",
+    "expected": "bounded fingerprint with documented content limits"
+  },
+  {
+    "name": "empty-sections-a.exe",
+    "category": "13-empty-sections",
+    "description": "PE with one zero-size empty section",
+    "size": 512,
+    "sha256": "48c25f86dbf013f0c1480aeb8e2d317493c91fe69667ed2e1748942db5b4979c",
+    "expected": "content component unavailable, structural compared"
+  },
+  {
+    "name": "empty-sections-b.exe",
+    "category": "13-empty-sections",
+    "description": "same empty section with different timestamp",
+    "size": 512,
+    "sha256": "f24975a8950dc65d037ccbb677e7891e5a56d8b820ff0817d8aaadc33341a5bc",
+    "expected": "content component unavailable, structural compared"
+  },
+  {
+    "name": "zero-sections-a.exe",
+    "category": "13-empty-sections",
+    "description": "PE header with zero declared sections",
+    "size": 512,
+    "sha256": "a94ee55e85c7f21c0b72631e3535d469080702c7a359ec7321f7a87ba7cbb8aa",
+    "expected": "fingerprint succeeds with PE_NO_SECTIONS diagnostic"
+  },
+  {
+    "name": "zero-sections-b.exe",
+    "category": "13-empty-sections",
+    "description": "zero-section PE with different timestamp",
+    "size": 512,
+    "sha256": "1ca086fdf4dadd58acf6645ba58982d7d21417cfbff61460d954677a5b1e0d0a",
+    "expected": "structural 1.0, exact false, content unavailable"
+  },
+  {
+    "name": "invalid-symbols.exe",
+    "category": "14-invalid-symbols",
+    "description": "PE whose import directory RVA is unmapped; exports remain valid",
+    "size": 5120,
+    "sha256": "7eab8e368faa688bee4a0627eb169ad01154b2d26c700b66cb971f01b1ccda72",
+    "expected": "bounded parse with diagnostic, no panic"
+  },
+  {
+    "name": "random.bin",
+    "category": "15-random",
+    "description": "4096 deterministic pseudo-random bytes",
+    "size": 4096,
+    "sha256": "7b17090cc1d2c856ce94390776058048360d313a3a169c9b5b164248e58435b5",
+    "expected": "unsupported format rejection"
+  },
+  {
+    "name": "shallow-overlap-a.exe",
+    "category": "probe-false-positive",
+    "description": "PE32+ with baseline sections/imports and patterned data",
+    "size": 5120,
+    "sha256": "d85eb9893c568d72754f8deb2c95532d03770445ecc3d3e74700d3c254d35e8c",
+    "expected": "negative high-similarity probe; content stays low"
+  },
+  {
+    "name": "shallow-overlap-b.exe",
+    "category": "probe-false-positive",
+    "description": "PE32 x86 with same section names/imports but different random data",
+    "size": 5120,
+    "sha256": "8f26d4b58c64876df2df07ad9323283aa1a5a4bd679f5e54650beafdb71c0599",
+    "expected": "negative high-similarity probe; content stays low"
+  },
+  {
+    "name": "elf-similar-a.elf",
+    "category": "format-coverage",
+    "description": "ELF64 baseline seed 41",
+    "size": 3424,
+    "sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+    "expected": "ELF same-format comparison"
+  },
+  {
+    "name": "elf-similar-b.elf",
+    "category": "format-coverage",
+    "description": "ELF64 same structure with small .text patches",
+    "size": 3424,
+    "sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+    "expected": "ELF same-format comparison, high similarity"
+  },
+  {
+    "name": "macho-similar-a.macho",
+    "category": "format-coverage",
+    "description": "Mach-O 64 baseline seed 42",
+    "size": 3384,
+    "sha256": "735a940363c1ef0334a2fec5c9206fa51ecdd1e931d3179634fcfde1cc10c433",
+    "expected": "Mach-O same-format comparison"
+  },
+  {
+    "name": "macho-similar-b.macho",
+    "category": "format-coverage",
+    "description": "Mach-O 64 same structure with small __text patches",
+    "size": 3384,
+    "sha256": "02b4427ccf4338039046a70639830505ffd79bf0b59c8a7e0c4ce121073d3494",
+    "expected": "Mach-O same-format comparison, high similarity"
+  }
+]

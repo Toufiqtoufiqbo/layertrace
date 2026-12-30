@@ -1,0 +1,15 @@
+﻿Default host: x86_64-pc-windows-msvc
+rustup home:  C:\Users\Rahim\.rustup
+
+installed toolchains
+--------------------
+stable-x86_64-pc-windows-gnu (active, default)
+nightly-x86_64-pc-windows-gnu
+nightly-x86_64-pc-windows-msvc
+
+active toolchain
+----------------
+name: stable-x86_64-pc-windows-gnu
+active because: it's the default toolchain
+installed targets:
+  x86_64-pc-windows-gnu

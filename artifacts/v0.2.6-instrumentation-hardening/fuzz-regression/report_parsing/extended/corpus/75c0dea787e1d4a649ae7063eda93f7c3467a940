@@ -1,0 +1,26 @@
+{
+  "schema_ut": {
+    "path": "input",
+    "ki.d": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_en/ries": 4096,
+    "max_depth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "confirmed": 0,
+    "probablied": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35ited": false
+  },
+  "memory":${
+    "limit_bytes":
+}

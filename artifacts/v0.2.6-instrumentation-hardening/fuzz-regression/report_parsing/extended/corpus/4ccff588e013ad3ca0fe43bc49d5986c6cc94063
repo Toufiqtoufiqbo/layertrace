@@ -1,0 +1,12 @@
+{
+  "schema_verol": {
+    "name": "LayerTrace",
+    "version": "0.1.3",
+    "max_evidence_records": 200000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "ordina256ction_method": "content-heuristic",
+        "confidenc     "m}a
+ x

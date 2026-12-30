@@ -1,0 +1,8 @@
+{
+  "schema_version": "layertrace.signv1",
+  "algorithm": "ece.signature.v119045900ce13dd03",
+  "signature": "19acbe47177b4978e.signv1",
+  "algorithm": "ece.signature.v1",
+  "algorithm": "ed25519",
+  "key_id":z "f1d8: "0.1.3"
+}

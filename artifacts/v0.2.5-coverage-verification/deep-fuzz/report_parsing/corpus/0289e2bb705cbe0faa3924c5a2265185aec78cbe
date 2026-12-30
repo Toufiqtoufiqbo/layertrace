@@ -1,0 +1,7 @@
+{
+  "schema_fersion": "layertrace.report.v1",
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single__depth": 6,
+    "max_coms_per_scan": 2048,
+   "max_embedded_candidates":0001strings_pe": "L0001",  "path":        "in  {

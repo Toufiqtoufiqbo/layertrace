@@ -1,0 +1,9 @@
+﻿=== V0.2.6 Hardened Runtime / Target Replay Determinism Probes ===
+captured=2026-12-18T14:01:53.8331665-08:00
+method=fixed binary/V0.2.4 extended-corpus copy/environment, -runs=0 -seed=1 -shuffle=0, 3 separate processes and output dirs per target
+
+TARGET pe cov=[765] ft=[3624] corp=[860/572] cov_identical=True ft_identical=True corp_identical=True
+TARGET zip_consistency cov=[434] ft=[2051] corp=[332/298] cov_identical=True ft_identical=True corp_identical=True
+TARGET layer-engine cov=[2190/2188] ft=[11592/11587/11590] corp=[1913/432/1914/430/1913/429] cov_identical=False ft_identical=False corp_identical=False
+TARGET report_parsing cov=[3530] ft=[6941] corp=[1911/987/1912/986/1906/986] cov_identical=True ft_identical=True corp_identical=False
+TARGET graph cov=[6520] ft=[19403/19400/19397] corp=[1961/10801/1953/10688/1957/10710] cov_identical=True ft_identical=False corp_identical=False

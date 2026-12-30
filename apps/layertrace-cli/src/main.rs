@@ -8,6 +8,7 @@ mod graph_cli;
 mod job_object;
 mod key_storage;
 mod render;
+mod similarity_cli;
 mod size;
 mod supervisor;
 mod trust_files;
@@ -33,10 +34,14 @@ use crate::supervisor::{OsResourceSnapshot, SupervisedOutcome, SupervisorLimits,
 
 const EXIT_OK: u8 = 0;
 const EXIT_ERROR: u8 = 1;
+/// A search produced a valid partial/paginated result whose candidate budget
+/// or time budget left pairs unexamined (explicitly reported, never silent).
+const EXIT_PARTIAL_RESULT: u8 = 2;
 const EXIT_CASE_NOT_FOUND: u8 = 3;
 const EXIT_VERIFICATION_FAILED: u8 = 4;
 const EXIT_TIMEOUT: u8 = 5;
 const EXIT_RESOURCE_LIMIT: u8 = 6;
+const EXIT_UNSUPPORTED_INPUT: u8 = 7;
 
 const DEFAULT_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 /// Headroom for the worker's code, stacks, allocator and report metadata on
@@ -165,6 +170,12 @@ enum Command {
         action: graph_cli::GraphAction,
     },
 
+    /// Fingerprint binaries, compare pairs, search corpora and render reports.
+    Similarity {
+        #[command(subcommand)]
+        action: similarity_cli::SimilarityAction,
+    },
+
     /// Manage the local trust store.
     Trust {
         #[command(subcommand)]
@@ -249,6 +260,12 @@ enum CliError {
     #[error("graph error: {0}")]
     Graph(#[from] layertrace_investigation_graph::GraphError),
 
+    #[error("similarity error: {0}")]
+    Similarity(#[from] layertrace_similarity::SimilarityError),
+
+    #[error("refusing to overwrite a source input or write inside the scanned corpus: {0}")]
+    OutputOverwritesInput(PathBuf),
+
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),
 
@@ -303,6 +320,26 @@ fn exit_code(error: &CliError) -> u8 {
             EXIT_RESOURCE_LIMIT
         }
         CliError::GraphMismatch(_) | CliError::ReportSealInvalid(_) => EXIT_VERIFICATION_FAILED,
+        CliError::Similarity(error) => match error {
+            layertrace_similarity::SimilarityError::UnsupportedFormat { .. }
+            | layertrace_similarity::SimilarityError::MalformedBinary { .. } => {
+                EXIT_UNSUPPORTED_INPUT
+            }
+            layertrace_similarity::SimilarityError::LimitExceeded { .. }
+            | layertrace_similarity::SimilarityError::InputTooLarge { .. }
+            | layertrace_similarity::SimilarityError::MemoryBudgetExceeded { .. }
+            | layertrace_similarity::SimilarityError::Timeout { .. } => EXIT_RESOURCE_LIMIT,
+            layertrace_similarity::SimilarityError::InvalidResult(_)
+            | layertrace_similarity::SimilarityError::InvalidCursor(_)
+            | layertrace_similarity::SimilarityError::StaleCursor(_)
+            | layertrace_similarity::SimilarityError::InvalidSnapshot(_)
+            | layertrace_similarity::SimilarityError::StaleSnapshot(_)
+            | layertrace_similarity::SimilarityError::SnapshotExpired(_) => {
+                EXIT_VERIFICATION_FAILED
+            }
+            _ => EXIT_ERROR,
+        },
+        CliError::OutputOverwritesInput(_) => EXIT_ERROR,
         _ => EXIT_ERROR,
     }
 }
@@ -350,6 +387,8 @@ fn run(cli: Cli) -> Result<u8, CliError> {
         }
 
         Command::Graph { action } => graph_cli::run(&cases_dir, action),
+
+        Command::Similarity { action } => similarity_cli::run(action),
 
         Command::Inspect {
             file,

@@ -1,0 +1,20 @@
+﻿=== V0.2.5 archived runtime finding reproductions (V0.2.6 baseline) ===
+captured=2026-12-18T13:37:04.3649964-08:00
+tracepc_exe=C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.5-coverage-verification\instrumentation\tracepc\tracepc_boundary_test.exe sha256=4685158039a6e557686950865b627aaee8ef6968019d3ee5c1614bae88767214
+CASE name=diff0_all mode=all exit=0 timed_out=False cov_ft=4/4 deadly_signal=False assertion=False
+INFO: Loaded 1 modules   (4 inline 8-bit counters): 4 [00007ff7de727900, 00007ff7de727904),  | INFO: Loaded 1 PC tables (4 PCs): 4 [00007ff7de7274c0,00007ff7de727500),  | #2	INITED cov: 4 ft: 4 corp: 1/1b exec/s: 0 rss: 27Mb | #2	DONE   cov: 4 ft: 4 corp: 1/1b lim: 4 exec/s: 0 rss: 27Mb
+CASE name=diff1_tail mode=tail exit=0 timed_out=False cov_ft= deadly_signal=False assertion=False
+INFO: Loaded 1 modules   (5 inline 8-bit counters): 5 [00007ff7de727900, 00007ff7de727905),  | INFO: Loaded 1 PC tables (4 PCs): 4 [00007ff7de7274c0,00007ff7de727500),  | #2	INITED exec/s: 0 rss: 27Mb | #2	DONE   corp: 1/1b lim: 4 exec/s: 0 rss: 27Mb
+CASE name=page_split_excess3_underflow_first mode=none exit=77 timed_out=False cov_ft= deadly_signal=True assertion=False
+INFO: Loaded 1 modules   (5 inline 8-bit counters): 5 [00000263a8df0ffc, 00000263a8df1001),  | INFO: Loaded 1 PC tables (2 PCs): 2 [00007ff7de7274c0,00007ff7de7274e0),  | ==4120== ERROR: libFuzzer: deadly signal | SUMMARY: libFuzzer: deadly signal
+CASE name=page_split_excess3_underflow_first mode=first exit=77 timed_out=False cov_ft= deadly_signal=True assertion=False
+INFO: Loaded 1 modules   (5 inline 8-bit counters): 5 [0000019af15a0ffc, 0000019af15a1001),  | INFO: Loaded 1 PC tables (2 PCs): 2 [00007ff7de7274c0,00007ff7de7274e0),  | ==7540== ERROR: libFuzzer: deadly signal | SUMMARY: libFuzzer: deadly signal
+CASE name=invalid_range mode=none exit=-1073741819 timed_out=False cov_ft= deadly_signal=False assertion=False
+
+--- V0.2.5 extra_wrong_order sha256=b94b52b6d885ee00f1cc38d76b5d6b55f894e4bc98cde60e2744fa820ecc583c ---
+inspect_exit=0 clear_exit=-1073741819 clear_has_WRONG_ORDER=True clear_failed=True
+variant=0 begin=00007ff6a79fa120 end=00007ff6a79fa100 distance=18446744073709551584 (0xffffffffffffffe0) begin_mod16=0 end_mod16=0 | sentinels_before=INTACT sentinels_after=INTACT | initial_nonzero=0 initial_first16=
+--- V0.2.5 extra_one exit=0 ---
+variant=1 begin=00007ff73c91a110 end=00007ff73c91a120 distance=16 (0x10) begin_mod16=0 end_mod16=0 | sentinels_before=INTACT sentinels_after=INTACT | initial_nonzero=1 initial_first16=a5000000000000000000000000000000 | nonzero_before_clear=16
+--- V0.2.5 extra_multiple exit=0 ---
+variant=5 begin=00007ff64f9ea110 end=00007ff64f9ea130 distance=32 (0x20) begin_mod16=0 end_mod16=0 | sentinels_before=INTACT sentinels_after=INTACT | initial_nonzero=8 initial_first16=01020300000000000000000000000000 | region_a_offset=0 region_b_offset=16

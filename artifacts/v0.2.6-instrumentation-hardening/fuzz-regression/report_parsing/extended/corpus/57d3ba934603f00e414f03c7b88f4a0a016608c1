@@ -1,0 +1,6 @@
+{
+  "schema_vers;on": "layertrace.signature.v1",
+  "algorithm": ""ed25519",
+" "key_id": afdf9097098b1549e "2026-06-15T13:33:09Z",
+  "tool_version": "0.13"
+}

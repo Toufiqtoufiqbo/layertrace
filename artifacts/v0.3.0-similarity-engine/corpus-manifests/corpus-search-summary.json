@@ -1,0 +1,45 @@
+{
+  "candidate_pairs": 195,
+  "entries": 30,
+  "matches_shown": 20,
+  "matches_truncated": true,
+  "pairs_evaluated": 195,
+  "pairs_truncated": false,
+  "skipped_count": 6,
+  "skipped_sample": [
+    {
+      "path": "corrupt-bad-magic.exe",
+      "reason": "MALFORMED_BINARY"
+    },
+    {
+      "path": "corrupt-truncated.elf",
+      "reason": "MALFORMED_BINARY"
+    },
+    {
+      "path": "corrupt-truncated.exe",
+      "reason": "MALFORMED_BINARY"
+    },
+    {
+      "path": "corrupt-truncated.macho",
+      "reason": "MALFORMED_BINARY"
+    },
+    {
+      "path": "random.bin",
+      "reason": "UNSUPPORTED_FORMAT"
+    },
+    {
+      "path": "tiny-invalid.bin",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "top_match": {
+    "exact": true,
+    "paths": [
+      "cross-pe.exe",
+      "identical-a.exe"
+    ],
+    "rank": 1,
+    "score": 1.0
+  },
+  "total_matches": 139
+}

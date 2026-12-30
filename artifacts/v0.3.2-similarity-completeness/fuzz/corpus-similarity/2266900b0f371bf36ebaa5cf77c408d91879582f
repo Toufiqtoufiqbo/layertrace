@@ -1,0 +1,23 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "artifact_a": {
+    "path": "metadata-only-a.exe",
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "size_bytes": 5120,
+    "format": "PE",
+    "architecture"
+  "raw_differences_truncated": false,
+  "summary": "exa.similarity.compar@son.v1",
+  "comparison_id": "sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "artifact_a": {
+    "path": "metadata-only-a.exe",
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "size_bytes": ion",
+    "relocation-sensitive section bytes are not masked; see normalization records"
+  ]
+}

@@ -1,0 +1,429 @@
+﻿{
+    "schema_version":  "layertrace.v033.regression.v1",
+    "captured":  "2026-12-24T13:11:22.0290379-08:00",
+    "overall_pass":  true,
+    "executable":  "D:\\v30target\\release\\layertrace.exe",
+    "executable_sha256":  "50d7ef64c1e4290720c20019fc161334dcecb20506bdf456cd8ba76d6e3d216b",
+    "platform":  "Windows x86_64-pc-windows-gnu (GNU toolchain); no Linux/ASan/MSVC validation is claimed.",
+    "workspace":  {
+                      "value":  [
+                                    "CARGO workspace: exit=0 passed=402 failed=0 ignored=3 suites=48 ms=103620.9",
+                                    {
+                                        "name":  "workspace",
+                                        "command":  "cargo test --workspace",
+                                        "exit_code":  0,
+                                        "duration_ms":  103620.9,
+                                        "suites":  48,
+                                        "passed":  402,
+                                        "failed":  0,
+                                        "ignored":  3,
+                                        "failed_test_names":  [
+
+                                                              ],
+                                        "log":  "regression/workspace-tests-v033.log"
+                                    }
+                                ],
+                      "Count":  2
+                  },
+    "cargo_test_runs":  [
+                            [
+                                "CARGO workspace: exit=0 passed=402 failed=0 ignored=3 suites=48 ms=103620.9",
+                                {
+                                    "name":  "workspace",
+                                    "command":  "cargo test --workspace",
+                                    "exit_code":  0,
+                                    "duration_ms":  103620.9,
+                                    "suites":  48,
+                                    "passed":  402,
+                                    "failed":  0,
+                                    "ignored":  3,
+                                    "failed_test_names":  [
+
+                                                          ],
+                                    "log":  "regression/workspace-tests-v033.log"
+                                }
+                            ],
+                            [
+                                "CARGO v033_snapshot: exit=0 passed=8 failed=0 ignored=0 suites=1 ms=2108.7",
+                                {
+                                    "name":  "v033_snapshot",
+                                    "command":  "cargo test -p layertrace-similarity --test v033_snapshot",
+                                    "exit_code":  0,
+                                    "duration_ms":  2108.7,
+                                    "suites":  1,
+                                    "passed":  8,
+                                    "failed":  0,
+                                    "ignored":  0,
+                                    "failed_test_names":  [
+
+                                                          ],
+                                    "log":  "regression/logs/test-v033-snapshot.log"
+                                }
+                            ],
+                            [
+                                "CARGO v033_cursor_determinism: exit=0 passed=5 failed=0 ignored=0 suites=1 ms=10576.8",
+                                {
+                                    "name":  "v033_cursor_determinism",
+                                    "command":  "cargo test -p layertrace-similarity --test v033_cursor_determinism",
+                                    "exit_code":  0,
+                                    "duration_ms":  10576.8,
+                                    "suites":  1,
+                                    "passed":  5,
+                                    "failed":  0,
+                                    "ignored":  0,
+                                    "failed_test_names":  [
+
+                                                          ],
+                                    "log":  "regression/logs/test-v033-cursor-determinism.log"
+                                }
+                            ],
+                            [
+                                "CARGO similarity_cli_v033: exit=0 passed=4 failed=0 ignored=0 suites=1 ms=1528.9",
+                                {
+                                    "name":  "similarity_cli_v033",
+                                    "command":  "cargo test -p layertrace-cli --test similarity_cli_v033",
+                                    "exit_code":  0,
+                                    "duration_ms":  1528.9,
+                                    "suites":  1,
+                                    "passed":  4,
+                                    "failed":  0,
+                                    "ignored":  0,
+                                    "failed_test_names":  [
+
+                                                          ],
+                                    "log":  "regression/logs/test-cli-v033.log"
+                                }
+                            ],
+                            [
+                                "CARGO similarity_cli_v032: exit=0 passed=3 failed=0 ignored=0 suites=1 ms=5700.5",
+                                {
+                                    "name":  "similarity_cli_v032",
+                                    "command":  "cargo test -p layertrace-cli --test similarity_cli_v032",
+                                    "exit_code":  0,
+                                    "duration_ms":  5700.5,
+                                    "suites":  1,
+                                    "passed":  3,
+                                    "failed":  0,
+                                    "ignored":  0,
+                                    "failed_test_names":  [
+
+                                                          ],
+                                    "log":  "regression/logs/test-cli-v032.log"
+                                }
+                            ],
+                            [
+                                "CARGO legacy_v1_documents: exit=0 passed=1 failed=0 ignored=0 suites=1 ms=1087.8",
+                                {
+                                    "name":  "legacy_v1_documents",
+                                    "command":  "cargo test -p layertrace-similarity --test v032_regressions legacy_v1_documents_remain_readable_verifiable_and_graphable -- --exact",
+                                    "exit_code":  0,
+                                    "duration_ms":  1087.8,
+                                    "suites":  1,
+                                    "passed":  1,
+                                    "failed":  0,
+                                    "ignored":  0,
+                                    "failed_test_names":  [
+
+                                                          ],
+                                    "log":  "regression/logs/test-legacy-v1-documents.log"
+                                }
+                            ],
+                            [
+                                "CARGO version_mismatch_rejection: exit=0 passed=1 failed=0 ignored=0 suites=1 ms=833.1",
+                                {
+                                    "name":  "version_mismatch_rejection",
+                                    "command":  "cargo test -p layertrace-similarity --test v033_cursor_determinism cursor_and_snapshot_reject_filter_and_fingerprint_version_mismatch -- --exact",
+                                    "exit_code":  0,
+                                    "duration_ms":  833.1,
+                                    "suites":  1,
+                                    "passed":  1,
+                                    "failed":  0,
+                                    "ignored":  0,
+                                    "failed_test_names":  [
+
+                                                          ],
+                                    "log":  "regression/logs/test-version-mismatch.log"
+                                }
+                            ]
+                        ],
+    "compatibility_cli_runs":  [
+                                   [
+                                       "COMPAT version: exit=0 expected=0 json= field= graph= pass=True",
+                                       {
+                                           "name":  "version",
+                                           "command":  "layertrace version",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  200.2,
+                                           "stdout_bytes":  53,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  null,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-version.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-version.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v011-legacy-report-summary: exit=0 expected=0 json= field= graph= pass=True",
+                                       {
+                                           "name":  "v011-legacy-report-summary",
+                                           "command":  "layertrace report case-011 --cases-dir crates\\analyzer\\tests\\fixtures\\legacy_v011 --summary",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  185.4,
+                                           "stdout_bytes":  369,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  null,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v011-legacy-report-summary.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v011-legacy-report-summary.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v011-legacy-verify-json: exit=0 expected=0 json=True field=True graph= pass=True",
+                                       {
+                                           "name":  "v011-legacy-verify-json",
+                                           "command":  "layertrace verify case-011 --cases-dir crates\\analyzer\\tests\\fixtures\\legacy_v011 --trust-store \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-regression\\absent-trust.json\" --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  1552.1,
+                                           "stdout_bytes":  1054,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  true,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v011-legacy-verify-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v011-legacy-verify-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v030-comparison-report-json: exit=0 expected=0 json=True field=True graph= pass=True",
+                                       {
+                                           "name":  "v030-comparison-report-json",
+                                           "command":  "layertrace similarity report artifacts\\v0.3.0-similarity-engine\\comparison-results\\elf-similar.json --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  1348.1,
+                                           "stdout_bytes":  6221,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  true,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v030-comparison-report-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v030-comparison-report-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v030-comparison-graph-out: exit=0 expected=0 json= field= graph=True pass=True",
+                                       {
+                                           "name":  "v030-comparison-graph-out",
+                                           "command":  "layertrace similarity report artifacts\\v0.3.0-similarity-engine\\comparison-results\\elf-similar.json --graph-out \"C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\work\\v033-regression\\v030-elf-similar.graph.json\"",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  391.7,
+                                           "stdout_bytes":  3633,
+                                           "stderr_bytes":  170,
+                                           "json_parsed":  null,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  true,
+                                           "stdout_log":  "regression/logs/compat-v030-comparison-graph-out.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v030-comparison-graph-out.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v030-identical-report-json: exit=0 expected=0 json=True field= graph= pass=True",
+                                       {
+                                           "name":  "v030-identical-report-json",
+                                           "command":  "layertrace similarity report artifacts\\v0.3.0-similarity-engine\\comparison-results\\identical.json --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  190.3,
+                                           "stdout_bytes":  6611,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v030-identical-report-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v030-identical-report-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v030-cross-format-report-json: exit=0 expected=0 json=True field= graph= pass=True",
+                                       {
+                                           "name":  "v030-cross-format-report-json",
+                                           "command":  "layertrace similarity report artifacts\\v0.3.0-similarity-engine\\comparison-results\\pe-vs-elf.json --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  103.8,
+                                           "stdout_bytes":  5177,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v030-cross-format-report-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v030-cross-format-report-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v030-corpus-report-json: exit=0 expected=0 json=True field=True graph= pass=True",
+                                       {
+                                           "name":  "v030-corpus-report-json",
+                                           "command":  "layertrace similarity report artifacts\\v0.3.0-similarity-engine\\corpus-manifests\\corpus-search-result.json --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  125.7,
+                                           "stdout_bytes":  166362,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  true,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v030-corpus-report-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v030-corpus-report-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v031-comparison-result-json: exit=0 expected=0 json=True field= graph= pass=True",
+                                       {
+                                           "name":  "v031-comparison-result-json",
+                                           "command":  "layertrace similarity report artifacts\\v0.3.1-similarity-evaluation\\cli\\compare-json.stdout.log --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  119.2,
+                                           "stdout_bytes":  6789,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v031-comparison-result-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v031-comparison-result-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v032-indexed-page-seed-json: exit=0 expected=0 json=True field= graph= pass=True",
+                                       {
+                                           "name":  "v032-indexed-page-seed-json",
+                                           "command":  "layertrace similarity report fuzz\\seeds\\similarity\\corpus-v032-indexed-page.json --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  77.9,
+                                           "stdout_bytes":  33324,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v032-indexed-page-seed-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v032-indexed-page-seed-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v032-comparison-partial-seed-json: exit=0 expected=0 json=True field= graph= pass=True",
+                                       {
+                                           "name":  "v032-comparison-partial-seed-json",
+                                           "command":  "layertrace similarity report fuzz\\seeds\\similarity\\comparison-v032-partial-coverage.json --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  125.5,
+                                           "stdout_bytes":  9597,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  null,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v032-comparison-partial-seed-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v032-comparison-partial-seed-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v032-bounded-partial-seed-json-exit2: exit=2 expected=2 json=True field=True graph= pass=True",
+                                       {
+                                           "name":  "v032-bounded-partial-seed-json-exit2",
+                                           "command":  "layertrace similarity report fuzz\\seeds\\similarity\\corpus-v032-bounded-partial.json --json",
+                                           "exit_code":  2,
+                                           "expected_exit":  2,
+                                           "duration_ms":  234.1,
+                                           "stdout_bytes":  33241,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  true,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v032-bounded-partial-seed-json-exit2.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v032-bounded-partial-seed-json-exit2.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v033-snapshot-page-seed-json: exit=0 expected=0 json=True field=True graph= pass=True",
+                                       {
+                                           "name":  "v033-snapshot-page-seed-json",
+                                           "command":  "layertrace similarity report fuzz\\seeds\\similarity\\corpus-v033-indexed-snapshot-page1.json --json",
+                                           "exit_code":  0,
+                                           "expected_exit":  0,
+                                           "duration_ms":  498,
+                                           "stdout_bytes":  16359,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  true,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v033-snapshot-page-seed-json.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v033-snapshot-page-seed-json.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ],
+                                   [
+                                       "COMPAT v033-bounded-partial-seed-json-exit2: exit=2 expected=2 json=True field=True graph= pass=True",
+                                       {
+                                           "name":  "v033-bounded-partial-seed-json-exit2",
+                                           "command":  "layertrace similarity report fuzz\\seeds\\similarity\\corpus-v033-bounded-partial-accounting.json --json",
+                                           "exit_code":  2,
+                                           "expected_exit":  2,
+                                           "duration_ms":  170.4,
+                                           "stdout_bytes":  19048,
+                                           "stderr_bytes":  0,
+                                           "json_parsed":  true,
+                                           "expected_json_field_present":  true,
+                                           "graph_out_written":  null,
+                                           "stdout_log":  "regression/logs/compat-v033-bounded-partial-seed-json-exit2.stdout.log",
+                                           "stderr_log":  "regression/logs/compat-v033-bounded-partial-seed-json-exit2.stderr.log",
+                                           "pass":  true
+                                       }
+                                   ]
+                               ],
+    "legacy_fingerprint":  {
+                               "relative_path":  "fuzz/seeds/similarity/fingerprint-tiny.json",
+                               "fingerprint_version":  "layertrace.fingerprint.v1",
+                               "note":  "Legacy v1 fingerprint validation, cached metadata and graph build are covered by the workspace test v032_regressions::legacy_v1_documents_remain_readable_verifiable_and_graphable and fuzz section 3."
+                           },
+    "semantic_versions":  {
+                              "fingerprint_v2":  "layertrace.fingerprint.v2 (unchanged from V0.3.2; schema layertrace.similarity.fingerprint.v1)",
+                              "fingerprint_v1":  "legacy readable/verifiable, rejected for new snapshot binding",
+                              "algorithm":  "layertrace.similarity.weighted-jaccard.v1 (unchanged; weights 0.20/0.35/0.20/0.25)",
+                              "candidate_filter":  "layertrace.candidate-filter.v2 (unchanged)",
+                              "complete_enumeration":  "layertrace.complete-enumeration.v1 (unchanged)",
+                              "cursor":  "layertrace.similarity.cursor.v1 (optional corpus_key added; legacy cursors without corpus_key accepted)",
+                              "snapshot_file":  "layertrace.similarity.snapshot-file.v1 (new in V0.3.3)",
+                              "snapshot_payload":  "layertrace.similarity.snapshot-payload.v1 (new in V0.3.3)",
+                              "memory_accounting":  "layertrace.similarity.memory-accounting.v1 (new in V0.3.3)",
+                              "version_mismatch_tests":  [
+                                                             "v033_cursor_determinism::cursor_and_snapshot_reject_filter_and_fingerprint_version_mismatch",
+                                                             "v033_snapshot::snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_overwrite"
+                                                         ]
+                          },
+    "notes":  [
+                  "Workspace tests include all pre-existing tests (V0.1.x analyzer, V0.2.x graph, V0.3.0/V0.3.1/V0.3.2 similarity) plus additive V0.3.3 snapshot/cursor/CLI tests.",
+                  "Legacy V0.1.1 fixture report and verification run against the preserved crates/analyzer/tests/fixtures/legacy_v011/case-011 report.",
+                  "V0.3.0/V0.3.1 result documents, V0.3.2 seeds and new V0.3.3 seeds are validated by the same release CLI report path. Reporting a PARTIAL corpus result returns exit code 2 by design while still emitting validated JSON.",
+                  "Prior docs/artifacts/fixtures/seeds/corpora protection is proven separately by checksums/final-integrity-v033.{json,md}."
+              ]
+}

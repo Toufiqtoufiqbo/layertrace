@@ -1,0 +1,207 @@
+﻿{
+    "captured":  "2026-12-19T05:20:04.0432014-08:00",
+    "overall_pass":  true,
+    "total_mismatches":  0,
+    "total_missing":  0,
+    "total_malformed":  0,
+    "v030_deliverables_manifest_entries":  1302,
+    "v030_report_sha256":  "c27d77da6731c0c197adab0cc573a08ef37d5e48f0df48ce8ef540aef4cf9f20",
+    "intentional_v026_protected_changes":  {
+                                               "files":  [
+                                                             "Cargo.toml",
+                                                             "Cargo.lock",
+                                                             "fuzz/Cargo.toml",
+                                                             "fuzz/Cargo.lock"
+                                                         ],
+                                               "reason":  "V0.2.6 protected manifest included build manifest/lock files; V0.3.0 intentionally added the similarity crate/target to them. No report, evidence, test, tooling or corpus file was changed.",
+                                               "verified_under":  "v026_protected_intentionally_updated + v30_deliverables"
+                                           },
+    "manifests":  [
+                      {
+                          "name":  "v30_deliverables",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\checksums\\v030-deliverables.sha256",
+                          "entries":  1302,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "prior_docs_and_fuzz_binaries_v030",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\checksums\\prior-docs-and-fuzz-binaries-before.sha256",
+                          "entries":  20,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "prior_fuzz_seeds_v030",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\checksums\\fuzz-seeds-before.sha256",
+                          "entries":  22,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "prior_fuzz_target_sources_v030",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\checksums\\fuzz-targets-before.sha256",
+                          "entries":  7,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "legacy_fixture_v011",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\compatibility\\legacy-fixture.sha256",
+                          "entries":  4,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v026_protected_unchanged_only",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\checksums\\v026-protected-unchanged-only.sha256",
+                          "entries":  8,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v026_protected_intentionally_updated",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.3.0-similarity-engine\\checksums\\v026-protected-intentionally-updated.sha256",
+                          "entries":  4,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v026_seeds",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\seeds-before.sha256",
+                          "entries":  22,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v026_reports_v021_v025",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\reports-v026-before.sha256",
+                          "entries":  6,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v026_fuzz_binaries_v023",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\fuzz-binaries-before.sha256",
+                          "entries":  7,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v023_tools_and_patches",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\v023-tools-before.sha256",
+                          "entries":  92,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "original_corpus_v023",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\original-v023.sha256",
+                          "entries":  11490,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "extended_corpus_v024",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\extended-v024.sha256",
+                          "entries":  28769,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_pe",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-pe.sha256",
+                          "entries":  5717,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_elf",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-elf.sha256",
+                          "entries":  5804,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_macho",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-macho.sha256",
+                          "entries":  4916,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_layer-engine",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-layer-engine.sha256",
+                          "entries":  8938,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_zip_consistency",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-zip_consistency.sha256",
+                          "entries":  1519,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_report_parsing",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-report_parsing.sha256",
+                          "entries":  15102,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_graph",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-graph.sha256",
+                          "entries":  12464,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "original_and_v025_source_hashes",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\baseline\\original-and-v025-source-hashes.sha256",
+                          "entries":  9,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v026_candidate_patches",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\candidate-patches.sha256",
+                          "entries":  11,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      }
+                  ],
+    "git":  {
+                "branch_unchanged":  true,
+                "head_unchanged":  true,
+                "main_unchanged":  true,
+                "no_staged_changes":  true,
+                "v030_report_present":  true,
+                "v030_design_present":  true,
+                "v030_evaluation_present":  true,
+                "git_state_before_present":  true
+            }
+}

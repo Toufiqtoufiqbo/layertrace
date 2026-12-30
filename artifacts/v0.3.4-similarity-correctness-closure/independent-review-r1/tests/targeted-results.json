@@ -1,0 +1,57 @@
+﻿[
+    {
+        "name":  "v034_filter_v3",
+        "command":  "cargo test -p layertrace-similarity --test v034_filter_v3",
+        "exit_code":  0,
+        "suites":  1,
+        "passed":  5,
+        "failed":  0,
+        "ignored":  0,
+        "duration_s":  4.9,
+        "log":  "pendent-review-r1/tests/v034_filter_v3.log"
+    },
+    {
+        "name":  "similarity_crate",
+        "command":  "cargo test -p layertrace-similarity",
+        "exit_code":  0,
+        "suites":  10,
+        "passed":  66,
+        "failed":  0,
+        "ignored":  0,
+        "duration_s":  37.4,
+        "log":  "pendent-review-r1/tests/similarity_crate.log"
+    },
+    {
+        "name":  "v033_snapshot_cursor",
+        "command":  "cargo test -p layertrace-similarity --test v033_snapshot --test v033_cursor_determinism",
+        "exit_code":  0,
+        "suites":  2,
+        "passed":  13,
+        "failed":  0,
+        "ignored":  0,
+        "duration_s":  8.3,
+        "log":  "pendent-review-r1/tests/v033_snapshot_cursor.log"
+    },
+    {
+        "name":  "cli_v033",
+        "command":  "cargo test -p layertrace-cli --test similarity_cli_v033",
+        "exit_code":  0,
+        "suites":  1,
+        "passed":  4,
+        "failed":  0,
+        "ignored":  0,
+        "duration_s":  1,
+        "log":  "pendent-review-r1/tests/cli_v033.log"
+    },
+    {
+        "name":  "cli_v032",
+        "command":  "cargo test -p layertrace-cli --test similarity_cli_v032",
+        "exit_code":  0,
+        "suites":  1,
+        "passed":  3,
+        "failed":  0,
+        "ignored":  0,
+        "duration_s":  8.5,
+        "log":  "pendent-review-r1/tests/cli_v032.log"
+    }
+]

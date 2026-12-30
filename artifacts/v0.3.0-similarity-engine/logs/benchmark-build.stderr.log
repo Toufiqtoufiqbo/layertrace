@@ -1,0 +1,11 @@
+   Compiling layertrace-similarity v0.2.0 (C:\Users\Rahim\Documents\Default Project\layertrace\crates\similarity)
+warning: unused import: `Path`
+  --> crates\similarity\examples\benchmark.rs:10:17
+   |
+10 | use std::path::{Path, PathBuf};
+   |                 ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `layertrace-similarity` (example "benchmark") generated 1 warning (run `cargo fix --example "benchmark" -p layertrace-similarity` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 10.65s

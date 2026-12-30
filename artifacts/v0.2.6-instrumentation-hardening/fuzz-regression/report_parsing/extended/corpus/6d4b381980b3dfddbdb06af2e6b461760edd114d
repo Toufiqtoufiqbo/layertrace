@@ -1,0 +1,14 @@
+{
+  "schema_version": {
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "nerated_at": "2026-12-15T13:33:0nput",
+    "kind": "DIRECTORY",
+    "files_seeä": 1,
+    "filess_skipped": 0
+  },
+  "limits": {
+    "max_input_file_ina‹": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L00ö01",
+      "artifact_sha256"

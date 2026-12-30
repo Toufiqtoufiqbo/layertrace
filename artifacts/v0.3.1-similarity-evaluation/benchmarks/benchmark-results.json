@@ -1,0 +1,692 @@
+﻿{
+    "candidate_filtering_real":  {
+                                     "candidate_pair_generation_ms":  144.1394,
+                                     "candidate_pairs":  1291,
+                                     "possible_same_format_pairs":  1291,
+                                     "reduction_fraction":  0.0,
+                                     "token_generation_ms":  60.306
+                                 },
+    "corpus_search_real":  {
+                               "candidate_pairs":  1291,
+                               "display_limit":  50,
+                               "displayed_matches":  50,
+                               "entries":  83,
+                               "evaluated_pairs":  1291,
+                               "matches_truncated":  true,
+                               "min_score":  0.5,
+                               "note":  "Engine search_corpus re-reads and fingerprints corpus files; total search_ms includes indexing and comparison work.",
+                               "pairs_truncated":  false,
+                               "result_json_bytes_pretty":  800985,
+                               "search_ms":  12178.2945,
+                               "skipped":  0,
+                               "total_matches":  135
+                           },
+    "dataset":  {
+                    "by_format":  {
+                                      "ELF":  36,
+                                      "MACH_O":  12,
+                                      "PE":  35
+                                  },
+                    "files":  83,
+                    "total_input_bytes":  218378108
+                },
+    "fingerprinting_real":  {
+                                "bytes":  218378108,
+                                "files":  83,
+                                "latency":  {
+                                                "avg_ms":  154.51089397590363,
+                                                "count":  83,
+                                                "max_ms":  1267.5258000000001,
+                                                "median_ms":  74.95609999999999,
+                                                "p95_ms":  523.8013,
+                                                "total_ms":  12824.4042
+                                            },
+                                "per_file":  [
+                                                 {
+                                                     "bytes":  62615,
+                                                     "fingerprint_ms":  4.2662,
+                                                     "format":  "PE",
+                                                     "sample_id":  "controlled_o0"
+                                                 },
+                                                 {
+                                                     "bytes":  61841,
+                                                     "fingerprint_ms":  4.9527,
+                                                     "format":  "PE",
+                                                     "sample_id":  "controlled_o2"
+                                                 },
+                                                 {
+                                                     "bytes":  55962,
+                                                     "fingerprint_ms":  4.2616,
+                                                     "format":  "PE",
+                                                     "sample_id":  "controlled_o2_gc"
+                                                 },
+                                                 {
+                                                     "bytes":  20992,
+                                                     "fingerprint_ms":  1.3525,
+                                                     "format":  "PE",
+                                                     "sample_id":  "controlled_o2_stripped"
+                                                 },
+                                                 {
+                                                     "bytes":  61447,
+                                                     "fingerprint_ms":  3.8693999999999997,
+                                                     "format":  "PE",
+                                                     "sample_id":  "controlled_os"
+                                                 },
+                                                 {
+                                                     "bytes":  45088,
+                                                     "fingerprint_ms":  2.5381,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_nm"
+                                                 },
+                                                 {
+                                                     "bytes":  371264,
+                                                     "fingerprint_ms":  26.2772,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_objdump"
+                                                 },
+                                                 {
+                                                     "bytes":  769408,
+                                                     "fingerprint_ms":  39.0831,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_readelf"
+                                                 },
+                                                 {
+                                                     "bytes":  159432,
+                                                     "fingerprint_ms":  8.0006,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_binutils-x86-64-linux-gnu_bookworm_2_40_2_strip"
+                                                 },
+                                                 {
+                                                     "bytes":  44016,
+                                                     "fingerprint_ms":  2.2796000000000003,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bookworm_9_1_1_cat"
+                                                 },
+                                                 {
+                                                     "bytes":  151152,
+                                                     "fingerprint_ms":  5.694,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bookworm_9_1_1_cp"
+                                                 },
+                                                 {
+                                                     "bytes":  43856,
+                                                     "fingerprint_ms":  10.5337,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bookworm_9_1_1_echo"
+                                                 },
+                                                 {
+                                                     "bytes":  151344,
+                                                     "fingerprint_ms":  11.267900000000001,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bookworm_9_1_1_ls"
+                                                 },
+                                                 {
+                                                     "bytes":  142968,
+                                                     "fingerprint_ms":  6.1932,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bookworm_9_1_1_mv"
+                                                 },
+                                                 {
+                                                     "bytes":  118456,
+                                                     "fingerprint_ms":  4.738499999999999,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bookworm_9_1_1_sort"
+                                                 },
+                                                 {
+                                                     "bytes":  43936,
+                                                     "fingerprint_ms":  1.9872,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bullseye_8_32_4_b1_cat"
+                                                 },
+                                                 {
+                                                     "bytes":  147176,
+                                                     "fingerprint_ms":  6.2902000000000005,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_coreutils_bullseye_8_32_4_b1_ls"
+                                                 },
+                                                 {
+                                                     "bytes":  224848,
+                                                     "fingerprint_ms":  8.1439,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_findutils_bookworm_4_9_0_4_find"
+                                                 },
+                                                 {
+                                                     "bytes":  72136,
+                                                     "fingerprint_ms":  8.3405,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_findutils_bookworm_4_9_0_4_xargs"
+                                                 },
+                                                 {
+                                                     "bytes":  203152,
+                                                     "fingerprint_ms":  7.3065,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_grep_bookworm_3_8_5_grep"
+                                                 },
+                                                 {
+                                                     "bytes":  203072,
+                                                     "fingerprint_ms":  9.5359,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_grep_bullseye_3_6_1_deb11u1_grep"
+                                                 },
+                                                 {
+                                                     "bytes":  98136,
+                                                     "fingerprint_ms":  3.5100000000000002,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_gzip_bookworm_1_12_1_gzip"
+                                                 },
+                                                 {
+                                                     "bytes":  98048,
+                                                     "fingerprint_ms":  3.9105,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_gzip_bullseye_1_10_4_deb11u1_gzip"
+                                                 },
+                                                 {
+                                                     "bytes":  126424,
+                                                     "fingerprint_ms":  10.9768,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_sed_bookworm_4_9_1_deb12u1_sed"
+                                                 },
+                                                 {
+                                                     "bytes":  122224,
+                                                     "fingerprint_ms":  4.5116000000000005,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_sed_bullseye_4_7_1_sed"
+                                                 },
+                                                 {
+                                                     "bytes":  531984,
+                                                     "fingerprint_ms":  22.4342,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_tar_bookworm_1_34_dfsg_1_2_deb12u1_tar"
+                                                 },
+                                                 {
+                                                     "bytes":  531928,
+                                                     "fingerprint_ms":  26.9261,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "debian_tar_bullseye_1_34_dfsg_1_deb11u1_tar"
+                                                 },
+                                                 {
+                                                     "bytes":  6910848,
+                                                     "fingerprint_ms":  225.7659,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_bat_v0_26_1_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  6207372,
+                                                     "fingerprint_ms":  188.3381,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_bat_v0_26_1_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  7342592,
+                                                     "fingerprint_ms":  466.2077,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_bat_v0_26_1_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  7969080,
+                                                     "fingerprint_ms":  349.6765,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_bat_v0_27_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  7267936,
+                                                     "fingerprint_ms":  349.0611,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_bat_v0_27_0_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  8411136,
+                                                     "fingerprint_ms":  523.8013,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_bat_v0_27_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  19411032,
+                                                     "fingerprint_ms":  1267.5258000000001,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_delta_0_24_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  19554304,
+                                                     "fingerprint_ms":  1128.6659000000002,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_delta_0_24_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  19468376,
+                                                     "fingerprint_ms":  1111.9454,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_delta_0_25_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  19568128,
+                                                     "fingerprint_ms":  1033.6151,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_delta_0_25_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  4233344,
+                                                     "fingerprint_ms":  169.7518,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_fd_v10_5_1_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  3252888,
+                                                     "fingerprint_ms":  103.1822,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_fd_v10_5_1_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  4162048,
+                                                     "fingerprint_ms":  230.97039999999998,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_fd_v10_5_1_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  4237440,
+                                                     "fingerprint_ms":  188.26399999999998,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_fd_v10_5_2_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  3252896,
+                                                     "fingerprint_ms":  103.54190000000001,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_fd_v10_5_2_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  4163584,
+                                                     "fingerprint_ms":  293.9094,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_fd_v10_5_2_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  1434544,
+                                                     "fingerprint_ms":  109.3676,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_hyperfine_v1_21_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  1239328,
+                                                     "fingerprint_ms":  69.7072,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_hyperfine_v1_21_0_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  1354240,
+                                                     "fingerprint_ms":  109.6966,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_hyperfine_v1_21_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  1495984,
+                                                     "fingerprint_ms":  140.7596,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_hyperfine_v2_0_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  1292856,
+                                                     "fingerprint_ms":  56.6521,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_hyperfine_v2_0_0_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  1441792,
+                                                     "fingerprint_ms":  117.198,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_hyperfine_v2_0_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  2319424,
+                                                     "fingerprint_ms":  108.77879999999999,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_jq_1_7_1_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  851328,
+                                                     "fingerprint_ms":  77.8073,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_jq_1_7_1_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  985088,
+                                                     "fingerprint_ms":  92.4208,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_jq_1_7_1_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  2267912,
+                                                     "fingerprint_ms":  131.6677,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_jq_1_8_2_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  871768,
+                                                     "fingerprint_ms":  50.008700000000005,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_jq_1_8_2_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  1035264,
+                                                     "fingerprint_ms":  120.7792,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_jq_1_8_2_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  5445512,
+                                                     "fingerprint_ms":  433.8144,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_ripgrep_15_1_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  4442900,
+                                                     "fingerprint_ms":  167.1326,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_ripgrep_15_1_0_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  4516352,
+                                                     "fingerprint_ms":  278.7876,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_ripgrep_15_1_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  5220648,
+                                                     "fingerprint_ms":  263.73720000000003,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_ripgrep_16_0_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  4223912,
+                                                     "fingerprint_ms":  248.162,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_ripgrep_16_0_0_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  4298240,
+                                                     "fingerprint_ms":  336.66049999999996,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_ripgrep_16_0_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  1233512,
+                                                     "fingerprint_ms":  114.054,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_zoxide_0_10_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  1054768,
+                                                     "fingerprint_ms":  54.938599999999994,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_zoxide_0_10_0_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  1261568,
+                                                     "fingerprint_ms":  74.91730000000001,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_zoxide_0_10_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  1270504,
+                                                     "fingerprint_ms":  74.95609999999999,
+                                                     "format":  "ELF",
+                                                     "sample_id":  "github_zoxide_0_11_0_elf"
+                                                 },
+                                                 {
+                                                     "bytes":  1091824,
+                                                     "fingerprint_ms":  46.5466,
+                                                     "format":  "MACH_O",
+                                                     "sample_id":  "github_zoxide_0_11_0_mach_o"
+                                                 },
+                                                 {
+                                                     "bytes":  1395712,
+                                                     "fingerprint_ms":  133.08259999999999,
+                                                     "format":  "PE",
+                                                     "sample_id":  "github_zoxide_0_11_0_pe"
+                                                 },
+                                                 {
+                                                     "bytes":  2449886,
+                                                     "fingerprint_ms":  214.77669999999998,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_bash_bash"
+                                                 },
+                                                 {
+                                                     "bytes":  39621,
+                                                     "fingerprint_ms":  2.6557,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_coreutils_cat"
+                                                 },
+                                                 {
+                                                     "bytes":  159043,
+                                                     "fingerprint_ms":  32.8911,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_coreutils_ls"
+                                                 },
+                                                 {
+                                                     "bytes":  112093,
+                                                     "fingerprint_ms":  5.34,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_coreutils_sort"
+                                                 },
+                                                 {
+                                                     "bytes":  1206887,
+                                                     "fingerprint_ms":  79.4874,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_gawk_awk"
+                                                 },
+                                                 {
+                                                     "bytes":  43864,
+                                                     "fingerprint_ms":  2.4684,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_git_git"
+                                                 },
+                                                 {
+                                                     "bytes":  284272,
+                                                     "fingerprint_ms":  36.454100000000004,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_grep_grep"
+                                                 },
+                                                 {
+                                                     "bytes":  107808,
+                                                     "fingerprint_ms":  10.0516,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_gzip_gzip"
+                                                 },
+                                                 {
+                                                     "bytes":  237919,
+                                                     "fingerprint_ms":  16.8609,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_sed_sed"
+                                                 },
+                                                 {
+                                                     "bytes":  511486,
+                                                     "fingerprint_ms":  67.3119,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_gitfw_tar_tar"
+                                                 },
+                                                 {
+                                                     "bytes":  1865742,
+                                                     "fingerprint_ms":  188.3027,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_mingw_binutils_as"
+                                                 },
+                                                 {
+                                                     "bytes":  1823758,
+                                                     "fingerprint_ms":  197.4939,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_mingw_binutils_ld"
+                                                 },
+                                                 {
+                                                     "bytes":  1187342,
+                                                     "fingerprint_ms":  96.656,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_mingw_binutils_nm"
+                                                 },
+                                                 {
+                                                     "bytes":  2541582,
+                                                     "fingerprint_ms":  186.5283,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_mingw_binutils_objdump"
+                                                 },
+                                                 {
+                                                     "bytes":  1277966,
+                                                     "fingerprint_ms":  127.62509999999999,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_mingw_binutils_strip"
+                                                 },
+                                                 {
+                                                     "bytes":  2407950,
+                                                     "fingerprint_ms":  164.4631,
+                                                     "format":  "PE",
+                                                     "sample_id":  "local_mingw_gcc_gcc"
+                                                 }
+                                             ],
+                                "throughput_mib_s":  16.239475114562456
+                            },
+    "graded_real_subcorpora":  [
+                                   {
+                                       "candidate_pairs":  20,
+                                       "displayed_matches":  8,
+                                       "entries":  10,
+                                       "evaluated_pairs":  20,
+                                       "files":  10,
+                                       "input_bytes":  1652065,
+                                       "matches_truncated":  false,
+                                       "pairs_truncated":  false,
+                                       "search_ms":  209.56259999999997,
+                                       "skipped":  0,
+                                       "total_matches":  8
+                                   },
+                                   {
+                                       "candidate_pairs":  115,
+                                       "displayed_matches":  18,
+                                       "entries":  20,
+                                       "evaluated_pairs":  115,
+                                       "files":  20,
+                                       "input_bytes":  2951089,
+                                       "matches_truncated":  false,
+                                       "pairs_truncated":  false,
+                                       "search_ms":  684.0623,
+                                       "skipped":  0,
+                                       "total_matches":  18
+                                   },
+                                   {
+                                       "candidate_pairs":  399,
+                                       "displayed_matches":  39,
+                                       "entries":  40,
+                                       "evaluated_pairs":  399,
+                                       "files":  40,
+                                       "input_bytes":  138421989,
+                                       "matches_truncated":  false,
+                                       "pairs_truncated":  false,
+                                       "search_ms":  11507.9542,
+                                       "skipped":  0,
+                                       "total_matches":  39
+                                   },
+                                   {
+                                       "candidate_pairs":  726,
+                                       "displayed_matches":  50,
+                                       "entries":  60,
+                                       "evaluated_pairs":  726,
+                                       "files":  60,
+                                       "input_bytes":  190514761,
+                                       "matches_truncated":  true,
+                                       "pairs_truncated":  false,
+                                       "search_ms":  12075.441200000001,
+                                       "skipped":  0,
+                                       "total_matches":  86
+                                   },
+                                   {
+                                       "candidate_pairs":  1291,
+                                       "displayed_matches":  50,
+                                       "entries":  83,
+                                       "evaluated_pairs":  1291,
+                                       "files":  83,
+                                       "input_bytes":  218378108,
+                                       "matches_truncated":  true,
+                                       "pairs_truncated":  false,
+                                       "search_ms":  11635.553,
+                                       "skipped":  0,
+                                       "total_matches":  135
+                                   }
+                               ],
+    "limit_behavior_real":  {
+                                "max_file_size_1024_corpus_skip_behavior":  {
+                                                                                "entries":  0,
+                                                                                "matches":  0,
+                                                                                "skipped_count":  83,
+                                                                                "skipped_reasons":  [
+                                                                                                        "FILE_TOO_LARGE"
+                                                                                                    ]
+                                                                            },
+                                "max_file_size_1024_single_largest":  {
+                                                                          "code":  "INPUT_TOO_LARGE",
+                                                                          "error":  "input \u0027D:\\v031-corpus\\samples\\PE\\github_delta_0_25_0_pe.exe\u0027 is 19568128 bytes, over the 1024 byte limit",
+                                                                          "rejected":  true
+                                                                      },
+                                "max_file_size_and_total_bytes_1mib_corpus":  {
+                                                                                  "code":  "LIMIT_EXCEEDED",
+                                                                                  "error":  "similarity limit exceeded: max_total_bytes (1185760 \u003e 1048576)",
+                                                                                  "rejected":  true
+                                                                              },
+                                "max_files_10_corpus":  {
+                                                            "code":  "LIMIT_EXCEEDED",
+                                                            "error":  "similarity limit exceeded: max_files (11 \u003e 10)",
+                                                            "rejected":  true
+                                                        },
+                                "timeout_ms_1":  {
+                                                     "code":  "TIMEOUT",
+                                                     "error":  "similarity operation timed out after 1 ms (limit 1 ms)",
+                                                     "timed_out":  true
+                                                 }
+                            },
+    "pairwise_comparison_real":  {
+                                     "latency":  {
+                                                     "avg_ms":  1.8440351665375683,
+                                                     "count":  1291,
+                                                     "max_ms":  96.6872,
+                                                     "median_ms":  0.7695,
+                                                     "p95_ms":  7.3889000000000005,
+                                                     "total_ms":  2380.6494000000007
+                                                 },
+                                     "pairs":  1291
+                                 },
+    "platform":  "windows/x86_64",
+    "schema_version":  "layertrace.v031.benchmark.v1",
+    "serialization":  {
+                          "corpus_20_iterations_total_ms":  201.2287,
+                          "corpus_avg_ms":  10.061435,
+                          "corpus_pretty_bytes":  800985,
+                          "pairwise_200_iterations_total_ms":  32.1349,
+                          "pairwise_avg_ms":  0.1606745,
+                          "pairwise_pretty_bytes":  15943
+                      },
+    "synthetic":  {
+                      "fingerprint_feature_json_bytes_total":  1626500,
+                      "fingerprinting":  [
+                                             {
+                                                 "avg_ms":  2.8508083333333336,
+                                                 "input_bytes":  66048,
+                                                 "iterations":  12,
+                                                 "throughput_mib_s":  22.094884637982794
+                                             },
+                                             {
+                                                 "avg_ms":  42.539725,
+                                                 "input_bytes":  1049088,
+                                                 "iterations":  4,
+                                                 "throughput_mib_s":  23.5189174647932
+                                             }
+                                         ],
+                      "pairwise_comparison_avg_ms":  0.33376100000000003
+                  },
+    "measurement_environment":  {
+                                    "process_peak_working_set_bytes":  64667648,
+                                    "process_peak_working_set_mib":  61.672,
+                                    "sampling_interval_ms":  20,
+                                    "samples":  1494,
+                                    "wall_seconds":  65.183,
+                                    "build_profile":  "release",
+                                    "note":  "External working-set sampling for the whole bench harness process; corpus files are stored on D: and temporary hardlinked subset directories are removed by the harness.",
+                                    "run_script":  "artifacts/v0.3.1-similarity-evaluation/scripts/run-bench-v031.ps1"
+                                }
+}

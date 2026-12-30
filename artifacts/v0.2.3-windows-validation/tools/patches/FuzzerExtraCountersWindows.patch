@@ -1,0 +1,33 @@
+diff --git a/artifacts/v0.2.3-windows-validation/tools/patches/FuzzerExtraCountersWindows.cpp.orig b/artifacts/v0.2.3-windows-validation/tools/libfuzzer/FuzzerExtraCountersWindows.cpp
+index 102f5fe..11d0d07 100644
+--- a/artifacts/v0.2.3-windows-validation/tools/patches/FuzzerExtraCountersWindows.cpp.orig
++++ b/artifacts/v0.2.3-windows-validation/tools/libfuzzer/FuzzerExtraCountersWindows.cpp
+@@ -28,10 +28,12 @@ namespace fuzzer {
+ // before __libfuzzer_extra_counters alphabetically. We want the start symbol to
+ // be placed in the section just before the user supplied counters (if present).
+ //
+-#pragma section(".data$__libfuzzer_extra_countaaa")
++// MinGW/GCC portability patch (V0.2.3 Windows validation): GCC ignores MSVC's
++// __declspec(allocate(...)), placing both symbols in .data in arbitrary order.
++// Use GNU section attributes with the same "$"-suffix ordering instead.
+ ATTRIBUTE_ALIGNED(16)
+-__declspec(allocate(".data$__libfuzzer_extra_countaaa")) uint8_t
+-    __start___libfuzzer_extra_counters[16] = {0};
++__attribute__((section(".data$__libfuzzer_extra_countaaa"), used))
++uint8_t __start___libfuzzer_extra_counters[16] = {0};
+ 
+ //
+ // Example of what the user-supplied counters should look like. First, the
+@@ -57,10 +59,9 @@ __declspec(allocate(".data$__libfuzzer_extra_countaaa")) uint8_t
+ // present). Align to 1 so there isn't any padding placed between this and the
+ // previous variable.
+ //
+-#pragma section(".data$__libfuzzer_extra_countzzz")
+ ATTRIBUTE_ALIGNED(1)
+-__declspec(allocate(".data$__libfuzzer_extra_countzzz")) uint8_t
+-    __stop___libfuzzer_extra_counters = 0;
++__attribute__((section(".data$__libfuzzer_extra_countzzz"), used))
++uint8_t __stop___libfuzzer_extra_counters = 0;
+ 
+ uint8_t *ExtraCountersBegin() {
+   return __start___libfuzzer_extra_counters +

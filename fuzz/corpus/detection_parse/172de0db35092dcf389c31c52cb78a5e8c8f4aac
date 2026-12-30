@@ -1,0 +1,2 @@
+{"result_s":"PE","rule_id":"\T-INTEGRITY-9900","rule_version":1,"rule_name":"Synthetic deterministic benchmark rule","cata":{"kind":"ENUM","value":"PE"}ected":{"kind":"SCALAR","value":{"kind":"STRcniko.dition_path":"root.0","feature":"artifact.format","opeodes]}",
+"

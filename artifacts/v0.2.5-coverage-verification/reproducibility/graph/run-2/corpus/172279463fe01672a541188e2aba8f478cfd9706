@@ -1,0 +1,1 @@
+{  "schema_version": "layertrace.graph.v1",  "case_id": "f3285ce413865445d2b37eb34",  "nodes"    "node_type": "ARTIFACT",      "artifact_sha256":{  "schema_version": "layertrace.graph.v165445d2b37eb34",  "nodes": [    {  "report_schema_version": "layertr 9e8358851473006d26585d3e751e801d2aa63285ce4138"

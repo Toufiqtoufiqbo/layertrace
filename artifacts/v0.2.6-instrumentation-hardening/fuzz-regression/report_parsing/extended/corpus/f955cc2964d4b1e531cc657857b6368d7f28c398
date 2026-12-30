@@ -1,0 +1,11 @@
+{
+  "sput": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 5
+  },
+  "limits": {
+    "max_input_singlehive_entries": 4096,
+    "max_depth"

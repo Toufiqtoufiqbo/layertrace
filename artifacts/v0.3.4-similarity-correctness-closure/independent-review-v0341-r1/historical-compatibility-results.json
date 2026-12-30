@@ -1,0 +1,59 @@
+﻿{
+    "schema_version":  "layertrace.v0341.review.snapshot-cursor-validation.v1",
+    "captured":  "2026-12-25T11:05:28.1804204-08:00",
+    "v4_snapshot_file":  "layertrace-snapshot-v1-e99215cdbd660dea7677c7ec951c69dc4f292c2719735b8177beca75a66b7f3a.ltsnap",
+    "v4_snapshot_size":  15545916,
+    "v4_snapshot_sha256":  "7c6d47fc793e3f0434fa1335ef7ce3e00db2d9f88abf59fa6808590b7c283b3d",
+    "old_v2_sha256_before":  "13493b84eaeef8629e571a7922063c92a3925f4812f9583bbfcbe32da555673e",
+    "old_v2_sha256_after":  "13493b84eaeef8629e571a7922063c92a3925f4812f9583bbfcbe32da555673e",
+    "old_v2_preserved":  true,
+    "old_v3_sha256_before":  "926bb740b98356ede0c107193103913eceefdab89c37076a06a677366f4b4a4d",
+    "old_v3_sha256_after":  "926bb740b98356ede0c107193103913eceefdab89c37076a06a677366f4b4a4d",
+    "old_v3_preserved":  true,
+    "old_v3_cursor_sha256":  "f431a197e1c8d0947440d2588fec181e8b6a9e11ac51d0135c351a7a2f316b9f",
+    "cases":  [
+                  {
+                      "case":  "v4_snapshot_create",
+                      "exit_code":  0,
+                      "duration_s":  116.27,
+                      "out":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\v4_snapshot_create.out.json",
+                      "stderr":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\v4_snapshot_create.stderr.log"
+                  },
+                  {
+                      "case":  "v4_snapshot_reuse",
+                      "exit_code":  0,
+                      "duration_s":  36.14,
+                      "out":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\v4_snapshot_reuse.out.json",
+                      "stderr":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\v4_snapshot_reuse.stderr.log"
+                  },
+                  {
+                      "case":  "old_v2_snapshot_reject",
+                      "exit_code":  4,
+                      "duration_s":  2.83,
+                      "out":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\old_v2_snapshot_reject.out.json",
+                      "stderr":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\old_v2_snapshot_reject.stderr.log"
+                  },
+                  {
+                      "case":  "old_v3_snapshot_reject",
+                      "exit_code":  4,
+                      "duration_s":  null,
+                      "out":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\old_v3_snapshot_reject.out.json",
+                      "stderr":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\old_v3_snapshot_reject.stderr.log",
+                      "note":  "First review attempt accidentally used v4 snapshot; corrected to real v3 snapshot hash 926bb740..."
+                  },
+                  {
+                      "case":  "old_v3_cursor_reject",
+                      "exit_code":  4,
+                      "duration_s":  34.4,
+                      "out":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\old_v3_cursor_reject.out.json",
+                      "stderr":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\old_v3_cursor_reject.stderr.log"
+                  },
+                  {
+                      "case":  "memory_budget_1_reject",
+                      "exit_code":  6,
+                      "duration_s":  0.03,
+                      "out":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\memory_budget_1_reject.out.json",
+                      "stderr":  "artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-v0341-r1\\validation\\memory_budget_1_reject.stderr.log"
+                  }
+              ]
+}

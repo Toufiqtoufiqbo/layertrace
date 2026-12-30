@@ -1,0 +1,14 @@
+{
+  "comparison_id": "sim-ed663711ca32850548abe84f82c5b7532f2c5b63aa9a298d9ecc96b8a9a1ea61",
+  "comparison_id_equal": {
+    "left_fp": true,
+    "raw_fp": true
+  },
+  "copy_path_label_has_unicode_and_spaces": true,
+  "exact_identical": true,
+  "graph_evidence_confirmed": true,
+  "graph_valid": true,
+  "overall_score": 1.0,
+  "source_sample": "controlled_o2",
+  "status": "IDENTICAL_BYTES"
+}

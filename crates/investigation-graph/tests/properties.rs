@@ -6,10 +6,12 @@
 
 mod common;
 
-use common::{chain_source, digest, sample_source};
+use common::{chain_source, digest, permuted, sample_source};
+use layertrace_core::Confidence;
 use layertrace_investigation_graph::{
-    GraphBuilder, GraphExport, GraphLimits, GraphSourceRecord, InvestigationGraph,
-    InvestigationSource, NodePayload, RelationshipType, from_json, to_json_pretty, validate_graph,
+    FileFact, GraphBuilder, GraphError, GraphExport, GraphLimits, GraphSourceRecord,
+    InvestigationGraph, InvestigationSource, NodePayload, RelationshipType, from_json,
+    to_json_pretty, validate_graph,
 };
 use proptest::prelude::*;
 
@@ -381,5 +383,278 @@ proptest! {
             codes.iter().any(|code| code == "MISSING_PROVENANCE_EDGE"),
             "expected MISSING_PROVENANCE_EDGE, got {codes:?}"
         );
+    }
+}
+
+// V0.2.1 adversarial property coverage: generated synthetic facts, tight
+// limits, malformed documents and reproducible seeded replay. Kept as
+// deterministic property tests with fixed case counts.
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(48))]
+
+    #[test]
+    fn generated_sources_are_deterministic_permutation_invariant_and_roundtrip(
+        length in 1usize..=8,
+        suffix in "[a-z0-9 _-]{0,24}",
+        seed in any::<u64>(),
+        duplicate in any::<bool>(),
+    ) {
+        let mut source = chain_source(length);
+        source.case_id = format!("case-gen-{length}-{}", suffix.len());
+        if let Some(evidence) = source.evidence.last_mut() {
+            evidence.description.push_str(&suffix);
+            evidence.description.push_str(" synthetic");
+        }
+        for index in 0..length {
+            source.files.push(FileFact {
+                artifact_sha256: digest(index as u8),
+                layer_id: format!("layer-{index:04}"),
+                size: 10,
+                file_kind: "ZIP".to_string(),
+                detection_confidence: Confidence::Confirmed,
+            });
+        }
+        if duplicate {
+            let layer = source.layers[0].clone();
+            source.layers.push(layer);
+            let evidence = source.evidence[0].clone();
+            source.evidence.push(evidence);
+            let file = source.files[0].clone();
+            source.files.push(file);
+        }
+
+        let builder = GraphBuilder::new(GraphLimits::default());
+        let graph = builder.build(&source).expect("generated source builds");
+        let replay = builder.build(&source).expect("generated source rebuilds");
+        prop_assert_eq!(&graph, &replay);
+        let permuted_source = builder
+            .build(&shuffled(source.clone(), seed))
+            .expect("shuffled source builds");
+        prop_assert_eq!(&graph, &permuted_source);
+        let reversed = builder
+            .build(&permuted(source.clone()))
+            .expect("reversed source builds");
+        prop_assert_eq!(&graph, &reversed);
+        prop_assert_eq!(&graph.graph_id, &graph.compute_id().expect("graph id"));
+
+        let limits = GraphLimits::default();
+        let validation = validate_graph(&graph, &limits);
+        prop_assert!(validation.valid, "{:?}", validation.errors);
+        let pretty = to_json_pretty(&graph).expect("pretty JSON");
+        let restored = from_json(&pretty).expect("pretty JSON parses");
+        prop_assert_eq!(&restored, &graph);
+
+        let record = GraphSourceRecord::from_case(
+            graph.case_id.clone(),
+            graph.report_schema_version.clone(),
+            Some("cd".repeat(32)),
+            true,
+        );
+        let export = GraphExport::new(graph.clone(), record, &limits).expect("export validates");
+        let text = export.to_json_pretty().expect("export serializes");
+        prop_assert_eq!(
+            &text,
+            &export.to_json_pretty().expect("export serialization is deterministic")
+        );
+        let parsed = GraphExport::from_json(&text).expect("export parses");
+        prop_assert_eq!(&parsed, &export);
+        prop_assert!(parsed.revalidate(&limits).valid);
+    }
+
+    #[test]
+    fn tight_limits_reject_or_build_valid_bounded_graphs_without_panicking(
+        length in 1usize..=10,
+        max_nodes in 0usize..=40,
+        max_edges in 0usize..=80,
+        max_serialized_bytes in 0usize..=4096,
+        max_provenance_chain in 0usize..=16,
+        max_string_length in 0usize..=128,
+        max_query_results in 0usize..=8,
+        max_traversal_depth in 0u32..=8,
+    ) {
+        let limits = GraphLimits {
+            max_nodes,
+            max_edges,
+            max_serialized_bytes,
+            max_provenance_chain,
+            max_string_length,
+            max_query_results,
+            max_traversal_depth,
+            max_metadata_entries: 8,
+        }
+        .sanitized();
+        let source = chain_source(length);
+        let builder = GraphBuilder::new(limits.clone());
+        let first = builder.build(&source);
+        let first_debug = format!("{first:?}");
+        let second = builder.build(&source);
+        prop_assert_eq!(
+            first_debug,
+            format!("{second:?}"),
+            "build result must be reproducible for the same source and limits"
+        );
+
+        match &first {
+            Ok(graph) => {
+                let validation = validate_graph(graph, &limits);
+                prop_assert!(validation.valid, "{:?}", validation.errors);
+                let query = graph.query(&limits);
+                let trace = query.trace_artifact_origin(&digest((length - 1) as u8));
+                prop_assert!(trace.items.len() <= limits.max_query_results);
+                prop_assert!(
+                    trace.visited
+                        <= limits.max_query_results
+                            * (limits.max_traversal_depth as usize + 1)
+                );
+                let components = query.disconnected_components();
+                prop_assert!(components.items.len() <= limits.max_query_results);
+                let unreferenced = query.invalid_or_unreferenced_nodes();
+                prop_assert!(unreferenced.items.len() <= limits.max_query_results);
+                let leaf = graph
+                    .nodes
+                    .iter()
+                    .find(|node| {
+                        matches!(
+                            &node.payload,
+                            NodePayload::Layer(layer)
+                                if layer.layer_id == format!("layer-{:04}", length - 1)
+                        )
+                    })
+                    .expect("leaf layer node")
+                    .node_id
+                    .clone();
+                let ancestors = query.ancestors(&leaf, u32::MAX);
+                prop_assert!(ancestors.items.len() <= limits.max_query_results);
+                let descendants = query.descendants(&leaf, u32::MAX);
+                prop_assert!(descendants.items.len() <= limits.max_query_results);
+                for item in &ancestors.items {
+                    prop_assert!(item.depth <= limits.max_traversal_depth);
+                }
+                for item in &descendants.items {
+                    prop_assert!(item.depth <= limits.max_traversal_depth);
+                }
+            }
+            Err(error) => {
+                prop_assert!(
+                    matches!(
+                        error,
+                        GraphError::LimitExceeded { .. } | GraphError::InvalidSource(_)
+                    ),
+                    "unexpected build error: {error:?}"
+                );
+            }
+        }
+
+        // A failed or successful tight-limit build never poisons later builds.
+        let fresh = GraphBuilder::new(GraphLimits::default())
+            .build(&chain_source(1))
+            .expect("default builder remains usable");
+        prop_assert!(validate_graph(&fresh, &GraphLimits::default()).valid);
+    }
+
+    #[test]
+    fn malformed_documents_never_panic_when_parsed_validated_or_exported(
+        bytes in proptest::collection::vec(any::<u8>(), 0..=512),
+    ) {
+        if let Ok(graph) = serde_json::from_slice::<InvestigationGraph>(&bytes) {
+            let report = graph.validate(&GraphLimits::default());
+            prop_assert_eq!(report.valid, report.errors.is_empty());
+            if report.valid {
+                let pretty = to_json_pretty(&graph).expect("valid graph serializes");
+                let restored = from_json(&pretty).expect("valid graph parses");
+                prop_assert_eq!(&restored, &graph);
+            }
+        }
+        if let Ok(text) = std::str::from_utf8(&bytes) {
+            if let Ok(export) = GraphExport::from_json(text) {
+                let revalidation = export.revalidate(&GraphLimits::default());
+                prop_assert_eq!(revalidation.valid, revalidation.errors.is_empty());
+                let _ = export.to_json_pretty();
+            }
+        }
+    }
+
+    #[test]
+    fn generated_tampering_is_always_rejected(
+        mutation in 0u8..6,
+        index in any::<usize>(),
+        missing in "[a-z0-9]{1,24}",
+    ) {
+        let original = build(&sample_source());
+        let mut broken = original.clone();
+        match mutation {
+            0 => {
+                let edge_count = broken.edges.len();
+                let edge = &mut broken.edges[index % edge_count];
+                let salt = missing
+                    .bytes()
+                    .fold(0u64, |acc, byte| acc.wrapping_mul(131).wrapping_add(byte as u64));
+                edge.destination_node_id = format!("nd-{:064x}", salt);
+                edge.edge_id = edge.compute_id();
+            }
+            1 => {
+                let mut clone = broken.nodes[index % broken.nodes.len()].clone();
+                if let NodePayload::Evidence(evidence) = &mut clone.payload {
+                    evidence.description.push_str(&missing);
+                } else {
+                    clone.node_id.push_str(&missing);
+                }
+                broken.nodes.push(clone);
+            }
+            2 => {
+                if broken.edges.len() >= 2 {
+                    let left = index % broken.edges.len();
+                    let right = (left + 1) % broken.edges.len();
+                    broken.edges.swap(left, right);
+                }
+            }
+            3 => {
+                if broken.nodes.len() >= 2 {
+                    let left = index % broken.nodes.len();
+                    let right = (left + 1) % broken.nodes.len();
+                    broken.nodes.swap(left, right);
+                }
+            }
+            4 => {
+                let edge_count = broken.edges.len();
+                let edge = &mut broken.edges[index % edge_count];
+                edge.supporting_evidence_ids
+                    .push(format!("ev-missing-{missing}"));
+                edge.edge_id = edge.compute_id();
+            }
+            _ => {
+                let node_count = broken.nodes.len();
+                let node = &mut broken.nodes[index % node_count];
+                node.node_id = format!("nd-{}", "f".repeat(64));
+            }
+        }
+        broken.graph_id = broken.compute_id().expect("tampered graph id computes");
+
+        let report = validate_graph(&broken, &GraphLimits::default());
+        prop_assert!(!report.valid, "mutation {mutation} was accepted");
+        let source = GraphSourceRecord::from_case(
+            broken.case_id.clone(),
+            broken.report_schema_version.clone(),
+            Some("ef".repeat(32)),
+            true,
+        );
+        prop_assert!(
+            GraphExport::new(broken, source, &GraphLimits::default()).is_err(),
+            "export accepted mutation {mutation}"
+        );
+    }
+
+    #[test]
+    fn seeded_replay_is_reproducible(seed in any::<u64>(), length in 1usize..=10) {
+        let first_source = shuffled(chain_source(length), seed);
+        let second_source = shuffled(chain_source(length), seed);
+        prop_assert_eq!(&first_source, &second_source);
+        let builder = GraphBuilder::new(GraphLimits::default());
+        let first = builder.build(&first_source).expect("builds");
+        let second = builder.build(&second_source).expect("builds");
+        prop_assert_eq!(&first, &second);
+        let unshuffled = builder.build(&chain_source(length)).expect("builds");
+        prop_assert_eq!(&first, &unshuffled);
+        prop_assert_eq!(&first.graph_id, &unshuffled.graph_id);
     }
 }

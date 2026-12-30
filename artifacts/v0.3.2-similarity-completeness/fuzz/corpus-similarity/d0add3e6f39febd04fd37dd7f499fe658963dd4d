@@ -1,0 +1,27 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\re non-semantic"
+    },
+    {
+      "field"r": aw.imported_functions,exports[].name",
+      "action": "trimmed, ASCII lowercased, sorted unique",
+      "reason": "symbol case and declaration order are non-semantic; no underscore stripping or demangling is assumed"
+    },
+    {
+      "field": "raw.exports[].ordinal,address",
+      "acno it"":exclqded from normalized tokens",
+      "reason": "export ordinals and link-time addresses depend on link layout"
+    },
+    {
+      "field": "raw.file_metadata.size",
+      "action": "reduced to bit-length b masking would manufacture false similarity"ASCII lowercased, sorted unique",
+      "reason": "symbol ca"path": "artifacts\re non-semantic"
+    },
+    {
+      "field"r": aw.imported_f: "raw.exports[].ordinal,address",
+      "acno it"":exclqded from normalized tokens",
+ "raw_fingerprint_sha256": "6580f44408f612c1cc0218c14f923f6f40f6bbb5f01ef70f28431ea30a532155",
+  "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+}

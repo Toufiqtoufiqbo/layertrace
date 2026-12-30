@@ -1,0 +1,127 @@
+﻿=== V0.2.6 linked extra-counters boundary/sentinel tests ===
+captured=2026-12-18T13:26:38.1101531-08:00
+--- variant=0 name=zero_counters link_exit=0 run_exit=0 ---
+status=0 (OK) logical=0 regions=0 begin=00007ff670cdc170 end=00007ff670cdc170
+physLen=0 physBegin=00007ff670cdc170 physEnd=00007ff670cdc170 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_ok_zero | 
+PASS | physical_len_zero | 
+PASS | sentinels_after_clear_intact | 
+PASS | logical_regions_zero_after_clear | 
+PASS | outside_regions_unchanged | 
+RESULT | variant=0 status=0 fail=0
+--- variant=1 name=one_counter_desc link_exit=0 run_exit=0 ---
+status=0 (OK) logical=1 regions=1 begin=00007ff788d7c170 end=00007ff788d7c180
+physLen=16 physBegin=00007ff788d7c170 physEnd=00007ff788d7c180 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_ok_logical1 | 
+PASS | physical_len_16 | 
+region[0]=offset:0 len:1
+PASS | sentinels_after_clear_intact | 
+PASS | logical_regions_zero_after_clear | 
+PASS | outside_regions_unchanged | 
+RESULT | variant=1 status=0 fail=0
+--- variant=2 name=one_counter_no_desc_unproven link_exit=0 run_exit=0 ---
+status=-12 (ERR_NO_LOGICAL_DESCS) logical=0 regions=0 begin=00007ff7f8e9c140 end=00007ff7f8e9c140
+physLen=0 physBegin=0000000000000000 physEnd=0000000000000000 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_no_descriptor_error | 
+PASS | physical_range_not_exposed_on_error | 
+PASS | sentinels_after_clear_intact | 
+PASS | invalid_no_desc_user_unchanged | 
+RESULT | variant=2 status=-12 fail=0
+--- variant=3 name=normal_32 link_exit=0 run_exit=0 ---
+status=0 (OK) logical=32 regions=1 begin=00007ff6be9ac170 end=00007ff6be9ac190
+physLen=32 physBegin=00007ff6be9ac170 physEnd=00007ff6be9ac190 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_ok_logical32 | 
+PASS | physical_len_32 | 
+region[0]=offset:0 len:32
+PASS | sentinels_after_clear_intact | 
+PASS | logical_regions_zero_after_clear | 
+PASS | outside_regions_unchanged | 
+RESULT | variant=3 status=0 fail=0
+--- variant=4 name=region_32k link_exit=0 run_exit=0 ---
+status=0 (OK) logical=32768 regions=1 begin=00007ff604d1c170 end=00007ff604d24170
+physLen=32768 physBegin=00007ff604d1c170 physEnd=00007ff604d24170 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_ok_logical32k | 
+PASS | physical_len_32k | 
+region[0]=offset:0 len:32768
+PASS | sentinels_after_clear_intact | 
+PASS | logical_regions_zero_after_clear | 
+PASS | outside_regions_unchanged | 
+RESULT | variant=4 status=0 fail=0
+--- variant=5 name=region_64k link_exit=0 run_exit=0 ---
+status=0 (OK) logical=65536 regions=1 begin=00007ff7b669c170 end=00007ff7b66ac170
+physLen=65536 physBegin=00007ff7b669c170 physEnd=00007ff7b66ac170 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_ok_logical64k | 
+PASS | physical_len_64k | 
+region[0]=offset:0 len:65536
+PASS | sentinels_after_clear_intact | 
+PASS | logical_regions_zero_after_clear | 
+PASS | outside_regions_unchanged | 
+RESULT | variant=5 status=0 fail=0
+--- variant=6 name=region_64k_plus1_over_limit link_exit=0 run_exit=0 ---
+status=-3 (ERR_PHYSICAL_TOO_LARGE) logical=0 regions=0 begin=00007ff74bc0c140 end=00007ff74bc0c140
+physLen=0 physBegin=0000000000000000 physEnd=0000000000000000 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_over_limit_rejected | 
+PASS | sentinels_after_clear_intact | 
+PASS | invalid_overlimit_user_unchanged | 
+RESULT | variant=6 status=-3 fail=0
+--- variant=7 name=unaligned_region_desc link_exit=0 run_exit=0 ---
+status=0 (OK) logical=5 regions=1 begin=00007ff7a1dfc170 end=00007ff7a1dfc180
+physLen=16 physBegin=00007ff7a1dfc170 physEnd=00007ff7a1dfc180 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_ok_unaligned_logical5 | 
+PASS | physical_len_16_unaligned | 
+unaligned_offset=1
+PASS | descriptor_offset1_matches | 
+region[0]=offset:1 len:5
+PASS | sentinels_after_clear_intact | 
+PASS | logical_regions_zero_after_clear | 
+PASS | outside_regions_unchanged | 
+RESULT | variant=7 status=0 fail=0
+--- variant=8 name=multiple_regions_padded link_exit=0 run_exit=0 ---
+status=0 (OK) logical=8 regions=2 begin=00007ff728b1c170 end=00007ff728b1c190
+physLen=32 physBegin=00007ff728b1c170 physEnd=00007ff728b1c190 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_ok_multiple_logical8 | 
+PASS | physical_len_32_multiple | 
+regionB_offset=16 regionA_offset=0
+region[0]=offset:0 len:3
+region[1]=offset:16 len:5
+PASS | sentinels_after_clear_intact | 
+PASS | logical_regions_zero_after_clear | 
+PASS | outside_regions_unchanged | 
+RESULT | variant=8 status=0 fail=0
+--- variant=9 name=reversed_marker_order link_exit=0 run_exit=0 ---
+status=-2 (ERR_MARKER_ORDER) logical=0 regions=0 begin=00007ff7857d1200 end=00007ff7857d1200
+physLen=0 physBegin=0000000000000000 physEnd=0000000000000000 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_reversed_marker_rejected | 
+PASS | sentinels_after_clear_intact | 
+PASS | invalid_reversed_user_unchanged | 
+RESULT | variant=9 status=-2 fail=0
+--- variant=10 name=descriptor_out_of_bounds link_exit=0 run_exit=0 ---
+status=-9 (ERR_DESC_OUT_OF_BOUNDS) logical=0 regions=0 begin=00007ff7a574c140 end=00007ff7a574c140
+physLen=0 physBegin=0000000000000000 physEnd=0000000000000000 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_desc_oob_rejected | 
+PASS | sentinels_after_clear_intact | 
+PASS | invalid_desc_user_unchanged | 
+RESULT | variant=10 status=-9 fail=0
+--- variant=11 name=descriptor_overlap link_exit=0 run_exit=0 ---
+status=-10 (ERR_DESC_OVERLAP) logical=0 regions=0 begin=00007ff645adc140 end=00007ff645adc140
+physLen=0 physBegin=0000000000000000 physEnd=0000000000000000 before=1 after=1
+PASS | sentinels_before_intact | 
+PASS | expected_desc_overlap_rejected | 
+PASS | sentinels_after_clear_intact | 
+PASS | invalid_desc_user_unchanged | 
+RESULT | variant=11 status=-10 fail=0
+--- missing_start_marker link_exit=1 exe_exists=False ---
+
+--- missing_end_marker link_exit=1 exe_exists=False ---
+

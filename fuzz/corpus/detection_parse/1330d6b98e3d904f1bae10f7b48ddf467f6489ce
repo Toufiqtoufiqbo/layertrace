@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_version":0,"name":"Synthetic deterministic benchmark rule","description+olicy":"THREE_VALUED_NO_UNKNOWN_AS_FALSE","provenance":{"origin":"benchfeatures.v1"},"status">"ACTIVE"}

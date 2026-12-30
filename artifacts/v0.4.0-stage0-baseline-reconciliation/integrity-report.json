@@ -1,0 +1,25 @@
+{
+  "schema_version": "layertrace.v040.stage0.integrity.v1",
+  "stage": "Stage 0 - Baseline Reconciliation",
+  "generated_utc": "2026-12-27T21:02:26Z",
+  "branch": "feature/v0.2-evidence-graph",
+  "head": "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+  "source_modified_during_stage0": false,
+  "baseline_source_hashes": {
+    "file": "artifacts/v0.4.0-stage0-baseline-reconciliation/baseline-source-hashes.txt",
+    "entries": 179,
+    "matched": 179,
+    "mismatched": 0,
+    "missing": 0,
+    "note": "Verified at Stage 0 time before any Stage 1 source edit. Later Stage 1 changes to mutable detection/fuzz/CI source are expected and are recorded in the Stage 1 integrity report, not as Stage 0 baseline mismatches."
+  },
+  "historical_verification_file": "artifacts/v0.4.0-stage0-baseline-reconciliation/historical-verification.json",
+  "phase1_2_manifest_verified": "19/19",
+  "phase1_2_final_source_verified": "162/162",
+  "frozen_and_phase1_manifests_verified": "18/18, 27/27, 28/28, 15/15, 15/15",
+  "next_authorized_stage": "Stage 1 - Phase 1.2 Residual Hardening (R-11, R-12, R-15)",
+  "prohibited_git_operations_performed": "none",
+  "phase1_3_review_started": false,
+  "phase2_started": false,
+  "evidence_files_note": "README.md index is included; manifest covers all Stage 0 evidence files except manifest itself."
+}

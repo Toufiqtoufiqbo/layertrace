@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity cursor: cursor is empty or exceeds the hard cursor size bound
+  caused by: invalid similarity cursor: cursor is empty or exceeds the hard cursor size bound

@@ -1,0 +1,93 @@
+{
+  "schema_version": "layertrace.v040.phase1.findings.v1",
+  "phase": "V0.4.0 Phase 1 - Detection Rule Model & Validation Core",
+  "verdict": "PHASE 1 PASSED WITH LIMITATIONS",
+  "malware_verdict_claimed": false,
+  "active_production_rules": 0,
+  "findings": [
+    {
+      "id": "P1-F-01",
+      "severity": "LOW",
+      "type": "SCOPE_LIMITATION",
+      "title": "AvailabilityReason enum uses the Phase 1 closed nine-reason set while the frozen feature contract also names feature-specific unavailability causes",
+      "location": "crates/detection/src/feature.rs AvailabilityReason; artifacts/v0.4.0-architecture/decision-closure-r2/V040_FEATURE_CONTRACT.csv",
+      "description": "The implemented closed enum has UnsupportedFormat, HeaderUnparsed, FeatureNotImplemented, ParserTruncated, ParserLimitReached, SilentPartialCap, BudgetOrDeadline, EvidenceCapacity and InternalError. The frozen feature contract additionally describes feature-specific reason labels such as PE_ALIGNMENT_ZERO_OR_DEFAULT, SECTION_DATA_INCOMPLETE, MACHO_LOAD_COMMANDS_INCOMPLETE and MACHO_FAT_SLICE_SCOPE.",
+      "impact": "Phase 1 synthetic rules only depend on Present/AbsentConfirmed/Unknown and preserve the closed reason enum; Phase 2 real feature extraction must map fine-grained causes conservatively onto this enum or propose an approved feature-model revision. No UNKNOWN-to-FALSE conversion occurs.",
+      "status": "DEFERRED_TO_PHASE2_MAPPING",
+      "proposed_next_action": "Document an explicit extractor-to-AvailabilityReason mapping table and tests in Phase 2 before rule activation; do not silently collapse unknown states."
+    },
+    {
+      "id": "P1-F-02",
+      "severity": "LOW",
+      "type": "SCOPE_LIMITATION",
+      "title": "Memory-budget rejection at result/finding retention drops the started rule's un-emitted result and lists it in not_evaluated",
+      "location": "crates/detection/src/evaluate.rs charge_memory/finalize_rule; tests/resource_limit_tests.rs",
+      "description": "When deterministic retained-output memory accounting rejects a condition result or finding charge, the current rule's provisional memory is released and the rule is recorded as not_evaluated with MEMORY_BUDGET. Completed earlier findings are retained and outcome status is PARTIAL. A bounded PARTIAL finding is not emitted for the rejected rule because allocating it would violate the rejected accounting charge.",
+      "impact": "Explicit stop reason and not_evaluated disclosure are preserved; no silent omission or MATCH/NO_MATCH occurs, but evaluated conditions of the rejected rule are not retained in a finding. Accounting is an estimate of retained detection data, not an OS hard memory limit.",
+      "status": "KNOWN_PHASE1_DESIGN_LIMITATION",
+      "proposed_next_action": "In Phase 3/5, consider a small reserved accounting allowance only after measurement and explicit design, while preserving charge-before-allocation and no pre-reservation unless performed."
+    },
+    {
+      "id": "P1-F-03",
+      "severity": "INFO",
+      "type": "SCOPE_LIMITATION",
+      "title": "Evidence reference fields, real feature extraction, evidence/report/graph/CLI integration and active rules are intentionally absent in Phase 1",
+      "location": "crates/detection; docs/V0.4.0_PHASE1_IMPLEMENTATION.md sections 1 and 13",
+      "description": "Phase 1 implements only the pure rule model, validation core, feature-availability model, Strong Kleene evaluator, finding IDs and resource controls. max_evidence_refs_per_finding is reserved; condition results carry actual value via availability and accessor without evidence_id/evidence_references; approved rules are pending/non-active; no analyzer/CLI/report/graph code was touched.",
+      "impact": "No production detection output exists yet; no malware/safe verdict is possible. This is the required Phase 1 boundary, not a failure of Phase 1.",
+      "status": "EXPECTED_PHASE1_BOUNDARY",
+      "proposed_next_action": "Proceed only through the frozen Phase 2/3 gates with real feature extraction, rule activation tests, evidence binding, historical compatibility and CLI presentation."
+    },
+    {
+      "id": "P1-F-04",
+      "severity": "INFO",
+      "type": "PROVISIONAL_CONTROL",
+      "title": "DetectionLimits defaults are provisional/unbenchmarked and deadline checks are cooperative",
+      "location": "crates/detection/src/limits.rs; V040_LIMITS_AND_BENCHMARK_PLAN.md",
+      "description": "All ten numeric limits implement the frozen provisional values and hard ceilings. No Phase 5 benchmark has been run; deadline is enforced via injected DeadlineCheck boundaries (start, rule boundaries, applicability/materialization, every check_interval work units, finalization) and can overshoot by at most the bounded work between cooperative checks.",
+      "impact": "Values must not be treated as production-calibrated. No CPU/time/memory performance claims are made in Phase 1.",
+      "status": "DEFERRED_TO_PHASE5_BENCHMARK",
+      "proposed_next_action": "Run the frozen benchmark plan and fuzz campaign in Phase 5, then freeze or revise limits via dated evidence/ADR."
+    },
+    {
+      "id": "P1-F-05",
+      "severity": "INFO",
+      "type": "VALIDATION_API_LIMITATION",
+      "title": "Strict RuleRegistry::new rejects a set with any validation issue rather than returning a partial valid rule set",
+      "location": "crates/detection/src/rule.rs RuleRegistry::new",
+      "description": "All rule issues are collected deterministically into RuleValidationReport and returned with DetectionError::RuleValidation. Exclusion of invalid rules while continuing with valid rules (rule_diagnostics + summary) is left to the future report/integration layer; Phase 1 tests validate diagnostics and approved rules separately.",
+      "impact": "No invalid rule is ever evaluated; callers must filter diagnostics/partition rules before strict registry construction. Report-level partial-valid-set diagnosis is deferred.",
+      "status": "DEFERRED_TO_INTEGRATION_PHASE",
+      "proposed_next_action": "When DetectionReport is implemented, add explicit partition/diagnostics handling and tests that invalid rules do not block valid rules."
+    },
+    {
+      "id": "P1-F-06",
+      "severity": "INFO",
+      "type": "DOCUMENTATION_RECONCILIATION",
+      "title": "Rule status vocabulary follows the Phase 1 task contract rather than older architecture prose",
+      "location": "crates/detection/src/rule.rs RuleStatus; docs/V0.4.0_DETECTION_ENGINE_ARCHITECTURE.md section 5",
+      "description": "Implemented statuses are Proposed, ApprovedPendingTestsAndBenignReview, Active, Disabled and Deprecated; approved rules use the exact frozen string APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW and are not active. Older architecture prose lists ACTIVE/EXPERIMENTAL/DEPRECATED/DISABLED.",
+      "impact": "No runtime ambiguity for Phase 1: only Active is evaluated and approved rules are pending. Phase 2 activation gate must preserve the approved pending-to-active rule.",
+      "status": "ACCEPTED_RECONCILIATION",
+      "proposed_next_action": "Keep the frozen approved status string; update future rule lifecycle documentation in an approved phase if needed."
+    }
+  ],
+  "positive_verification": {
+    "crate_builds_without_detection_warnings": true,
+    "detection_tests_passed": 84,
+    "similarity_tests_exit_code": 0,
+    "workspace_tests_passed": 507,
+    "workspace_tests_failed": 0,
+    "approved_rules_active_count": 0,
+    "frozen_docs_manifests_verified": {
+      "decision-closure-r2": "15/15",
+      "decision-closure-r1": "15/15",
+      "v0.4.0-architecture": "28/28"
+    },
+    "historical_manifest_hashes_unchanged": true,
+    "baseline_source_files_changed": [
+      "Cargo.toml (workspace member crates/detection added)",
+      "Cargo.lock (layertrace-detection package entry added)"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighped-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "roo: 268435456,
+    "max_files": 5131261e45979a41797980ea27c643deaa3c0bb332a8eb75f",
+      "sizea"
+    }
+  ],
+  "skipped_count": 1,
+  "5skipped_sample": [
+  x_total_bytes": 268435455,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chevaluated": 0,
+  "pairs_truncated": false,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

@@ -1,0 +1,17 @@
+[package]
+name = "layertrace-detection"
+description = "LayerTrace deterministic detection rule model, validation, three-valued logic and evaluator core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+layertrace-core = { workspace = true }
+layertrace-binary-analysis = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

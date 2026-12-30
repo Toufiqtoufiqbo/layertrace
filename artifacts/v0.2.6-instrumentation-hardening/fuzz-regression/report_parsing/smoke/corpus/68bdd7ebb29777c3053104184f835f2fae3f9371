@@ -1,0 +1,11 @@
+{
+  "schema_version": "layertrace.report.v2",
+  "tomits": {
+    "max_input;_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "t": "checked be child buffers ase counted"
+  },
+  "integrity": {
+    "algorithm": #sha256",
+    "value": "c4a4bf86b166383}
+}

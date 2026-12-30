@@ -1,0 +1,25 @@
+{
+  "schema_version": "layertrace.similarity.security-checks.v1",
+  "unwraps_in_non_test_similarity_lib_and_cli_module": 0,
+  "unsafe_blocks_in_new_code": 0,
+  "subprocess_execution_in_new_code": false,
+  "network_usage_in_new_code": false,
+  "new_binary_parser_implemented": false,
+  "new_external_dependencies": 0,
+  "cargo_lock_added_packages": ["layertrace-similarity"],
+  "cargo_audit_no_fetch_exit_code": 0,
+  "cargo_audit_advisories_loaded": 1662,
+  "cargo_audit_crate_dependencies_scanned": 131,
+  "cargo_audit_log": "cargo-audit-no-fetch.log",
+  "checks": [
+    "Automated scan: no unwrap/expect/panic!/unreachable!/todo! in non-test similarity library or similarity_cli.rs",
+    "Automated scan: no std::process/Command::new/TcpStream/network client imports in new code",
+    "Existing binary-analysis parsers reused; no new parser added",
+    "SimilarityLimits sanitization and hard caps unit-tested and fuzzed",
+    "Source-overwrite and corpus-directory-write guards integration-tested",
+    "Saved result validation and comparison_id tamper detection integration-tested",
+    "Legacy V0.1.1 report verified and graph-validated on a read-only copy",
+    "Workspace tests: 369 passed, 0 failed, 3 existing ignored"
+  ],
+  "status": "VERIFIED"
+}

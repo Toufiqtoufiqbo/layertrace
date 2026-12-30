@@ -1,0 +1,86 @@
+﻿{
+    "schema_version":  "layertrace.similarity.compatibility.v1",
+    "prior_docs_and_fuzz_binaries":  {
+                                         "manifest":  "artifacts\\v0.3.0-similarity-engine\\checksums\\prior-docs-and-fuzz-binaries-before.sha256",
+                                         "entries":  20,
+                                         "mismatches":  0,
+                                         "missing":  0
+                                     },
+    "prior_fuzz_seeds":  {
+                             "manifest":  "artifacts\\v0.3.0-similarity-engine\\checksums\\fuzz-seeds-before.sha256",
+                             "entries":  22,
+                             "mismatches":  0,
+                             "missing":  0
+                         },
+    "prior_fuzz_targets":  {
+                               "manifest":  "artifacts\\v0.3.0-similarity-engine\\checksums\\fuzz-targets-before.sha256",
+                               "entries":  7,
+                               "mismatches":  0,
+                               "missing":  0
+                           },
+    "legacy_fixture_integrity":  {
+                                     "manifest":  "artifacts\\v0.3.0-similarity-engine\\compatibility\\legacy-fixture.sha256",
+                                     "entries":  4,
+                                     "mismatches":  0,
+                                     "missing":  0
+                                 },
+    "legacy_verify":  {
+                          "case_id":  "case-011",
+                          "exit_code":  0,
+                          "valid":  true,
+                          "checks":  [
+                                         {
+                                             "name":  "case-identity",
+                                             "passed":  true
+                                         },
+                                         {
+                                             "name":  "report-integrity",
+                                             "passed":  true
+                                         },
+                                         {
+                                             "name":  "artifact-integrity",
+                                             "passed":  true
+                                         },
+                                         {
+                                             "name":  "evidence-ledger",
+                                             "passed":  true
+                                         },
+                                         {
+                                             "name":  "layer-graph",
+                                             "passed":  true
+                                         },
+                                         {
+                                             "name":  "authenticity",
+                                             "passed":  true
+                                         },
+                                         {
+                                             "name":  "case-layout",
+                                             "passed":  true
+                                         }
+                                     ]
+                      },
+    "legacy_graph_validate":  {
+                                  "case_id":  "case-011",
+                                  "exit_code":  0,
+                                  "valid":  true,
+                                  "errors":  0,
+                                  "warnings":  0
+                              },
+    "workspace_tests":  {
+                            "suites":  42,
+                            "passed":  369,
+                            "failed":  0,
+                            "ignored_existing":  3,
+                            "exit_code":  0,
+                            "log":  "logs/workspace-tests.stdout.log"
+                        },
+    "history_compatibility":  {
+                                  "report_schema_version_unchanged":  "layertrace.report.v1",
+                                  "graph_schema_version_unchanged":  "layertrace.graph.v1",
+                                  "existing_graph_enum_variants_unchanged":  true,
+                                  "existing_graph_builder_build_unchanged":  true,
+                                  "existing_report_seal_logic_unchanged":  true,
+                                  "prior_reports_and_artifacts_untouched":  true
+                              },
+    "status":  "VERIFIED"
+}

@@ -1,0 +1,46 @@
+{
+  "candidate_basis": "ALL_SAME_FORMAT_PAIRS",
+  "differences": [],
+  "duplicates": 0,
+  "identical_comparison_ids_and_scores": true,
+  "identical_pair_set": true,
+  "mode": "COMPLETE",
+  "note": "Reference is direct compare_fingerprints over the same v2 fingerprints for all 1,291 same-format pairs; Complete mode paginated output was compared pair-by-pair.",
+  "pages": [
+    {
+      "complete_search": true,
+      "continuation_action": "NEXT_PAGE",
+      "display_truncated": true,
+      "displayed_pairs": 1000,
+      "match_offset_in_batch": 0,
+      "matches": 1000,
+      "matches_emitted_before_page": 0,
+      "matching_pairs_in_evaluated_batch": 1291,
+      "next_cursor_present": true,
+      "page_number": 1,
+      "remaining_matches_in_batch": 291,
+      "search_status": "COMPLETE"
+    },
+    {
+      "complete_search": true,
+      "continuation_action": "NONE",
+      "display_truncated": false,
+      "displayed_pairs": 291,
+      "match_offset_in_batch": 1000,
+      "matches": 291,
+      "matches_emitted_before_page": 1000,
+      "matching_pairs_in_evaluated_batch": 1291,
+      "next_cursor_present": false,
+      "page_number": 2,
+      "remaining_matches_in_batch": 0,
+      "search_status": "COMPLETE"
+    }
+  ],
+  "pairs_evaluated_in_session": 1291,
+  "possible_comparable_pairs": 1291,
+  "reference_pairs": 1291,
+  "schema_version": "layertrace.v032.complete-vs-reference.v1",
+  "search_time_ms": 23824.343500000003,
+  "total_pages": 2,
+  "unique_pairs_collected_across_pages": 1291
+}

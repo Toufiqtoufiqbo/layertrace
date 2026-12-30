@@ -1,0 +1,22 @@
+{
+  "schema_version": "l09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extractedession_ratio": 200,
+    "max_files_per_scan"
+024 ,8:    ed_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": ""  }
+}

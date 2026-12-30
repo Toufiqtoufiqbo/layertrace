@@ -1,0 +1,68 @@
+ M .github/workflows/ci.yml
+ M Cargo.lock
+ M Cargo.toml
+ M apps/layertrace-cli/Cargo.toml
+ M apps/layertrace-cli/src/main.rs
+ M apps/layertrace-cli/tests/graph_cli_cases.rs
+ M crates/investigation-graph/src/build.rs
+ M crates/investigation-graph/src/export.rs
+ M crates/investigation-graph/src/lib.rs
+ M crates/investigation-graph/src/model.rs
+ M crates/investigation-graph/src/query.rs
+ M crates/investigation-graph/src/source.rs
+ M crates/investigation-graph/src/validate.rs
+ M crates/investigation-graph/tests/properties.rs
+ M fuzz/Cargo.toml
+ M fuzz/README.md
+ M fuzz/fuzz_targets/graph.rs
+?? apps/layertrace-cli/src/similarity_cli.rs
+?? apps/layertrace-cli/tests/similarity_cli.rs
+?? apps/layertrace-cli/tests/similarity_cli_v032.rs
+?? apps/layertrace-cli/tests/similarity_cli_v033.rs
+?? artifacts/
+?? crates/detection/
+?? crates/investigation-graph/examples/
+?? crates/investigation-graph/tests/independent_reproof_v022.rs
+?? crates/investigation-graph/tests/security_audit_v021.rs
+?? crates/investigation-graph/tests/similarity_facts.rs
+?? crates/similarity/
+?? docs/V0.2.1_SECURITY_VALIDATION.md
+?? docs/V0.2.2_VALIDATION_CLOSURE.md
+?? docs/V0.2.3_LINUX_FUZZ_VALIDATION.md
+?? docs/V0.2.3_WINDOWS_VALIDATION.md
+?? docs/V0.2.4_FUZZING_INTEGRITY_AND_EXTENDED_CAMPAIGN.md
+?? docs/V0.2.5_INDEPENDENT_COVERAGE_AND_DEEP_FUZZING.md
+?? docs/V0.2.6_INSTRUMENTATION_HARDENING.md
+?? docs/V0.3.0_SIMILARITY_DESIGN.md
+?? docs/V0.3.0_SIMILARITY_ENGINE.md
+?? docs/V0.3.0_SIMILARITY_EVALUATION.md
+?? docs/V0.3.1_SIMILARITY_EVALUATION.md
+?? docs/V0.3.1_SIMILARITY_ROBUSTNESS.md
+?? docs/V0.3.2_CONTENT_COVERAGE.md
+?? docs/V0.3.2_SIMILARITY_COMPLETENESS.md
+?? docs/V0.3.3_LARGE_CORPUS_VALIDATION.md
+?? docs/V0.3.3_MEMORY_ENGINEERING.md
+?? docs/V0.3.4.1_CORRECTNESS_RESOURCE_CONTROL_REPAIR.md
+?? docs/V0.3.4.2_REPRODUCTION_GUIDE.md
+?? docs/V0.3.4.2_WORK_UNITS.md
+?? docs/V0.3.4_SIMILARITY_CORRECTNESS_CLOSURE.md
+?? docs/V0.4.0_DETECTION_ENGINE_ARCHITECTURE.md
+?? docs/V0.4.0_PHASE1.2_REPAIR_REPORT.md
+?? docs/V0.4.0_PHASE1_IMPLEMENTATION.md
+?? fuzz/fuzz_targets/similarity.rs
+?? fuzz/seeds/graph/graph-empty-metadata.json
+?? fuzz/seeds/graph/graph-export-tampered-source.json
+?? fuzz/seeds/graph/graph-invalid-endpoint.json
+?? fuzz/seeds/similarity/
+repository_root=D:\layertrace
+branch=feature/v0.2-evidence-graph
+head=fc97d1e32ee88b0691fb2b3da16050f8213c58a2
+main=ce6d0ca0d593e33cbc561d96863e040db0e3f8f2
+staged_count=0
+tracked_modified_count=17
+status_entry_count=56
+evidence_dir=artifacts\v0.4.0-phase1.2
+evidence_dir_existed_before_creation=false
+phase2_started=false
+prohibited_git_operations_performed=none
+git_operation_notes=no commit, push, merge, rebase, reset, clean, checkout, stash or branch change; no old/evidence/cache file deleted; working tree remains uncommitted on baseline branch/HEAD

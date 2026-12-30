@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity snapshot: snapshot file is shorter than its fixed header
+  caused by: invalid similarity snapshot: snapshot file is shorter than its fixed header

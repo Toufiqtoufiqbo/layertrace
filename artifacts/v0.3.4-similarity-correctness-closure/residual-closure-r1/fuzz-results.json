@@ -1,0 +1,43 @@
+﻿{
+    "schema_version":  "layertrace.v0342.residual.fuzz-results.v1",
+    "platform_note":  "Windows x86-64 GNU/libFuzzer with the verified V0.2.6 hardened local archive; no Linux/ASan/MSVC validation is claimed.",
+    "binary":  "residual-closure-r1/fuzz/similarity-v0342.exe",
+    "binary_sha256":  "177028539d7559ae5575a8f5e02a5b4a9327e1dc4d9a9f280ca5b08a81ec9ca6",
+    "binary_bytes":  36151823,
+    "libfuzzer_archive_sha256":  "b9b23edfc2ab8dbcb240b7aa863bf863a1869a65a5390471c5d386a8d7e3c72b",
+    "work_root":  "D:\\v0342-residual-fuzz-run",
+    "build_note":  "Rebuilt from current working tree (including residual-closure corpus.rs changes) with cargo +nightly-x86_64-pc-windows-gnu fuzz build similarity; build log in fuzz/build.log.",
+    "smoke":  {
+                  "command":  "-runs=500 -rss_limit_mb=2048 -timeout=25 -seed=1 -artifact_prefix=D:/v0342-residual-fuzz-run/smoke-artifacts/ \"D:\\v0342-residual-fuzz-run\\smoke-corpus\"",
+                  "exit_code":  0,
+                  "duration_s":  4.19,
+                  "seed_files":  24,
+                  "corpus_files_after":  199,
+                  "artifact_files":  0,
+                  "directed_seed_present":  true,
+                  "poll_errors":  0
+              },
+    "campaign":  {
+                     "command":  "-max_total_time=120 -rss_limit_mb=2048 -timeout=25 -seed=1 -print_final_stats=1 -artifact_prefix=D:/v0342-residual-fuzz-run/artifacts/ \"D:\\v0342-residual-fuzz-run\\corpus-similarity\"",
+                     "exit_code":  0,
+                     "duration_s":  121.44,
+                     "executions":  15294,
+                     "average_exec_per_sec":  126,
+                     "new_units_added":  578,
+                     "number_of_pcs":  77274,
+                     "coverage_cov":  7784,
+                     "coverage_ft":  15944,
+                     "peak_rss_mb":  47,
+                     "external_peak_working_set_mb":  47.008,
+                     "prior_v031_corpus_files":  1874,
+                     "seed_files_after_copy":  1886,
+                     "corpus_files_after":  2434,
+                     "directed_seed_present":  true,
+                     "crashes":  0,
+                     "timeouts":  0,
+                     "oom":  0,
+                     "artifact_files":  0,
+                     "poll_errors":  0,
+                     "status":  "PASSED"
+                 }
+}

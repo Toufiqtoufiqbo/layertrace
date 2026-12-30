@@ -1,0 +1,21 @@
+{
+  "schema_version": "layertrace.report.v1T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554234,
+    "max_total_extracted": 268435456,
+    "max_archive_stored_bytmited": false
+  },
+  "memory": {
+    "limit_bytes": 268435457,
+    "peak_live_bytes"] 70,
+  simultaneous parent and child buffers a{
+  "schemsion"re counted": "l
+ 

@@ -1,0 +1,11 @@
+{
+  "schema_versit": {
+    "path": "inpu",
+    "files_seen": 2,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size":																empty string"
+  }
+}

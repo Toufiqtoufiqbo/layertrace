@@ -1,0 +1,38 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_b±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±": 2,
+    "content_truncated": false
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",       "file_offset": 432,
+        "file_size": 16,
+        "entropy_scaled": 0,
+        "executable": true,
+        "writable": false,
+        "readable": truted_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±": 2,
+    "content_truncated": false
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",
+      "action": "kept separate from structural tokens",
+      "reason": "whole-file hash answers exact byte identity only and must not drive structural similarity"
+    },
+    {
+      "field": "raw.file_metadata.pe_timestamp",
+      "action": "removedi: faonl

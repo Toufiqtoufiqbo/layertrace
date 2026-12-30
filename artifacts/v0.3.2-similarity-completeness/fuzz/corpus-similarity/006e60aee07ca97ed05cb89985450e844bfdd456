@@ -1,0 +1,11 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v0",
+  "comparison_id": {
+  "sche_unordered_pairs": 28,
+    "possible_comparable_pairs": 28,
+    "candidate_pairs_avare": 1.0,
+  "components": [
+    {
+      "name": "metadata",
+      "available": trsiue,
+   

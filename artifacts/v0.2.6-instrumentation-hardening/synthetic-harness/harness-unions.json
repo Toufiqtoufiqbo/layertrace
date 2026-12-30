@@ -1,0 +1,191 @@
+﻿{
+    "single_empty":  {
+                         "set":  "single_empty",
+                         "labels":  "empty",
+                         "init_cov":  19,
+                         "init_ft":  19,
+                         "init_corp":  1,
+                         "exit_code":  0,
+                         "identical_reps":  true
+                     },
+    "single_zero":  {
+                        "set":  "single_zero",
+                        "labels":  "zero",
+                        "init_cov":  18,
+                        "init_ft":  18,
+                        "init_corp":  1,
+                        "exit_code":  0,
+                        "identical_reps":  true
+                    },
+    "empty_zero":  {
+                       "set":  "empty_zero",
+                       "labels":  "empty,zero",
+                       "init_cov":  18,
+                       "init_ft":  18,
+                       "init_corp":  1,
+                       "exit_code":  0,
+                       "identical_reps":  true
+                   },
+    "zero_bit0":  {
+                      "set":  "zero_bit0",
+                      "labels":  "zero,bit0",
+                      "init_cov":  20,
+                      "init_ft":  20,
+                      "init_corp":  2,
+                      "exit_code":  0,
+                      "identical_reps":  true
+                  },
+    "zero_bit1":  {
+                      "set":  "zero_bit1",
+                      "labels":  "zero,bit1",
+                      "init_cov":  20,
+                      "init_ft":  20,
+                      "init_corp":  2,
+                      "exit_code":  0,
+                      "identical_reps":  true
+                  },
+    "bit0_bit1":  {
+                      "set":  "bit0_bit1",
+                      "labels":  "bit0,bit1",
+                      "init_cov":  22,
+                      "init_ft":  22,
+                      "init_corp":  2,
+                      "exit_code":  0,
+                      "identical_reps":  true
+                  },
+    "zero_both":  {
+                      "set":  "zero_both",
+                      "labels":  "zero,bit0_bit1",
+                      "init_cov":  22,
+                      "init_ft":  22,
+                      "init_corp":  2,
+                      "exit_code":  0,
+                      "identical_reps":  true
+                  },
+    "nested_false_true":  {
+                              "set":  "nested_false_true",
+                              "labels":  "nested_false,nested_true",
+                              "init_cov":  21,
+                              "init_ft":  21,
+                              "init_corp":  2,
+                              "exit_code":  0,
+                              "identical_reps":  true
+                          },
+    "zero_nested_false":  {
+                              "set":  "zero_nested_false",
+                              "labels":  "zero,nested_false",
+                              "init_cov":  20,
+                              "init_ft":  20,
+                              "init_corp":  2,
+                              "exit_code":  0,
+                              "identical_reps":  true
+                          },
+    "zero_nested_true":  {
+                             "set":  "zero_nested_true",
+                             "labels":  "zero,nested_true",
+                             "init_cov":  20,
+                             "init_ft":  20,
+                             "init_corp":  2,
+                             "exit_code":  0,
+                             "identical_reps":  true
+                         },
+    "loop_zero_two":  {
+                          "set":  "loop_zero_two",
+                          "labels":  "loop_zero,loop_two",
+                          "init_cov":  21,
+                          "init_ft":  21,
+                          "init_corp":  2,
+                          "exit_code":  0,
+                          "identical_reps":  true
+                      },
+    "loop_two_four":  {
+                          "set":  "loop_two_four",
+                          "labels":  "loop_two,loop_four",
+                          "init_cov":  22,
+                          "init_ft":  22,
+                          "init_corp":  2,
+                          "exit_code":  0,
+                          "identical_reps":  true
+                      },
+    "loop_zero_two_four":  {
+                               "set":  "loop_zero_two_four",
+                               "labels":  "loop_zero,loop_two,loop_four",
+                               "init_cov":  23,
+                               "init_ft":  23,
+                               "init_corp":  3,
+                               "exit_code":  0,
+                               "identical_reps":  true
+                           },
+    "miss_pattern_zero":  {
+                              "set":  "miss_pattern_zero",
+                              "labels":  "pattern_miss,pattern_zero",
+                              "init_cov":  20,
+                              "init_ft":  20,
+                              "init_corp":  2,
+                              "exit_code":  0,
+                              "identical_reps":  true
+                          },
+    "pattern_zero_one":  {
+                             "set":  "pattern_zero_one",
+                             "labels":  "pattern_zero,pattern_one",
+                             "init_cov":  21,
+                             "init_ft":  21,
+                             "init_corp":  2,
+                             "exit_code":  0,
+                             "identical_reps":  true
+                         },
+    "pattern_zero_one_other":  {
+                                   "set":  "pattern_zero_one_other",
+                                   "labels":  "pattern_zero,pattern_one,pattern_other",
+                                   "init_cov":  23,
+                                   "init_ft":  23,
+                                   "init_corp":  3,
+                                   "exit_code":  0,
+                                   "identical_reps":  true
+                               },
+    "zero_loop_four":  {
+                           "set":  "zero_loop_four",
+                           "labels":  "zero,loop_four",
+                           "init_cov":  22,
+                           "init_ft":  22,
+                           "init_corp":  2,
+                           "exit_code":  0,
+                           "identical_reps":  true
+                       },
+    "zero_pattern_miss":  {
+                              "set":  "zero_pattern_miss",
+                              "labels":  "zero,pattern_miss",
+                              "init_cov":  19,
+                              "init_ft":  19,
+                              "init_corp":  2,
+                              "exit_code":  0,
+                              "identical_reps":  true
+                          },
+    "zero_pattern_zero":  {
+                              "set":  "zero_pattern_zero",
+                              "labels":  "zero,pattern_zero",
+                              "init_cov":  20,
+                              "init_ft":  20,
+                              "init_corp":  2,
+                              "exit_code":  0,
+                              "identical_reps":  true
+                          },
+    "zero_pattern_one":  {
+                             "set":  "zero_pattern_one",
+                             "labels":  "zero,pattern_one",
+                             "init_cov":  20,
+                             "init_ft":  20,
+                             "init_corp":  2,
+                             "exit_code":  0,
+                             "identical_reps":  true
+                         },
+    "dup_zero":  {
+                     "set":  "dup_zero",
+                     "labels":  "zero,zero",
+                     "init_cov":  18,
+                     "init_ft":  18,
+                     "init_corp":  1,
+                     "exit_code":  0,
+                     "identical_reps":  true
+                 }
+}

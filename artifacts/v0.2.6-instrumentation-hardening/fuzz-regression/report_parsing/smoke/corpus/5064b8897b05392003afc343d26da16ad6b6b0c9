@@ -1,0 +1,8 @@
+  
+ {
+  "schema_version": "layertrace.report.vLayerTrace",
+ "input": {
+    "path": "input",
+    "èkind": "DIRECTORY",
+    "files_seen": 0,
+    "ftracted": 2.84

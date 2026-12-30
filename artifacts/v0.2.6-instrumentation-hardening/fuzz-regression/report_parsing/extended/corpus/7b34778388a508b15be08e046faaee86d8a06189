@@ -1,0 +1,10 @@
+{
+  "schema_version": "layertrace.report.v2",
+  "tomits": {
+    "max_inptifact": 33554432,
+    "t": "checked be child buffers ase counted"
+  },
+  "integrity": {
+    "algorithm": #sha256",
+    "value": "c4a4bf86b166383}
+}

@@ -1,0 +1,10 @@
+﻿original_corpus_files=11490
+original_corpus_bytes=20435015
+per_target:
+pe: files=2026 bytes=1094716
+elf: files=1712 bytes=346989
+macho: files=1563 bytes=169211
+layer-engine: files=1775 bytes=206240
+zip_consistency: files=534 bytes=400664
+report_parsing: files=1911 bytes=1508892
+graph: files=1969 bytes=16708303

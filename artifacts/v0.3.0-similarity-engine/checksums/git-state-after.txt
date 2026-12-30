@@ -1,0 +1,65 @@
+﻿captured=2026-12-19T05:20:04.0053023-08:00
+branch=feature/v0.2-evidence-graph
+head=fc97d1e32ee88b0691fb2b3da16050f8213c58a2
+main=ce6d0ca0d593e33cbc561d96863e040db0e3f8f2
+--- git status --short ---
+ M .github/workflows/ci.yml
+ M Cargo.lock
+ M Cargo.toml
+ M apps/layertrace-cli/Cargo.toml
+ M apps/layertrace-cli/src/main.rs
+ M apps/layertrace-cli/tests/graph_cli_cases.rs
+ M crates/investigation-graph/src/build.rs
+ M crates/investigation-graph/src/export.rs
+ M crates/investigation-graph/src/lib.rs
+ M crates/investigation-graph/src/model.rs
+ M crates/investigation-graph/src/query.rs
+ M crates/investigation-graph/src/source.rs
+ M crates/investigation-graph/src/validate.rs
+ M crates/investigation-graph/tests/properties.rs
+ M fuzz/Cargo.toml
+ M fuzz/README.md
+ M fuzz/fuzz_targets/graph.rs
+?? apps/layertrace-cli/src/similarity_cli.rs
+?? apps/layertrace-cli/tests/similarity_cli.rs
+?? artifacts/
+?? crates/investigation-graph/examples/
+?? crates/investigation-graph/tests/independent_reproof_v022.rs
+?? crates/investigation-graph/tests/security_audit_v021.rs
+?? crates/investigation-graph/tests/similarity_facts.rs
+?? crates/similarity/
+?? docs/V0.2.1_SECURITY_VALIDATION.md
+?? docs/V0.2.2_VALIDATION_CLOSURE.md
+?? docs/V0.2.3_LINUX_FUZZ_VALIDATION.md
+?? docs/V0.2.3_WINDOWS_VALIDATION.md
+?? docs/V0.2.4_FUZZING_INTEGRITY_AND_EXTENDED_CAMPAIGN.md
+?? docs/V0.2.5_INDEPENDENT_COVERAGE_AND_DEEP_FUZZING.md
+?? docs/V0.2.6_INSTRUMENTATION_HARDENING.md
+?? docs/V0.3.0_SIMILARITY_DESIGN.md
+?? docs/V0.3.0_SIMILARITY_ENGINE.md
+?? docs/V0.3.0_SIMILARITY_EVALUATION.md
+?? fuzz/fuzz_targets/similarity.rs
+?? fuzz/seeds/graph/graph-empty-metadata.json
+?? fuzz/seeds/graph/graph-export-tampered-source.json
+?? fuzz/seeds/graph/graph-invalid-endpoint.json
+?? fuzz/seeds/similarity/
+--- git diff --stat ---
+ .github/workflows/ci.yml                       |  57 ++-
+ Cargo.lock                                     |  15 +
+ Cargo.toml                                     |   5 +-
+ apps/layertrace-cli/Cargo.toml                 |   1 +
+ apps/layertrace-cli/src/main.rs                |  28 ++
+ apps/layertrace-cli/tests/graph_cli_cases.rs   | 297 ++++++++++++-
+ crates/investigation-graph/src/build.rs        | 131 +++++-
+ crates/investigation-graph/src/export.rs       |  24 +-
+ crates/investigation-graph/src/lib.rs          |   3 +-
+ crates/investigation-graph/src/model.rs        |  45 +-
+ crates/investigation-graph/src/query.rs        | 143 ++++--
+ crates/investigation-graph/src/source.rs       |  20 +
+ crates/investigation-graph/src/validate.rs     | 578 +++++++++++++++++++++++--
+ crates/investigation-graph/tests/properties.rs | 281 +++++++++++-
+ fuzz/Cargo.toml                                |   8 +
+ fuzz/README.md                                 |  36 +-
+ fuzz/fuzz_targets/graph.rs                     | 313 +++++++++++--
+ 17 files changed, 1843 insertions(+), 142 deletions(-)
+--- staged files ---

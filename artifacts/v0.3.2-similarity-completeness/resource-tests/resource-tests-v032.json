@@ -1,0 +1,97 @@
+{
+  "all_required_limit_checks_present": true,
+  "checks": [
+    {
+      "fingerprint_error_code": "INPUT_TOO_LARGE",
+      "limit": "max_file_size",
+      "rejects_input_too_large": true
+    },
+    {
+      "configured": 2,
+      "error_code": "LIMIT_EXCEEDED",
+      "limit": "max_files",
+      "rejects_limit_exceeded": true
+    },
+    {
+      "configured": 8192,
+      "error_code": "LIMIT_EXCEEDED",
+      "limit": "max_total_bytes",
+      "rejects_limit_exceeded": true
+    },
+    {
+      "candidate_pairs_available": 28,
+      "configured": 2,
+      "continuation_available": true,
+      "first_unexamined_pair_visible": true,
+      "limit": "max_candidate_pairs",
+      "no_silent_loss": true,
+      "pairs_evaluated_in_batch": 2,
+      "pairs_unexamined": 26,
+      "search_status": "PARTIAL"
+    },
+    {
+      "clamped_to_hard": true,
+      "effective_max_results": 1000,
+      "hard_max_results": 1000,
+      "limit": "max_results",
+      "requested": 1000000,
+      "returned_matches": 28
+    },
+    {
+      "bytes_available": 1572864,
+      "bytes_examined": 1048576,
+      "bytes_unexamined": 524288,
+      "configured": 1048576,
+      "coverage_status": "PARTIAL",
+      "explicit_partial": true,
+      "fully_examined": false,
+      "limit": "max_content_bytes_per_file",
+      "unexamined_ranges_count": 1
+    },
+    {
+      "chunk_occurrences_total": 1429,
+      "chunk_retention_status": "BOTTOM_K_SAMPLED",
+      "chunks_retained": 1,
+      "configured": 1,
+      "coverage_status": "SAMPLED",
+      "explicit_sampled": true,
+      "limit": "max_content_chunks"
+    },
+    {
+      "configured": 1,
+      "error_code": "TIMEOUT",
+      "limit": "timeout_ms",
+      "rejects_timeout": true
+    },
+    {
+      "bounded_by_result_limits_and_explanation_caps": true,
+      "cli_report_read_limit_bytes": 67108864,
+      "fixture_complete_result_bytes": 3139136,
+      "largest_recorded_bytes": 15831928,
+      "limit": "serialization_size",
+      "real_indexed_result_bytes": 15831928,
+      "sample_comparison_bytes": 17122,
+      "within_report_read_limit": true
+    },
+    {
+      "bounded_structures": {
+        "chunk_buffer_bound_bytes": 2048,
+        "content_retained_state_scales_with": "max_content_chunks, not file size",
+        "cursor_size_bound_bytes": 8192,
+        "max_candidate_pairs_hard": 500000,
+        "max_content_chunks_hard": 4096,
+        "max_results_hard": 1000,
+        "max_sections_hard": 1024,
+        "max_symbols_hard": 16384,
+        "skipped_sample_bound": 32,
+        "streaming_block_bytes": 65536,
+        "unexamined_pair_sample_bound": 16
+      },
+      "dedicated_memory_limit_parameter": false,
+      "limit": "memory_limit",
+      "limitation": "The engine enforces structural bounds rather than a process-level memory budget; the binary parser still buffers a file up to max_file_size.",
+      "measured_peak_working_set": "see performance/memory-results-v032.json from run-bench-v032.ps1"
+    }
+  ],
+  "schema_version": "layertrace.v032.resource-tests.v1"
+}

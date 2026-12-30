@@ -1,0 +1,16 @@
+LayerTrace corpus similarity search
+root: D:\v031-corpus\cli tests\corpus set
+algorithm: layertrace.similarity.weighted-jaccard.v1 (fingerprint layertrace.fingerprint.v1)
+indexed=6 skipped=1 candidates=2 evaluated=2 pairs_truncated=false min_score=0.500000 total_matches=2 shown=2 matches_truncated=false
+skipped sample:
+  - note.txt (UNSUPPORTED_FORMAT)
+#1 score=1.000000 exact=false status=STRUCTURALLY_COMPARED A=a.exe (6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1) B=b.exe (b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc) id=sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c
+    components: metadata=1.000000 sections=1.000000 imports_exports=1.000000 content=1.000000
+    shared: content:chunk:3bd0a123bb3df00e17a34f98b56dc8d3, content:chunk:3fbb720d8db6a969a0cb0dbf9a81cb26, content:chunk:5dd91a85efee07cc450108b16215a2c0, content:chunk:9e2b94fe5b23753d2941ad25db5787ff, content:chunk:d46c52c8331117734d39ae68ae7cabeb, imports_exports:api:kernel32.dll!closehandle, imports_exports:api:kernel32.dll!createfilea, imports_exports:api:kernel32.dll!readfile
+    summary: exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed
+#2 score=1.000000 exact=false status=STRUCTURALLY_COMPARED A=z1.exe (a94ee55e85c7f21c0b72631e3535d469080702c7a359ec7321f7a87ba7cbb8aa) B=z2.exe (1ca086fdf4dadd58acf6645ba58982d7d21417cfbff61460d954677a5b1e0d0a) id=sim-2f6b4d4c2e883c311ae11621c043121c4e865dcb03de4d2df7dcbe1af6363e17
+    components: metadata=1.000000 sections=1.000000 imports_exports=1.000000 content=not_comparable
+    shared: metadata:arch=x86-64, metadata:bits=64, metadata:endian=little, metadata:entry_present=false, metadata:entry_section=none, metadata:file_align=512, metadata:format=PE, metadata:machine=34404
+    unavailable: content: no section content chunks on either input
+    summary: exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 3 available component(s); 13 shared, 0 different, 1 unavailable feature group(s); 1 raw field difference(s) listed
+

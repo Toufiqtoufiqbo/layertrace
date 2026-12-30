@@ -1,0 +1,27 @@
+{
+  "schema_version": "layertrace.report.v1",
+    "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+ "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_itapsize": 268435456,
+    "max_sinwle_tal": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+      "path": "input\\note.txt",
+      "layer_id": "L0001",
+
+      "ordinal": 2,
+      "path":_or_limited": false
+  },
+  ver the Ug"
+  }
+}

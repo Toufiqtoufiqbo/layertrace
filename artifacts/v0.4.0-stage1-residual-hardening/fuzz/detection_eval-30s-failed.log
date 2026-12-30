@@ -1,0 +1,102 @@
+COMMAND=cargo +nightly-x86_64-pc-windows-gnu fuzz run detection_eval -s none -- -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1
+CWD=D:\layertrace\fuzz
+TIMESTAMP_UTC=2026-12-28T22:58:15Z
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.37s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.35s
+     Running `target\x86_64-pc-windows-gnu\release\detection_eval.exe -artifact_prefix=D:\layertrace\fuzz\artifacts\detection_eval\ -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1 D:\layertrace\fuzz\corpus\detection_eval`
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (23922 inline 8-bit counters): 23922 [00007ff67f98e008, 00007ff67f993d7a), 
+INFO: Loaded 1 PC tables (23922 PCs): 23922 [00007ff67f9e7008,00007ff67fa44728), 
+INFO:        2 files found in D:\layertrace\fuzz\corpus\detection_eval
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 2 min: 64b max: 988b total: 1052b rss: 28Mb
+#3	INITED cov: 1483 ft: 1620 corp: 2/1052b exec/s: 0 rss: 29Mb
+#4	REDUCE cov: 1483 ft: 1620 corp: 2/876b lim: 988 exec/s: 0 rss: 29Mb L: 812/812 MS: 1 EraseBytes-
+#6	REDUCE cov: 1483 ft: 1620 corp: 2/874b lim: 988 exec/s: 0 rss: 29Mb L: 62/812 MS: 2 CopyPart-EraseBytes-
+	NEW_FUNC[1/14]: 00007ff67f804ad1
+	NEW_FUNC[2/14]: 00007ff67f809761
+#13	REDUCE cov: 1618 ft: 1781 corp: 3/1376b lim: 988 exec/s: 0 rss: 29Mb L: 502/812 MS: 2 ChangeByte-CrossOver-
+System.Management.Automation.RemoteException
+thread '<unnamed>' (11348) panicked at fuzz_targets\detection_eval.rs:410:43:
+evaluator outcome roundtrip parses: Error("unknown variant `U_INT`, expected one of `BOOL`, `UINT`, `INT`, `ENUM`, `STRING`, `STRING_SET`", line: 1, column: 1256)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+System.Management.Automation.RemoteException
+thread '<unnamed>' (11348) panicked at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src\panicking.rs:226:5:
+panic in a function that cannot unwind
+stack backtrace:
+   0:     0x7ff67f79bf2b - std[ffaef586c1eff8f1]::backtrace_rs::backtrace::win64::trace
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\..\..\backtrace\src\backtrace/win64.rs:85:14
+   1:     0x7ff67f79bf2b - std[ffaef586c1eff8f1]::backtrace_rs::backtrace::trace_unsynchronized::<std[ffaef586c1eff8f1]::sys::backtrace::_print_fmt::{closure#1}>
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\..\..\backtrace\src\backtrace/mod.rs:66:14
+   2:     0x7ff67f79bf2b - std[ffaef586c1eff8f1]::sys::backtrace::_print_fmt
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\sys/backtrace.rs:74:9
+   3:     0x7ff67f79bf2b - <<std[ffaef586c1eff8f1]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[9e6a8dec44cb4be7]::fmt::Display>::fmt
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\sys/backtrace.rs:44:26
+   4:     0x7ff67f7dc34e - <core[9e6a8dec44cb4be7]::fmt::rt::Argument>::fmt
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src\fmt/rt.rs:152:76
+   5:     0x7ff67f7dc34e - core[9e6a8dec44cb4be7]::fmt::write
+   6:     0x7ff67f7ab3cd - core[9e6a8dec44cb4be7]::io::write::default_write_fmt::<std[ffaef586c1eff8f1]::sys::stdio::windows::Stderr>
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src\io/write.rs:402:11
+   7:     0x7ff67f7ab3cd - <std[ffaef586c1eff8f1]::sys::stdio::windows::Stderr as core[9e6a8dec44cb4be7]::io::write::Write>::write_fmt
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src\io/write.rs:335:13
+   8:     0x7ff67f7687eb - <std[ffaef586c1eff8f1]::sys::backtrace::BacktraceLock>::print
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\sys/backtrace.rs:47:9
+   9:     0x7ff67f7687eb - std[ffaef586c1eff8f1]::panicking::default_hook::{closure#0}
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src/panicking.rs:299:27
+  10:     0x7ff67f78dc4a - std[ffaef586c1eff8f1]::panicking::default_hook
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src/panicking.rs:326:9
+  11:     0x7ff67f78df84 - std[ffaef586c1eff8f1]::panicking::panic_with_hook
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src/panicking.rs:821:13
+  12:     0x7ff67f7688cc - std[ffaef586c1eff8f1]::panicking::panic_handler::{closure#0}
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src/panicking.rs:688:13
+  13:     0x7ff67f760bdf - std[ffaef586c1eff8f1]::sys::backtrace::__rust_end_short_backtrace::<std[ffaef586c1eff8f1]::panicking::panic_handler::{closure#0}, !>
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\sys/backtrace.rs:182:18
+  14:     0x7ff67f76953e - __rustc[9e6a8dec44cb4be7]::rust_begin_unwind
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src/panicking.rs:686:5
+  15:     0x7ff67f7dd26f - core[9e6a8dec44cb4be7]::panicking::panic_nounwind_fmt::runtime
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src/panicking.rs:122:22
+  16:     0x7ff67f7dd26f - core[9e6a8dec44cb4be7]::panicking::panic_nounwind_fmt
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src\intrinsics/mod.rs:2609:9
+  17:     0x7ff67f7dd151 - core[9e6a8dec44cb4be7]::panicking::panic_nounwind
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src/panicking.rs:226:5
+  18:     0x7ff67f7dd38d - core[9e6a8dec44cb4be7]::panicking::panic_cannot_unwind
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/core\src/panicking.rs:353:5
+  19:     0x7ff67f9439c5 - rust_fuzzer_test_input
+                               at C:\Users\Rahim\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\libfuzzer-sys-0.4.13\src\lib.rs:261:13
+  20:     0x7ff67f801b72 - {closure#0}
+                               at C:\Users\Rahim\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\libfuzzer-sys-0.4.13\src\lib.rs:62:9
+  21:     0x7ff67f801b72 - do_call<libfuzzer_sys::test_input_wrap::{closure_env#0}, i32>
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\panicking.rs:583:43
+  22:     0x7ff67f801b72 - catch_unwind<i32, libfuzzer_sys::test_input_wrap::{closure_env#0}>
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\panicking.rs:551:19
+  23:     0x7ff67f801b72 - catch_unwind<libfuzzer_sys::test_input_wrap::{closure_env#0}, i32>
+                               at /rustc/a27f10be2667d9e20097e243fd5e9c25c6b5c7fe/library/std\src\panic.rs:359:14
+  24:     0x7ff67f801b72 - test_input_wrap
+                               at C:\Users\Rahim\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\libfuzzer-sys-0.4.13\src\lib.rs:60:22
+  25:     0x7ff67f91b52f - _ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhy
+                               at C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer\FuzzerLoop.cpp:619:15
+  26:     0x7ff67f91f18b - _ZN6fuzzer6Fuzzer6RunOneEPKhybPNS_9InputInfoEbPb
+                               at C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer\FuzzerLoop.cpp:516:22
+  27:     0x7ff67f91ba46 - _ZN6fuzzer6Fuzzer16MutateAndTestOneEv
+                               at C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer\FuzzerLoop.cpp:765:25
+  28:     0x7ff67f91ef98 - _ZN6fuzzer6Fuzzer4LoopERSt6vectorINS_9SizedFileESaIS2_EE
+                               at C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer\FuzzerLoop.cpp:910:21
+  29:     0x7ff67f907d7b - _ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhyE
+                               at C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer\FuzzerDriver.cpp:923:10
+  30:     0x7ff67f949ed8 - main
+                               at C:\Users\Rahim\Documents\Default Project\layertrace\artifacts\v0.2.6-instrumentation-hardening\candidate-patches\libfuzzer\FuzzerMain.cpp:20:30
+  31:     0x7ff67f7513ba - __tmainCRTStartup
+  32:     0x7ff67f751080 - mainCRTStartup
+  33:     0x7ff8f79a7374 - <unknown>
+  34:     0x7ff8f899cc91 - <unknown>
+thread caused non-unwinding panic. aborting.
+System.Management.Automation.RemoteException
+error: process didn't exit successfully: `target\x86_64-pc-windows-gnu\release\detection_eval.exe -artifact_prefix=D:\layertrace\fuzz\artifacts\detection_eval\ -max_total_time=30 -rss_limit_mb=2048 -timeout=10 -seed=1 -print_final_stats=1 D:\layertrace\fuzz\corpus\detection_eval` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+System.Management.Automation.RemoteException
+Error: Fuzz target exited with exit code: 0xc0000409
+EXIT_CODE=1 WALL_DURATION_SECONDS=3.35

@@ -1,0 +1,19 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "its": {
+    "max_input_file_size": 268435456,
+    "max_single_arfcatit": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_en/ries": 4096,
+    "max_depth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "confirmed": 0,
+ 																																		 tegrity": {
+ : "c4a4bf86b1663832c3798b8240d06170ac5692c8566cf211614561620b43db9f",
+    "covers"лллллллллллллллллллbллллллллллллллллллллл: this report with integrity.value set to the empty string"
+  }
+}

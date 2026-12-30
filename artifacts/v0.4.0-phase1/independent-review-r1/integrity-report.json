@@ -1,0 +1,186 @@
+{
+  "schema_version": "layertrace.v040.phase1.independent-review.integrity-report.v1",
+  "reviewed_phase": "V0.4.0 Phase 1.1 - Independent Adversarial Review of Detection Rule Model & Validation Core",
+  "review_date": "2026-12-26",
+  "verdict": "REVIEW BLOCKED",
+  "repository": "D:\\layertrace",
+  "review_directory": "artifacts/v0.4.0-phase1/independent-review-r1/",
+  "review_directory_preexisted": false,
+  "git": {
+    "branch": "feature/v0.2-evidence-graph",
+    "head": "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+    "main": "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+    "baseline_status_entry_count": 55,
+    "final_status_entry_count": 55,
+    "staged_count": 0,
+    "tracked_modified_count": 17,
+    "git_mutations_performed": false,
+    "commit_push_merge_rebase_reset_clean_checkout_stash_branch_performed": false,
+    "note": "Review added files only under artifacts/v0.4.0-phase1/independent-review-r1/, inside the existing untracked artifacts/ status entry; no new tracked/untracked status entry; branch/HEAD/main unchanged."
+  },
+  "constraints": {
+    "production_source_modified": false,
+    "test_source_modified": false,
+    "cargo_toml_or_lock_modified": false,
+    "fuzz_targets_or_seeds_modified": false,
+    "dependencies_added_to_repo": false,
+    "new_production_modules_created": false,
+    "rule_definitions_or_statuses_changed": false,
+    "similarity_fingerprint_scoring_changed": false,
+    "evidence_graph_report_schema_changed": false,
+    "phase2_or_integration_started": false,
+    "cli_functionality_added": false,
+    "historical_evidence_or_manifests_overwritten": false,
+    "files_or_build_caches_deleted": false,
+    "network_used": false,
+    "cargo_clean_used": false,
+    "review_probe_outside_production_source_tests": true,
+    "probe_build_target_outside_repo": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-review-r1-target (temporary; not repository evidence; not deleted)",
+    "probe_rerun_output_outside_repo": "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-review-r1-probe-rerun.json (second probe run; timings only differ; primary probe-results.json retained and covered by manifest)"
+  },
+  "source_preservation": {
+    "baseline_file": "baseline-source-hashes.txt",
+    "final_file": "final-source-hashes.txt",
+    "entries_checked": 48,
+    "changed": 0,
+    "missing": 0,
+    "baseline_equals_final": true,
+    "hashed_categories": [
+      "crates/detection/** (Cargo.toml, src/*.rs, tests/**/*.rs)",
+      "docs/V0.4.0_PHASE1_IMPLEMENTATION.md",
+      "docs/V0.4.0_DETECTION_ENGINE_ARCHITECTURE.md",
+      "artifacts/v0.4.0-phase1/* (19 pre-review files including manifest.sha256)",
+      "frozen/historical manifests (decision-closure-r2, decision-closure-r1, v0.4.0-architecture, v033, revision2, independent-review-r1, v0341-repair, residual-closure-r1, independent-review-v0341-r1)"
+    ],
+    "no_detection_source_or_test_or_cargo_changed": true,
+    "no_phase1_docs_or_existing_evidence_changed": true
+  },
+  "manifest_verification": {
+    "frozen_v040_docs": {
+      "decision-closure-r2": {"entries": 15, "mismatches": 0, "missing": 0, "manifest_sha256": "8cf6827c257548c2e473274efd156038887a2d3633c53840db815ee936c3f7c6"},
+      "decision-closure-r1": {"entries": 15, "mismatches": 0, "missing": 0, "manifest_sha256": "ce380b6cc1838b2357710098f6332819ea7e0f48b01ceba1c01f323165953c79"},
+      "v040-architecture": {"entries": 28, "mismatches": 0, "missing": 0, "manifest_sha256": "89ae168ad20044aa3370e4098ab50927bf746d16ff6bc1dbf64b98ceef5d2ac9"},
+      "total_entries_verified": 58,
+      "total_mismatches": 0,
+      "total_missing": 0
+    },
+    "phase1_evidence_pre_review": {
+      "manifest": "artifacts/v0.4.0-phase1/manifest.sha256",
+      "entries": 18,
+      "mismatches": 0,
+      "missing": 0,
+      "manifest_sha256": "ebd536d4639a2424fbbc5c5c2149baa74bde666811da99d508ba8abf0b769ccf"
+    },
+    "historical_evidence_manifest_hashes_unchanged": {
+      "v033_deliverables": "8abc1f87f36d868fedd0301545463e165c0db2a885cfa7115da7518f163a4b82",
+      "v034_revision2": "66c0dda681d8ca87584e3b9a47c95cf178ab49acb16de4439644290ace23947b",
+      "v034_independent_review_r1": "bd0066b0801975a21198421e4f85c4e95ae60a7ff8c78eeb72fe3b6ef0d7ed57",
+      "v0341_repair": "6eb354cbe70074569166afcdc5434775d9d0b9ec731275ea166e2ddce85eab45",
+      "v034_residual_closure_r1": "7575712c774e295ae521a0f4a321b6448c43d9eef0ec62f18a675e2cc670c057",
+      "v0341_independent_review": "b585dc163cdc1ccd8872a6190565a26aa34e90d1858be9ab6466de5d551e97e1"
+    },
+    "historical_manifests_untouched": true
+  },
+  "tests": {
+    "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "platform": "Windows x86-64 GNU (win32)",
+    "network": "offline (CARGO_NET_OFFLINE=true)",
+    "target_dir": "D:\\layertrace-residual-cargo-target (existing cache, not cleaned)",
+    "log": "test-results.log",
+    "commands": [
+      {"command": "cargo test -p layertrace-detection", "exit_code": 0, "duration_seconds": 12.361, "result_suites": 9, "passed": 84, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-detection --test rule_model_validation", "exit_code": 0, "duration_seconds": 0.29, "passed": 17, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-detection --test three_valued_logic", "exit_code": 0, "duration_seconds": 0.28, "passed": 8, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-detection --test operator_tests", "exit_code": 0, "duration_seconds": 0.292, "passed": 9, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-detection --test feature_availability_tests", "exit_code": 0, "duration_seconds": 0.282, "passed": 7, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-detection --test determinism_tests", "exit_code": 0, "duration_seconds": 0.282, "passed": 8, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-detection --test resource_limit_tests", "exit_code": 0, "duration_seconds": 0.305, "passed": 17, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-detection --test initial_rule_registry", "exit_code": 0, "duration_seconds": 0.3, "passed": 7, "failed": 0, "ignored": 0},
+      {"command": "cargo test -p layertrace-similarity", "exit_code": 0, "duration_seconds": 36.706, "result_suites": 11, "passed": 82, "failed": 0, "ignored": 0},
+      {"command": "cargo test --workspace", "exit_code": 0, "duration_seconds": 117.407, "result_suites": 59, "passed": 507, "failed": 0, "ignored": 3}
+    ],
+    "clippy": {"command": "cargo clippy -p layertrace-detection --all-targets", "exit_code": 0, "log": "clippy.log", "warnings": "3 lib style warnings (Condition::not/TruthValue::not should_implement_trait, manual_contains) + 1 test helper too_many_arguments; no correctness/unsafe warnings"},
+    "fuzzing": "NOT TESTED (Phase 1 deferral; no detection fuzz target exists); acceptable Phase 1 deferral with R-15 plan",
+    "benchmark": "NOT TESTED (Phase 1 deferral; provisional limits unbenchmarked); acceptable Phase 1 deferral with hardening plan"
+  },
+  "probe": {
+    "source": ["probe/Cargo.toml", "probe/src/main.rs", "probe/Cargo.lock"],
+    "primary_results": "probe-results.json",
+    "primary_results_sha256": "7ae6bd488b18bb8236307f6b08f262bc8a7f1b990a3b3323633c798f15aebce8",
+    "run_log": "probe-run.log",
+    "second_run_exit_code": 0,
+    "second_run_external_output_sha256": "8109bd76fa0ce1abe5a1a22953e4c129c5610cc12e29e4dd8a5a25c3aa3cc08d",
+    "second_run_note": "Second probe run differs from primary only in elapsed timing fields (deep nesting micros); semantic checks/timings expected; output kept outside repo in temp path; primary probe-results.json referenced by docs preserved.",
+    "type": "Review-only isolated probe using public layertrace-detection APIs; not part of production/test source, not fuzz/benchmark."
+  },
+  "claims_audit": {
+    "file": "claims-audit.csv",
+    "rows": 28,
+    "verified": 15,
+    "verified_with_limitation": 8,
+    "contradicted": 4,
+    "not_tested_deferred": 1,
+    "contradicted_claim_ids": ["C-13", "C-14", "C-18", "C-19"]
+  },
+  "findings_summary": {
+    "file": "findings.json",
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 7,
+    "info": 3,
+    "total": 15,
+    "blocking_findings": ["R-01", "R-02"],
+    "ids": ["R-01", "R-02", "R-03", "R-04", "R-05", "R-06", "R-07", "R-08", "R-09", "R-10", "R-11", "R-12", "R-13", "R-14", "R-15"],
+    "primary_blocking_reasons": [
+      "R-01 HIGH: public with_status/RuleRegistry::new allow pending approved rules and arbitrary active rules to evaluate; findings stamped frozen rule_set_version",
+      "R-02 HIGH: empty/zero-active registry returns EvaluationStatus::Completed with zero findings and zero not_evaluated disclosure (false clean/no-valid-rules semantics missing)"
+    ]
+  },
+  "deliverables": {
+    "required_count": 22,
+    "required_files": [
+      "V040_PHASE1_INDEPENDENT_REVIEW.md",
+      "baseline-git-state.txt",
+      "final-git-state.txt",
+      "baseline-source-hashes.txt",
+      "final-source-hashes.txt",
+      "rule-registry-activation-review.md",
+      "condition-ast-type-safety-review.md",
+      "three-valued-logic-review.md",
+      "feature-availability-review.md",
+      "rule-validation-review.md",
+      "evaluator-semantics-review.md",
+      "deterministic-identity-review.md",
+      "resource-controls-review.md",
+      "approved-rules-review.csv",
+      "feature-catalog-review.csv",
+      "api-boundary-review.md",
+      "dependency-maintainability-review.md",
+      "test-results.log",
+      "claims-audit.csv",
+      "findings.json",
+      "integrity-report.json",
+      "manifest.sha256"
+    ],
+    "additional_files_included_in_manifest": [
+      "probe/Cargo.toml",
+      "probe/Cargo.lock",
+      "probe/src/main.rs",
+      "probe-results.json",
+      "probe-run.log",
+      "clippy.log"
+    ]
+  },
+  "manifest_policy": {
+    "file": "manifest.sha256",
+    "format": "<lowercase sha256>  <repo-relative path>",
+    "covers": "all files under artifacts/v0.4.0-phase1/independent-review-r1/ except manifest.sha256 itself (27 files: 22 required deliverables including this integrity report + 6 extra probe/log files minus manifest self)",
+    "excluded": [
+      "manifest.sha256 (self)",
+      "external temp probe target C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-review-r1-target (build cache outside repo; not evidence)",
+      "external temp probe rerun output C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace-review-r1-probe-rerun.json (outside repo; primary probe-results.json included)"
+    ],
+    "historical_and_phase1_manifests_untouched": true
+  }
+}

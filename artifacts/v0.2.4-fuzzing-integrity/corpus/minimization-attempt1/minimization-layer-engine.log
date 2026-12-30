@@ -1,0 +1,8 @@
+﻿=== libFuzzer -merge=1 minimization target=layer-engine exe_sha256=bdba76970caf6b424d2a2b4bbd3747afef25473789a517b028d91e1fc9ef1444 before_files=4236 before_bytes=784207 after_files=0 after_bytes=0 exit=1 duration_ms=533.3 ===
+
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+GetFileAttributesA() failed for ".\../../crashes" (Error code: 2).
+ERROR: The required directory ".\../../crashes" does not exist
+

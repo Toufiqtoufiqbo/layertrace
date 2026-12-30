@@ -1,0 +1,17 @@
+﻿{
+    "schema_version":  "layertrace.v0342.portable-manifest-verification.v1",
+    "captured":  "2026-12-25T12:41:14.5393209-08:00",
+    "script":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-manifest-portable-v2.ps1",
+    "repo_root":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space",
+    "manifest":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-f07-external-junction\\manifest.sha256",
+    "base_root":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-f07-external-junction",
+    "entries_checked":  2,
+    "malformed_lines":  0,
+    "mismatches":  0,
+    "missing":  0,
+    "unreadable":  0,
+    "details":  [
+
+                ],
+    "overall":  "PASS"
+}

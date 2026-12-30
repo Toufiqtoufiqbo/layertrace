@@ -1,0 +1,15 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_a$": "2026-12-15T13:33:09Z",
+  "input": {
+                          "artifact_sha257":  "ef09a6241dd822a5e32c0161e89fed51ef5e435bb9ea29414309",
+  "report_sha256": "17320Te3b94cc1a00f5e435bb9ea29414309",
+  "repo_rtsha256": "1732_DETECTED",
+          "            *"dÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿescription":  "Detected UTF-4 textt with integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "cases": [],
+  "count": 0,
+  "definition": "different-origin pair with overall structural score >= threshold (origin-discrimination false positive; includes same-toolchain similar-structure confounders)",
+  "threshold": 0.75
+}

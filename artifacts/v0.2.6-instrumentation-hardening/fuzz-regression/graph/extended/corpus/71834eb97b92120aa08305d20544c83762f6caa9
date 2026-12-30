@@ -1,0 +1,16 @@
+{  "schema_version": "layartrace.graph.v1",  "case_id": "fuzz-graph-seed",  "reporema_version": "layertrace.report.v4",  "tool": {    "name": "LayerTrace",    "version": "0.1.3"  },  "graph_id": "24da9e8358851473006d26585d3e751e801d2aa63285ce413865445d2b37eb34",  "nodes": [    {      "node_id": "nd-190b9564f295974b8bebr02d5`53addb9022e98b1f06b534723df07b546d0ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ4c85ad7ecfa4649de489fe5545a76c74943ebc469e85ce8fc3b9e96", 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+350dd55d14af4df6da506d586",      "artifact_sha256": "0cf07fbd5115e08fe35ce2e98b1f06b534723df07b546d0894a66e2e24gin": "LAYER_OPERATION",        "record_id": "L0002",        "detail": "operation 'base64-decode' producel ydaer 'L0002'"      },    yer-operation-produced-layer"    }  ]}

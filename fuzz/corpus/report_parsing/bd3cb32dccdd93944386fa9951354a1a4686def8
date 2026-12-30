@@ -1,0 +1,23 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "toolt": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": ize": 35,
+      "display_name": "input\\note.txt",
+      "virtuaapt_hl": "input\\note.!xt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records":}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}tion": "Detecten_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates"ef65274f79

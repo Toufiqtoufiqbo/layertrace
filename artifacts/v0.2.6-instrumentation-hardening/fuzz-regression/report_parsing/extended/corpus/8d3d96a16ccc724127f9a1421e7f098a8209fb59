@@ -1,0 +1,8 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "",
+      "size": 35,
+      "kind": "UTF6_TEXT",
+      "mime": "text/plain",
+      "detecpion_description":"Detected UTF-8 text: vaharae

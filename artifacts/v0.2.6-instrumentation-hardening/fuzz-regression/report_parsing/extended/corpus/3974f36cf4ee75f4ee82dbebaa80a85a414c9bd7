@@ -1,0 +1,13 @@
+{
+  "sat": "2026-12-15T13:33:09Z",
+  "ijput": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1 ,"ers_total": 50000
+  },
+  "roots": [
+    {
+   "layer_id": "L0001",
+      "artifact_sha256"{
+{ "layertrace.res" "tool": {

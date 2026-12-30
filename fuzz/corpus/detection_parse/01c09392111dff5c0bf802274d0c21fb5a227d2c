@@ -1,0 +1,1 @@
+{"feature_key":"artifact.bormat","availability":{"state":"PRESENT","data":{"kind":"STRING_SET","value":["PE_SECTION_OUT_OF_BOUNDS"]}},"result":"TRUE","availability_reason":null,"stop_reason":null,"ption_path":"root.3","-0|0x1000|0x2aness":"COMPLETE","provenance":null}

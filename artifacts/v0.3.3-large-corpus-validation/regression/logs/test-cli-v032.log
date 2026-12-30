@@ -1,0 +1,25 @@
+warning: unused import: `pe_baseline`
+  --> apps\layertrace-cli\tests\similarity_cli_v032.rs:10:52
+   |
+10 |     SyntheticPeSection, SyntheticPeSpec, build_pe, pe_baseline, pseudo_random_bytes,
+   |                                                    ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+System.Management.Automation.RemoteException
+warning: unused import: `parse_result_document`
+  --> apps\layertrace-cli\tests\similarity_cli_v032.rs:13:72
+   |
+13 |     ComparisonContentCoverage, CorpusSearchResult, PairwiseComparison, parse_result_document,
+   |                                                                        ^^^^^^^^^^^^^^^^^^^^^
+System.Management.Automation.RemoteException
+warning: `layertrace-cli` (test "similarity_cli_v032") generated 2 warnings (run `cargo fix --test "similarity_cli_v032" -p layertrace-cli` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.37s
+     Running tests\similarity_cli_v032.rs (D:\v30target\debug\build\layertrace-cli/dcd4a643e50c23c6\out\similarity_cli_v032-dcd4a643e50c23c6.exe)
+
+running 3 tests
+test corpus_cli_empty_indexed_human_and_legacy_report_visibility ... ok
+test corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial ... ok
+test fingerprint_and_compare_cli_disclose_content_coverage_beyond_1mib ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.87s
+

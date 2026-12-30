@@ -1,0 +1,18 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "0.1.cnik3"
+  },
+  "cts": {
+    "max_input_file_size": 268435456,
+    "max_sifie": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory"
+{ :    "limit_bytes": 536870912,
+   grity.value set to the empty string"
+  }
+}

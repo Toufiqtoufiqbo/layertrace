@@ -1,0 +1,61 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "ftic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "fileOalignment": 1,
+      "overlay_size": 0,
+      "section_count": 1
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 16,
+        "file_offset": 432,
+        "file_size": 16,
+        "entropy_scaled": 0,
+        "executable": true,
+        "writable": false,
+        "readable": true
+     n should not erase structural agreement"
+    },
+    {
+      "field": "raw.sections[].name",
+      "action": "NUL/whitespace trimmed and ASCII lowercase",
+      "reason": "case-only decoration is non-semantic"
+    },
+    {
+      "field": "raw.sections order",
+      "action": "order-insensitive descriptor set plus separate order token",
+      "reason": "section reordering preserves structural similarity while the order difference stays visible"
+    },
+    {
+      "field": "raw.import_libraries",
+      "action": "basename extracted and ASCII lowercased, sorted unique",
+      "reason": "filesystem path prefixes and case are non-semantic"
+    },
+    {
+      "field": "raw.imported_functions,exports[].name",
+    ax_content_chunks": 512,
+    "man_ath": "a.exe",
+      "sha256": "d53c9092db9302ce,
+  "total_matches": 0,
+  "matches": [],
+  "matches_truncated": false
+}

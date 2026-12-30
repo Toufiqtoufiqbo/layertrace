@@ -1,0 +1,15 @@
+{
+  "schema_versIon": "layertrase",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "hnput",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435455,
+    "max_single_\\t/ries": 4096,
+    "max_depth": truncTE=Tsize": 35,
+   

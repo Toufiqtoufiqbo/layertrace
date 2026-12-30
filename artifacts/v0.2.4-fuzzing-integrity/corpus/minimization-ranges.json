@@ -1,0 +1,548 @@
+﻿[
+    {
+        "target":  "pe",
+        "reps":  5,
+        "before":  [
+                       {
+                           "rep":  1,
+                           "exit":  0,
+                           "cov":  765,
+                           "ft":  3624
+                       },
+                       {
+                           "rep":  2,
+                           "exit":  0,
+                           "cov":  765,
+                           "ft":  3624
+                       },
+                       {
+                           "rep":  3,
+                           "exit":  0,
+                           "cov":  765,
+                           "ft":  3624
+                       },
+                       {
+                           "rep":  4,
+                           "exit":  0,
+                           "cov":  765,
+                           "ft":  3624
+                       },
+                       {
+                           "rep":  5,
+                           "exit":  0,
+                           "cov":  765,
+                           "ft":  3624
+                       }
+                   ],
+        "after":  [
+                      {
+                          "rep":  1,
+                          "exit":  0,
+                          "cov":  765,
+                          "ft":  3624
+                      },
+                      {
+                          "rep":  2,
+                          "exit":  0,
+                          "cov":  765,
+                          "ft":  3624
+                      },
+                      {
+                          "rep":  3,
+                          "exit":  0,
+                          "cov":  765,
+                          "ft":  3624
+                      },
+                      {
+                          "rep":  4,
+                          "exit":  0,
+                          "cov":  765,
+                          "ft":  3624
+                      },
+                      {
+                          "rep":  5,
+                          "exit":  0,
+                          "cov":  765,
+                          "ft":  3624
+                      }
+                  ],
+        "before_cov_min":  765,
+        "before_cov_max":  765,
+        "before_ft_min":  3624,
+        "before_ft_max":  3624,
+        "after_cov_min":  765,
+        "after_cov_max":  765,
+        "after_ft_min":  3624,
+        "after_ft_max":  3624,
+        "cov_ranges_overlap_or_after_higher":  true,
+        "ft_within_observed_jitter":  true
+    },
+    {
+        "target":  "elf",
+        "reps":  5,
+        "before":  [
+                       {
+                           "rep":  1,
+                           "exit":  0,
+                           "cov":  645,
+                           "ft":  3196
+                       },
+                       {
+                           "rep":  2,
+                           "exit":  0,
+                           "cov":  645,
+                           "ft":  3196
+                       },
+                       {
+                           "rep":  3,
+                           "exit":  0,
+                           "cov":  645,
+                           "ft":  3196
+                       },
+                       {
+                           "rep":  4,
+                           "exit":  0,
+                           "cov":  645,
+                           "ft":  3196
+                       },
+                       {
+                           "rep":  5,
+                           "exit":  0,
+                           "cov":  645,
+                           "ft":  3196
+                       }
+                   ],
+        "after":  [
+                      {
+                          "rep":  1,
+                          "exit":  0,
+                          "cov":  645,
+                          "ft":  3196
+                      },
+                      {
+                          "rep":  2,
+                          "exit":  0,
+                          "cov":  645,
+                          "ft":  3196
+                      },
+                      {
+                          "rep":  3,
+                          "exit":  0,
+                          "cov":  645,
+                          "ft":  3196
+                      },
+                      {
+                          "rep":  4,
+                          "exit":  0,
+                          "cov":  645,
+                          "ft":  3196
+                      },
+                      {
+                          "rep":  5,
+                          "exit":  0,
+                          "cov":  645,
+                          "ft":  3196
+                      }
+                  ],
+        "before_cov_min":  645,
+        "before_cov_max":  645,
+        "before_ft_min":  3196,
+        "before_ft_max":  3196,
+        "after_cov_min":  645,
+        "after_cov_max":  645,
+        "after_ft_min":  3196,
+        "after_ft_max":  3196,
+        "cov_ranges_overlap_or_after_higher":  true,
+        "ft_within_observed_jitter":  true
+    },
+    {
+        "target":  "macho",
+        "reps":  5,
+        "before":  [
+                       {
+                           "rep":  1,
+                           "exit":  0,
+                           "cov":  476,
+                           "ft":  2129
+                       },
+                       {
+                           "rep":  2,
+                           "exit":  0,
+                           "cov":  476,
+                           "ft":  2129
+                       },
+                       {
+                           "rep":  3,
+                           "exit":  0,
+                           "cov":  476,
+                           "ft":  2129
+                       },
+                       {
+                           "rep":  4,
+                           "exit":  0,
+                           "cov":  476,
+                           "ft":  2129
+                       },
+                       {
+                           "rep":  5,
+                           "exit":  0,
+                           "cov":  476,
+                           "ft":  2129
+                       }
+                   ],
+        "after":  [
+                      {
+                          "rep":  1,
+                          "exit":  0,
+                          "cov":  476,
+                          "ft":  2129
+                      },
+                      {
+                          "rep":  2,
+                          "exit":  0,
+                          "cov":  476,
+                          "ft":  2129
+                      },
+                      {
+                          "rep":  3,
+                          "exit":  0,
+                          "cov":  476,
+                          "ft":  2129
+                      },
+                      {
+                          "rep":  4,
+                          "exit":  0,
+                          "cov":  476,
+                          "ft":  2129
+                      },
+                      {
+                          "rep":  5,
+                          "exit":  0,
+                          "cov":  476,
+                          "ft":  2129
+                      }
+                  ],
+        "before_cov_min":  476,
+        "before_cov_max":  476,
+        "before_ft_min":  2129,
+        "before_ft_max":  2129,
+        "after_cov_min":  476,
+        "after_cov_max":  476,
+        "after_ft_min":  2129,
+        "after_ft_max":  2129,
+        "cov_ranges_overlap_or_after_higher":  true,
+        "ft_within_observed_jitter":  true
+    },
+    {
+        "target":  "layer-engine",
+        "reps":  5,
+        "before":  [
+                       {
+                           "rep":  1,
+                           "exit":  0,
+                           "cov":  2190,
+                           "ft":  11591
+                       },
+                       {
+                           "rep":  2,
+                           "exit":  0,
+                           "cov":  2188,
+                           "ft":  11588
+                       },
+                       {
+                           "rep":  3,
+                           "exit":  0,
+                           "cov":  2189,
+                           "ft":  11589
+                       },
+                       {
+                           "rep":  4,
+                           "exit":  0,
+                           "cov":  2191,
+                           "ft":  11594
+                       },
+                       {
+                           "rep":  5,
+                           "exit":  0,
+                           "cov":  2188,
+                           "ft":  11584
+                       }
+                   ],
+        "after":  [
+                      {
+                          "rep":  1,
+                          "exit":  0,
+                          "cov":  2187,
+                          "ft":  11584
+                      },
+                      {
+                          "rep":  2,
+                          "exit":  0,
+                          "cov":  2188,
+                          "ft":  11589
+                      },
+                      {
+                          "rep":  3,
+                          "exit":  0,
+                          "cov":  2188,
+                          "ft":  11580
+                      },
+                      {
+                          "rep":  4,
+                          "exit":  0,
+                          "cov":  2189,
+                          "ft":  11589
+                      },
+                      {
+                          "rep":  5,
+                          "exit":  0,
+                          "cov":  2190,
+                          "ft":  11590
+                      }
+                  ],
+        "before_cov_min":  2188,
+        "before_cov_max":  2191,
+        "before_ft_min":  11584,
+        "before_ft_max":  11594,
+        "after_cov_min":  2187,
+        "after_cov_max":  2190,
+        "after_ft_min":  11580,
+        "after_ft_max":  11590,
+        "cov_ranges_overlap_or_after_higher":  false,
+        "ft_within_observed_jitter":  true
+    },
+    {
+        "target":  "zip_consistency",
+        "reps":  5,
+        "before":  [
+                       {
+                           "rep":  1,
+                           "exit":  0,
+                           "cov":  434,
+                           "ft":  2051
+                       },
+                       {
+                           "rep":  2,
+                           "exit":  0,
+                           "cov":  434,
+                           "ft":  2051
+                       },
+                       {
+                           "rep":  3,
+                           "exit":  0,
+                           "cov":  434,
+                           "ft":  2051
+                       },
+                       {
+                           "rep":  4,
+                           "exit":  0,
+                           "cov":  434,
+                           "ft":  2051
+                       },
+                       {
+                           "rep":  5,
+                           "exit":  0,
+                           "cov":  434,
+                           "ft":  2051
+                       }
+                   ],
+        "after":  [
+                      {
+                          "rep":  1,
+                          "exit":  0,
+                          "cov":  434,
+                          "ft":  2051
+                      },
+                      {
+                          "rep":  2,
+                          "exit":  0,
+                          "cov":  434,
+                          "ft":  2051
+                      },
+                      {
+                          "rep":  3,
+                          "exit":  0,
+                          "cov":  434,
+                          "ft":  2051
+                      },
+                      {
+                          "rep":  4,
+                          "exit":  0,
+                          "cov":  434,
+                          "ft":  2051
+                      },
+                      {
+                          "rep":  5,
+                          "exit":  0,
+                          "cov":  434,
+                          "ft":  2051
+                      }
+                  ],
+        "before_cov_min":  434,
+        "before_cov_max":  434,
+        "before_ft_min":  2051,
+        "before_ft_max":  2051,
+        "after_cov_min":  434,
+        "after_cov_max":  434,
+        "after_ft_min":  2051,
+        "after_ft_max":  2051,
+        "cov_ranges_overlap_or_after_higher":  true,
+        "ft_within_observed_jitter":  true
+    },
+    {
+        "target":  "report_parsing",
+        "reps":  5,
+        "before":  [
+                       {
+                           "rep":  1,
+                           "exit":  0,
+                           "cov":  3530,
+                           "ft":  6943
+                       },
+                       {
+                           "rep":  2,
+                           "exit":  0,
+                           "cov":  3530,
+                           "ft":  6942
+                       },
+                       {
+                           "rep":  3,
+                           "exit":  0,
+                           "cov":  3530,
+                           "ft":  6943
+                       },
+                       {
+                           "rep":  4,
+                           "exit":  0,
+                           "cov":  3530,
+                           "ft":  6943
+                       },
+                       {
+                           "rep":  5,
+                           "exit":  0,
+                           "cov":  3530,
+                           "ft":  6942
+                       }
+                   ],
+        "after":  [
+                      {
+                          "rep":  1,
+                          "exit":  0,
+                          "cov":  3530,
+                          "ft":  6940
+                      },
+                      {
+                          "rep":  2,
+                          "exit":  0,
+                          "cov":  3530,
+                          "ft":  6941
+                      },
+                      {
+                          "rep":  3,
+                          "exit":  0,
+                          "cov":  3530,
+                          "ft":  6940
+                      },
+                      {
+                          "rep":  4,
+                          "exit":  0,
+                          "cov":  3530,
+                          "ft":  6942
+                      },
+                      {
+                          "rep":  5,
+                          "exit":  0,
+                          "cov":  3530,
+                          "ft":  6942
+                      }
+                  ],
+        "before_cov_min":  3530,
+        "before_cov_max":  3530,
+        "before_ft_min":  6942,
+        "before_ft_max":  6943,
+        "after_cov_min":  3530,
+        "after_cov_max":  3530,
+        "after_ft_min":  6940,
+        "after_ft_max":  6942,
+        "cov_ranges_overlap_or_after_higher":  true,
+        "ft_within_observed_jitter":  true
+    },
+    {
+        "target":  "graph",
+        "reps":  5,
+        "before":  [
+                       {
+                           "rep":  1,
+                           "exit":  0,
+                           "cov":  6520,
+                           "ft":  19401
+                       },
+                       {
+                           "rep":  2,
+                           "exit":  0,
+                           "cov":  6520,
+                           "ft":  19401
+                       },
+                       {
+                           "rep":  3,
+                           "exit":  0,
+                           "cov":  6520,
+                           "ft":  19397
+                       },
+                       {
+                           "rep":  4,
+                           "exit":  0,
+                           "cov":  6520,
+                           "ft":  19398
+                       },
+                       {
+                           "rep":  5,
+                           "exit":  0,
+                           "cov":  6520,
+                           "ft":  19400
+                       }
+                   ],
+        "after":  [
+                      {
+                          "rep":  1,
+                          "exit":  0,
+                          "cov":  6520,
+                          "ft":  19394
+                      },
+                      {
+                          "rep":  2,
+                          "exit":  0,
+                          "cov":  6520,
+                          "ft":  19393
+                      },
+                      {
+                          "rep":  3,
+                          "exit":  0,
+                          "cov":  6520,
+                          "ft":  19394
+                      },
+                      {
+                          "rep":  4,
+                          "exit":  0,
+                          "cov":  6520,
+                          "ft":  19389
+                      },
+                      {
+                          "rep":  5,
+                          "exit":  0,
+                          "cov":  6520,
+                          "ft":  19392
+                      }
+                  ],
+        "before_cov_min":  6520,
+        "before_cov_max":  6520,
+        "before_ft_min":  19397,
+        "before_ft_max":  19401,
+        "after_cov_min":  6520,
+        "after_cov_max":  6520,
+        "after_ft_min":  19389,
+        "after_ft_max":  19394,
+        "cov_ranges_overlap_or_after_higher":  true,
+        "ft_within_observed_jitter":  false
+    }
+]

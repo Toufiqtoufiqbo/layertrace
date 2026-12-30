@@ -1,0 +1,2 @@
+error: similarity error: invalid similarity snapshot: snapshot payload length disagrees with the actual file length
+  caused by: invalid similarity snapshot: snapshot payload length disagrees with the actual file length

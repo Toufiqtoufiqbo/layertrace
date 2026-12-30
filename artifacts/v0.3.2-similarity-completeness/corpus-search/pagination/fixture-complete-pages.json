@@ -1,0 +1,78 @@
+{
+  "all_pairs_recovered": true,
+  "mode": "COMPLETE",
+  "no_duplicates": true,
+  "one_shot_comparable_pairs": 282,
+  "page_size": 50,
+  "pages": [
+    {
+      "complete_search": true,
+      "continuation_action": "NEXT_PAGE",
+      "identical_repeat": true,
+      "match_offset_in_batch": 0,
+      "matches": 50,
+      "next_cursor_present": true,
+      "page_number": 1,
+      "remaining_matches_in_batch": 232,
+      "search_status": "COMPLETE"
+    },
+    {
+      "complete_search": true,
+      "continuation_action": "NEXT_PAGE",
+      "match_offset_in_batch": 50,
+      "matches": 50,
+      "matches_emitted_before_page": 50,
+      "next_cursor_present": true,
+      "page_number": 2,
+      "remaining_matches_in_batch": 182,
+      "search_status": "COMPLETE"
+    },
+    {
+      "complete_search": true,
+      "continuation_action": "NEXT_PAGE",
+      "match_offset_in_batch": 100,
+      "matches": 50,
+      "matches_emitted_before_page": 100,
+      "next_cursor_present": true,
+      "page_number": 3,
+      "remaining_matches_in_batch": 132,
+      "search_status": "COMPLETE"
+    },
+    {
+      "complete_search": true,
+      "continuation_action": "NEXT_PAGE",
+      "match_offset_in_batch": 150,
+      "matches": 50,
+      "matches_emitted_before_page": 150,
+      "next_cursor_present": true,
+      "page_number": 4,
+      "remaining_matches_in_batch": 82,
+      "search_status": "COMPLETE"
+    },
+    {
+      "complete_search": true,
+      "continuation_action": "NEXT_PAGE",
+      "match_offset_in_batch": 200,
+      "matches": 50,
+      "matches_emitted_before_page": 200,
+      "next_cursor_present": true,
+      "page_number": 5,
+      "remaining_matches_in_batch": 32,
+      "search_status": "COMPLETE"
+    },
+    {
+      "complete_search": true,
+      "continuation_action": "NONE",
+      "match_offset_in_batch": 250,
+      "matches": 32,
+      "matches_emitted_before_page": 250,
+      "next_cursor_present": false,
+      "page_number": 6,
+      "remaining_matches_in_batch": 0,
+      "search_status": "COMPLETE"
+    }
+  ],
+  "supported_files": 30,
+  "total_pages": 6,
+  "unique_pairs_recovered": 282
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "toolt": {
+    "path": "input",
+    "kind": "DIRECTÿÿÿÿORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": ize": 35,
+    

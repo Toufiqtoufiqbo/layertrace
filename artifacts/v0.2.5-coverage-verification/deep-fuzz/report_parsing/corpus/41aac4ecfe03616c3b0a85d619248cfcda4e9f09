@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "too@": {   "kind": "DIRECTORY",
+    "fileal": 50000
+  },
+  "roots": [
+    {
+      "ordinal": 1,
+       "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c187UTF8_TEXT",
+      "evidence_id": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files": 
+
+             "too@": {
+"0.1.3"
+  },
+  "case_id": "seed-case",
+ hema_version": "layertsiraceon":.r

@@ -1,0 +1,31 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "layer_id": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no sinote": "extension '.txt' Úmatches detected content (UTF-8 text)",
+      "modifie$_unix": 1797341588,
+      "readonly": false
+    -}
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha873": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "display_name": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+   }
+   ],
+  "embedded_signatures": [],
+  "binarids": [],
+  "evidence": {
+    "tool_ver{
+  "s{

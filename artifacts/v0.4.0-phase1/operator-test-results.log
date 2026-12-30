@@ -1,0 +1,20 @@
+﻿PHASE1_COMMAND_LOG
+COMMAND: cargo test -p layertrace-detection --test operator_tests
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running tests\operator_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/19d8488e5349b497\out\operator_tests-19d8488e5349b497.exe)
+
+running 9 tests
+test eq_bool_and_not_eq_matrix ... ok
+test eq_enum_string_and_in_set ... ok
+test count_operators_boundaries_and_unknown_matrix ... ok
+test feature_present_and_absent_availability_matrix ... ok
+test numeric_operators_int_and_between_inclusive_boundaries ... ok
+test every_operator_returns_unknown_for_unknown_absent_and_partial_inputs ... ok
+test type_mismatch_context_value_is_evaluation_failed_not_no_match ... ok
+test set_contains_and_set_contains_any_matrix ... ok
+test numeric_operators_uint_boundaries ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+EXIT_CODE=0

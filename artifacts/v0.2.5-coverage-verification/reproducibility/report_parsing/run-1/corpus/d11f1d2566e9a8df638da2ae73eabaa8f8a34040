@@ -1,0 +1,14 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidence_id":  "ev-c18721ebf11bcf5e",
+          "evidence_id":  "ev-c18721ebf11bcf5e",
+                        "artifact_sha256":  "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149           "evidence_type":  "FILE_TYPE_DETgnificant control characters",d4d",
+                        "evidence_type":  "FILE_TYPE_DETECTED",
+                        "description":  "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+                        "detection_method":  "content-heuristic",
+                          "tool_version":  "0.1.3"
+                    }
+                ]
+}

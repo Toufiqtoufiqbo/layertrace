@@ -1,0 +1,666 @@
+﻿[
+    {
+        "target":  "pe",
+        "original":  {
+                         "files":  2026,
+                         "bytes":  1094716,
+                         "unique_sha256":  2026,
+                         "duplicate_groups":  0,
+                         "duplicate_extra_files":  0,
+                         "zero_length":  0,
+                         "small_lt4":  4,
+                         "min_size":  1,
+                         "max_size":  1468,
+                         "marker_counts":  {
+
+                                           }
+                     },
+        "extended_v024":  {
+                              "files":  4158,
+                              "bytes":  2120155,
+                              "unique_sha256":  4158,
+                              "duplicate_groups":  0,
+                              "duplicate_extra_files":  0,
+                              "zero_length":  0,
+                              "small_lt4":  6,
+                              "min_size":  1,
+                              "max_size":  4093,
+                              "marker_counts":  {
+
+                                                }
+                          },
+        "deep_v025":  {
+                          "files":  5717,
+                          "bytes":  2964995,
+                          "unique_sha256":  5717,
+                          "duplicate_groups":  0,
+                          "duplicate_extra_files":  0,
+                          "zero_length":  0,
+                          "small_lt4":  10,
+                          "min_size":  1,
+                          "max_size":  4093,
+                          "marker_counts":  {
+
+                                            }
+                      },
+        "seeds":  [
+                      {
+                          "name":  "crash-export-ordinal-overflow.bin",
+                          "sha256":  "4b5c82f9fb6e21260632af91f393e039ab1d953d4ed3f45ec5c4d98e870ca709",
+                          "size":  352,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "hostile-coff-body.bin",
+                          "sha256":  "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d",
+                          "size":  512,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "minimal-pe-body.bin",
+                          "sha256":  "722dd0198c4397b82429af6977a09ef1f471e489db532f84ec5681575bd229b4",
+                          "size":  1404,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      }
+                  ],
+        "seeds_present_in_deep":  3,
+        "seeds_total":  3,
+        "extended_missing_original_hashes":  0,
+        "extended_missing_original_names":  0,
+        "extended_changed_name_hashes":  0,
+        "deep_new_entries":  1559,
+        "deep_new_bytes":  844840,
+        "deep_new_marker_counts":  {
+
+                                   },
+        "deep_missing_extended_names":  0,
+        "deep_missing_extended_hashes":  0,
+        "deep_summary_new_units":  "1595"
+    },
+    {
+        "target":  "elf",
+        "original":  {
+                         "files":  1712,
+                         "bytes":  346989,
+                         "unique_sha256":  1712,
+                         "duplicate_groups":  0,
+                         "duplicate_extra_files":  0,
+                         "zero_length":  0,
+                         "small_lt4":  7,
+                         "min_size":  1,
+                         "max_size":  523,
+                         "marker_counts":  {
+                                               "ident_le64":  0
+                                           }
+                     },
+        "extended_v024":  {
+                              "files":  4136,
+                              "bytes":  857542,
+                              "unique_sha256":  4136,
+                              "duplicate_groups":  0,
+                              "duplicate_extra_files":  0,
+                              "zero_length":  0,
+                              "small_lt4":  11,
+                              "min_size":  1,
+                              "max_size":  3271,
+                              "marker_counts":  {
+                                                    "ident_le64":  0
+                                                }
+                          },
+        "deep_v025":  {
+                          "files":  5804,
+                          "bytes":  1269165,
+                          "unique_sha256":  5804,
+                          "duplicate_groups":  0,
+                          "duplicate_extra_files":  0,
+                          "zero_length":  0,
+                          "small_lt4":  11,
+                          "min_size":  1,
+                          "max_size":  4054,
+                          "marker_counts":  {
+                                                "ident_le64":  0
+                                            }
+                      },
+        "seeds":  [
+                      {
+                          "name":  "crash-dynamic-entry-overflow.bin",
+                          "sha256":  "c654b965a9dc33be27646c58a6e8bd563c187050583b7d283ab6a662569f746a",
+                          "size":  359,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "hostile-elf64-body.bin",
+                          "sha256":  "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d",
+                          "size":  512,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "minimal-elf64-body.bin",
+                          "sha256":  "4e5271f57821b219cfa36a8a333d6d1021a587da415fd8ffe7f3c66e9b4a7c4f",
+                          "size":  273,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      }
+                  ],
+        "seeds_present_in_deep":  3,
+        "seeds_total":  3,
+        "extended_missing_original_hashes":  0,
+        "extended_missing_original_names":  0,
+        "extended_changed_name_hashes":  0,
+        "deep_new_entries":  1668,
+        "deep_new_bytes":  411623,
+        "deep_new_marker_counts":  {
+                                       "ident_le64":  0
+                                   },
+        "deep_missing_extended_names":  0,
+        "deep_missing_extended_hashes":  0,
+        "deep_summary_new_units":  "1699"
+    },
+    {
+        "target":  "macho",
+        "original":  {
+                         "files":  1563,
+                         "bytes":  169211,
+                         "unique_sha256":  1563,
+                         "duplicate_groups":  0,
+                         "duplicate_extra_files":  0,
+                         "zero_length":  0,
+                         "small_lt4":  10,
+                         "min_size":  1,
+                         "max_size":  789,
+                         "marker_counts":  {
+                                               "magic64le":  0
+                                           }
+                     },
+        "extended_v024":  {
+                              "files":  3588,
+                              "bytes":  527090,
+                              "unique_sha256":  3588,
+                              "duplicate_groups":  0,
+                              "duplicate_extra_files":  0,
+                              "zero_length":  0,
+                              "small_lt4":  14,
+                              "min_size":  1,
+                              "max_size":  3735,
+                              "marker_counts":  {
+                                                    "magic64le":  0
+                                                }
+                          },
+        "deep_v025":  {
+                          "files":  4916,
+                          "bytes":  948333,
+                          "unique_sha256":  4916,
+                          "duplicate_groups":  0,
+                          "duplicate_extra_files":  0,
+                          "zero_length":  0,
+                          "small_lt4":  16,
+                          "min_size":  1,
+                          "max_size":  3752,
+                          "marker_counts":  {
+                                                "magic64le":  0
+                                            }
+                      },
+        "seeds":  [
+                      {
+                          "name":  "hostile-load-commands.bin",
+                          "sha256":  "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+                          "size":  256,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "minimal-macho64-body.bin",
+                          "sha256":  "192b28f6ac714688a765f7c131de16efe58bfad399b2d706fed47fd011188f4f",
+                          "size":  180,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      }
+                  ],
+        "seeds_present_in_deep":  2,
+        "seeds_total":  2,
+        "extended_missing_original_hashes":  0,
+        "extended_missing_original_names":  0,
+        "extended_changed_name_hashes":  0,
+        "deep_new_entries":  1328,
+        "deep_new_bytes":  421243,
+        "deep_new_marker_counts":  {
+                                       "magic64le":  0
+                                   },
+        "deep_missing_extended_names":  0,
+        "deep_missing_extended_hashes":  0,
+        "deep_summary_new_units":  "1354"
+    },
+    {
+        "target":  "layer-engine",
+        "original":  {
+                         "files":  1775,
+                         "bytes":  206240,
+                         "unique_sha256":  1775,
+                         "duplicate_groups":  0,
+                         "duplicate_extra_files":  0,
+                         "zero_length":  0,
+                         "small_lt4":  16,
+                         "min_size":  1,
+                         "max_size":  313,
+                         "marker_counts":  {
+                                               "zip_local":  1191,
+                                               "zip_eocd":  1119,
+                                               "gzip":  0,
+                                               "tar_ustar":  0
+                                           }
+                     },
+        "extended_v024":  {
+                              "files":  4236,
+                              "bytes":  784207,
+                              "unique_sha256":  4236,
+                              "duplicate_groups":  0,
+                              "duplicate_extra_files":  0,
+                              "zero_length":  0,
+                              "small_lt4":  20,
+                              "min_size":  1,
+                              "max_size":  1786,
+                              "marker_counts":  {
+                                                    "zip_local":  3199,
+                                                    "zip_eocd":  3090,
+                                                    "gzip":  2,
+                                                    "tar_ustar":  0
+                                                }
+                          },
+        "deep_v025":  {
+                          "files":  8938,
+                          "bytes":  2161536,
+                          "unique_sha256":  8938,
+                          "duplicate_groups":  0,
+                          "duplicate_extra_files":  0,
+                          "zero_length":  0,
+                          "small_lt4":  21,
+                          "min_size":  1,
+                          "max_size":  3795,
+                          "marker_counts":  {
+                                                "zip_local":  7442,
+                                                "zip_eocd":  7270,
+                                                "gzip":  15,
+                                                "tar_ustar":  0
+                                            }
+                      },
+        "seeds":  [
+                      {
+                          "name":  "base64-text.txt",
+                          "sha256":  "d264157408d6f35261f05f26339a983f3467a11cd624a53abb66fac18c6a5d7d",
+                          "size":  53,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "plain-utf8.txt",
+                          "sha256":  "f70e58ceda2542ad6af2f519e1f03aea03db11cedf3bb1db9c775a7c521f7af5",
+                          "size":  39,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "small-stored.zip",
+                          "sha256":  "5d71421193d48e194f509b9d4d6ab71dca5d3cd350dd55d14af4df6da506d586",
+                          "size":  145,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      }
+                  ],
+        "seeds_present_in_deep":  3,
+        "seeds_total":  3,
+        "extended_missing_original_hashes":  0,
+        "extended_missing_original_names":  0,
+        "extended_changed_name_hashes":  0,
+        "deep_new_entries":  4702,
+        "deep_new_bytes":  1377329,
+        "deep_new_marker_counts":  {
+                                       "zip_local":  4243,
+                                       "zip_eocd":  4180,
+                                       "gzip":  13,
+                                       "tar_ustar":  0
+                                   },
+        "deep_missing_extended_names":  0,
+        "deep_missing_extended_hashes":  0,
+        "deep_summary_new_units":  "6311"
+    },
+    {
+        "target":  "zip_consistency",
+        "original":  {
+                         "files":  534,
+                         "bytes":  400664,
+                         "unique_sha256":  534,
+                         "duplicate_groups":  0,
+                         "duplicate_extra_files":  0,
+                         "zero_length":  0,
+                         "small_lt4":  3,
+                         "min_size":  1,
+                         "max_size":  3956,
+                         "marker_counts":  {
+                                               "zip_local":  413,
+                                               "zip_central":  496,
+                                               "zip_eocd":  518,
+                                               "zip64_eocd":  0,
+                                               "zip64_locator":  0,
+                                               "zip_descriptor":  320
+                                           }
+                     },
+        "extended_v024":  {
+                              "files":  1107,
+                              "bytes":  1027971,
+                              "unique_sha256":  1107,
+                              "duplicate_groups":  0,
+                              "duplicate_extra_files":  0,
+                              "zero_length":  0,
+                              "small_lt4":  3,
+                              "min_size":  1,
+                              "max_size":  3956,
+                              "marker_counts":  {
+                                                    "zip_local":  871,
+                                                    "zip_central":  1026,
+                                                    "zip_eocd":  1091,
+                                                    "zip64_eocd":  0,
+                                                    "zip64_locator":  0,
+                                                    "zip_descriptor":  570
+                                                }
+                          },
+        "deep_v025":  {
+                          "files":  1519,
+                          "bytes":  1465214,
+                          "unique_sha256":  1519,
+                          "duplicate_groups":  0,
+                          "duplicate_extra_files":  0,
+                          "zero_length":  0,
+                          "small_lt4":  3,
+                          "min_size":  1,
+                          "max_size":  3956,
+                          "marker_counts":  {
+                                                "zip_local":  1208,
+                                                "zip_central":  1423,
+                                                "zip_eocd":  1503,
+                                                "zip64_eocd":  0,
+                                                "zip64_locator":  0,
+                                                "zip_descriptor":  749
+                                            }
+                      },
+        "seeds":  [
+                      {
+                          "name":  "stored-basic.zip",
+                          "sha256":  "5d71421193d48e194f509b9d4d6ab71dca5d3cd350dd55d14af4df6da506d586",
+                          "size":  145,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "streaming-descriptor.zip",
+                          "sha256":  "f1b9bf64a5fbb056c65754b4c743cd0436f3b7e49d1007ef50b8f2e13d609f50",
+                          "size":  173,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "truncated-local-header.bin",
+                          "sha256":  "5db2a3a9cb0b75dc205ff49796dbf82bb38235c97d8bc70dc5ffe55b12dcee5f",
+                          "size":  12,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      }
+                  ],
+        "seeds_present_in_deep":  3,
+        "seeds_total":  3,
+        "extended_missing_original_hashes":  0,
+        "extended_missing_original_names":  0,
+        "extended_changed_name_hashes":  0,
+        "deep_new_entries":  412,
+        "deep_new_bytes":  437243,
+        "deep_new_marker_counts":  {
+                                       "zip_local":  337,
+                                       "zip_central":  397,
+                                       "zip_eocd":  412,
+                                       "zip64_eocd":  0,
+                                       "zip64_locator":  0,
+                                       "zip_descriptor":  179
+                                   },
+        "deep_missing_extended_names":  0,
+        "deep_missing_extended_hashes":  0,
+        "deep_summary_new_units":  "444"
+    },
+    {
+        "target":  "report_parsing",
+        "original":  {
+                         "files":  1911,
+                         "bytes":  1508892,
+                         "unique_sha256":  1911,
+                         "duplicate_groups":  0,
+                         "duplicate_extra_files":  0,
+                         "zero_length":  0,
+                         "small_lt4":  12,
+                         "min_size":  1,
+                         "max_size":  3211,
+                         "marker_counts":  {
+                                               "json_records":  495,
+                                               "json_evidence_id":  577,
+                                               "json_schema_version":  1202,
+                                               "json_signature":  112,
+                                               "json_public_key":  145
+                                           }
+                     },
+        "extended_v024":  {
+                              "files":  6003,
+                              "bytes":  3287847,
+                              "unique_sha256":  6003,
+                              "duplicate_groups":  0,
+                              "duplicate_extra_files":  0,
+                              "zero_length":  0,
+                              "small_lt4":  53,
+                              "min_size":  1,
+                              "max_size":  3228,
+                              "marker_counts":  {
+                                                    "json_records":  1285,
+                                                    "json_evidence_id":  1237,
+                                                    "json_schema_version":  3211,
+                                                    "json_signature":  228,
+                                                    "json_public_key":  300
+                                                }
+                          },
+        "deep_v025":  {
+                          "files":  15102,
+                          "bytes":  6537910,
+                          "unique_sha256":  15102,
+                          "duplicate_groups":  0,
+                          "duplicate_extra_files":  0,
+                          "zero_length":  0,
+                          "small_lt4":  73,
+                          "min_size":  1,
+                          "max_size":  3834,
+                          "marker_counts":  {
+                                                "json_records":  3231,
+                                                "json_evidence_id":  2501,
+                                                "json_schema_version":  6475,
+                                                "json_signature":  453,
+                                                "json_public_key":  527
+                                            }
+                      },
+        "seeds":  [
+                      {
+                          "name":  "case-report.json",
+                          "sha256":  "9dac46012a4487c3bb1dd94bcd80e1c7a599dcace0b6a2e716a5d648e02d795f",
+                          "size":  3211,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "evidence-ledger.json",
+                          "sha256":  "9658d6b99a05316e1c032c103847968ed8906187991c94a07efc3672b04949c6",
+                          "size":  633,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "signature-record.json",
+                          "sha256":  "ee303ef160c731980ccbf36fa05ae02c091ef01879a23a90a3d187eb1c0e8ae7",
+                          "size":  539,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      }
+                  ],
+        "seeds_present_in_deep":  3,
+        "seeds_total":  3,
+        "extended_missing_original_hashes":  0,
+        "extended_missing_original_names":  0,
+        "extended_changed_name_hashes":  0,
+        "deep_new_entries":  9099,
+        "deep_new_bytes":  3250063,
+        "deep_new_marker_counts":  {
+                                       "json_records":  1946,
+                                       "json_evidence_id":  1264,
+                                       "json_schema_version":  3264,
+                                       "json_signature":  225,
+                                       "json_public_key":  227
+                                   },
+        "deep_missing_extended_names":  0,
+        "deep_missing_extended_hashes":  0,
+        "deep_summary_new_units":  "15705"
+    },
+    {
+        "target":  "graph",
+        "original":  {
+                         "files":  1969,
+                         "bytes":  16708303,
+                         "unique_sha256":  1969,
+                         "duplicate_groups":  0,
+                         "duplicate_extra_files":  0,
+                         "zero_length":  0,
+                         "small_lt4":  18,
+                         "min_size":  1,
+                         "max_size":  20920,
+                         "marker_counts":  {
+                                               "graph_nodes":  1488,
+                                               "graph_edges":  959,
+                                               "graph_id":  1547,
+                                               "schema_version":  1665,
+                                               "export_source":  842,
+                                               "graph_build_keys":  1643
+                                           }
+                     },
+        "extended_v024":  {
+                              "files":  5541,
+                              "bytes":  32209086,
+                              "unique_sha256":  5541,
+                              "duplicate_groups":  0,
+                              "duplicate_extra_files":  0,
+                              "zero_length":  0,
+                              "small_lt4":  65,
+                              "min_size":  1,
+                              "max_size":  20920,
+                              "marker_counts":  {
+                                                    "graph_nodes":  3524,
+                                                    "graph_edges":  1808,
+                                                    "graph_id":  3660,
+                                                    "schema_version":  4306,
+                                                    "export_source":  2334,
+                                                    "graph_build_keys":  4157
+                                                }
+                          },
+        "deep_v025":  {
+                          "files":  12464,
+                          "bytes":  51130166,
+                          "unique_sha256":  12464,
+                          "duplicate_groups":  0,
+                          "duplicate_extra_files":  0,
+                          "zero_length":  0,
+                          "small_lt4":  87,
+                          "min_size":  1,
+                          "max_size":  20920,
+                          "marker_counts":  {
+                                                "graph_nodes":  6826,
+                                                "graph_edges":  2978,
+                                                "graph_id":  6749,
+                                                "schema_version":  8939,
+                                                "export_source":  5055,
+                                                "graph_build_keys":  8332
+                                            }
+                      },
+        "seeds":  [
+                      {
+                          "name":  "graph-build.json",
+                          "sha256":  "db3a694146d46b2a7970e50f2340ef3536862c28258425eb8e9e45717edb54d0",
+                          "size":  19445,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "graph-empty-metadata.json",
+                          "sha256":  "0d6dd7ddc277702bb5d8ee112a531fff74ed6397600a6422bfacfa82288130de",
+                          "size":  148,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "graph-export-tampered-source.json",
+                          "sha256":  "c08cc94521f183091054115f3981cd5bb86439233ffec2f57ba80decc4fd1691",
+                          "size":  17060,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "graph-export.json",
+                          "sha256":  "20f9a59306063461a0ac2feae8950f7b85907662bad3208afba7130e7644096e",
+                          "size":  20920,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      },
+                      {
+                          "name":  "graph-invalid-endpoint.json",
+                          "sha256":  "fd0c48a3f6f4d8c2d88f935a4014061cd566e9bfe12ed78017ed87d4feb71857",
+                          "size":  16658,
+                          "in_original":  true,
+                          "in_extended":  true,
+                          "in_deep":  true
+                      }
+                  ],
+        "seeds_present_in_deep":  5,
+        "seeds_total":  5,
+        "extended_missing_original_hashes":  0,
+        "extended_missing_original_names":  0,
+        "extended_changed_name_hashes":  0,
+        "deep_new_entries":  6923,
+        "deep_new_bytes":  18921080,
+        "deep_new_marker_counts":  {
+                                       "graph_nodes":  3302,
+                                       "graph_edges":  1170,
+                                       "graph_id":  3089,
+                                       "schema_version":  4633,
+                                       "export_source":  2721,
+                                       "graph_build_keys":  4175
+                                   },
+        "deep_missing_extended_names":  0,
+        "deep_missing_extended_hashes":  0,
+        "deep_summary_new_units":  "11421"
+    }
+]

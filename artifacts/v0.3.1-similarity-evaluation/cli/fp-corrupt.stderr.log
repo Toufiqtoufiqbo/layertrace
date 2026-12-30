@@ -1,0 +1,2 @@
+error: similarity error: malformed PE input 'D:\v031-corpus\cli tests\corrupt.exe': parser diagnostics: PE_BAD_OPTIONAL_HEADER
+  caused by: malformed PE input 'D:\v031-corpus\cli tests\corrupt.exe': parser diagnostics: PE_BAD_OPTIONAL_HEADER

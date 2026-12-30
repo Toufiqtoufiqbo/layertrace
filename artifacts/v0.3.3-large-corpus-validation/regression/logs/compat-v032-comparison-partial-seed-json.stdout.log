@@ -1,0 +1,248 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "sim-5b14a96458fbdf24fb4b1e6ced261d25e68346808cc30fa5f82c1796ef3508e3",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v2",
+  "artifact_a": {
+    "path": "D:\\v031-corpus\\samples\\PE\\github_delta_0_25_0_pe.exe",
+    "sha256": "7a9388f6d1c256cda97390e8d1a7a7167ced2db50f58b0ce17b5b91752312d55",
+    "size_bytes": 19568128,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 5,
+    "import_library_count": 33,
+    "imported_function_count": 402,
+    "export_count": 1024,
+    "content_chunk_count": 951,
+    "raw_fingerprint_sha256": "4ddd5ce5ce71d99f19c7f7fddd9a6165c3f83867489d0bb5d89a5119febb5a97",
+    "normalized_fingerprint_sha256": "2e53596b319bc32d9a0d27e7141a614d57b799ca293b9db2ccf040344b59bae1"
+  },
+  "artifact_b": {
+    "path": "D:\\v031-corpus\\samples\\PE\\github_delta_0_25_0_pe.exe",
+    "sha256": "7a9388f6d1c256cda97390e8d1a7a7167ced2db50f58b0ce17b5b91752312d55",
+    "size_bytes": 19568128,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 5,
+    "import_library_count": 33,
+    "imported_function_count": 402,
+    "export_count": 1024,
+    "content_chunk_count": 951,
+    "raw_fingerprint_sha256": "4ddd5ce5ce71d99f19c7f7fddd9a6165c3f83867489d0bb5d89a5119febb5a97",
+    "normalized_fingerprint_sha256": "2e53596b319bc32d9a0d27e7141a614d57b799ca293b9db2ccf040344b59bae1"
+  },
+  "status": "IDENTICAL_BYTES",
+  "comparable": true,
+  "exact_identity": {
+    "identical": true,
+    "sha256_a": "7a9388f6d1c256cda97390e8d1a7a7167ced2db50f58b0ce17b5b91752312d55",
+    "sha256_b": "7a9388f6d1c256cda97390e8d1a7a7167ced2db50f58b0ce17b5b91752312d55",
+    "size_a": 19568128,
+    "size_b": 19568128,
+    "explanation": "complete SHA-256 digest and byte length match"
+  },
+  "overall_score": 1.0,
+  "components": [
+    {
+      "name": "metadata",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "shared_count": 11,
+      "different_count": 0,
+      "shared_features": [
+        "arch=x86-64",
+        "bits=64",
+        "endian=little",
+        "entry_present=true",
+        "entry_section=.text",
+        "file_align=512",
+        "format=PE",
+        "machine=34404"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": true
+    },
+    {
+      "name": "sections",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.35,
+      "effective_weight": 0.35,
+      "shared_count": 15,
+      "different_count": 0,
+      "shared_features": [
+        "count_bucket=3",
+        "desc:.data|rw-|sz=17|rel=0|v2r=virtual_larger|ent=8",
+        "desc:.pdata|r--|sz=20|rel=1|v2r=raw_larger|ent=14",
+        "desc:.rdata|r--|sz=23|rel=8|v2r=raw_larger|ent=13",
+        "desc:.reloc|r--|sz=16|rel=0|v2r=raw_larger|ent=11",
+        "desc:.text|r-x|sz=24|rel=23|v2r=raw_larger|ent=13",
+        "name:.data",
+        "name:.pdata"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": true
+    },
+    {
+      "name": "imports_exports",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "shared_count": 1456,
+      "different_count": 0,
+      "shared_features": [
+        "api:advapi32.dll!checktokenmembership",
+        "api:advapi32.dll!copysid",
+        "api:advapi32.dll!cryptacquirecontexta",
+        "api:advapi32.dll!cryptgenrandom",
+        "api:advapi32.dll!cryptreleasecontext",
+        "api:advapi32.dll!equalsid",
+        "api:advapi32.dll!getlengthsid",
+        "api:advapi32.dll!getnamedsecurityinfow"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": true
+    },
+    {
+      "name": "content",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.25,
+      "effective_weight": 0.25,
+      "shared_count": 951,
+      "different_count": 0,
+      "shared_features": [
+        "chunk:0033374bc5737e41458d1fec4e3b6174",
+        "chunk:0047c395357e94072ee30424acc4cc63",
+        "chunk:005322641f8942d6f0ccea2c32850c9b",
+        "chunk:00ec4d7efc7e39df7b5a92e2d445ba2c",
+        "chunk:00f7b4b6d051c974a60bc6fb805043b3",
+        "chunk:0208dd29ea14827413acaac9fba0be50",
+        "chunk:022718e033db040eb5f3c468069c61b3",
+        "chunk:026a3bd06b54f1c5c5e78fd86b5e026e"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": true
+    }
+  ],
+  "shared_features": [
+    "content:chunk:0033374bc5737e41458d1fec4e3b6174",
+    "content:chunk:0047c395357e94072ee30424acc4cc63",
+    "content:chunk:005322641f8942d6f0ccea2c32850c9b",
+    "content:chunk:00ec4d7efc7e39df7b5a92e2d445ba2c",
+    "content:chunk:00f7b4b6d051c974a60bc6fb805043b3",
+    "content:chunk:0208dd29ea14827413acaac9fba0be50",
+    "content:chunk:022718e033db040eb5f3c468069c61b3",
+    "content:chunk:026a3bd06b54f1c5c5e78fd86b5e026e"
+  ],
+  "different_features": [],
+  "unavailable_features": [],
+  "feature_lists_truncated": true,
+  "raw_field_differences": [],
+  "raw_differences_truncated": false,
+  "summary": "exact byte identity confirmed (SHA-256 and size match); structural similarity = 1.000000 across 4 available component(s); 8 shared, 0 different, 0 unavailable feature group(s); content_coverage=PARTIAL (fully_examined_content=false; content score is scoped to PARTIAL_BYTES_EXAMINED_BOUNDED_CHUNKS): only part of the valid declared section bytes was examined because a content byte budget was exhausted; unexamined byte ranges are listed and the content score describes only the examined prefix with bounded chunk retention, not the full file. NOTE: content score 1.0 is limited to the reported coverage scope and is not a full-content identity claim.",
+  "limitations": [
+    "similarity score is an analytical lead backed by listed features, not proof or probability",
+    "evaluation is structural only; it is not malware family detection or attribution",
+    "relocation-sensitive section bytes are not masked; see normalization records",
+    "content coverage is PARTIAL (not fully examined): only part of the valid declared section bytes was examined because a content byte budget was exhausted; unexamined byte ranges are listed and the content score describes only the examined prefix with bounded chunk retention, not the full file. NOTE: content score 1.0 is limited to the reported coverage scope and is not a full-content identity claim."
+  ],
+  "content_coverage": {
+    "status": "PARTIAL",
+    "byte_coverage_complete": false,
+    "chunk_set_complete": true,
+    "fully_examined_content": false,
+    "content_similarity_scope": "PARTIAL_BYTES_EXAMINED_BOUNDED_CHUNKS",
+    "sampled_score_hides_byte_difference": false,
+    "a": {
+      "model_version": "layertrace.content-coverage.v2",
+      "scope": "valid_declared_section_ranges",
+      "status": "PARTIAL",
+      "bytes_available": 19567104,
+      "bytes_examined": 1048576,
+      "bytes_unexamined": 18518528,
+      "byte_coverage_micros": 53588,
+      "chunk_occurrences_total": 951,
+      "chunk_hashes_retained": 951,
+      "chunk_retention_status": "FULL",
+      "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+      "unexamined_ranges": [
+        {
+          "file_offset": 1049600,
+          "length": 12729344
+        },
+        {
+          "file_offset": 13778944,
+          "length": 5086720
+        },
+        {
+          "file_offset": 18865664,
+          "length": 98304
+        },
+        {
+          "file_offset": 18963968,
+          "length": 544768
+        },
+        {
+          "file_offset": 19508736,
+          "length": 59392
+        }
+      ],
+      "unexamined_ranges_count": 5,
+      "unexamined_ranges_truncated": false,
+      "examined_sections_sha256": "b6ce9fe466c43bf48cfa30c0df4a9655fc435538a164e845126077ba555a299a"
+    },
+    "b": {
+      "model_version": "layertrace.content-coverage.v2",
+      "scope": "valid_declared_section_ranges",
+      "status": "PARTIAL",
+      "bytes_available": 19567104,
+      "bytes_examined": 1048576,
+      "bytes_unexamined": 18518528,
+      "byte_coverage_micros": 53588,
+      "chunk_occurrences_total": 951,
+      "chunk_hashes_retained": 951,
+      "chunk_retention_status": "FULL",
+      "chunk_sampling_policy": "streaming_gear_cdc_bottom_k_sha256_128.v2",
+      "unexamined_ranges": [
+        {
+          "file_offset": 1049600,
+          "length": 12729344
+        },
+        {
+          "file_offset": 13778944,
+          "length": 5086720
+        },
+        {
+          "file_offset": 18865664,
+          "length": 98304
+        },
+        {
+          "file_offset": 18963968,
+          "length": 544768
+        },
+        {
+          "file_offset": 19508736,
+          "length": 59392
+        }
+      ],
+      "unexamined_ranges_count": 5,
+      "unexamined_ranges_truncated": false,
+      "examined_sections_sha256": "b6ce9fe466c43bf48cfa30c0df4a9655fc435538a164e845126077ba555a299a"
+    },
+    "disclosure": "only part of the valid declared section bytes was examined because a content byte budget was exhausted; unexamined byte ranges are listed and the content score describes only the examined prefix with bounded chunk retention, not the full file. NOTE: content score 1.0 is limited to the reported coverage scope and is not a full-content identity claim."
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "tool_version":  "0.1.3",
+    "records":0.1.6",
+    "records":  [
+                ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+                        "evidence_type":  "FILE_TYPE_DETECTED",
+                        "description":  "Detected UTF-8 text: valid UTF-8 wiÿÿÿÿÿÿÿgnificant control characters",
+                        "detection_method":  "contËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËËent-heuristic",
+                       
+                           ]
+}

@@ -1,0 +1,324 @@
+{
+  "schema_version": "layertrace.graph.v1",
+  "case_id": "similarity-case-ec2e1d0a12594fd6",
+  "report_schema_version": "layertrace.similarity.comparison.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.2.0"
+  },
+  "graph_id": "0905a1f20445b18591bc0a7100b2bebf0cb45f7b42d04c698657d4029e3f6b9a",
+  "nodes": [
+    {
+      "node_id": "nd-03bf06e1a17c08757d73e616c2c4873557e7283da15dcacd9f456ecd54d9e2d7",
+      "node_type": "BINARY_FINDING",
+      "artifact_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+      "finding_type": "INDICATOR",
+      "confidence": "CONFIRMED",
+      "metadata": {
+        "architecture": "x86-64",
+        "bits": "64",
+        "content_chunk_count": "4",
+        "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+        "content_fully_examined": "legacy_v1_unspecified",
+        "endianness": "little",
+        "exact_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+        "export_count": "0",
+        "finding_subtype": "similarity_fingerprint",
+        "fingerprint_version": "layertrace.fingerprint.v1",
+        "format": "ELF",
+        "import_library_count": "0",
+        "imported_function_count": "0",
+        "machine_type": "62",
+        "normalized_fingerprint_sha256": "0166d573ab6d719a915b4a947a3a01a82254ae2d4a896606dda56a55336617a8",
+        "raw_fingerprint_sha256": "8b859ca1b11141db2656761f0b07cba1699abfbb2ac6f2000b75d8a0370783ee",
+        "section_count": "4",
+        "size_bytes": "3424"
+      }
+    },
+    {
+      "node_id": "nd-2cac2b2d43221ab41e2b0b38122a64a3e8340ba7bf9ae58f0893e36b616abb0e",
+      "node_type": "BINARY_FINDING",
+      "artifact_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+      "finding_type": "INDICATOR",
+      "confidence": "UNVERIFIED",
+      "metadata": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "artifact_peer_sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+        "artifact_primary_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": "true",
+        "comparison_id": "sim-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9",
+        "component_content": "0.600000",
+        "component_imports_exports": "1.000000",
+        "component_metadata": "1.000000",
+        "component_sections": "1.000000",
+        "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+        "content_fully_examined": "legacy_v1_unspecified",
+        "content_similarity_scope": "LEGACY_V1_UNSPECIFIED_COVERAGE",
+        "different_feature_count": "2",
+        "exact_identity": "false",
+        "finding_subtype": "similarity_comparison",
+        "fingerprint_peer_sha256": "b4f7e0e297b0dfd00201dd2663beb8babd20ca47bdb4daa3b6b8a8c1988a0150",
+        "fingerprint_primary_sha256": "0166d573ab6d719a915b4a947a3a01a82254ae2d4a896606dda56a55336617a8",
+        "fingerprint_version": "layertrace.fingerprint.v1",
+        "overall_score": "0.900000",
+        "role": "primary",
+        "shared_feature_count": "28",
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.900000 across 4 available component(s); 28 shared, 2 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+        "unavailable_feature_count": "0"
+      },
+      "evidence_id": "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9"
+    },
+    {
+      "node_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+      "file_kind": "ELF",
+      "size": 3424,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234"
+    },
+    {
+      "node_id": "nd-c3fa2b111b5002e8c5bcb12df925ce193b0d260ef8f466c744ca3d707a470838",
+      "node_type": "EVIDENCE",
+      "evidence_id": "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9",
+      "evidence_type": "SIMILARITY_COMPARISON",
+      "confidence": "UNVERIFIED",
+      "description": "similarity comparison sim-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9: primary=db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900 peer=f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234 status=STRUCTURALLY_COMPARED exact_identity=false score=0.900000 fingerprint=layertrace.fingerprint.v1 legacy_fingerprint=layertrace.fingerprint.v1 content_coverage=LEGACY_V1_UNSPECIFIED fully_examined_content=false content_scope=LEGACY_V1_UNSPECIFIED_COVERAGE components=[metadata=1.000000 sections=1.000000 imports_exports=1.000000 content=0.600000] algorithm=layertrace.similarity.weighted-jaccard.v1 shared_features=28 different_features=2 unavailable_features=0",
+      "source_artifact_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+      "detection_method": "layertrace.similarity.weighted-jaccard.v1"
+    },
+    {
+      "node_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+      "node_type": "ARTIFACT",
+      "artifact_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+      "file_kind": "ELF",
+      "size": 3424,
+      "origin": "ORIGINAL",
+      "artifact_id": "sha256:db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900"
+    },
+    {
+      "node_id": "nd-f8fc21b8c7099fa00ece37a3a2448e7983997ef255aa924ab8dc20270c7df70d",
+      "node_type": "BINARY_FINDING",
+      "artifact_sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+      "finding_type": "INDICATOR",
+      "confidence": "UNVERIFIED",
+      "metadata": {
+        "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+        "artifact_peer_sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+        "artifact_primary_sha256": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+        "availability_signature": "metadata:available:eff=0.200000|sections:available:eff=0.350000|imports_exports:available:eff=0.200000|content:available:eff=0.250000",
+        "comparable": "true",
+        "comparison_id": "sim-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9",
+        "component_content": "0.600000",
+        "component_imports_exports": "1.000000",
+        "component_metadata": "1.000000",
+        "component_sections": "1.000000",
+        "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+        "content_fully_examined": "legacy_v1_unspecified",
+        "content_similarity_scope": "LEGACY_V1_UNSPECIFIED_COVERAGE",
+        "different_feature_count": "2",
+        "exact_identity": "false",
+        "finding_subtype": "similarity_comparison",
+        "fingerprint_peer_sha256": "b4f7e0e297b0dfd00201dd2663beb8babd20ca47bdb4daa3b6b8a8c1988a0150",
+        "fingerprint_primary_sha256": "0166d573ab6d719a915b4a947a3a01a82254ae2d4a896606dda56a55336617a8",
+        "fingerprint_version": "layertrace.fingerprint.v1",
+        "overall_score": "0.900000",
+        "role": "peer",
+        "shared_feature_count": "28",
+        "status": "STRUCTURALLY_COMPARED",
+        "summary": "exact identity: false (SHA-256 differs); structural similarity = 0.900000 across 4 available component(s); 28 shared, 2 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+        "unavailable_feature_count": "0"
+      },
+      "evidence_id": "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9"
+    },
+    {
+      "node_id": "nd-fdb8dda9ed855d7ad8bac75f55dd86eca19e431ec9d9a7dd1139dc5e063713c8",
+      "node_type": "BINARY_FINDING",
+      "artifact_sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+      "finding_type": "INDICATOR",
+      "confidence": "CONFIRMED",
+      "metadata": {
+        "architecture": "x86-64",
+        "bits": "64",
+        "content_chunk_count": "4",
+        "content_coverage_status": "LEGACY_V1_UNSPECIFIED",
+        "content_fully_examined": "legacy_v1_unspecified",
+        "endianness": "little",
+        "exact_sha256": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+        "export_count": "0",
+        "finding_subtype": "similarity_fingerprint",
+        "fingerprint_version": "layertrace.fingerprint.v1",
+        "format": "ELF",
+        "import_library_count": "0",
+        "imported_function_count": "0",
+        "machine_type": "62",
+        "normalized_fingerprint_sha256": "b4f7e0e297b0dfd00201dd2663beb8babd20ca47bdb4daa3b6b8a8c1988a0150",
+        "raw_fingerprint_sha256": "eaa6a48510947a35732ba692e7b4df23776a580f42c988f948eb1c846b450580",
+        "section_count": "4",
+        "size_bytes": "3424"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "ed-0c2b46a4afbbdadbbbf84f74f9350f4c7779e29646f6b8be6a81a282436c4e6f",
+      "source_node_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+      "destination_node_id": "nd-f8fc21b8c7099fa00ece37a3a2448e7983997ef255aa924ab8dc20270c7df70d",
+      "relationship": "ANALYZED_BY",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+        "detail": "artifact 'f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234' analyzed by similarity finding 'similarity_comparison'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "UNVERIFIED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-3498541053ec278d043d418473f810abdd8e19397021a3b83963370f38655a1d",
+      "source_node_id": "nd-c3fa2b111b5002e8c5bcb12df925ce193b0d260ef8f466c744ca3d707a470838",
+      "destination_node_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+      "relationship": "REFERENCES",
+      "provenance": {
+        "origin": "EVIDENCE_RECORD",
+        "record_id": "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9",
+        "detail": "evidence 'SIMILARITY_COMPARISON' references an artifact"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "UNVERIFIED",
+      "creation_method": "evidence-artifact-reference"
+    },
+    {
+      "edge_id": "ed-46ea1bdc7d12289408dc2b06822d20dee1eda84b846a9d2ce75474c1037fee2b",
+      "source_node_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+      "destination_node_id": "nd-2cac2b2d43221ab41e2b0b38122a64a3e8340ba7bf9ae58f0893e36b616abb0e",
+      "relationship": "ANALYZED_BY",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+        "detail": "artifact 'db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900' analyzed by similarity finding 'similarity_comparison'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "UNVERIFIED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-4c58460e65700023effa556d8825c21db92d3082283ef44c5c0460e8a2be9a43",
+      "source_node_id": "nd-f8fc21b8c7099fa00ece37a3a2448e7983997ef255aa924ab8dc20270c7df70d",
+      "destination_node_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+      "relationship": "LOCATED_IN",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+        "detail": "binary finding 'nd-f8fc21b8c7099fa00ece37a3a2448e7983997ef255aa924ab8dc20270c7df70d' located in 'nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "UNVERIFIED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-6291c5e1604f2d5308715453b8fa91b79e48b9b1324808598ab42516cd19fc61",
+      "source_node_id": "nd-2cac2b2d43221ab41e2b0b38122a64a3e8340ba7bf9ae58f0893e36b616abb0e",
+      "destination_node_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+      "relationship": "LOCATED_IN",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+        "detail": "binary finding 'nd-2cac2b2d43221ab41e2b0b38122a64a3e8340ba7bf9ae58f0893e36b616abb0e' located in 'nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "UNVERIFIED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-7ab4d9f707e230928d410715084273ec70e2d31e6e6ef5d87e85e25381231769",
+      "source_node_id": "nd-03bf06e1a17c08757d73e616c2c4873557e7283da15dcacd9f456ecd54d9e2d7",
+      "destination_node_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+      "relationship": "LOCATED_IN",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+        "detail": "binary finding 'nd-03bf06e1a17c08757d73e616c2c4873557e7283da15dcacd9f456ecd54d9e2d7' located in 'nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-806848aa583d6e81719be0368cd990a77dfa7af49d2d7d2514853a063782c438",
+      "source_node_id": "nd-2cac2b2d43221ab41e2b0b38122a64a3e8340ba7bf9ae58f0893e36b616abb0e",
+      "destination_node_id": "nd-c3fa2b111b5002e8c5bcb12df925ce193b0d260ef8f466c744ca3d707a470838",
+      "relationship": "SUPPORTED_BY",
+      "provenance": {
+        "origin": "EVIDENCE_RECORD",
+        "record_id": "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9",
+        "detail": "binary finding 'nd-2cac2b2d43221ab41e2b0b38122a64a3e8340ba7bf9ae58f0893e36b616abb0e' matches evidence 'sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9'"
+      },
+      "supporting_evidence_ids": [
+        "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9"
+      ],
+      "confidence": "UNVERIFIED",
+      "creation_method": "binary-finding-evidence-match"
+    },
+    {
+      "edge_id": "ed-956e295a2706d5ba7003dd032bbef7156bfa473ad1f293910d722377788d9d02",
+      "source_node_id": "nd-f8fc21b8c7099fa00ece37a3a2448e7983997ef255aa924ab8dc20270c7df70d",
+      "destination_node_id": "nd-c3fa2b111b5002e8c5bcb12df925ce193b0d260ef8f466c744ca3d707a470838",
+      "relationship": "SUPPORTED_BY",
+      "provenance": {
+        "origin": "EVIDENCE_RECORD",
+        "record_id": "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9",
+        "detail": "binary finding 'nd-f8fc21b8c7099fa00ece37a3a2448e7983997ef255aa924ab8dc20270c7df70d' matches evidence 'sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9'"
+      },
+      "supporting_evidence_ids": [
+        "sim-evidence-ec2e1d0a12594fd6d35e343fd6ed9d31dcf0fd23ff2068246e6df314539418c9"
+      ],
+      "confidence": "UNVERIFIED",
+      "creation_method": "binary-finding-evidence-match"
+    },
+    {
+      "edge_id": "ed-9898c6fa28d2be1e5a7ead42e490fe090e44b67077547afdc122ec9c08e3a1d0",
+      "source_node_id": "nd-ce59b677409aa7c9944eb54bf5d24ff67a7650920a58c1544ca96a3dd17c2b1c",
+      "destination_node_id": "nd-03bf06e1a17c08757d73e616c2c4873557e7283da15dcacd9f456ecd54d9e2d7",
+      "relationship": "ANALYZED_BY",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900",
+        "detail": "artifact 'db7774f754d31ecee67461d4674bfcc65d91cd777d3ab47237513568c4f8d900' analyzed by similarity finding 'similarity_fingerprint'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-b7ab5c30eca569afe886965c4ee60663b27416dedd788077c571775b15fc84a6",
+      "source_node_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+      "destination_node_id": "nd-fdb8dda9ed855d7ad8bac75f55dd86eca19e431ec9d9a7dd1139dc5e063713c8",
+      "relationship": "ANALYZED_BY",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234",
+        "detail": "artifact 'f3255c0ddd4f2d79f54168252caebac95ae45eb5ebfcaff84f570c75b782c234' analyzed by similarity finding 'similarity_fingerprint'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    },
+    {
+      "edge_id": "ed-d8072ee76f5300281763c7e32216003dd21f5ed73a4bfc6b7c212391babaf8cf",
+      "source_node_id": "nd-fdb8dda9ed855d7ad8bac75f55dd86eca19e431ec9d9a7dd1139dc5e063713c8",
+      "destination_node_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+      "relationship": "LOCATED_IN",
+      "provenance": {
+        "origin": "BINARY_ANALYSIS",
+        "record_id": "nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91",
+        "detail": "binary finding 'nd-fdb8dda9ed855d7ad8bac75f55dd86eca19e431ec9d9a7dd1139dc5e063713c8' located in 'nd-45ef62f1ab1b3c560157adb6030fb94045516582fecf8f37f8da9421b16e1e91'"
+      },
+      "supporting_evidence_ids": [],
+      "confidence": "CONFIRMED",
+      "creation_method": "similarity-finding-analysis"
+    }
+  ]
+}

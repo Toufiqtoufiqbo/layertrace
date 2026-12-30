@@ -1,0 +1,11 @@
+1fa877b36018972f3c03218936533550b0749856e2746ed26bb2f4faa740c926  artifacts/v0.3.2-similarity-completeness/baseline/A-empty-surface.json
+777ff74f29d57a74ed2db019a22c7d212ec42bb164a33c94a5d34ead82fee6f5  artifacts/v0.3.2-similarity-completeness/baseline/A-fixture-search.json
+7401e7b14359af9f4a9c4b129742cf10e9f15ed5a867ab4b1948d13c726f8f9d  artifacts/v0.3.2-similarity-completeness/baseline/B-real-candidate-filtering.json
+1b65dadd04d9b329ca94b8a7220abf3bfe79e86e1c0f1495b7447eddc75a8326  artifacts/v0.3.2-similarity-completeness/baseline/B-real-search-min0-limit1000.json
+576b20ac57060fa6d2d4bb815cc695a5f9a37857c40812627a43daac25936841  artifacts/v0.3.2-similarity-completeness/baseline/candidate-strategy-simulation-pre-v2.json
+fb03f3144ba18e9d2fe99b234b66916b18f2418cdf9bc9f177d7fa18c7587593  artifacts/v0.3.2-similarity-completeness/baseline/C-cap-50.json
+7d031803e322f5c571bfed4458437db4772f6f190a79d921d4dc25fc7a5fe39d  artifacts/v0.3.2-similarity-completeness/baseline/C-cap-50-search-result.json
+5f2a110ec74f617ca609ea6057d769304f0311f0148ce3b503ab760c7e84212c  artifacts/v0.3.2-similarity-completeness/baseline/D-content-tail.json
+24a7febee6f5d795d9956f99350d38c057e1233bb18eea4d92e1653d18c5f555  artifacts/v0.3.2-similarity-completeness/baseline/D-inside-comparison.json
+bcf0dcb7972cb59af3cbf9b8ee048c0979fec490e8eac7b0c917ac6b83d30600  artifacts/v0.3.2-similarity-completeness/baseline/D-tail-comparison.json
+0b4f475a3969155d48de472ea81ff754787192c43a239a4b4d161e7bd9bde2fb  artifacts/v0.3.2-similarity-completeness/baseline/git-state-before.txt

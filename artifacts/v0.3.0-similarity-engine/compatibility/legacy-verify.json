@@ -1,0 +1,41 @@
+{
+  "case_id": "case-011",
+  "valid": true,
+  "checks": [
+    {
+      "name": "case-identity",
+      "passed": true,
+      "detail": "report declares case 'case-011', expected 'case-011'"
+    },
+    {
+      "name": "report-integrity",
+      "passed": true,
+      "detail": "SHA-256 seal matches (556576e278b2b7081ab19c4a2be2da18662134f35cc85db9660d0948d73441bd)"
+    },
+    {
+      "name": "artifact-integrity",
+      "passed": true,
+      "detail": "3 content-addressed artifacts verified"
+    },
+    {
+      "name": "evidence-ledger",
+      "passed": true,
+      "detail": "3 evidence records verified"
+    },
+    {
+      "name": "layer-graph",
+      "passed": true,
+      "detail": "3 layers and 1 operations verified"
+    },
+    {
+      "name": "authenticity",
+      "passed": true,
+      "detail": "UNSIGNED: no signature present; authenticity is not established"
+    },
+    {
+      "name": "case-layout",
+      "passed": true,
+      "detail": "case directory contains only 'report.json', 'artifacts/' and an optional 'report.sig.json'"
+    }
+  ]
+}

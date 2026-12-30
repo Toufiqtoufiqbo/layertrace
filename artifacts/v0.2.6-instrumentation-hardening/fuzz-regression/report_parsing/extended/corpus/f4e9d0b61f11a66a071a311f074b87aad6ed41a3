@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe03ac4676d4593\ube7b63a37ÂÂÂÂÂe8f2908770c7023ac4676d4593\u023ac4676d4593\ube7b63,be7b63a310bÂ{
+  "schema_version": "layertrace.report.v1",
+  ÂÂ"tool": {
+    "name": "LayerTrac38b1c4cf7790c0145a11f028d5158619b9193666a8810d9916603a2c2",
+  "public_key": "e130dd03",
+  "signature": "19acbe4d1a33405331a185f5a40187177b497şÿÿÿ9e8f29087c707023ac4676d4593]be7b63a310bĞ95a3106916e58bb731c0161e90fdnikef5e435bb9ea29414309",
+  "report_sha256": "17320be93b4cc1a0086a97e9bc0814c468fd6a8a8a47d66b633592eea9",
+  "signed_at": "2026-12-15T13:33:09Z",
+  "tool_version": "0.1.3"
+}

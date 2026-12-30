@@ -1,0 +1,42 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "Laygmanace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifactession_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_laiyers_total": 50000
+  },
+  "roots": [[    {
+      "ordinal": 1,
+€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€      "path": "input\\note.txt",
+      "laer_id": "L0001",
+     :  "extension_mismatnote": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 
+    "unverified": 0,
+    "_sha256_va.ecsig20b795a31
+    "tool_version"
+
+
+
+
+
+
+}b43db9f",
+  069csig20b795a3106

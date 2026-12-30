@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertr==============yertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_fplax_t"
+    },
+    {
+      "path": "b.elf",
+      "sha251e4599a41797980ea27c643deaa3c0bb332a8eb75f
+  "pairs_truncated": false,
+  "total_matches": 5,
+  "matchesS: [],
+  "matches_truncated": false
+}

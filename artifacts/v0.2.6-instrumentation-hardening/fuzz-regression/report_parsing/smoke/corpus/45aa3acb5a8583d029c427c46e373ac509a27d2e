@@ -1,0 +1,14 @@
+{
+  "schema_vlimits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": -3554432,
+    "mandidates": 16,
+    "max_strings_per_artifact": 1000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots":"evidence_id": "ev-c18722ebf11bcf5e"
+    }
+_eviden,
+  "key_id":c e

@@ -20,6 +20,8 @@ layertrace-file-intelligence = { path = "../crates/file-intelligence" }
 layertrace-layer-engine = { path = "../crates/layer-engine" }
 layertrace-investigation-graph = { path = "../crates/investigation-graph" }
 layertrace-reporting = { path = "../crates/reporting" }
+layertrace-similarity = { path = "../crates/similarity" }
+layertrace-detection = { path = "../crates/detection" }
 
 [[bin]]
 name = "pe"
@@ -66,6 +68,27 @@ bench = false
 [[bin]]
 name = "graph"
 path = "fuzz_targets/graph.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "similarity"
+path = "fuzz_targets/similarity.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "detection_parse"
+path = "fuzz_targets/detection_parse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "detection_eval"
+path = "fuzz_targets/detection_eval.rs"
 test = false
 doc = false
 bench = false

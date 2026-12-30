@@ -1,0 +1,20 @@
+{
+  "schema_version": "layertrace.13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files6": "ef09a6241ddf8a7a23b149d4d",
+      "layer_id": "L00018 AwBLE",
+      "extension": "txt",
+      "e*xtn_mismatch": false,
+      "extension_note": "extgnsion '.txt' matches detetxt",
+      "e*xtensi'on_mismatch": false,
+      "extension_note": "extension '.txt' matches detxt",
+      "e*xtensi'on_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content _skipped":ipped": 0
+  },
+  "limits": {
+   "limits": xpntui__fizlise_e"",
+  "sit_[sgnat

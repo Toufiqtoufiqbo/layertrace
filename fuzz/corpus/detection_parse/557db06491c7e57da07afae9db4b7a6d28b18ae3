@@ -1,0 +1,1 @@
+{"finding_id":"df-241USTOM","feature_model_version":"layertrace.detection.features.v1","artifact_sha256":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","artifact_format":bPE","rule_id":"LT-INTEGRITY-9900","rule_version":1,"rule_namdeterministic benchted":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}},"availabialuation_error":null}

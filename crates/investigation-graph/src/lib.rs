@@ -38,6 +38,7 @@ pub use model::{
 pub use query::{ComponentSummary, GraphQuery, InvalidElement, PathStep, QueryResult};
 pub use source::{
     BinaryFact, EvidenceFact, ExportFact, FileFact, ImportFact, IndicatorFact, InvestigationSource,
-    LayerFact, OperationFact, RootArtifactFact, SectionFact, StringCategoryFact, StringsFact,
+    LayerFact, OperationFact, RootArtifactFact, SectionFact, SimilarityFindingFact,
+    StringCategoryFact, StringsFact,
 };
 pub use validate::{ValidationIssue, ValidationReport, validate_graph};

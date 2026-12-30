@@ -1,0 +1,6 @@
+
+{  "schema_version": "layer-trace.grapv1",  "source": {    "case_id": "fu2b37eb34",    "nodes": [      {        "node_id": "nd1f05f26339a9ø3f3467a11c0de5fb5b18a",        "nodg_type": "ARTIFACT",  
+
+      "artifacþÿÿÿt_sha256": "f70b58ceda2542ad6af2f519
+
+ae1f03aea03db11cedf3bb1db9c775a7c521f7af5",        "file_kind": "UTF8_TEXT",        "size"

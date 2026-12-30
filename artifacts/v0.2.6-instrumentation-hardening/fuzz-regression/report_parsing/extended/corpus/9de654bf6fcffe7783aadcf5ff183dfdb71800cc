@@ -1,0 +1,15 @@
+{
+  "schema_versinput": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_for_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_live_bytes"   "value": ––––––––––––––––––––––––––––––––––––}
+}

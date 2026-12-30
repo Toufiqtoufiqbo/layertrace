@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_version":1,"name":"synthetic deterministic benchmark rule","description":"Synthetic deterministic bedes","operator":"SET_CONTAIlS","expects.v1"},"status":"ACTIVE"}

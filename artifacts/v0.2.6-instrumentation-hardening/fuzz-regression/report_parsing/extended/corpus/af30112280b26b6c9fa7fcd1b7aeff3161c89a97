@@ -1,0 +1,20 @@
+{
+  "scxema_version": "layertrace.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe738b1c4cf7790c0145a11f028d5158619b9193666a8810d9916603a2be4d1a33405331a185f5a40187177b4978e8f29087c707023ac4676d4593abe7b63a310b795a3103458e58bf88045900ce13d›Ï3",
+  "signature": "19acbe4d1a33405331a185f5a40187177b497t",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29efce13dd03",
+  "signature": "19acbe4d1a33405331a185f5a40187177b497t",
+      "layer_id": "L8001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274900ce13dd03",
+  "signature": "19acbe4d1a3",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f77b4978e8f29087c707023ac4676d4593abe7b63a310b795a3103458e58bf88045900ce13d›Ï3",
+  "signature": "19acbe4d1a33405331a185f5a40187177b497t",
+      "layer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc4429087c707023ac4676d4593abe7b63a310b795a3106916e58bf88045900ce13dd03",
+  "sig
+  "public_key": "603b7b121ef23df106d13afdf9097098b1549eb96552fad    "size": 35,
+      "kind": "UTF9Z"
+}

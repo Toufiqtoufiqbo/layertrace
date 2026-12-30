@@ -1,0 +1,9 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrac3e9e4f8a7a23b149d4t",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description":"Detected UTF-8 text: valid UTF-8 with{
+  "schema_v no significant control charae

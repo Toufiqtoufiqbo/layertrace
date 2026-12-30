@@ -1,0 +1,7 @@
+a0f66873b890f2ec6fc7954f674fe49cf6213cb116d925fdfca688138e37518c  18581634  fuzz/target/x86_64-pc-windows-gnu/release/elf.exe
+79a452a17360bfe75e8177a88a2e1da6d64853020ac07b8359641b40dc481121  25156908  fuzz/target/x86_64-pc-windows-gnu/release/graph.exe
+bdba76970caf6b424d2a2b4bbd3747afef25473789a517b028d91e1fc9ef1444  25408419  fuzz/target/x86_64-pc-windows-gnu/release/layer-engine.exe
+247a3d4a98106461f157f57d5ea6bc36799953accd8bb3168f08456df77462cb  18581762  fuzz/target/x86_64-pc-windows-gnu/release/macho.exe
+349d27e354451ab3b52173e7aec95bbeaa91a0e2d25e5046c0777bc3b0aeb0b9  18577625  fuzz/target/x86_64-pc-windows-gnu/release/pe.exe
+44502f1cf357944f58fa8ebd60fcdb48073293aef24a38e38a30b7cd888b8c6f  42779135  fuzz/target/x86_64-pc-windows-gnu/release/report_parsing.exe
+5c91a1279e5ee6af97b128bd70e688de3390c21cb1242a70f6918c83703ab5f7  20116249  fuzz/target/x86_64-pc-windows-gnu/release/zip_consistency.exe

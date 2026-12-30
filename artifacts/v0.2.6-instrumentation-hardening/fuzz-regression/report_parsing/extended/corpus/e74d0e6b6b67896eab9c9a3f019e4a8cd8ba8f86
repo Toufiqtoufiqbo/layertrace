@@ -1,0 +1,15 @@
+{
+  "schema_vets": [
+    {
+      "ordin256": "ef41ddddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c37442ebf11bcf5e"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef650ce13dd03",
+  "signature": "09ac3a310b795a3106916e58bb73Ôc0161e90fe]]]]]]]ription": "y string"
+  }
+}

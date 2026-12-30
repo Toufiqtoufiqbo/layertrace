@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name" "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+ {
+  "schema_version": "layertrace.sig’ž‹‡re.v1",
+  "algorithm": "ed25519",
+  "key_id": "f1d8fe738b1c4cf7790c0145a11f028d5158619b9193666a8810d9916603a2c2",
+  "public_key": "603b7b121ef23df106d13afdf8194196b154;e   "max_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000

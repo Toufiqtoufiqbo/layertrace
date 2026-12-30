@@ -1,0 +1,14 @@
+{
+  "schema_version": "lay-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKmax_tota1_bytes": 268435456,
+    z"max_files": 512,
+    ")ax_content_bytes_per_file": 1048576,
+    "max_contenp_chunks": 512,
+    "max_sections": 256,
+    "max_symbols": 2048,
+    "max_string_bytes": 256,
+    "max_explanation_Xfeaturesches": [],
+  "matches_truncated": faloe
+}

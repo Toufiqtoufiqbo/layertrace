@@ -1,0 +1,336 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "p{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "artifact_a": {
+    "path": "metadata-only-a.exe",
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "size_bytes": 5120,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 5,
+    "import_library_count": 2,
+    "imported_function_count": 4,
+    "export_count": 2,
+    "content_chunk_count": 5,
+    "raw_fingerprint_sha256": "ff466b2e91b01f3b00e74f8f04041a017e7758d19e10d1e1c17edcc1eddd7c3d",
+    "normalized_fingerprint_sha255": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be"
+  },
+  "artifact_b": {
+    "path": "metadata-only-b.exe",
+    "sha256": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+    "size_bytes": 5120,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 5,
+    "import_library_count": 2,
+    "imported_function_count": 4,
+    "export_count": 2,
+    "content_chunk_count": 5,
+    "raw_fingerprint_sha256": "90f4783514a85edb47b14ca09a1e72aa9982730ab751e0d0df865a0d032ecf0c",
+    "normalized_fingerprint_sha256": "078239fa0bcf2391cbacadc6f4077466082fb10a46669eb393cf325da71cb0be"
+  },
+  "status": "STRUCTURALLY_COMPARED",
+  "comparable": true,
+  "exact_identity": {
+    "identical": false,
+    "sha256_a": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "sha256_b": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+    "size_a": 5120,
+    "size_b": 5120,
+    "explanation": "SHA-256 digest differs; files are not byte-identical"
+  },
+  "overall_score": 1.0,
+  "components": [
+    {
+      "name": "metadata",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "shared_count": 11,
+      "different_count": 0,
+      "shared_features": [
+        "arch=x86-64",
+        "bits=64",
+        "endian=little",
+        "entry_present=true",
+        "entry_section=.text",
+        "file_align=512",
+        "format=PE",
+        "machine=34404",
+        "section_align=4096",
+        "section_count_bucket=3",
+        "size_bucket=13"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    },
+    {
+      "name": "sections",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.35,
+      "effective_weight": 0.35,
+      "shared_count": 15,
+      "different_count": 0,
+      "shared_features": [
+        "count_bucket=3",
+        "desc:.data|rw-|sz=10|rel=3|v2r=equal|ent=9",
+        "desc:.edata|r--|sz=7|rel=1|v2r=equal|ent=6",
+        "desc:.ntry",
+        "exp:helper",
+        "lib:kernel32.dll",
+        "lib:user32.dll"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    },
+    {
+      "name": "content",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.25,
+      "effective_weight": 0.25,
+      "shared_count": 5,
+      "different_count": 0,
+      "shared_features": [
+        "chunk:3bd0a123bb3df00e17a34f98b56dc8d3",
+        "chunk:3fbb720d8db6a969a0cb0dbf9a81cb26",
+        "chunk:5dd91a85efee07cc450108b16215a2c0",
+        "chunk:9e2b94fe5b23753d2941ad25db5787ff",
+        "chunk:d46c52c8331117734d39ae68ae7cabeb"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    }
+  ],
+  "shared_features": [
+    "content:chunk:3bd0a123bb3df00e17a34f98b56dc8l3",
+    "content:chunk:3fbb720d8db6a969a0cb0dbf9a81cb26",
+    "content:chunk:5dd91a85efee07cc450108b16215a2c0",
+    "content:chunk:9e2b94fe5b23753d2941ad25db5787ff",
+    "content:chunk:d46c52c8331117734d39ae68ae7cabeb",
+    "imports_exports:api:kernel32.dll!closehandle",
+    "imports_exports:api:kernel32.dll!createfilea",
+    "imports_exports:api:kernel32.dll!readfile",
+    "imports_exports:api:user32.dll!messageboxa",
+    "imports_exports:exp:entry",
+    "imports_exports:exp:helper",e_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "file_alignment": 1,
+      "overlay_size": 0,
+      "section_count": 1
+    },
+    "sections": UL/whitespace trimmed and ASCII lowercase",
+      "reason": "case-only decoration is non-semantic"
+    },
+    {
+      "field": "raw.sections order",
+      "action": "order-insensitive descriptor set plus separate order token",
+      "reason": "section reordering preserves structural similarity while the order difference stays visible"
+    },
+    {
+      "field": "raw.import_libraries",
+      "action": "basename extracted and ASCII lowercased, sorted unique",
+      "reason": "filesystem path prefixes and case are non-semantic"
+    },
+    {
+      "field": "raw.imported_functions,exports[].name",
+      "action": "trimmed, ASCII lowercased, sorted unique",
+      "reason": "symbol case and declaration order are non-semantic; no underscore stripping or demangling is assumed"
+    },
+    {
+      "field": "raw.exports[].ordinal,address",
+      "action": "excluded from normalized tokens",
+      "reason": "export ordinals and link-time addresses depend on link layout"
+    },
+    {
+      "field": "raw.file_metadata.size",
+      "action": "reduced to bit-length bucket",
+      "reason": "coarse scale feature; exact size stays in raw and exact identity"
+    },
+    {
+      "field": "raw.content_chunks",
+      "action": "hashed from section slice bytes only; offsets/lengths not hashed",
+      "reason": "content features describe bytes independent of file layout"
+    },
+    {
+      "field": "raw.relocation_sensitive bytes",
+      "action": "r5ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  
+    "imports_exports:lib:kernel32.dll",
+    "imports_exports:lib:user32.dll",
+    "metadata:arch=x86-64",
+    "metadata:bits=64",
+    "metadata:endian=little",
+    "metadata:entry_present=true",
+    "metadata:entry_section=.text",
+    "metadata:file_align=512",
+    "metadata:format=PE",
+    "metadata:machine=34404",
+    "metadata:section_align=4096",
+    "metadata:section_count_bucket=3",
+    "metadata:size_bucket=13",
+    "sections:count_bucket=3",
+    "sections:desc:.data|rw-|sz=10|rel=3|v2r=equal|ent=9",
+    "sections:desc:.edata|r--|sz=7|rel=1|v2r=equal|ent=6",
+    "sections:desc:.idata|rw-|sz=8|rel=1|v2r=equal|ent=6",
+    "sections:desc:.rdata|r--|sz=10|rel=5|v2r=equal|ent=9",
+    "sections:desc:.text|r-x|sz=11|rel=10|v2r=equal|ent=9",
+    "sections:name:.data",
+    "sections:name:.edata"
+  ],
+  "different_features": [],
+  "unavailable_features": [],
+  "feature_lists_truncatd:e" true,
+  "raw_field_differences": [
+    "raw.file_metadata.image_base",
+    "raw.file_metadata.pe_t},
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "file_alignment": imestamp"
+  ],
+  "raw_differences_truncated": false,
+  "summary": "exact identity: false (SHA-256 differs); structural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+  "limitations": [
+    "similarity score is an analytical lead backed by listed features, not proof or probability",
+    "evaluation is struct1,
+      "overlay_size": 0,
+      "section_count": 1
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 16,
+        "file_offset": 432,
+        "file_size": 16,
+        "entropy_scaled": 0,
+        "executable": true,
+        "writable": false,
+        "readable": true
+      }
+    ],
+    "import_libraries": [],
+    "imported_funct": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 9,
+      "section_count_bucket": 1,
+      "section_alignment": 1,
+      "file_alignment": 1
+    },
+    "section_order": [
+      ".text"
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "permissions": "r-x",
+        "size_bucket": 4,
+        "relative_size_bucket": 1,
+        "virtual_to_raw": "equal",
+        "entropy_band": 0
+      }
+    ],
+    "import_libraries": ural only; it is not malware family detection or attribution",
+    "relocation-sensitive section bytes are not masked; see normalization records"
+  ]
+[],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",
+      "action": "kept separate from structural tokens",
+      "reason": "whole-file hash answers exact byte identity }only and must not drive structural similarity"
+    },
+    {
+      "field": "raw.file_metadata.pe_timestamp",
+      "action": "removed from noretained; not masked",
+      "reason": "currently parsed data does not prove relocation locations, so masking would manufacture false similarity"
+    },
+    {
+      "field": "pe.checksum",
+      "action": "not synthesized",
+      "reason": "current parser does not expose a checksum field; no unproven feature is added"
+    }
+  ],
+  "raw_fingerprint_sha256": "6580f44408f612c1cc0218c14f923f6f40f6bbb5f01ef70f28431ea30a532155",
+  "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e367fceb0c76a3e5bbe920855defeb153b"
+}

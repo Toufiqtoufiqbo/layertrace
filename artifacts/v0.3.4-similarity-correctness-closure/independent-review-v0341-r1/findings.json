@@ -1,0 +1,77 @@
+{
+  "schema_version": "layertrace.v0341.review.findings.v1",
+  "reviewed_phase": "V0.3.4.1 Complete Correctness Repair, Resource Control & Evidence Closure",
+  "verdict": "REVIEW PASSED WITH FINDINGS",
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "MEDIUM",
+      "title": "Engine-level work-budget-exhausted PARTIAL result path has no executable regression test and work budget is not injectable",
+      "location": "crates/similarity/src/corpus.rs: build_candidate_basis (DEFAULT_CANDIDATE_WORK_BUDGET passed as constant), envelope propagation lines ~2732-2880; crates/similarity/tests/v0341_filter_v4.rs f01 test only",
+      "root_cause": "The selector API has select_candidate_pairs_v4_with_work_budget for tests, but production search always uses the fixed 100,000,000 constant with no SimilarityLimits/CLI override. Tests and fuzz exercise only selector-level CandidateSelectionOutcome.work_budget_exhausted; no test invokes search_corpus_page/CLI with an exhausted budget, so the envelope path (search_status=PARTIAL, complete_search=false, exhaustive_search=Some(false), reason CANDIDATE_WORK_BUDGET, skipped/reduction None, validation acceptance) is verified only by static code review.",
+      "reproduction": "grep tests for candidate_work_budget_exhausted shows only assertions that flag is false; select_candidate_pairs_v4_with_work_budget is used only in selector tests/fuzz target. Static trace: build_candidate_basis -> work_exhausted true -> complete_search includes !work_exhausted, reasons push CANDIDATE_WORK_BUDGET, skipped/reduction None, validation work-reason equivalence passes.",
+      "evidence": ["crates/similarity/tests/v0341_filter_v4.rs", "crates/similarity/src/corpus.rs", "independent-review-v0341-r1/f01-work-budget-semantic-review.md", "independent-review-v0341-r1/tests/targeted-results.json"],
+      "actual_behavior": "Static review found propagation logic and validation rules consistent; no executable integration test covers the engine result when work budget is exhausted.",
+      "expected_behavior": "An executable engine/CLI regression test should assert the explicit PARTIAL envelope, reason, no candidate-cap truncation, None skipped/reduction, and validation success for work exhaustion.",
+      "impact": "Future regression in engine propagation of work-budget exhaustion could go undetected. No current behavioral defect observed in verified scope.",
+      "new_or_known": "NEW_REVIEW_COVERAGE_GAP",
+      "recommended_next_action": "Add a test-only/injectable work budget (e.g., SimilarityLimits field sanitized/clamped or test harness hook) and an integration test covering full envelope + CLI exit-code behavior; keep production default 100M unchanged."
+    },
+    {
+      "id": "R-02",
+      "severity": "LOW",
+      "title": "F-04 'correct 5-file exclusion' wording vs V0.3.3 manifest actually containing only 4 of the 5 expected changed files",
+      "location": "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/f04-integrity-correction.json; docs/V0.3.4.1_CORRECTNESS_RESOURCE_CONTROL_REPAIR.md section 10 / table",
+      "root_cause": "V0.3.3 deliverables manifest has 3466 entries and contains 4 of the 5 V0.3.4 changed source files (CLI, corpus.rs, lib.rs, fuzz target); crates/similarity/tests/v032_regressions.rs is not in the V0.3.3 manifest. The repair script defines 5 expected changes internally but its Verify-Manifest only emits exclusions for manifest-present entries, so corrected_v033_verification.excluded lists 4 entries. 3466 - 4 = 3462 is correct; wording '5-file exclusion yields 3462' can be misread as 3466 - 5.",
+      "reproduction": "Select-String v033-deliverables.sha256 for v032_regressions.rs returns 0 hits; f04 corrected_v033_verification.checked=3462, entries=3462, excluded.Count=4; independent verifier with 6-path exclusion map (including new v034_filter_v3.rs and absent v032_regressions) confirms 3462 checked / 0 mismatches / 0 missing.",
+      "evidence": ["independent-review-v0341-r1/f04-integrity-reverification.json", "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/f04-integrity-correction.json", "artifacts/v0.3.3-large-corpus-validation/checksums/v033-deliverables.sha256"],
+      "actual_behavior": "Counts and all hashes are correct and independently reproduced; evidence listing/explanation is imprecise about the absent fifth path.",
+      "expected_behavior": "Documentation/evidence should state 3466 total manifest entries, 4 manifest-present expected changes excluded, 3462 checked, and note that v032_regressions.rs is not present in the V0.3.3 manifest (and v034_filter_v3.rs is new in V0.3.4).",
+      "impact": "Documentation/evidence clarity only; no integrity failure.",
+      "new_or_known": "NEW_DOCUMENTATION_EVIDENCE_DEFECT",
+      "recommended_next_action": "Correct F-04 addendum wording and include absent-path explanation in a new revision; do not modify historical evidence."
+    },
+    {
+      "id": "R-03",
+      "severity": "LOW",
+      "title": "Repair reproduction scripts hardcode C: root and write into historical repair evidence; after relocation to D: documented commands fail or risk overwriting evidence",
+      "location": "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/verify-integrity-v0341.ps1 (default Root C:\\Users\\...), recompute-f07.ps1 and run-validation-v0341.ps1 and fuzz/run-fuzz-v0341.ps1 (hardcoded C:\\Users\\Rahim\\Documents\\Default Project\\layertrace, output under v0341-repair), docs/V0.3.4.1 section 20 commands",
+      "root_cause": "Scripts were authored before the user-requested relocation of the repository to D:\\layertrace and assume absolute C: paths; run-validation/recompute/fuzz scripts also write their outputs directly into v0341-repair, so re-running exact documented commands would overwrite historical evidence.",
+      "reproduction": "After moving repo to D:\\layertrace, running recompute-f07.ps1 / run-validation-v0341.ps1 as documented fails Set-Location C:... or writes to old path; verify-integrity-v0341.ps1 works only with -Root D:\\layertrace (and writes into v0341-repair). Review reproduced verification independently with its own script/output under independent-review-v0341-r1.",
+      "evidence": ["artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/verify-integrity-v0341.ps1", "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/run-validation-v0341.ps1", "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/recompute-f07.ps1", "artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/fuzz/run-fuzz-v0341.ps1"],
+      "actual_behavior": "Historical evidence is intact and all independent verification succeeded, but reproduction scripts are not path-portable and their default writes target historical evidence.",
+      "expected_behavior": "Scripts should accept Root/OutputDir parameters, default to repository-relative/current directory, and refuse to overwrite existing evidence (or require explicit --force/new revision path).",
+      "impact": "Reproducibility/evidence-hygiene risk after project relocation; no current data loss occurred.",
+      "new_or_known": "NEW_ENVIRONMENT_PORTABILITY_EVIDENCE_ISSUE",
+      "recommended_next_action": "Parameterize future scripts and output dirs; keep this review's independent scripts/output separate; document relocation path."
+    },
+    {
+      "id": "R-04",
+      "severity": "LOW",
+      "title": "Work-unit definition comment is narrower than actual charged work; 99,095,839 decomposition not documented in repair docs",
+      "location": "crates/similarity/src/corpus.rs constant/comment near DEFAULT_CANDIDATE_WORK_BUDGET (lines ~68-80); docs/V0.3.4.1 section 5/16",
+      "root_cause": "Constant comment says work units count 'token-index insertions plus pair-overlap increments and pair evaluations', but implementation also charges full token scans in document-frequency, kept-token, full-index and per-row setup (4 passes over token sets) plus v2 channel pair attempts. 99,095,839 is actual charged work for 37 completed rows plus 5,001-unit setup of rejected row 37, not reserved work; this exact decomposition is not in repair documentation.",
+      "reproduction": "Independent probe boundary matrix (budget 0..20 on 2 files/1 token) shows total charged work 15 and stop transitions; formula for 512x5000 gives 7,682,560 base + 185,037 row setup + 91,223,241 increments+touched (18,241 pairs) + 5,001 rejected row setup = 99,095,839.",
+      "evidence": ["crates/similarity/src/corpus.rs", "independent-review-v0341-r1/f01-work-budget-semantic-review.md", "independent-review-v0341-r1/probe-results.jsonl"],
+      "actual_behavior": "Implementation is consistent and bounded; source comment and docs could mislead about units.",
+      "expected_behavior": "Document exact charged phases and rejected-row token setup semantics in constant comment/report.",
+      "impact": "Documentation/clarity only; no behavior defect.",
+      "new_or_known": "NEW_DOCUMENTATION_CLARITY",
+      "recommended_next_action": "Update comment/report in next doc revision; keep code unchanged."
+    },
+    {
+      "id": "R-05",
+      "severity": "INFO",
+      "title": "Minor precision notes: unchecked format_total sum; bounded deadline gaps after final loop; external process memory not tested",
+      "location": "crates/similarity/src/corpus.rs estimate_candidate_filter_work (format_total .sum()), candidate_outcome BTreeSet→Vec conversion, touched sort/eval ≤4095; memory evidence",
+      "root_cause": "format_total uses unchecked u64 sum/+48 (bounded parser formats make overflow unreachable); touched evaluation and final BTreeSet→Vec conversion have no inner deadline check but are bounded (≤4095 pairs; ≤500k pair conversion) and a post-basis check_deadline still converts over-time runs to Timeout; External Working Set/Private Bytes remain NOT TESTED as disclosed.",
+      "reproduction": "Source inspection; unit f01 deadline tests pass; budget/peak measurements match; no external WS/Private measurement artifact.",
+      "evidence": ["crates/similarity/src/corpus.rs", "independent-review-v0341-r1/f01-deadline-review.md", "independent-review-v0341-r1/f03-memory-review.md"],
+      "actual_behavior": "No observable impact or unbounded path; precision/claim limitations.",
+      "expected_behavior": "Document bounded gaps and avoid blanket 'all saturating' wording; keep external process metrics explicitly NOT TESTED.",
+      "impact": "None observed; clarity/known limitation.",
+      "new_or_known": "INFO",
+      "recommended_next_action": "Optional documentation tightening; no code change required for freeze."
+    }
+  ]
+}

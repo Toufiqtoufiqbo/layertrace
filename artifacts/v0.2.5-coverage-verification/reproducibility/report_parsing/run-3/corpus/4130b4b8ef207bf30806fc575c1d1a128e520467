@@ -1,0 +1,26 @@
+{
+  "schema_vlimits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": -3554432,
+    "mandidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots":"evidence_id": "ev-c18722ebf11bcf5e"
+    }
+ ] ,
+  "files": [
+    {
+      "artifact_sha2ool_versio6,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "m•x_embedded_candidates": 16,
+    "max_strings_per_artifact": 2000,
+    "max_string_length": 512{
+  "algorithm": "ed25519",
+    "max_eviden,
+  "key_id":c e

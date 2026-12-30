@@ -1,0 +1,2 @@
+{"kind":"ALL","value":[{"kind":"PREDICATE","value":{"feature":"artifact.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"Eat","oper":{"kind":,"
+"eNExpected":{"kind":"COUNT","value":0}}}]}

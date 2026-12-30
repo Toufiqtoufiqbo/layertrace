@@ -1,0 +1,28 @@
+{
+  "ground_truth_note": "V0.3.1 Ground Truth files were read only; scores are recomputed with fingerprint v2 while labels/splits remain unchanged.",
+  "labels_unchanged": true,
+  "recomputed_pairs_from_same_labels": 425,
+  "recomputed_relation_counts": {
+    "negative_different_toolchain": 218,
+    "same_origin_variant": 36,
+    "same_project_sibling": 46,
+    "similar_structure_same_toolchain": 125
+  },
+  "schema_version": "layertrace.v032.ground-truth-preservation.v1",
+  "splits": {
+    "calibration": 22,
+    "development": 34,
+    "test": 27
+  },
+  "v031_dataset_manifest": "artifacts\\v0.3.1-similarity-evaluation\\dataset\\dataset-manifest.json",
+  "v031_dataset_manifest_sha256": "c0cc6c3517dba1f413be226a2a2ec131ba5621e56c6a7001c017cb32352120df",
+  "v031_ground_truth": "artifacts\\v0.3.1-similarity-evaluation\\ground-truth/ground-truth.json",
+  "v031_ground_truth_generated_pairs": 425,
+  "v031_ground_truth_relation_counts": {
+    "negative_different_toolchain": 218,
+    "same_origin_variant": 36,
+    "same_project_sibling": 46,
+    "similar_structure_same_toolchain": 125
+  },
+  "v031_ground_truth_sha256": "a8bddd0ded3139d20a50a2805c20bacd3a9a50ee273a304264ba5d68f69e893c"
+}

@@ -1,0 +1,12 @@
+﻿=== V0.2.6 Rebuilt Target Section/Counter-PC Layout Audit ===
+captured=2026-12-18T13:49:07.4779486-08:00
+nm=C:\Users\Rahim\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin\nm.exe
+note=hardened runtime validates GNU ld 4-byte end-marker padding; Loaded lines print post-trim counters equal to PCs
+
+pe              counters 3112 (PCs 3109, excess 3) | stop%4=0 pc_end%4=1 expected_pad=3 proof_ok=True | extra span 16 derived 0
+elf             counters 3124 (PCs 3121, excess 3) | stop%4=0 pc_end%4=1 expected_pad=3 proof_ok=True | extra span 16 derived 0
+macho           counters 3124 (PCs 3121, excess 3) | stop%4=0 pc_end%4=1 expected_pad=3 proof_ok=True | extra span 16 derived 0
+layer-engine    counters 30252 (PCs 30252, excess 0) | stop%4=0 pc_end%4=0 expected_pad=0 proof_ok=True | extra span 16 derived 0
+zip_consistency counters 7796 (PCs 7793, excess 3) | stop%4=0 pc_end%4=1 expected_pad=3 proof_ok=True | extra span 16 derived 0
+report_parsing  counters 99360 (PCs 99359, excess 1) | stop%4=0 pc_end%4=3 expected_pad=1 proof_ok=True | extra span 16 derived 0
+graph           counters 27268 (PCs 27265, excess 3) | stop%4=0 pc_end%4=1 expected_pad=3 proof_ok=True | extra span 16 derived 0

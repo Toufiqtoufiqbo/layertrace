@@ -1,0 +1,51 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "si--13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c6gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg9e7a20b6610c2,
+  "algorithm_version": "layertrace.similarity.weighted-jaffective_weight": 0.35,
+      "shared_count": 15,
+      "different_count": 0,
+      "shared_features": [
+        "count_bucket=3",
+        "desc:.data|rw-|sz=10|rel=3|v2r=equal|ent=9",
+        "desc:.edata|r--|sz=7|rel=1|v2r=equal|ent=6",
+        "desc:.idata|rw-|sz=8|rel=1|v2r=equal|ent=6",
+        "desc:.rdata|r--|sz=10|rel=5|v2r=equal|ent=9",
+        "desc:.text|r-x|sz=11|rel=10|v2r=equal|ent=9",
+        "name:.data",
+        "name:.edata",
+        "name:.idata",
+        "name:.rdata",
+        "name:.text",
+        "order=cc702c7e5770ca7e7fec41a6a45f4cca",
+        "perm:r--",
+        "perm:r-x",
+        "perm:rw-"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    },
+    {
+      "name": "imports_exports",
+      "available": true,
+   user33.dll!messageboxa",
+        "exp:entry",
+        "exp:helper",
+    
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",
+      "action": "kept separate from structural tokens",
+      "reason": "whole-file hash answers exact byte identity only and must not drive structural similarity"
+    },
+    {
+      "field": "raw.file_metadata.pe_timestamp",
+      "action": "removed from normalized metadata",
+      "reason": "linker build timestamp is build metadata, not executable structure"
+    },
+    {
+      "field": "raw.file_metadata.entry_point",
+  bution",
+    "relocation-sensitive section bytes are not masked; see normalization records"
+  ]
+}

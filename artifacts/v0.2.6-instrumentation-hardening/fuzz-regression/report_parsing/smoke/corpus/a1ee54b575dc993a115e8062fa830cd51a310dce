@@ -1,0 +1,24 @@
+{
+  "schema_version": "layertrace.report.vZ",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_en/ries": 4096,
+    "ma_xdepth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 1,
+    "evidence_records": 0,
+  "integrity": {
+    "algorithm": "sha256",
+    "value": "c4a4bf86b1663832c3798b8240d06170ac5692c8566cf211614561620b43db9f",
+    "covers": "SHA-256 over the UTF-8 JSOgrity.value set to the empty string"
+  }
+}

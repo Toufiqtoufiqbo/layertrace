@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrac15T13:33:09Z",
+  "input": {
+    "path": "inupt",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 2684{
+  "schema_v@rsion026-0}
+}

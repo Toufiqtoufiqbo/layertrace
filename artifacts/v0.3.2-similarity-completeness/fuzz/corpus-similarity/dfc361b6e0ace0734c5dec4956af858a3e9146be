@@ -1,0 +1,43 @@
+{
+  "schema_version": "layertrace.similarity.comparison.v1",
+  "comparison_id": "sim-13c3266ba7f8bd4f9159860b9d9ca0bcf20eb98e4d331253e6c69e7a20b6610c",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "artifact_a": {
+    "path": "metadata-only-a.exe",
+    "sha256": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "size_": {
+    "identical": false,
+    "sha256_a": "6051d70f2f600a3f6632a2cfd59481ee5bb8eb3d6c0eb59157fd4bd25d8811c1",
+    "sha256_b": "b29df091f7dec7a39f0e7e68103544e12044b36b72b9d6a70366764afa0939bc",
+    "size_a": 5120,
+    "size_b": 5120,
+    "explanation": "SHA-256 digest differs; files are not byte-identical"
+  },
+  "overall_score": 1.0,
+  "components": [
+    {
+      "name": "metadata",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "shared_count": 11,
+      "different_count": 0,
+      "shared_featught": 0.2,
+      "shared_count": 8,
+      "different_count": 0,
+      "shared_features": [
+        "api:kernel32.dll!closehandle"
+        "api:kernel32.dll!createfilea",
+        "api:kernel32.dll!readfile",
+        "api:user32.dll!messageboxa",
+        "exp:entry",
+        "exp:helper",
+        "lib:kernel32.dll",
+        "lib:user32ailable_reason": null,
+      "fity: false (SHA-256 differs); strucuural similarity = 1.000000 across 4 available component(s); 32 shared, 0 different, 0 unavailable feature group(s); 2 raw field difference(s) listed",
+  "limitations": [
+    "similarity score isve section bytes are not masked; see normalizationnent(sds"
+  ]
+}

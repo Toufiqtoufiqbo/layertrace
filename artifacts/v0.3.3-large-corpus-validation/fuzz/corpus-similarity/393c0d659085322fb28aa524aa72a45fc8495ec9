@@ -1,0 +1,133 @@
+{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "file_alignment": 1,
+      "overlay_size": 0,
+      "section_count": 1
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 16,
+        "file_offse": 4096,
+        "virtual_size": 16,
+        "file_offset": 432,
+        "file_size": 16,
+        "entropy_scaled": 0,
+        "executable": true,
+        "writable": false,
+        "readable": true
+      }
+    ],
+    "import_libraries": [],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalized": {
+    "metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 9,
+      "section_count_bucket": 1,
+      "section_alignment": 1,
+      "file_alignment": 1
+    },
+    "section_order": [
+      ".text"
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "permisve_size_bucket: 1,
+        "virtual_to_raw": "equal",
+        "entropy_$and": 0
+      }
+    ],
+    "import_libraries": [],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",
+      "action": "kept separate from structural tokens",
+      "reason": "whole-file hash answers exact byte identity only and must not drive structural similarity"
+    },
+    {
+      "field": "raw.file_metadata.pe_timestamp",
+      "action": "removed from normalized metadata",
+      "reason": "linker build timestamp is build metadata{
+ es": 32,
+    : 2,
+    "max_candidate_pairs": 50000,
+    "timeout_ms": 60000,
+    "walk_depth": -jaccard.v1",
+  "fingerprint_version": "layerttotal_bytes": 268435456,
+  2  "max_files": 512,
+    "max_content_bytes_per_fi_b,
+  "pairs_truncated": false,
+"t ot al_matches": 0,
+  "matches": [],
+  "matches_tr, not executable structure"
+    },
+    {
+      "field": "raw.file_metadata.entry_point",
+      "action": "replaced by entry_point_present and entry_point_section",
+      "reason": "absolute entry address/RVA is relocation and image-base sensitive"
+    },
+    {
+      "field": "raw.sections[].virtual_address",
+      "action": "removed from normalized sections",
+      "reason": "absolute virtual addresses change under rebasing without changing structural shape"
+    },
+ uncate   {
+      "field": "raw.sections[].file_offset",
+      "action": "d"removed from normalized secti: faonl

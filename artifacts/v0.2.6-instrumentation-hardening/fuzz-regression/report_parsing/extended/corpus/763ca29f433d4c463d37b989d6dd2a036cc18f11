@@ -1,0 +1,28 @@
+{
+  "s2chema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LaygtaperTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "genagnostics": [],
+  "summary": {
+    "files_analyzed": 0,
+    "layers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "coharactenfirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "truncatol_version":  "0.1.3",
+    "records":  [
+                    {
+      }
+  ],
+  "layers"
+{
+  "schema_version": "l   "name":se
+    "elimd

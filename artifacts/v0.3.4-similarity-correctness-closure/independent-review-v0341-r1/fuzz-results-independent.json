@@ -1,0 +1,39 @@
+﻿{
+    "schema_version":  "layertrace.v0341.review.fuzz-results.v1",
+    "platform_note":  "Windows x86-64 GNU/libFuzzer; no Linux/ASan/MSVC claim",
+    "binary":  "independent-review-v0341-r1/fuzz/similarity-v0341-review.exe",
+    "binary_sha256":  "545e742a12029b3def1a2ab698b29e7041fbe869459ad21424c25430fb252d6a",
+    "binary_bytes":  36152373,
+    "libfuzzer_archive_sha256":  "b9b23edfc2ab8dbcb240b7aa863bf863a1869a65a5390471c5d386a8d7e3c72b",
+    "smoke":  {
+                  "command":  "-runs=500 -rss_limit_mb=2048 -timeout=25 -seed=1 -artifact_prefix=D:/v0341-review-fuzz-run/smoke-artifacts/ \"D:\\v0341-review-fuzz-run\\smoke-corpus\"",
+                  "exit_code":  0,
+                  "duration_s":  4.21,
+                  "seed_files":  24,
+                  "corpus_files_after":  202,
+                  "artifact_files":  0,
+                  "directed_seed_present":  true
+              },
+    "campaign":  {
+                     "command":  "-max_total_time=120 -rss_limit_mb=2048 -timeout=25 -seed=1 -print_final_stats=1 -artifact_prefix=D:/v0341-review-fuzz-run/artifacts/ \"D:\\v0341-review-fuzz-run\\corpus-similarity\"",
+                     "exit_code":  0,
+                     "duration_s":  121.21,
+                     "executions":  19192,
+                     "average_exec_per_sec":  158,
+                     "new_units_added":  727,
+                     "number_of_pcs":  77279,
+                     "coverage_cov":  7781,
+                     "coverage_ft":  15938,
+                     "peak_rss_mb":  49,
+                     "external_peak_working_set_mb":  49.059,
+                     "prior_v031_corpus_files":  1874,
+                     "seed_files_after_copy":  1886,
+                     "corpus_files_after":  2565,
+                     "directed_seed_present":  true,
+                     "crashes":  0,
+                     "timeouts":  0,
+                     "oom":  0,
+                     "artifact_files":  0,
+                     "status":  "PASSED"
+                 }
+}

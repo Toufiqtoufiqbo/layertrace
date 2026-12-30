@@ -1,0 +1,11 @@
+{
+    "rizetool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evact_sha256":  "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+                        "evidence_type":  "FILEYP_TE_DETECTED",
+                        "description":  "D-8 text: valid UTFÕ8 with no significant cors",
+                        "detection_method":  "content-heuristic",
+                        "confidence":  "PROBABLE",
+                        "tool_v   ]
+}

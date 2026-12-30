@@ -1,0 +1,28 @@
+﻿PHASE1_COMMAND_LOG
+COMMAND: cargo test -p layertrace-detection --test rule_model_validation
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.56s
+     Running tests\rule_model_validation.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/67569150f35c28d4\out\rule_model_validation-67569150f35c28d4.exe)
+
+running 17 tests
+test approved_five_rules_are_defined_validated_and_not_active ... ok
+test condition_count_and_depth_limits_are_enforced ... ok
+test contradictory_definitions_are_rejected ... ok
+test duplicate_rule_ids_are_rejected ... ok
+test empty_conditions_and_empty_all_any_are_rejected ... ok
+test historical_rule_versions_are_allowed_but_only_one_active_per_rule_id ... ok
+test inactive_rules_are_skipped_while_active_synthetic_rule_runs ... ok
+test invalid_operator_types_are_rejected ... ok
+test invalid_rule_ids_are_rejected ... ok
+test invalid_version_missing_name_and_description_are_rejected ... ok
+test provenance_compatibility_and_rule_count_limits_are_validated ... ok
+test rule_status_serialization_and_inactive_statuses_are_explicit ... ok
+test unknown_and_empty_required_features_are_rejected ... ok
+test unknown_feature_value_does_not_crash_and_catalog_unknown_is_explicit ... ok
+test unsupported_and_missing_formats_are_rejected ... ok
+test valid_rule_passes_validation_and_registry ... ok
+test validation_diagnostics_are_sorted_unique_and_reproducible ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+EXIT_CODE=0

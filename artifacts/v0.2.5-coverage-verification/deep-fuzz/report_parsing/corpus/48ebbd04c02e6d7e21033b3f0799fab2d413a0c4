@@ -1,0 +1,69 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "evidence_id":  "ev-c18721ebfA11boathcf5e",
+         "artifact_sha256":  "ef09a6241dd822a5ee9cd29efuuuuuuuuuuuuuuuuuuuuuuuuuuuuuc03e9e4f8a7a2,r149d4d",
+                        "evidence_type":  "FILE_TYPE_DETECTED",
+                        "description":  "Detect-d UTF-8 text: valid UTF-8 with no significant control characters",
+                        "detection_method":  "content-heuristic",
+                            "size": 35,
+      "kind": "UTF8_TEXT",
+      "evidence_id": "ev-c18721ebf11bcf5e"
+    }
+  ],
+  "files": [
+    {
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "layer_id": "L0001",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF8_TEXT",
+      "mime": "text/plain",
+      "detection_description": "valid UTF-8 with no significant control characters",
+      "detection_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "display_name": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+      "kind": "UTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  "evidence": {
+    "tool_version": "0.1.3",
+    "records": [
+      {
+        "evidence_id": "ev-c18721ebf11bcf5e",
+        "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected UTF-8 text: valid UTF-8 with no significant control characters",
+        "detection_method": "content-heuristic",
+        "confidence": "PROBABLE",
+        "tool_version": "0.1.3"
+      }
+    ]
+  },
+  "operations": [],
+  "diagnostics": [],
+  "summary": {
+    "files_analyzed": 1,
+    "layers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "confirmed": 0,
+    "probable": 1,
+    "unver               ]
+}

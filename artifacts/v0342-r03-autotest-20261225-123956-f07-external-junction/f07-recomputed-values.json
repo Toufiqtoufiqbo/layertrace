@@ -1,0 +1,33 @@
+﻿{
+    "schema_version":  "layertrace.v0342.portable-f07-recompute.v1",
+    "captured":  "2026-12-25T12:40:11.2793989-08:00",
+    "script":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\recompute-f07-portable-v2.ps1",
+    "repo_root":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space",
+    "source":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\filter-v2-rootcause.json",
+    "skipped_pairs":  93,
+    "kept_pairs":  27,
+    "shared_chunk_count":  {
+                               "min":  6,
+                               "max":  23,
+                               "mean":  9.7957
+                           },
+    "descriptor_jaccard_skipped_score_ge_0_50":  {
+                                                     "count":  64,
+                                                     "min":  0.16,
+                                                     "max":  0.8947,
+                                                     "mean":  0.4832
+                                                 },
+    "descriptor_jaccard_skipped_score_ge_0_75":  {
+                                                     "count":  26,
+                                                     "min":  0.7143,
+                                                     "max":  0.8947,
+                                                     "mean":  0.8225
+                                                 },
+    "kept_rare_token_kind_breakdown":  {
+                                           "chunk_only":  13,
+                                           "chunk_and_descriptor":  8,
+                                           "descriptor_only":  6,
+                                           "other":  0,
+                                           "total":  27
+                                       }
+}

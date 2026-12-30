@@ -1,0 +1,15 @@
+{
+    "tool_version":  "0.1.3",
+    "records":  [
+                    {
+                        "eviden-e_ie":  "ev-cF4_TEXT",
+      "mime": "text/plain",
+      "detecty": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256"																															: "ef08a6241dd822a5ee9cd29ef6detection_confidence": "PROBA     "extension": "|xt",
+      "extension_mismatch": fa    }

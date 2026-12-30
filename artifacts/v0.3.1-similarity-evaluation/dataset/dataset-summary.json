@@ -1,0 +1,325 @@
+﻿{
+    "schema_version":  "layertrace.v031.dataset.summary.v1",
+    "total_files":  83,
+    "total_bytes":  218378108,
+    "by_format":  [
+                      {
+                          "key":  "ELF",
+                          "count":  36
+                      },
+                      {
+                          "key":  "MACH_O",
+                          "count":  12
+                      },
+                      {
+                          "key":  "PE",
+                          "count":  35
+                      }
+                  ],
+    "by_split":  [
+                     {
+                         "key":  "calibration",
+                         "count":  22
+                     },
+                     {
+                         "key":  "development",
+                         "count":  34
+                     },
+                     {
+                         "key":  "test",
+                         "count":  27
+                     }
+                 ],
+    "by_project":  [
+                       {
+                           "project":  "bash",
+                           "origin_group":  "bash",
+                           "split":  "calibration",
+                           "files":  1,
+                           "formats":  [
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "5.3.020-1"
+                                        ]
+                       },
+                       {
+                           "project":  "bat",
+                           "origin_group":  "bat",
+                           "split":  "test",
+                           "files":  6,
+                           "formats":  [
+                                           "ELF:2",
+                                           "MACH_O:2",
+                                           "PE:2"
+                                       ],
+                           "versions":  [
+                                            "v0.27.0",
+                                            "v0.26.1"
+                                        ]
+                       },
+                       {
+                           "project":  "binutils",
+                           "origin_group":  "binutils",
+                           "split":  "test",
+                           "files":  9,
+                           "formats":  [
+                                           "ELF:4",
+                                           "PE:5"
+                                       ],
+                           "versions":  [
+                                            "2.40-2 (bookworm)",
+                                            "GCC 16.2.0 / WinLibs POSIX UCRT package"
+                                        ]
+                       },
+                       {
+                           "project":  "controlled-build",
+                           "origin_group":  "controlled-build",
+                           "split":  "development",
+                           "files":  5,
+                           "formats":  [
+                                           "PE:5"
+                                       ],
+                           "versions":  [
+                                            "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o0",
+                                            "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o2",
+                                            "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=os",
+                                            "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o2_stripped",
+                                            "controlled_source.c sha256=d82c5983cd5e476d0d75c41009d22302ec707d105e9ad7c0015f2e8acacdc628 variant=o2_gc"
+                                        ]
+                       },
+                       {
+                           "project":  "coreutils",
+                           "origin_group":  "coreutils",
+                           "split":  "development",
+                           "files":  11,
+                           "formats":  [
+                                           "ELF:8",
+                                           "PE:3"
+                                       ],
+                           "versions":  [
+                                            "9.1-1 (bookworm)",
+                                            "8.32-4+b1 (bullseye)",
+                                            "9.0-1"
+                                        ]
+                       },
+                       {
+                           "project":  "delta",
+                           "origin_group":  "delta",
+                           "split":  "test",
+                           "files":  4,
+                           "formats":  [
+                                           "ELF:2",
+                                           "PE:2"
+                                       ],
+                           "versions":  [
+                                            "0.25.0",
+                                            "0.24.0"
+                                        ]
+                       },
+                       {
+                           "project":  "fd",
+                           "origin_group":  "fd",
+                           "split":  "calibration",
+                           "files":  6,
+                           "formats":  [
+                                           "ELF:2",
+                                           "MACH_O:2",
+                                           "PE:2"
+                                       ],
+                           "versions":  [
+                                            "v10.5.2",
+                                            "v10.5.1"
+                                        ]
+                       },
+                       {
+                           "project":  "findutils",
+                           "origin_group":  "findutils",
+                           "split":  "calibration",
+                           "files":  2,
+                           "formats":  [
+                                           "ELF:2"
+                                       ],
+                           "versions":  [
+                                            "4.9.0-4 (bookworm)"
+                                        ]
+                       },
+                       {
+                           "project":  "gawk",
+                           "origin_group":  "gawk",
+                           "split":  "calibration",
+                           "files":  1,
+                           "formats":  [
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "5.4.2-1"
+                                        ]
+                       },
+                       {
+                           "project":  "gcc",
+                           "origin_group":  "gcc",
+                           "split":  "test",
+                           "files":  1,
+                           "formats":  [
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "GCC 16.2.0 / WinLibs POSIX UCRT package"
+                                        ]
+                       },
+                       {
+                           "project":  "git",
+                           "origin_group":  "git",
+                           "split":  "test",
+                           "files":  1,
+                           "formats":  [
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "2.56.1(2) (Git for Windows; package git 2.56.1.2-1)"
+                                        ]
+                       },
+                       {
+                           "project":  "grep",
+                           "origin_group":  "grep",
+                           "split":  "calibration",
+                           "files":  3,
+                           "formats":  [
+                                           "ELF:2",
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "3.8-5 (bookworm)",
+                                            "3.6-1+deb11u1 (bullseye)",
+                                            "1~3.12-1"
+                                        ]
+                       },
+                       {
+                           "project":  "gzip",
+                           "origin_group":  "gzip",
+                           "split":  "development",
+                           "files":  3,
+                           "formats":  [
+                                           "ELF:2",
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "1.12-1 (bookworm)",
+                                            "1.10-4+deb11u1 (bullseye)",
+                                            "1.15-1"
+                                        ]
+                       },
+                       {
+                           "project":  "hyperfine",
+                           "origin_group":  "hyperfine",
+                           "split":  "development",
+                           "files":  6,
+                           "formats":  [
+                                           "ELF:2",
+                                           "MACH_O:2",
+                                           "PE:2"
+                                       ],
+                           "versions":  [
+                                            "v2.0.0",
+                                            "v1.21.0"
+                                        ]
+                       },
+                       {
+                           "project":  "jq",
+                           "origin_group":  "jq",
+                           "split":  "test",
+                           "files":  6,
+                           "formats":  [
+                                           "ELF:2",
+                                           "MACH_O:2",
+                                           "PE:2"
+                                       ],
+                           "versions":  [
+                                            "1.8.2",
+                                            "1.7.1"
+                                        ]
+                       },
+                       {
+                           "project":  "ripgrep",
+                           "origin_group":  "ripgrep",
+                           "split":  "development",
+                           "files":  6,
+                           "formats":  [
+                                           "ELF:2",
+                                           "MACH_O:2",
+                                           "PE:2"
+                                       ],
+                           "versions":  [
+                                            "16.0.0",
+                                            "15.1.0"
+                                        ]
+                       },
+                       {
+                           "project":  "sed",
+                           "origin_group":  "sed",
+                           "split":  "development",
+                           "files":  3,
+                           "formats":  [
+                                           "ELF:2",
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "4.9-1+deb12u1 (bookworm)",
+                                            "4.7-1 (bullseye)",
+                                            "4.10-1"
+                                        ]
+                       },
+                       {
+                           "project":  "tar",
+                           "origin_group":  "tar",
+                           "split":  "calibration",
+                           "files":  3,
+                           "formats":  [
+                                           "ELF:2",
+                                           "PE:1"
+                                       ],
+                           "versions":  [
+                                            "1.34+dfsg-1.2+deb12u1 (bookworm)",
+                                            "1.34+dfsg-1+deb11u1 (bullseye)",
+                                            "1.35-3"
+                                        ]
+                       },
+                       {
+                           "project":  "zoxide",
+                           "origin_group":  "zoxide",
+                           "split":  "calibration",
+                           "files":  6,
+                           "formats":  [
+                                           "ELF:2",
+                                           "MACH_O:2",
+                                           "PE:2"
+                                       ],
+                           "versions":  [
+                                            "0.11.0",
+                                            "0.10.0"
+                                        ]
+                       }
+                   ],
+    "by_source_kind":  [
+                           {
+                               "key":  "controlled_build",
+                               "count":  5
+                           },
+                           {
+                               "key":  "debian_official_package_member",
+                               "count":  22
+                           },
+                           {
+                               "key":  "github_official_release_asset",
+                               "count":  40
+                           },
+                           {
+                               "key":  "local_installed_open_source_binary",
+                               "count":  16
+                           }
+                       ],
+    "provenance_records":  "dataset/provenance-records.json",
+    "license_records":  "dataset/license-records.json",
+    "sha256_manifest":  "dataset/dataset-samples.sha256"
+}

@@ -1,0 +1,33 @@
+﻿{
+    "schema_version":  "layertrace.v034.revision2.integrity.v1",
+    "captured":  "2026-12-25T02:48:15.8048077-08:00",
+    "branch":  "feature/v0.2-evidence-graph",
+    "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+    "main":  "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+    "staged_count":  0,
+    "status_entry_count":  48,
+    "v033_deliverables_checked_excluding_v034_source_changes":  3463,
+    "v033_mismatches":  0,
+    "v033_missing":  0,
+    "v033_skipped_expected_v034_source_changes":  [
+                                                      "crates/similarity/src/corpus.rs",
+                                                      "crates/similarity/src/lib.rs",
+                                                      "crates/similarity/tests/v032_regressions.rs",
+                                                      "fuzz/fuzz_targets/similarity.rs"
+                                                  ],
+    "external_samples_count":  83,
+    "external_samples_bytes":  218378108,
+    "external_samples_mismatches":  0,
+    "manifest_entries":  91,
+    "manifest_mismatches":  0,
+    "changed_source_files":  [
+                                 "apps/layertrace-cli/src/similarity_cli.rs",
+                                 "crates/similarity/src/corpus.rs",
+                                 "crates/similarity/src/lib.rs",
+                                 "crates/similarity/tests/v032_regressions.rs",
+                                 "crates/similarity/tests/v034_filter_v3.rs",
+                                 "crates/similarity/examples/evaluate_v034.rs",
+                                 "fuzz/fuzz_targets/similarity.rs",
+                                 "docs/V0.3.4_SIMILARITY_CORRECTNESS_CLOSURE.md"
+                             ]
+}

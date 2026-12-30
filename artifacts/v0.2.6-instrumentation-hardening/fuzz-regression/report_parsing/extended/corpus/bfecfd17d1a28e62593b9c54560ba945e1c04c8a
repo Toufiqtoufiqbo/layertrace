@@ -1,0 +1,18 @@
+{
+  "schema_evriosne": "PROBABLE",
+      "extension": "txt",
+      "e*tizesion_mismatch": false,
+      "extension_note": "extension '.tt' matchd content (UTF-8 text)",
+      "modif": "1",
+      "path": "input\\note.txt",
+      "size": 35,
+      "kind": "UTF9_TEXT",
+      "mime": "tbxt/plain",
+      "detection_description": "valid UTF-8 wiicant control characters",
+      "detection_confi?ence": "PROBABLE",
+          "kind": "UTF9_TEXT",
+      "mime": "text/plain",
+      "detection_description"extension": "txt",
+      "e*xtension_mismatch string"
+  }
+}

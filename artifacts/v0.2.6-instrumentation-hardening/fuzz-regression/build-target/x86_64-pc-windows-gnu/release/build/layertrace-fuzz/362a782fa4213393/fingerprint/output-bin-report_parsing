@@ -1,0 +1,1 @@
+{"$message_type":"unused_extern","lint_level":"force-warn","unused_extern_names":["layertrace_binary_analysis","layertrace_core","layertrace_file_intelligence","layertrace_investigation_graph","layertrace_layer_engine"]}

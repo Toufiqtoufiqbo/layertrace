@@ -1,0 +1,5 @@
+﻿[2026-12-18T13:42:24.9776644-08:00] START mode=extended targets=pe,elf,macho,zip_consistency,layer-engine,report_parsing,graph
+[2026-12-18T13:48:02.1863464-08:00] DONE mode=extended target=layer-engine exit=0 dur=302.03s cov=2332 ft=12544 init_cov=2280 init_ft=12392 counters=30252 pcs=30252 extra=0 exec=767987 exec/s=2551 new=912 files=8938->9850 bytes=2161536->2484949 peakWS=42.6MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T13:54:03.2648412-08:00] DONE mode=extended target=report_parsing exit=0 dur=302.43s cov=4327 ft=9581 init_cov=4280 init_ft=9385 counters=99359 pcs=99359 extra=0 exec=866991 exec/s=2880 new=2067 files=15102->17169 bytes=6537910->7208155 peakWS=45.2MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T13:59:59.0621781-08:00] DONE mode=extended target=graph exit=0 dur=302.34s cov=7254 ft=22716 init_cov=7233 init_ft=22521 counters=27265 pcs=27265 extra=0 exec=386037 exec/s=1282 new=1244 files=12464->13708 bytes=51130166->53821433 peakWS=63.3MB crashes=0 timeouts=0 oom=0 status=EXECUTED AND PASSED
+[2026-12-18T13:59:59.0691594-08:00] ALL DONE mode=extended targets=3

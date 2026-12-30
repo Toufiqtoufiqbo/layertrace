@@ -1,0 +1,92 @@
+{
+  "schema_version": "layertrace.v0341.findings-after-repair.v1",
+  "reviewed_findings_source": "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/findings.json",
+  "repair_verdict": "REPAIR PASSED WITH LIMITATIONS",
+  "findings": [
+    {
+      "id": "F-01",
+      "original_severity": "HIGH",
+      "final_status": "RESOLVED",
+      "summary": "Candidate generation now has a deterministic work budget (DEFAULT_CANDIDATE_WORK_BUDGET=100,000,000 units), periodic deadline checks inside token-index build, document-frequency/kept-token loops, v2 channel pair loops, row-increment loops and Jaccard row evaluation (interval <= 4096 work units/tokens). Production maps deadline_exceeded to SimilarityError::Timeout; work-budget exhaustion produces explicit PARTIAL result with CANDIDATE_WORK_BUDGET reason and never sets candidate_enumeration_truncated.",
+      "code_changes": ["crates/similarity/src/corpus.rs: CandidateWorkState, select_candidate_pairs_v4_core, build_candidate_basis deadline/work wiring, envelope fields candidate_work_budget/candidate_work_units/candidate_work_budget_exhausted, validation"],
+      "regression_tests": ["corpus::v0341_tests::v4_deadline_is_checked_immediately_and_inside_expensive_loops", "corpus::v0341_tests::v4_work_budget_exhaustion_during_rows_is_bounded_and_not_cap_truncation", "v0341_filter_v4::f01_work_budget_exhaustion_is_explicit_and_never_candidate_truncation"],
+      "evidence": ["v0341-repair/f01-deadline-tests.log", "v0341-repair/f01-work-budget-test.log", "v0341-repair/f01-performance-results.csv", "v0341-repair/f01-probe-raw.jsonl"],
+      "measured_result": "Historical 300 files/1000 tokens: v2 120.686 ms, v4 489.941 ms complete (44,850 pairs, 46,096,650 work units, no exhaustion). 512 files/5000 tokens: 654,080,000 contributions; v4 stops at 99,095,839 work units / 2,905.566 ms with work_budget_exhausted=true, cap_truncated=false, 18,241 partial pairs. Low-Jaccard 1001 files: 26.058 ms, 0 pairs, no false truncation.",
+      "remaining_note": "Work budget is deterministic and verified; default allows all documented V0.3.4 datasets to complete (real corpus 780,656 units). Deadline uses real wall clock in production and fake deterministic closure in unit tests."
+    },
+    {
+      "id": "F-02",
+      "original_severity": "HIGH",
+      "final_status": "RESOLVED",
+      "summary": "Intermediate overlap map removed entirely. Candidate selection evaluates exact Jaccard row-at-a-time in a dense Vec<u32>; candidate cap is checked only on deduplicated eligible pairs in deterministic order. candidate_enumeration_truncated is true iff an eligible pair was dropped due to candidate cap. Work/deadline stops are separate flags/reasons.",
+      "code_changes": ["crates/similarity/src/corpus.rs: row-at-a-time exact overlap evaluation, add_candidate_pair_v4, CandidateSelectionOutcome, v4 cap/work/deadline flags"],
+      "regression_tests": ["v0341_filter_v4::f02_case_a_1001_files_low_jaccard_is_not_falsely_truncated", "v0341_filter_v4::f02_case_b_32_identical_cap_495_returns_495_and_reports_cap_truncation", "v0341_filter_v4::f05_case_c_6_files_profiles_cap14_returns_two_profile_pairs_without_partial", "v0341_filter_v4::f02_case_d_exact_cap_and_deterministic_overflow_selection"],
+      "evidence": ["v0341-repair/f02-candidate-cap-regressions.log", "v0341-repair/f01-probe-raw.jsonl", "v0341-repair/f01-performance-results.csv"],
+      "measured_result": "Case A 1001 files low Jaccard cap 500000: v4 0 pairs, cap_truncated=false, work_exhausted=false (26 ms). Case B 32 identical cap495: v4 returns exactly 495 deterministic pairs, cap_truncated=true; cap496/497 returns 496 and cap_truncated=false. Case C 6 files/profiles p0,p1,p2,p3,p0,p1 cap14: v4 returns [(0,4),(1,5)], cap_truncated=false; historical v3 returns same 2 pairs with false truncated=true. Case E cap100/300 identical: 100 pairs, cap_truncated=true, stops after 1,201,800 work units.",
+      "remaining_note": "Candidate cap selection deterministic: v2 channel order then lexicographic (i,j) Jaccard order; repeated runs identical."
+    },
+    {
+      "id": "F-03",
+      "original_severity": "MEDIUM",
+      "final_status": "RESOLVED_WITH_DOCUMENTED_ESTIMATE_LIMITATION",
+      "summary": "estimate_candidate_filter_work now charges min(same_format_pairs, 500000)*96 B for the candidate BTreeSet + transient Vec, row counts vector 16 B/file, token maps multiplier 4; all saturating arithmetic; intermediate overlap map accounting removed. Measured real v4 accounted peaks 77,761,000 B (CREATED) / 77,763,332 B (REUSED), 14.48% of 512 MiB. Tight budget rejects explicitly, no leftovers, exact-peak budget succeeds.",
+      "code_changes": ["crates/similarity/src/corpus.rs: estimate_candidate_filter_work_parts, estimate_candidate_filter_work"],
+      "regression_tests": ["corpus::v0341_tests::candidate_work_estimate_accounts_candidate_cap_and_saturates", "v0341_filter_v4::f03_memory_budget_reserves_candidate_bound_upfront_and_releases_cleanly"],
+      "evidence": ["v0341-repair/f03-memory-accounting-results.json", "v0341-repair/f03-memory-regression.log", "v0341-repair/validation/memory_budget_1_rejected_v4.stderr.log"],
+      "measured_result": "Peak accounted: create 77,761,000 B, reuse 77,763,332 B (14.48% of 512 MiB); budget 1 exits 6 with MemoryBudgetExceeded; budget equal to reused peak succeeds; snapshot dir empty after failed tight budget.",
+      "remaining_note": "Accounting remains a conservative estimate (not exact every-byte measurement); parser/allocator slack L2 unaccounted; External Working Set/Private Bytes NOT TESTED; no hard process-wide memory limit claimed."
+    },
+    {
+      "id": "F-04",
+      "original_severity": "MEDIUM",
+      "final_status": "RESOLVED",
+      "summary": "Independent V0.3.4.1 integrity verifier reproduces old 4-file exclusion claim as 3,463 checked / 1 mismatch (CLI file) and correct 5-file exclusion as 3,462 checked / 0 mismatch / 0 missing / 0 unreadable. Historical manifests untouched; new correction includes full checked-file hash list, exclusion reasons, method and exact command.",
+      "code_changes": ["No production source change; new artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/verify-integrity-v0341.ps1 and f04-integrity-correction.json; correction addendum in docs/V0.3.4.1_CORRECTNESS_RESOURCE_CONTROL_REPAIR.md"],
+      "regression_tests": ["verify-integrity-v0341.ps1 execution (integration/integrity gate H)"],
+      "evidence": ["v0341-repair/f04-integrity-correction.json", "v0341-repair/integrity-report.json", "v0341-repair/verify-integrity-v0341.ps1"],
+      "measured_result": "v033 corrected: 3462 checked, 0 mismatches/missing/unreadable; old claim reproduced: 3463/1; revision2 preserved 85 entries 0 mismatches; independent-review-r1 manifest 34 entries 0 mismatches; external samples 83/218,378,108 bytes 0 mismatches.",
+      "remaining_note": "Old historical report/integrity-v034.json remain unmodified and their errata recorded in the new correction addendum."
+    },
+    {
+      "id": "F-05",
+      "original_severity": "MEDIUM",
+      "final_status": "RESOLVED",
+      "summary": "Fuzz target switched to corrected v4 API; assertion now checks candidate_cap_truncated => pairs.len()==cap (which holds for corrected semantics), work budget exhaustion <= budget and not cap truncation, no deadline, same-format/determinism, v2 containment in unbounded v4. Added directed regression test for 6-file/cap14 case and a new fuzz seed candidate-v041-6files-cap14.bin.",
+      "code_changes": ["fuzz/fuzz_targets/similarity.rs sections 2c v4 coverage", "fuzz/seeds/similarity/candidate-v041-6files-cap14.bin (new)", "crates/similarity/tests/v0341_filter_v4.rs f05_case_c"],
+      "regression_tests": ["v0341_filter_v4::f05_case_c_6_files_profiles_cap14_returns_two_profile_pairs_without_partial", "fuzz smoke 500 runs", "fuzz campaign 120s"],
+      "evidence": ["v0341-repair/f05-fuzz-regression.log", "v0341-repair/fuzz-results.json", "v0341-repair/fuzz/similarity-120s.log"],
+      "measured_result": "Fuzz build exit 0; smoke 500 runs exit 0, 4.37s, 0 artifacts; campaign 121.33s, 14,845 executions, 122 exec/s, 0 crashes/timeouts/OOM/artifacts; new seed present in smoke/corpus; binary SHA-256 recorded.",
+      "remaining_note": "Windows x86-64 GNU only; no Linux/ASan/MSVC claim; short campaign is not proof of absence of all defects."
+    },
+    {
+      "id": "F-06",
+      "original_severity": "MEDIUM",
+      "final_status": "RESOLVED",
+      "summary": "New filter version layertrace.candidate-filter.v4 and basis INDEXED_V4_EVIDENCE_BLOCKS for production; historical v2/v3 saved result documents still validate with their original INDEXED_V2_EVIDENCE_BLOCKS basis. Added exhaustive_search: Option<bool> (new results Some(mode==Complete && complete_search); historical None) and documented complete_search as declared search basis completeness (candidate basis for INDEXED), not exhaustive. Old v2/v3 snapshots and v3 cursor rejected explicitly without overwrite (snapshot) and InvalidCursor (cursor).",
+      "code_changes": ["crates/similarity/src/corpus.rs: constants, SearchMode::candidate_basis, envelope exhaustive_search/candidate_work fields, validation historical basis/filter matrix", "apps/layertrace-cli/src/similarity_cli.rs: v4 help + output fields", "crates/similarity/tests/v032_regressions.rs, v034_filter_v3.rs version/basis assertions"],
+      "regression_tests": ["v0341_filter_v4::f06_candidate_basis_filter_identity_and_exhaustive_metadata", "workspace historical CLI tests v032/v033", "run-validation-v0341.ps1 old snapshot/cursor rejection cases"],
+      "evidence": ["v0341-repair/f06-metadata-compatibility.log", "v0341-repair/snapshot-cursor-compatibility.json", "v0341-repair/validation/real_indexed_v4.out.json", "v0341-repair/validation/real_complete_v4.out.json"],
+      "measured_result": "real INDEXED: basis INDEXED_V4_EVIDENCE_BLOCKS, filter v4, complete_search=true, exhaustive_search=false, skipped=471; real COMPLETE: basis ALL_SAME_FORMAT_PAIRS, complete_search=true, exhaustive_search=true, 1291 pairs. v2 snapshot rejected exit4 hash preserved; v3 snapshot rejected exit4 hash preserved; archived v3 cursor rejected exit4 InvalidCursor 'different search mode, threshold, filter version or limits'.",
+      "remaining_note": "complete_search retains historical semantics (basis complete) with exhaustive_search added to disambiguate; historical reports remain readable."
+    },
+    {
+      "id": "F-07",
+      "original_severity": "LOW",
+      "final_status": "RESOLVED",
+      "summary": "Raw root-cause evidence re-aggregated and corrections recorded without modifying historical V0.3.4 document: shared_chunk_count min6/max23/mean9.80; skipped desc_jaccard >=0.50 range 0.1600-0.8947 (n64), >=0.75 range 0.7143-0.8947 (n26); 27 kept rare-token kinds chunk_only=13, chunk+desc=8, desc_only=6 (21 have rare chunk, all 27 have >=1 rare token).",
+      "code_changes": ["docs/V0.3.4.1_CORRECTNESS_RESOURCE_CONTROL_REPAIR.md correction addendum; artifacts/v0.3.4-similarity-correctness-closure/v0341-repair/f07-documentation-corrections.csv; recompute-f07.ps1"],
+      "regression_tests": ["Raw evidence recompute script (f07-documentation-corrections.csv and f07-recomputed-values.json)"],
+      "evidence": ["v0341-repair/f07-documentation-corrections.csv", "v0341-repair/f07-recomputed-values.json", "v0341-repair/recompute-f07.ps1"],
+      "measured_result": "Values recomputed from revision2-investigation/filter-v2-rootcause.json; engineering conclusion unchanged (classification B, recall metrics unchanged).",
+      "remaining_note": "Historical V0.3.4 report itself was intentionally not edited; readers must consult the V0.3.4.1 correction addendum."
+    }
+  ],
+  "residual_limitations": [
+    "Filter v4 remains heuristic; synthetic ELF still skips 628 positive >=0.50 pairs and expanded ELF 564; COMPLETE remains exhaustive reference.",
+    "Compiler-family diversity remains BLOCKED: only GCC 16.2.0/GNU binutils 2.47/rustc installed; 16 variants are flag/strip/linker/driver variants.",
+    "Memory accounting is deterministic conservative estimate, not exact byte measurement; External Working Set/Private Bytes NOT TESTED; no hard process memory limit.",
+    "Snapshot/cursor integrity digests are unkeyed SHA-256, not MAC/authentication; symlink CLI probe NOT TESTED; concurrent access unsupported/untested.",
+    "Platform scope Windows x86-64 GNU only; no Linux/ASan/MSVC validation.",
+    "complete_search retains basis-complete semantics for INDEXED; exhaustive_search distinguishes exhaustive mode, historical documents have None."
+  ]
+}

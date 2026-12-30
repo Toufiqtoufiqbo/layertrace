@@ -1,0 +1,151 @@
+{
+  "format_counts": {
+    "ELF": 36,
+    "MACH_O": 12,
+    "PE": 35
+  },
+  "note": "Offline V0.3.2 candidate strategy simulation using the V0.3.1 engine fingerprints/tokens before any V0.3.2 engine change; high-score reference >= 0.75; exhaustive reference over all 1,291 same-format pairs.",
+  "strategies": [
+    {
+      "candidate_pairs": 1291,
+      "candidate_recall": 1.0,
+      "candidate_reduction": 0.0,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.0,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S0_legacy_all_tokens"
+    },
+    {
+      "candidate_pairs": 1291,
+      "candidate_recall": 1.0,
+      "candidate_reduction": 0.0,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.0,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S1_drop_name_tokens"
+    },
+    {
+      "candidate_pairs": 576,
+      "candidate_recall": 0.44616576297443844,
+      "candidate_reduction": 0.5538342370255616,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.61,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S2_rare_25pct_plus_profile"
+    },
+    {
+      "candidate_pairs": 576,
+      "candidate_recall": 0.44616576297443844,
+      "candidate_reduction": 0.5538342370255616,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.61,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S3_rare_25pct_plus_empty_fallback"
+    },
+    {
+      "candidate_pairs": 622,
+      "candidate_recall": 0.4817970565453137,
+      "candidate_reduction": 0.5182029434546863,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.602722,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S4_rare_25pct_plus_unavailable_bucket"
+    },
+    {
+      "candidate_pairs": 747,
+      "candidate_recall": 0.5786212238574748,
+      "candidate_reduction": 0.42137877614252517,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.506667,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S2_rare_35pct_plus_profile"
+    },
+    {
+      "candidate_pairs": 747,
+      "candidate_recall": 0.5786212238574748,
+      "candidate_reduction": 0.42137877614252517,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.506667,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S3_rare_35pct_plus_empty_fallback"
+    },
+    {
+      "candidate_pairs": 769,
+      "candidate_recall": 0.5956622773044152,
+      "candidate_reduction": 0.40433772269558477,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.458772,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S4_rare_35pct_plus_unavailable_bucket"
+    },
+    {
+      "candidate_pairs": 843,
+      "candidate_recall": 0.6529821843532145,
+      "candidate_reduction": 0.34701781564678547,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.376296,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S2_rare_50pct_plus_profile"
+    },
+    {
+      "candidate_pairs": 843,
+      "candidate_recall": 0.6529821843532145,
+      "candidate_reduction": 0.34701781564678547,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.376296,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S3_rare_50pct_plus_empty_fallback"
+    },
+    {
+      "candidate_pairs": 863,
+      "candidate_recall": 0.6684740511231604,
+      "candidate_reduction": 0.3315259488768396,
+      "comparable_pairs": 1291,
+      "high_score_missed": [],
+      "high_score_recall": 1.0,
+      "max_score_among_missed": 0.329793,
+      "same_origin_missed": [],
+      "same_origin_recall": 1.0,
+      "strategy": "S4_rare_50pct_plus_unavailable_bucket"
+    }
+  ],
+  "token_classes": {
+    "api": "normalized imported function",
+    "chunk": "128-bit content chunk hash",
+    "desc": "normalized section descriptor (name+permissions+size bucket+relative bucket+v2r+entropy band)",
+    "empty_surface": "V0.3.1 empty-surface fallback tokens",
+    "exp": "normalized export",
+    "lib": "normalized import library",
+    "name": "section name only"
+  }
+}

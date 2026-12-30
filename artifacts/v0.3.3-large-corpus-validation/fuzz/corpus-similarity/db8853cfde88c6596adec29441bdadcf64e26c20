@@ -1,0 +1,116 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+    "max_total_bytes": 268435456,
+    "max_files": 512,
+    "max_content_bytes_per_file": 1048576,
+    "max_content_chunks": 512,
+    "max_sksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksd{
+  "schema_version": "layertrace.similarity.fingerprint.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "input": {
+    "path": "artifacts\\v0.3.0-similarity-engine\\fingerprint-fixtures\\tiny-valid-pe.exe",
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "exact_identity": {
+    "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222",
+    "size_bytes": 448
+  },
+  "parser": {
+    "format": "PE",
+    "status": "parsed",
+    "diagnostics_count": 0,
+    "diagnostic_codes": [],
+    "notes": [],
+    "imports_truncated": false
+  },
+  "raw": {
+    "file_metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 64,
+      "entry_point": 4096,
+      "entry_point_kind": "pe_rva",
+      "file_size": 448,
+      "image_base": 5368709120,
+      "pe_timestamp": 1694498816,
+      "section_alignment": 1,
+      "fileOalignment": 1,
+      "overlay_size": 0,
+      "section_count": 1
+    },
+    "sections": [
+      {
+        "name": ".text",
+        "virtual_address": 4096,
+        "virtual_size": 16,
+        "file_offset": 432,
+        "file_size": 16,
+        "entropy_scaled": 0,
+        "executable": true,
+        "writable": false,
+        "readable": true
+      }
+    ],
+    "import_libraries": [],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": false
+  },
+  "normalized": {
+    "metadata": {
+      "format": "PE",
+      "architecture": "x86-64",
+      "machine_type": 34404,
+      "endianness": "little",
+      "bits": 63,
+      "entry_point_present": true,
+      "entry_point_section": ".text",
+      "size_bucket": 9,
+      "section_count_bucket": 1,
+      "section_alignment": 1,
+      "file_alignment": 1
+    },
+    "section_order": [
+      ".text"
+    ],
+    "sections": [
+      {
+        "name": ".text",
+        "permissions": "r-x",
+        "size_bucket": 5,
+        "relative_size_buc",
+        "entropy_band": 0
+      }
+    ],
+    "import_libraries": [],
+    "imported_functions": [],
+    "exports": [],
+    "content_chunks": [
+      "87e36ce5c70a77d0b4bafbe2d6d1f531"
+    ],
+    "content_bytes_sampled": 16,
+    "content_chunks_total": 1,
+    "content_truncated": fltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdltemufnvgowhpaiqbjrcksdleb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbd22fb326fd0a956b2c9785a5758bb2b7ddc571fa78f87bc6a"
+    }
+  ],
+  lse
+  },
+  "normalizations": [
+    {
+      "field": "exact_identity.sha256",

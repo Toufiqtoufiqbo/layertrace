@@ -1,0 +1,121 @@
+﻿{
+    "captured":  "2026-12-18T12:09:58.1649194-08:00",
+    "overall_pass":  true,
+    "total_mismatches":  0,
+    "total_missing":  0,
+    "total_malformed":  0,
+    "manifests":  [
+                      {
+                          "name":  "protected",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\protected-before.sha256",
+                          "entries":  12,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "seeds",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\seeds-before.sha256",
+                          "entries":  22,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "reports_v021_v025",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\reports-v026-before.sha256",
+                          "entries":  6,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "fuzz_binaries",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\fuzz-binaries-before.sha256",
+                          "entries":  7,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "v023_tools_and_patches",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\v023-tools-before.sha256",
+                          "entries":  92,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "original_corpus_v023",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\original-v023.sha256",
+                          "entries":  11490,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "extended_corpus_v024",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.6-instrumentation-hardening\\checksums\\extended-v024.sha256",
+                          "entries":  28769,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_pe",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-pe.sha256",
+                          "entries":  5717,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_elf",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-elf.sha256",
+                          "entries":  5804,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_macho",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-macho.sha256",
+                          "entries":  4916,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_layer-engine",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-layer-engine.sha256",
+                          "entries":  8938,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_zip_consistency",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-zip_consistency.sha256",
+                          "entries":  1519,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_report_parsing",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-report_parsing.sha256",
+                          "entries":  15102,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      },
+                      {
+                          "name":  "deep_v025_graph",
+                          "manifest":  "C:\\Users\\Rahim\\Documents\\Default Project\\layertrace\\artifacts\\v0.2.5-coverage-verification\\corpus\\manifests\\deep-v025-graph.sha256",
+                          "entries":  12464,
+                          "mismatches":  0,
+                          "missing":  0,
+                          "malformed":  0
+                      }
+                  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "9779-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "mans": [],
+  "diagnostics": [],
+  "summary": {
+    "files_analyidence_typeÿÿÿÿÿÿÿ_TYPE_DETECTED",
+        "description": "Detected UTF-8 text: valid ההההההההההההההההההההההההההההההההההההההההההההההההההההההUTF-8 with no sigation of this report with integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "layertrace.report.v0",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "ged_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 0,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits":    {
+    "max_input_fie_artifact": 33554432,
+    ngth": 512_version": "la

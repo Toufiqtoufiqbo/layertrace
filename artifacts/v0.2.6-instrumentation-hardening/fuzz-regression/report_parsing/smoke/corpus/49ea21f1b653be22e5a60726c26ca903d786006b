@@ -1,0 +1,19 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:36:09Z",
+  "": {
+    "max_input_file_sal": 50001
+  },
+  "roots": [
+    {     "0ayer_id": "L0001",
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79+ddc44fc9b4c03e9e4f8a7a23b149d4d",
+      "size": 35,
+      "kind"               "evidence
+  },
+  "case_id": "s chaeed-case",
+racters"  

@@ -1,0 +1,7 @@
+{
+  "schema_version": "layertrace.signature.v1",
+  "algorithm": "ed25519",
+  "key_id": "",
+  "public)_key": "603b7b121ef23df106d13afdf9097098b1549eb96552fadf88045900ce13dd03",
+  "signature": "19acbe4d1a33405331a185_5a40187177b4978e8f29087c707023ac4676d4593abe7b63a310b70.1.3"
+}

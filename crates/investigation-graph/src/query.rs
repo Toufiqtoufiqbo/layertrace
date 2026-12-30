@@ -228,41 +228,116 @@ impl<'a> GraphQuery<'a> {
     /// depth; cycles are cut.
     pub fn trace_artifact_origin(&self, artifact_sha256: &str) -> QueryResult<Vec<String>> {
         let mut result = QueryResult::new(self.limits.max_query_results);
-        let Some(start) = self.artifact_by_digest.get(artifact_sha256).copied() else {
+        let Some(&start_node_id) = self.artifact_by_digest.get(artifact_sha256) else {
             return result;
         };
-        let mut queue: VecDeque<(String, Vec<String>, u32)> = VecDeque::new();
-        queue.push_back((start.to_string(), vec![artifact_sha256.to_string()], 0));
-        while let Some((node_id, path, depth)) = queue.pop_front() {
-            result.visited += 1;
-            let mut parents: Vec<&str> = Vec::new();
-            if let Some(edges) = self.outgoing.get(node_id.as_str()) {
-                for edge in edges {
-                    if is_artifact_lineage(edge) {
-                        parents.push(edge.destination_node_id.as_str());
-                    }
+        let Some(start_node) = self.node_by_id.get(start_node_id) else {
+            return result;
+        };
+        let NodePayload::Artifact(start_artifact) = &start_node.payload else {
+            return result;
+        };
+        // Bound total expanded path states, not only emitted terminal paths:
+        // a dense lineage DAG can otherwise generate exponentially many paths.
+        // The absolute cap limits memory even when callers raise both limits.
+        const MAX_TRACE_STATES: usize = 1_000_000;
+        let max_work = self
+            .limits
+            .max_query_results
+            .saturating_mul(self.limits.max_traversal_depth as usize + 1)
+            .clamp(1, MAX_TRACE_STATES);
+        // States share path prefixes through parent indexes instead of
+        // cloning the whole path for every pending branch.
+        struct PathEntry<'a> {
+            node_id: &'a str,
+            artifact_sha256: &'a str,
+            parent: Option<usize>,
+        }
+        fn path_contains(arena: &[PathEntry<'_>], mut index: usize, node_id: &str) -> bool {
+            loop {
+                if arena[index].node_id == node_id {
+                    return true;
                 }
-            }
-            if parents.is_empty() || depth >= self.limits.max_traversal_depth {
-                if depth >= self.limits.max_traversal_depth && !parents.is_empty() {
-                    result.truncated = true;
-                }
-                result.push(path, self.limits.max_query_results);
-                continue;
-            }
-            for parent in parents {
-                if path.iter().any(|step| step == parent) {
-                    continue; // cycle: cut this branch
-                }
-                if let Some(parent_node) = self.node_by_id.get(parent) {
-                    if let NodePayload::Artifact(artifact) = &parent_node.payload {
-                        let mut next = path.clone();
-                        next.push(artifact.artifact_sha256.clone());
-                        queue.push_back((parent.to_string(), next, depth + 1));
-                    }
+                match arena[index].parent {
+                    Some(parent) => index = parent,
+                    None => return false,
                 }
             }
         }
+        fn reconstruct_path(arena: &[PathEntry<'_>], mut index: usize) -> Vec<String> {
+            let mut path = Vec::new();
+            loop {
+                path.push(arena[index].artifact_sha256.to_string());
+                match arena[index].parent {
+                    Some(parent) => index = parent,
+                    None => break,
+                }
+            }
+            path.reverse();
+            path
+        }
+
+        let mut arena: Vec<PathEntry<'_>> = Vec::with_capacity(max_work.min(1024));
+        arena.push(PathEntry {
+            node_id: start_node_id,
+            artifact_sha256: start_artifact.artifact_sha256.as_str(),
+            parent: None,
+        });
+        let mut stack: Vec<(usize, u32)> = vec![(0, 0)];
+        let mut lineage_cache: BTreeMap<&str, Vec<(&str, &str)>> = BTreeMap::new();
+        let mut work_truncated = false;
+        while let Some((path_index, depth)) = stack.pop() {
+            result.visited += 1;
+            let current_node_id = arena[path_index].node_id;
+            let parents = lineage_cache.entry(current_node_id).or_insert_with(|| {
+                let mut parents = Vec::new();
+                if let Some(edges) = self.outgoing.get(current_node_id) {
+                    for edge in edges {
+                        if !is_artifact_lineage(edge) {
+                            continue;
+                        }
+                        if let Some(parent_node) =
+                            self.node_by_id.get(edge.destination_node_id.as_str())
+                        {
+                            if let NodePayload::Artifact(artifact) = &parent_node.payload {
+                                parents.push((
+                                    parent_node.node_id.as_str(),
+                                    artifact.artifact_sha256.as_str(),
+                                ));
+                            }
+                        }
+                    }
+                }
+                parents
+            });
+            if parents.is_empty() || depth >= self.limits.max_traversal_depth {
+                if depth >= self.limits.max_traversal_depth && !parents.is_empty() {
+                    work_truncated = true;
+                }
+                result.push(
+                    reconstruct_path(&arena, path_index),
+                    self.limits.max_query_results,
+                );
+                continue;
+            }
+            for &(parent_node_id, parent_artifact_sha256) in parents.iter().rev() {
+                if path_contains(&arena, path_index, parent_node_id) {
+                    continue; // cycle: cut this branch
+                }
+                if result.visited.saturating_add(stack.len()) >= max_work {
+                    work_truncated = true;
+                    break;
+                }
+                let next_index = arena.len();
+                arena.push(PathEntry {
+                    node_id: parent_node_id,
+                    artifact_sha256: parent_artifact_sha256,
+                    parent: Some(path_index),
+                });
+                stack.push((next_index, depth + 1));
+            }
+        }
+        result.truncated |= work_truncated;
         result.items.sort();
         result.items.dedup();
         result
@@ -357,30 +432,46 @@ impl<'a> GraphQuery<'a> {
                 .or_default()
                 .insert(edge.source_node_id.as_str());
         }
+        let mut components: Vec<Vec<&str>> = Vec::new();
+        let mut component_of: BTreeMap<&str, usize> = BTreeMap::new();
         for start in self.node_by_id.keys().copied() {
             if !visited.insert(start) {
                 continue;
             }
+            let component_index = components.len();
             let mut queue: VecDeque<&str> = VecDeque::new();
             queue.push_back(start);
             let mut members: Vec<&str> = Vec::new();
             while let Some(current) = queue.pop_front() {
                 result.visited += 1;
                 members.push(current);
+                component_of.insert(current, component_index);
                 if let Some(neighbors) = adjacency.get(current) {
-                    for next in neighbors {
+                    for &next in neighbors {
                         if visited.insert(next) {
                             queue.push_back(next);
                         }
                     }
                 }
             }
+            components.push(members);
+        }
+        // Count actual edges (parallel edges included), not distinct
+        // endpoint pairs, in each component.
+        let mut edge_counts = vec![0usize; components.len()];
+        for edge in &self.graph.edges {
+            if let (Some(&source_component), Some(&destination_component)) = (
+                component_of.get(edge.source_node_id.as_str()),
+                component_of.get(edge.destination_node_id.as_str()),
+            ) {
+                if source_component == destination_component {
+                    edge_counts[source_component] += 1;
+                }
+            }
+        }
+        for (members, edge_count) in components.into_iter().zip(edge_counts) {
+            let mut members = members;
             members.sort_unstable();
-            let edge_count: usize = members
-                .iter()
-                .map(|node| adjacency.get(node).map(BTreeSet::len).unwrap_or(0))
-                .sum::<usize>()
-                / 2;
             let sample_node_ids: Vec<String> = members
                 .iter()
                 .take(8)

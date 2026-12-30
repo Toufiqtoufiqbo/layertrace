@@ -1,0 +1,22 @@
+{
+  "scehma_version": "939bc",
+    "size_bytes": 5120,
+    "format": "PE",
+    "architecture": "x86-64",
+    "machine_type": 34404,
+    "endianness": "little",
+    "bits": 64,
+    "section_count": 5,
+    "import_library_count": 2,
+    "imported_function_coun\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\t": 4,
+    "export_count": 2,
+    "content_chunk_count": 5,
+    "raw_fingerprint_sha256": "90f4783514a85edb47b14ca09a1e7    "path": "a.exe",
+      "sha256": "d53c9092db9302c65501beb8698bac0fba0d959ecf3849c887969b05ccfd8222,
+      "format": "PE",
+      "normalized_fingerprint_sha256": "ac62fadb4999a47e4f96bf6eee9841e0c76a3e5bbe920855defeb153b"
+    },
+    {
+      "path": "b.elf",
+      "sha256": "e56f0aa33d77325d031261e45979tches_truncated": false
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0..3"
+  },
+  "case_id": "seed-case",
+  "generatut": {
+    "path": "input",
+   "kind": "DIRECTORY",
+    "files_seeniles_skipped": 0
+  },
+  "limits": {
+      },
+  "roots": [	    {
+      "ordinal": 1-    "path8aÿÿÿÿÿÿÿÿng"
+  }J}

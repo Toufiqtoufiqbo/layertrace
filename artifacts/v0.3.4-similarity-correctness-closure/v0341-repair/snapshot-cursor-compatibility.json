@@ -1,0 +1,96 @@
+﻿{
+    "schema_version":  "layertrace.v0341.snapshot-cursor-command-evidence.v1",
+    "captured":  "2026-12-25T08:21:10.7065195-08:00",
+    "snapshot_file_name":  "layertrace-snapshot-v1-e99215cdbd660dea7677c7ec951c69dc4f292c2719735b8177beca75a66b7f3a.ltsnap",
+    "snapshot_size":  15545916,
+    "snapshot_v4_sha256":  "45ccede5f6a6a69a671aef5af3c32eea7306a3655ddd9c8d2867eb71d6c2e3d2",
+    "old_v2_sha256_before":  "13493b84eaeef8629e571a7922063c92a3925f4812f9583bbfcbe32da555673e",
+    "old_v2_sha256_after":  "13493b84eaeef8629e571a7922063c92a3925f4812f9583bbfcbe32da555673e",
+    "old_v2_preserved":  true,
+    "old_v3_sha256_before":  "926bb740b98356ede0c107193103913eceefdab89c37076a06a677366f4b4a4d",
+    "old_v3_sha256_after":  "926bb740b98356ede0c107193103913eceefdab89c37076a06a677366f4b4a4d",
+    "old_v3_preserved":  true,
+    "old_cursor_present":  true,
+    "cases":  [
+                  {
+                      "case":  "real_indexed_v4",
+                      "exit_code":  0,
+                      "duration_s":  112.82,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_indexed_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_indexed_v4.stderr.log",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "real_complete_v4",
+                      "exit_code":  0,
+                      "duration_s":  102.52,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_complete_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_complete_v4.stderr.log",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "compiler_indexed_v4",
+                      "exit_code":  0,
+                      "duration_s":  1.06,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\compiler_indexed_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\compiler_indexed_v4.stderr.log",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "compiler_complete_v4",
+                      "exit_code":  0,
+                      "duration_s":  1.02,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\compiler_complete_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\compiler_complete_v4.stderr.log",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "real_indexed_snapshot_create_v4",
+                      "exit_code":  0,
+                      "duration_s":  101.17,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_indexed_snapshot_create_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_indexed_snapshot_create_v4.stderr.log",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "real_indexed_snapshot_reuse_v4",
+                      "exit_code":  0,
+                      "duration_s":  34.47,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_indexed_snapshot_reuse_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\real_indexed_snapshot_reuse_v4.stderr.log",
+                      "stderr_excerpt":  ""
+                  },
+                  {
+                      "case":  "old_v2_snapshot_rejected_v4",
+                      "exit_code":  4,
+                      "duration_s":  2.72,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\old_v2_snapshot_rejected_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\old_v2_snapshot_rejected_v4.stderr.log",
+                      "stderr_excerpt":  "layertrace.exe : error: similarity error: invalid similarity snapshot: snapshot \r\nengine/fingerprint/normalization/filter/query binding version mismatch\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\run-validation-v0341.ps1:16 char:5\r\n+     \u0026 $exe @pre --out $out $dir 2\u003e $err | Out-Null\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...ersion mismatch:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: invalid similarity snapshot: snapshot engine/fingerprint/normalization/filter/query binding version \r\nmismatch"
+                  },
+                  {
+                      "case":  "old_v3_snapshot_rejected_v4",
+                      "exit_code":  4,
+                      "duration_s":  2.57,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\old_v3_snapshot_rejected_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\old_v3_snapshot_rejected_v4.stderr.log",
+                      "stderr_excerpt":  "layertrace.exe : error: similarity error: invalid similarity snapshot: snapshot \r\nengine/fingerprint/normalization/filter/query binding version mismatch\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\run-validation-v0341.ps1:16 char:5\r\n+     \u0026 $exe @pre --out $out $dir 2\u003e $err | Out-Null\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...ersion mismatch:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: invalid similarity snapshot: snapshot engine/fingerprint/normalization/filter/query binding version \r\nmismatch"
+                  },
+                  {
+                      "case":  "old_v3_cursor_rejected_v4",
+                      "exit_code":  4,
+                      "duration_s":  26.92,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\old_v3_cursor_rejected_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\old_v3_cursor_rejected_v4.stderr.log",
+                      "stderr_excerpt":  "layertrace.exe : error: similarity error: invalid similarity cursor: cursor is bound to a different search mode, \r\nthreshold, filter version or limits\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\run-validation-v0341.ps1:16 char:5\r\n+     \u0026 $exe @pre --out $out $dir 2\u003e $err | Out-Null\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...rsion or limits:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: invalid similarity cursor: cursor is bound to a different search mode, threshold, filter version or limits"
+                  },
+                  {
+                      "case":  "memory_budget_1_rejected_v4",
+                      "exit_code":  6,
+                      "duration_s":  0.03,
+                      "stdout_out":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\memory_budget_1_rejected_v4.out.json",
+                      "stderr_log":  "artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\validation\\memory_budget_1_rejected_v4.stderr.log",
+                      "stderr_excerpt":  "layertrace.exe : error: similarity error: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: \r\nused 0 + requested 16021 = 16021 \u003e limit 1\r\nAt C:\\Users\\Rahim\\Documents\\Default \r\nProject\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\run-validation-v0341.ps1:16 char:5\r\n+     \u0026 $exe @pre --out $out $dir 2\u003e $err | Out-Null\r\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (error: similari...16021 \u003e limit 1:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n  caused by: similarity memory budget exceeded while accounting \u0027walk_corpus_entries\u0027: used 0 + requested 16021 = \r\n16021 \u003e limit 1"
+                  }
+              ]
+}

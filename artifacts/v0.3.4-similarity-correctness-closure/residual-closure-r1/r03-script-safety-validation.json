@@ -1,0 +1,148 @@
+﻿{
+    "schema_version":  "layertrace.v0342.r03-script-safety-validation.v1",
+    "captured":  "2026-12-25T12:41:29.6476578-08:00",
+    "repo_root":  "D:\\layertrace",
+    "space_path_root":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space",
+    "temp_working_dir":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\",
+    "outputs":  {
+                    "integrity":  "D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-integrity-inside",
+                    "f07":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-f07-external-junction",
+                    "manifest":  "C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-manifest-external-junction"
+                },
+    "historical_manifests_before":  {
+                                        "D:\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\checksums\\v033-deliverables.sha256":  "8abc1f87f36d868fedd0301545463e165c0db2a885cfa7115da7518f163a4b82",
+                                        "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\manifest.sha256":  "66c0dda681d8ca87584e3b9a47c95cf178ab49acb16de4439644290ace23947b",
+                                        "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-r1\\manifest.sha256":  "bd0066b0801975a21198421e4f85c4e95ae60a7ff8c78eeb72fe3b6ef0d7ed57",
+                                        "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\manifest.sha256":  "6eb354cbe70074569166afcdc5434775d9d0b9ec731275ea166e2ddce85eab45"
+                                    },
+    "historical_manifests_after":  {
+                                       "D:\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\checksums\\v033-deliverables.sha256":  "8abc1f87f36d868fedd0301545463e165c0db2a885cfa7115da7518f163a4b82",
+                                       "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\manifest.sha256":  "66c0dda681d8ca87584e3b9a47c95cf178ab49acb16de4439644290ace23947b",
+                                       "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-r1\\manifest.sha256":  "bd0066b0801975a21198421e4f85c4e95ae60a7ff8c78eeb72fe3b6ef0d7ed57",
+                                       "D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\manifest.sha256":  "6eb354cbe70074569166afcdc5434775d9d0b9ec731275ea166e2ddce85eab45"
+                                   },
+    "cases":  [
+                  {
+                      "id":  "C01",
+                      "description":  "Integrity DryRun inside repository creates no output",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, DRY_RUN printed, output dir absent",
+                      "output":  "DRY_RUN repo_root=D:\\layertrace\nDRY_RUN output_dir=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-dryrun-should-not-exist\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.3-large-corpus-validation\\checksums\\v033-deliverables.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\manifest.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\independent-review-r1\\manifest.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\\manifest.sha256\nDRY_RUN read=D:\\layertrace\\artifacts\\v0.3.1-similarity-evaluation\\dataset\\dataset-manifest.json\nDRY_RUN write=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-dryrun-should-not-exist\\integrity-verification.json\nDRY_RUN write=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-dryrun-should-not-exist\\manifest.sha256"
+                  },
+                  {
+                      "id":  "C02",
+                      "description":  "F-07 -WhatIf alias outside repository via space path creates no output",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, DRY_RUN printed, output dir absent",
+                      "output":  "DRY_RUN repo_root=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\nDRY_RUN output_dir=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-whatif-should-not-exist\nDRY_RUN read=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0.3.4-similarity-correctness-closure\\revision2-investigation\\filter-v2-rootcause.json\nDRY_RUN write=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-whatif-should-not-exist\\f07-recomputed-values.json\nDRY_RUN write=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-whatif-should-not-exist\\f07-documentation-corrections.csv\nDRY_RUN write=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-whatif-should-not-exist\\manifest.sha256"
+                  },
+                  {
+                      "id":  "C03",
+                      "description":  "Integrity actual run inside repository with explicit new OutputDir",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, expected counts, PASS, report and manifest written",
+                      "output":  "repo_root=D:\\layertrace\noutput_dir=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-integrity-inside\nv033 checked=3462 mismatches=0 missing=0 unreadable=0 excluded_in_manifest=4 absent_expected=1\nrevision2 checked=85 mismatches=0 missing=0\nreview_r1 checked=34 mismatches=0\nrepair checked=66 mismatches=0\nexternal samples=83 bytes=218378108 mismatches=0 missing=0\noutput_manifest=D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-integrity-inside\\manifest.sha256\noverall=PASS"
+                  },
+                  {
+                      "id":  "C04",
+                      "description":  "F-07 actual recomputation from outside repository through path with spaces",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, expected recomputed values, PASS, report and manifest written",
+                      "output":  "repo_root=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\noutput_dir=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-f07-external-junction\nskipped=93 kept=27\nchunks min=6 max=23 mean=9.8\ndescJ50 min=0.16 max=0.8947 n=64\ndescJ75 min=0.7143 max=0.8947 n=26\nkept_kinds chunk_only=13 chunk_desc=8 desc_only=6\noutput_manifest=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-f07-external-junction\\manifest.sha256\noverall=PASS"
+                  },
+                  {
+                      "id":  "C05",
+                      "description":  "Manifest generation and hash verification outside repository through path with spaces",
+                      "exit_code":  0,
+                      "passed":  true,
+                      "assertion":  "exit 0, 2 entries checked, 0 mismatches, PASS, report/manifest written",
+                      "output":  "repo_root=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\nmanifest=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-f07-external-junction\\manifest.sha256\nchecked=2 mismatches=0 missing=0 unreadable=0 malformed=0\noutput_dir=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-manifest-external-junction\noutput_manifest=C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifacts\\v0342-r03-autotest-20261225-124059-manifest-external-junction\\manifest.sha256\noverall=PASS"
+                  },
+                  {
+                      "id":  "C06",
+                      "description":  "Existing OutputDir rejected without modification",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, already exists message, output hashes unchanged",
+                      "output":  "Refusing OutputDir \u0027D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-integrity-inside\u0027: artifacts entry \n\u0027v0342-r03-autotest-20261225-124059-integrity-inside\u0027 already exists (historical evidence or prior output). Use a new \ntop-level output directory under artifacts/.\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-integrity-portable-\nv2.ps1:47 char:9\n+         throw \"Refusing OutputDir \u0027$full\u0027: artifacts entry \u0027$($parts[ ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Refusing OutputDir \u0027D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-integrity \n   -inside\u0027: artifacts entry \u0027v0342-r03-autotest-20261225-124059-integrity-inside\u0027 already exists (historical evidenc  \n  e or prior output). Use a new top-level output directory under artifacts/.\n "
+                  },
+                  {
+                      "id":  "C07",
+                      "description":  "Historical residual evidence directory rejected",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, already exists message",
+                      "output":  "Refusing OutputDir \u0027D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\u0027: artifacts \nentry \u0027v0.3.4-similarity-correctness-closure\u0027 already exists (historical evidence or prior output). Use a new \ntop-level output directory under artifacts/.\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-integrity-portable-\nv2.ps1:47 char:9\n+         throw \"Refusing OutputDir \u0027$full\u0027: artifacts entry \u0027$($parts[ ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Refusing OutputDir \u0027D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residu \n   al-closure-r1\u0027: artifacts entry \u0027v0.3.4-similarity-correctness-closure\u0027 already exists (historical evidence or pri  \n  or output). Use a new top-level output directory under artifacts/.\n "
+                  },
+                  {
+                      "id":  "C08",
+                      "description":  "Historical repair evidence directory rejected by F-07 script",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, already exists message",
+                      "output":  "Refusing OutputDir \u0027D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341-repair\u0027: artifacts entry \n\u0027v0.3.4-similarity-correctness-closure\u0027 already exists (historical evidence or prior output). Use a new top-level \noutput directory under artifacts/.\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\recompute-f07-portable-v2.\nps1:44 char:9\n+         throw \"Refusing OutputDir \u0027$full\u0027: artifacts entry \u0027$($parts[ ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Refusing OutputDir \u0027D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\v0341- \n   repair\u0027: artifacts entry \u0027v0.3.4-similarity-correctness-closure\u0027 already exists (historical evidence or prior outp  \n  ut). Use a new top-level output directory under artifacts/.\n "
+                  },
+                  {
+                      "id":  "C09",
+                      "description":  "Existing manifest OutputDir rejected without modification",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, already exists message, hashes unchanged",
+                      "output":  "Refusing OutputDir \u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace \nspace\\artifacts\\v0342-r03-autotest-20261225-124059-manifest-external-junction\u0027: artifacts entry \n\u0027v0342-r03-autotest-20261225-124059-manifest-external-junction\u0027 already exists (historical evidence or prior output). \nUse a new top-level output directory under artifacts/.\nAt C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace \nspace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-manifest-portable-v2.ps1:47 \nchar:9\n+         throw \"Refusing OutputDir \u0027$full\u0027: artifacts entry \u0027$($parts[ ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Refusing Output...der artifacts/.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Refusing OutputDir \u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\opencode\\layertrace space\\artifact \n   s\\v0342-r03-autotest-20261225-124059-manifest-external-junction\u0027: artifacts entry \u0027v0342-r03-autotest-20261225-124  \n  059-manifest-external-junction\u0027 already exists (historical evidence or prior output). Use a new top-level output d   \n irectory under artifacts/.\n "
+                  },
+                  {
+                      "id":  "C10",
+                      "description":  "OutputDir outside artifacts rejected before write",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, must be inside message, path absent",
+                      "output":  "Refusing OutputDir \u0027D:\\layertrace\\docs\\v0342-r03-autotest-20261225-124059-outside\u0027: it must be inside the repository \nartifacts directory \u0027D:\\layertrace\\artifacts\u0027.\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-integrity-portable-\nv2.ps1:38 char:9\n+         throw \"Refusing OutputDir \u0027$full\u0027: it must be inside the repo ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Refusing Output...ace\\artifacts\u0027.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Refusing OutputDir \u0027D:\\layertrace\\docs\\v0342-r03-autotest-20261225-124059-outside\u0027: it m \n   ust be inside the repository artifacts directory \u0027D:\\layertrace\\artifacts\u0027.\n "
+                  },
+                  {
+                      "id":  "C11",
+                      "description":  "Path traversal output rejected before write",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, must be inside message, escaped path absent",
+                      "output":  "Refusing OutputDir \u0027D:\\layertrace\\v0342-r03-autotest-20261225-124059-traversal\u0027: it must be inside the repository \nartifacts directory \u0027D:\\layertrace\\artifacts\u0027.\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-integrity-portable-\nv2.ps1:38 char:9\n+         throw \"Refusing OutputDir \u0027$full\u0027: it must be inside the repo ...\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Refusing Output...ace\\artifacts\u0027.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Refusing OutputDir \u0027D:\\layertrace\\v0342-r03-autotest-20261225-124059-traversal\u0027: it must \n    be inside the repository artifacts directory \u0027D:\\layertrace\\artifacts\u0027.\n "
+                  },
+                  {
+                      "id":  "C12",
+                      "description":  "Blank OutputDir rejected",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, explicit non-empty message",
+                      "output":  "OutputDir must be a non-empty explicit path.\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-integrity-portable-\nv2.ps1:31 char:9\n+         throw \u0027OutputDir must be a non-empty explicit path.\u0027\n+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (OutputDir must ... explicit path.:String) [], RuntimeException\n    + FullyQualifiedErrorId : OutputDir must be a non-empty explicit path.\n "
+                  },
+                  {
+                      "id":  "C13",
+                      "description":  "Missing manifest input fails before output creation",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, Manifest not found, output dir absent",
+                      "output":  "Manifest not found: D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-does-not-exist.sha256\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-manifest-portable-v\n2.ps1:86 char:67\n+ ... stPath -PathType Leaf)) { throw \"Manifest not found: $manifestPath\" }\n+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Manifest not fo...ot-exist.sha256:String) [], RuntimeException\n    + FullyQualifiedErrorId : Manifest not found: D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-does-not- \n   exist.sha256\n "
+                  },
+                  {
+                      "id":  "C14",
+                      "description":  "Missing external corpus fails before output creation",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, External corpus root not found, output dir absent",
+                      "output":  "External corpus root not found \u0027D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-124059-no-such-corpus\u0027. Pass \n-ExternalCorpusRoot explicitly.\nAt D:\\layertrace\\artifacts\\v0.3.4-similarity-correctness-closure\\residual-closure-r1\\scripts\\verify-integrity-portable-\nv2.ps1:180 char:5\n+     throw \"External corpus root not found \u0027$corpusRoot\u0027. Pass -Extern ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (External corpus...oot explicitly.:String) [], RuntimeException\n    + FullyQualifiedErrorId : External corpus root not found \u0027D:\\layertrace\\artifacts\\v0342-r03-autotest-20261225-1240 \n   59-no-such-corpus\u0027. Pass -ExternalCorpusRoot explicitly.\n "
+                  },
+                  {
+                      "id":  "C15",
+                      "description":  "Unresolved repository root fails clearly without writing",
+                      "exit_code":  1,
+                      "passed":  true,
+                      "assertion":  "nonzero exit, Unable to locate repository root, no artifacts dir created",
+                      "output":  "Unable to locate repository root from script location \n\u0027C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-portable-outside-20261225-124059\u0027.\nAt C:\\Users\\Rahim\\AppData\\Local\\Temp\\layertrace-portable-outside-20261225-124059\\recompute-f07-portable-v2.ps1:24 \nchar:5\n+     throw \"Unable to locate repository root from script location \u0027$PS ...\n+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : OperationStopped: (Unable to locat...261225-124059\u0027.:String) [], RuntimeException\n    + FullyQualifiedErrorId : Unable to locate repository root from script location \u0027C:\\Users\\Rahim\\AppData\\Local\\Temp \n   \\layertrace-portable-outside-20261225-124059\u0027.\n "
+                  }
+              ],
+    "driver_failure":  null,
+    "overall":  "PASS"
+}

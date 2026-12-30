@@ -1,0 +1,14 @@
+﻿{
+    "generated":  "2026-12-18T09:20:35.6681072-08:00",
+    "summary":  {
+                    "targets_reviewed":  7,
+                    "total_crashes":  0,
+                    "total_timeouts":  0,
+                    "total_oom":  0,
+                    "crash_artifact_files":  0,
+                    "deep_fuzz_crash_artifact_files":  0
+                },
+    "artifacts":  [
+
+                  ]
+}

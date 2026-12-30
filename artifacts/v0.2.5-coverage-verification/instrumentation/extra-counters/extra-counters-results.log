@@ -1,0 +1,116 @@
+﻿=== V0.2.5 Extra Counters Boundary Tests ===
+captured=2026-12-18T07:36:08.5265644-08:00
+runtime=FuzzerExtraCountersWindows.cpp patched (GNU section attributes); source hash=3e3fd7d23d6cdd657cc8c31c3c2d690f6ce1e89fee16aef7a66201a69360198c
+
+--- zero_counters exit=0 distance=0 begin_mod16=0 end_mod16=0 sentinels=True/True/True zeroed=True ---
+variant=0 begin=00007ff6e40aa110 end=00007ff6e40aa110 distance=0 (0x0) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=0 initial_first16=
+nonzero_before_clear=0
+nonzero_after_clear=0
+sentinels_after_clear before=INTACT after=INTACT
+
+--- one_counter exit=0 distance=16 begin_mod16=0 end_mod16=0 sentinels=True/True/True zeroed=True ---
+variant=1 begin=00007ff6e5c9a110 end=00007ff6e5c9a120 distance=16 (0x10) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=1 initial_first16=a5000000000000000000000000000000
+nonzero_before_clear=16
+nonzero_after_clear=0
+sentinels_after_clear before=INTACT after=INTACT
+
+--- minimum_region_one_counter exit=0 distance=16 begin_mod16=0 end_mod16=0 sentinels=True/True/True zeroed=True ---
+variant=1 begin=00007ff6e5c9a110 end=00007ff6e5c9a120 distance=16 (0x10) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=1 initial_first16=a5000000000000000000000000000000
+nonzero_before_clear=16
+nonzero_after_clear=0
+sentinels_after_clear before=INTACT after=INTACT
+
+--- maximum_allowed_64k exit=0 distance=65536 begin_mod16=0 end_mod16=0 sentinels=True/True/True zeroed=True ---
+variant=2 begin=00007ff76803a110 end=00007ff76804a110 distance=65536 (0x10000) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=1 initial_first16=a5000000000000000000000000000000
+nonzero_before_clear=65536
+nonzero_after_clear=0
+sentinels_after_clear before=INTACT after=INTACT
+
+--- full_buffer_32k_all_ones exit=0 distance=32768 begin_mod16=0 end_mod16=0 sentinels=True/True/True zeroed=True ---
+variant=3 begin=00007ff72be2a110 end=00007ff72be32110 distance=32768 (0x8000) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=0 initial_first16=00000000000000000000000000000000
+nonzero_before_clear=32768
+nonzero_after_clear=0
+sentinels_after_clear before=INTACT after=INTACT
+
+--- unaligned_user_counters exit=0 distance=16 begin_mod16=0 end_mod16=0 sentinels=True/True/True zeroed=True ---
+variant=4 begin=00007ff75e9ca110 end=00007ff75e9ca120 distance=16 (0x10) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=6 initial_first16=cc010203040500000000000000000000
+user_region_offset=0 user_counters_offset=1 user_counters_mod16=1
+nonzero_before_clear=16
+nonzero_after_clear=0
+sentinels_after_clear before=INTACT after=INTACT
+
+--- multiple_regions exit=0 distance=32 begin_mod16=0 end_mod16=0 sentinels=True/True/True zeroed=True ---
+variant=5 begin=00007ff69352a110 end=00007ff69352a130 distance=32 (0x20) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=8 initial_first16=01020300000000000000000000000000
+region_a_offset=0 region_b_offset=16
+nonzero_before_clear=32
+nonzero_after_clear=0
+sentinels_after_clear before=INTACT after=INTACT
+
+--- wrong_order inspect_exit=0 clear_exit=-1073741819 timeout=False ---
+variant=0 begin=00007ff6f479a120 end=00007ff6f479a100 distance=18446744073709551584 (0xffffffffffffffe0) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=0 initial_first16=
+WRONG_ORDER end<begin (no runtime validation in ExtraCountersBegin/End)
+variant=0 begin=00007ff6f479a120 end=00007ff6f479a100 distance=18446744073709551584 (0xffffffffffffffe0) begin_mod16=0 end_mod16=0
+sentinels_before=INTACT sentinels_after=INTACT
+initial_nonzero=0 initial_first16=
+WRONG_ORDER end<begin (no runtime validation in ExtraCountersBegin/End)
+CALLING_CLEAR_ON_REVERSED_RANGE
+
+--- missing_start_marker compile_exit=0 link_exit=1 failed=True ---
+___libfuzzer_extra_countersE[.refptr._ZN6fuzzer34__start___libfuzzer_extra_countersE]+0x0): undefined reference to  | collect2.exe: error: ld returned 1 exit status | link_missing_start_exit=1
+--- missing_end_marker compile_exit=0 link_exit=1 failed=True ---
+bfuzzer_extra_countersE[.refptr._ZN6fuzzer33__stop___libfuzzer_extra_countersE]+0x0): undefined reference to  | collect2.exe: error: ld returned 1 exit status | link_missing_end_exit=1
+
+--- symbol layout (representative) ---
+exe=build\extra_zero.exe
+000000014000a120 d .data$__libfuzzer_extra_countzzz_sentinel
+0000000140001760 t _ZL11AllSentinelPKhh
+000000014000a120 d _ZL14SENTINEL_AFTER
+000000014000a0f0 d _ZL15SENTINEL_BEFORE
+000000014000a110 D _ZN6fuzzer33__stop___libfuzzer_extra_countersE
+000000014000a100 D _ZN6fuzzer34__start___libfuzzer_extra_countersE
+exe=build\extra_one.exe
+000000014000a110 d .data$__libfuzzer_extra_counters
+000000014000a130 d .data$__libfuzzer_extra_countzzz_sentinel
+0000000140001760 t _ZL11AllSentinelPKhh
+000000014000a110 d _ZL13USER_COUNTERS
+000000014000a130 d _ZL14SENTINEL_AFTER
+000000014000a0f0 d _ZL15SENTINEL_BEFORE
+000000014000a120 D _ZN6fuzzer33__stop___libfuzzer_extra_countersE
+000000014000a100 D _ZN6fuzzer34__start___libfuzzer_extra_countersE
+exe=build\extra_unaligned.exe
+000000014000a110 d .data$__libfuzzer_extra_counters
+000000014000a130 d .data$__libfuzzer_extra_countzzz_sentinel
+0000000140001760 t _ZL11AllSentinelPKhh
+000000014000a110 d _ZL11USER_REGION
+000000014000a130 d _ZL14SENTINEL_AFTER
+000000014000a0f0 d _ZL15SENTINEL_BEFORE
+000000014000a120 D _ZN6fuzzer33__stop___libfuzzer_extra_countersE
+000000014000a100 D _ZN6fuzzer34__start___libfuzzer_extra_countersE
+exe=build\extra_multiple.exe
+000000014000a110 d .data$__libfuzzer_extra_counters
+000000014000a120 d .data$__libfuzzer_extra_counters$part2
+000000014000a140 d .data$__libfuzzer_extra_countzzz_sentinel
+0000000140001760 t _ZL11AllSentinelPKhh
+000000014000a140 d _ZL14SENTINEL_AFTER
+000000014000a0f0 d _ZL15SENTINEL_BEFORE
+000000014000a110 d _ZL15USER_COUNTERS_A
+000000014000a120 d _ZL15USER_COUNTERS_B
+000000014000a130 D _ZN6fuzzer33__stop___libfuzzer_extra_countersE
+000000014000a100 D _ZN6fuzzer34__start___libfuzzer_extra_countersE
+

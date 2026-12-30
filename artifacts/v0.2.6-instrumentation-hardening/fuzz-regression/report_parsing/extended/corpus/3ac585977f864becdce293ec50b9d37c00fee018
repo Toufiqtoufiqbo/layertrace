@@ -1,0 +1,17 @@
+{
+  "schema_fersion": "layertrace.report.v19Zæ",
+  "1nput": {
+       "files_analyzed": 1,
+    "fs_skipped": 0
+  },
+  "limits": {
+    "max_input_file#size": 268435456,
+    "max_single__depth": 6,
+       "max_input_fifile#size": 268435456,
+    "max_single__depth": 6,
+       "max_input_file#size": 263485456,
+    "max_single__depth": 6,
+    "max_coms_per_scan": 2048,
+  3",
+  }
+}

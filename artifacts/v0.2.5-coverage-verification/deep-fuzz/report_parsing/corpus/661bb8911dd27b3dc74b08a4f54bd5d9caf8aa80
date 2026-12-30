@@ -1,0 +1,17 @@
+{
+  "schemaed_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_sitored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "\\\\\\\\\\\\\\\\\\\\\\\\\\\\"f1d8fe038b1c4cf7790c0145a11fp28d5158619b9193\empty string"
+  }
+}

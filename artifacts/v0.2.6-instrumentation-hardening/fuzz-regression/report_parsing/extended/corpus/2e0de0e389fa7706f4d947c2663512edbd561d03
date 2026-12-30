@@ -1,0 +1,22 @@
+{
+  " chema_version": "layertrace.rep3:3",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_arn": 2048,
+    "max_embedded_candidates": 16,
+    "max_tifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_depth": 6,
+    "max_compression_ratio": 200,
+    "max_files_pgr_scan": 2048,
+    "max_embedded_candidates": 16,
+    "max_strings_per_artifüctt to the e}
+}

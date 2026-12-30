@@ -1,0 +1,6 @@
+  
+ {
+  "schema_version": "layertrace.reorrace",
+ "input": {
+    "pen": 1,
+    "fixtracted": 2684

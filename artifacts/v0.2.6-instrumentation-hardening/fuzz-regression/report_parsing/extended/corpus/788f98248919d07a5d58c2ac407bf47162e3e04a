@@ -1,0 +1,10 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "nput_fil": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 16,
+   rings_per_arti+fact"00000,
+    "ma"
+  }
+}

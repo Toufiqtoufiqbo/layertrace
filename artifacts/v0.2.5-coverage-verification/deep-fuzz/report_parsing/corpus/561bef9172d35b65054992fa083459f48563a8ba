@@ -1,0 +1,18 @@
+{
+  "toout": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_sd": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 536870912,
+    "max_single_artied_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870913,
+    "peak_live_bytes" 35:,
+ ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿa
+  
+}
+}

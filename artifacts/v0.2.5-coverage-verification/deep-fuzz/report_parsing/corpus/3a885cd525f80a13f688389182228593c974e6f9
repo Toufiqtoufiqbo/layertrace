@@ -1,0 +1,47 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "toole_id": "seed-case",
+  "generated_at": "202ûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûûû6-12-15T13:33:09Z",
+  "input": {
+    "path": "i‘ut",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 3355432,
+    "maxnce_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+      "oextension_mismatch": false,
+  
+      "readonly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer_id": "L0001",
+      "depth": 0,
+      "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b9dd144",
+      "size": 35,
+      "displqy_name": "input\\note.txt",
+      "virtual_path": "input\\note.txt",
+      "kind": "t_shUTF8_TEXT"
+    }
+  ],
+  "embedded_signatures": [],
+  "binaries": [],
+  
+      }
+    ]
+  },
+  "operations": [],
+  "diagnostics": [],
+  "summary"
+    "ent to the empty string"
+  }
+}

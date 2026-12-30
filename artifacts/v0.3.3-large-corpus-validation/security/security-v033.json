@@ -1,0 +1,170 @@
+﻿{
+    "schema_version":  "layertrace.v033.security.v1",
+    "captured":  "2026-12-24T12:32:24.7365424-08:00",
+    "executable":  "D:\\v30target\\release\\layertrace.exe",
+    "executable_sha256":  "50d7ef64c1e4290720c20019fc161334dcecb20506bdf456cd8ba76d6e3d216b",
+    "threat_model":  {
+                         "untrusted_inputs":  [
+                                                  "snapshot/cache files in the snapshot directory",
+                                                  "pagination cursors supplied by callers",
+                                                  "saved result documents",
+                                                  "corpus files (parsed, never executed)"
+                                              ],
+                         "trust_boundary":  "Every snapshot file is untrusted input: fixed 256-byte header, bounded size checked from metadata before payload read, payload SHA-256 verified before deserialization, bounded JSON parse, schema/version/semantic/digest validation, cached fingerprint revalidation, corpus-root key binding. Cursors are checksummed JSON and bound to snapshot, query and canonical root. Relative paths in snapshots are validated labels and are never used for filesystem writes.",
+                         "never_overwrite":  "Corrupt/incompatible/foreign snapshot targets are rejected and never overwritten, even with --snapshot-refresh; atomic temp files are created with create_new; temp cleanup touches only old regular engine-owned temp names, never symlinks/foreign files.",
+                         "residual_limitations":  [
+                                                      "Snapshot/cursor integrity uses unkeyed SHA-256 digests, not a keyed MAC/signature. An attacker with the same-user filesystem write permission could rewrite a snapshot with recomputed self-consistent hashes/digests; this would still be constrained by schema/semantic/corpus-key checks but is not cryptographically authenticated. OS-level file permissions/ACLs remain the authentication boundary.",
+                                                      "Symlink guard CLI probes require OS symlink-creation privilege; if unavailable they are recorded as skipped rather than fabricated. The code audit and pure validator/fuzz tests cover declared symlink/type checks.",
+                                                      "Snapshot files contain file paths, fingerprints and derived metadata, not executable file bytes; they are not encrypted and may disclose relative corpus paths/fingerprints to readers with file access.",
+                                                      "TOCTOU between directory listing, file hashing and later reads is mitigated by re-validating snapshot/file sizes and hashes on each operation but cannot be fully eliminated for a concurrently mutated corpus; post-snapshot changes are rejected as stale."
+                                                  ]
+                     },
+    "symlink_probe":  {
+                          "symlink_creation_error":  "Administrator privilege required for this operation.",
+                          "available":  false,
+                          "note":  "Symlink creation not permitted for this unprivileged validation session; symlink guards remain covered by code audit/unit/fuzz validation and are NOT claimed as CLI-verified here."
+                      },
+    "case_count":  10,
+    "passed_count":  10,
+    "failed_count":  0,
+    "all_passed":  true,
+    "cases":  [
+                  {
+                      "name":  "header_declared_payload_len_mismatch_rejected_before_allocation",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot payload length disagrees with the actual file length |   caused by: invalid similarity snapshot: snapshot payload length disagrees with the actual file length",
+                      "details":  {
+                                      "elapsed_ms":  35.697,
+                                      "error_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "header_noncanonical_integer_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot header integer is not canonical decimal |   caused by: invalid similarity snapshot: snapshot header integer is not canonical decimal",
+                      "details":  {
+                                      "error_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "unsupported_header_and_payload_schema_versions_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot header does not match layertrace.similarity.snapshot-file.v1 |   caused by: invalid similarity snapshot: snapshot header does not match layertrace.similarity.snapshot-file.v1",
+                      "details":  {
+                                      "header_exit":  4,
+                                      "payload_exit":  4,
+                                      "header_class":  "INVALID_SNAPSHOT",
+                                      "payload_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "payload_hash_mismatch_trailing_bytes_rejected_and_not_overwritten",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot payload SHA-256 does not match the fixed header |   caused by: invalid similarity snapshot: snapshot payload SHA-256 does not match the fixed header",
+                      "details":  {
+                                      "refresh_exit":  4,
+                                      "unchanged":  true,
+                                      "trailing_exit":  4,
+                                      "error_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "payload_path_traversal_label_rejected_no_file_escape",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot file record contains a traversal or empty path component |   caused by: invalid similarity snapshot: snapshot file record contains a traversal or empty path component",
+                      "details":  {
+                                      "payload_changed":  true,
+                                      "escape_file_exists":  false,
+                                      "error_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot file record contains a traversal or empty path component"
+                                  }
+                  },
+                  {
+                      "name":  "oversized_snapshot_rejected_before_payload_read",
+                      "passed":  true,
+                      "exit_code":  6,
+                      "expected_exit_code":  6,
+                      "error_class":  "LIMIT_EXCEEDED",
+                      "stderr_excerpt":  "error: similarity error: similarity limit exceeded: snapshot_max_bytes (72274 \u003e 1024) |   caused by: similarity limit exceeded: snapshot_max_bytes (72274 \u003e 1024)",
+                      "details":  {
+                                      "configured_max_bytes":  1024,
+                                      "snapshot_file_bytes":  72274,
+                                      "elapsed_ms":  34.541,
+                                      "error_class":  "LIMIT_EXCEEDED"
+                                  }
+                  },
+                  {
+                      "name":  "foreign_corpus_snapshot_under_expected_name_rejected_not_overwritten",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "poison_exit":  4,
+                                      "refresh_exit":  4,
+                                      "unchanged":  true,
+                                      "temp_files_left":  0,
+                                      "error_class":  "INVALID_SNAPSHOT",
+                                      "error_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot corpus-root binding does not match the requested corpus"
+                                  }
+                  },
+                  {
+                      "name":  "hardlinked_user_file_not_overwritten",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "available":  true,
+                                      "exit":  4,
+                                      "refresh_exit":  4,
+                                      "user_file_unchanged":  true,
+                                      "error_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "snapshot_location_inside_corpus_and_file_target_rejected",
+                      "passed":  true,
+                      "exit_code":  4,
+                      "expected_exit_code":  4,
+                      "error_class":  "INVALID_SNAPSHOT",
+                      "stderr_excerpt":  "error: similarity error: invalid similarity snapshot: snapshot directory must not be inside the corpus root (recursive cache feedback) |   caused by: invalid similarity snapshot: snapshot directory must not be inside the corpus root (recursive cache feedback)",
+                      "details":  {
+                                      "inside_exit":  4,
+                                      "file_exit":  4,
+                                      "inside_class":  "INVALID_SNAPSHOT",
+                                      "file_class":  "INVALID_SNAPSHOT"
+                                  }
+                  },
+                  {
+                      "name":  "orphan_temp_cleanup_only_old_engine_owned_regular_files",
+                      "passed":  true,
+                      "exit_code":  0,
+                      "expected_exit_code":  0,
+                      "error_class":  "OTHER",
+                      "stderr_excerpt":  "",
+                      "details":  {
+                                      "old_matching_removed":  true,
+                                      "recent_matching_kept":  true,
+                                      "malformed_prefix_kept":  true,
+                                      "foreign_file_kept":  true
+                                  }
+                  }
+              ]
+}

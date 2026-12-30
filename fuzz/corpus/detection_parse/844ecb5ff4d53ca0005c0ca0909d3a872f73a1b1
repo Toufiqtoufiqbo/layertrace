@@ -1,0 +1,1 @@
+{"kind":"ALL","value":[{"kind":"PREDICATE","value":{"feature":"artifact.format","operatornd":"PREDICATE","value":{"feature":"pe.alignment_relation_inconsistent","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"BOOL","value":true}}}},{"0133456789act_format":"PE","status":"MAT"status_re

@@ -1,0 +1,81 @@
+﻿=== coverage retention target=graph exe_sha256=79a452a17360bfe75e8177a88a2e1da6d64853020ac07b8359641b40dc481121 ===
+--- before rep=1 exit=0 duration_ms=6684.5 cov=7233 ft=22518 counters=27268 pcs=27265 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff6719c8008, 00007ff6719cea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff671a1a008,00007ff671a84818), 
+INFO:    12464 files found in input-copy
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 20920 bytes
+INFO: seed corpus: files: 12464 min: 1b max: 20920b total: 51130166b rss: 30Mb
+#4096	pulse  cov: 3704 ft: 8615 corp: 1199/74Kb exec/s: 2048 rss: 32Mb
+#8192	pulse  cov: 5782 ft: 14251 corp: 2033/1099Kb exec/s: 2730 rss: 34Mb
+#12465	INITED cov: 7233 ft: 22518 corp: 3071/12759Kb exec/s: 2077 rss: 50Mb
+#12465	DONE   cov: 7233 ft: 22518 corp: 3071/12759Kb lim: 20920 exec/s: 2077 rss: 50Mb
+Done 12465 runs in 6 second(s)
+stat::number_of_executed_units: 12465
+stat::average_exec_per_sec:     2077
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              50
+--- after rep=1 exit=0 duration_ms=2709.5 cov=7233 ft=22515 counters=27268 pcs=27265 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff6719c8008, 00007ff6719cea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff671a1a008,00007ff671a84818), 
+INFO:     3052 files found in minimized
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 20920 bytes
+INFO: seed corpus: files: 3052 min: 1b max: 20920b total: 12803605b rss: 28Mb
+#3053	INITED cov: 7233 ft: 22515 corp: 2995/12251Kb exec/s: 1526 rss: 49Mb
+#3053	DONE   cov: 7233 ft: 22515 corp: 2995/12251Kb lim: 20920 exec/s: 1526 rss: 49Mb
+Done 3053 runs in 2 second(s)
+stat::number_of_executed_units: 3053
+stat::average_exec_per_sec:     1526
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              49
+--- before rep=2 exit=0 duration_ms=6722.7 cov=7233 ft=22520 counters=27268 pcs=27265 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff6719c8008, 00007ff6719cea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff671a1a008,00007ff671a84818), 
+INFO:    12464 files found in input-copy
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 20920 bytes
+INFO: seed corpus: files: 12464 min: 1b max: 20920b total: 51130166b rss: 30Mb
+#4096	pulse  cov: 3706 ft: 8617 corp: 1203/74Kb exec/s: 2048 rss: 32Mb
+#8192	pulse  cov: 5784 ft: 14254 corp: 2041/1102Kb exec/s: 2730 rss: 34Mb
+#12465	INITED cov: 7233 ft: 22520 corp: 3082/12770Kb exec/s: 2077 rss: 49Mb
+#12465	DONE   cov: 7233 ft: 22520 corp: 3082/12770Kb lim: 20920 exec/s: 2077 rss: 49Mb
+Done 12465 runs in 6 second(s)
+stat::number_of_executed_units: 12465
+stat::average_exec_per_sec:     2077
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              49
+--- after rep=2 exit=0 duration_ms=2763.5 cov=7233 ft=22514 counters=27268 pcs=27265 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (27268 inline 8-bit counters): 27268 [00007ff6719c8008, 00007ff6719cea8c), 
+INFO: Loaded 1 PC tables (27265 PCs): 27265 [00007ff671a1a008,00007ff671a84818), 
+INFO:     3052 files found in minimized
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 20920 bytes
+INFO: seed corpus: files: 3052 min: 1b max: 20920b total: 12803605b rss: 28Mb
+#3053	INITED cov: 7233 ft: 22514 corp: 3000/12250Kb exec/s: 1526 rss: 49Mb
+#3053	DONE   cov: 7233 ft: 22514 corp: 3000/12250Kb lim: 20920 exec/s: 1526 rss: 49Mb
+Done 3053 runs in 2 second(s)
+stat::number_of_executed_units: 3053
+stat::average_exec_per_sec:     1526
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              49

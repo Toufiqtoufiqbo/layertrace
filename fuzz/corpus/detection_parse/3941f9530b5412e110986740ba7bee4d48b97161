@@ -1,0 +1,2 @@
+{"artifact_sha256":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","feature_model_version":"layertrace.detection.features.v1","features":{"artifact.formrat":{"feature_key":"artifact.format","availability"
+:{"state":"PRESENT","data":{"kind":"ENUM",rwx_descriptors":{"feature_key":"binary.sections.rwx_descriptors","availability""provenance":null}}}

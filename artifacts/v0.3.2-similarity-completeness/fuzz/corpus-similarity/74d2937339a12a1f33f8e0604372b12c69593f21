@@ -1,0 +1,43 @@
+{
+  "schema_version": "layertrace.similarity.corpus.v1",
+  "algor                                                                                                ithm_version": "layertpace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size   ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalizermalized_fingerprint_sha256": "1ffea923f71f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "#ote.txt",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candidate_pairs": 0on": "layertpace.similarity.weighted-jaccard.v1",
+  "fingerprint_version": "layertrace.fingerprint.v1",
+  "root": "D:\\v30work\\seed-corpus",
+  "limits": {
+    "max_file_size": 67108864,
+   ccfd8222",
+      "size_bytes": 448,
+      "format": "PE",
+      "normalizermalized_fingerprint_sha256": "1ffea923f71f4ecbd22fb326fd0a956b2c97855758bb2b7ddc571fa78f87bc6a"
+    }
+  ],
+  "skipped_count": 1,
+  "skipped_sample": [
+    {
+      "path": "#ote.txt",
+      "reason": "UNSUPPORTED_FORMAT"
+    }
+  ],
+  "candidate_pairs": 0,
+  "pairs_evaluated": 0,
+  "pairs_truncated": false,
+  "totaes": [],
+  "matches_truncated": false
+}

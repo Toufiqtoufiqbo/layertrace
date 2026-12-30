@@ -1,0 +1,21 @@
+{
+  "schimits": {
+    "max_inputpth": 6,
+    "max_coers": 1,
+    "extracted_artirmed": 0,
+    "probablfacts": 5,
+    "evidence_records": 1,
+    "confirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_bytes": 35,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes": 536870912,
+    "peak_liwe_bytes": ‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚‚counted"
+  ion of this report with integrity.value set to the empty string"
+  }
+}

@@ -1,0 +1,6 @@
+COMMAND=cargo +nightly-x86_64-pc-windows-gnu fuzz build detection_eval -s none
+CWD=fuzz
+TIMESTAMP_UTC=2026-12-28T22:56:59Z
+   Compiling layertrace-fuzz v0.0.0 (D:\layertrace\fuzz)
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 15.30s
+EXIT_CODE=0 DURATION_SECONDS=15.448

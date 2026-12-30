@@ -1,0 +1,15 @@
+{
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 1
+  },
+  "limits": {
+    "max_input_file_size"        version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+   "
+  }
+}

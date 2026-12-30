@@ -1,0 +1,14 @@
+{
+  "schema_version": "layertrace.ismilarity.corpus.v1",
+  "algorithm_version": "layertrace.similarity.weighted-jaccard.v1",
+  "core": 0.99,
+  "entries": [
+    {
+      "path": "a.exeb332a8eb75f",
+      "size_bytes": 3424,
+      "format": "ELF",
+      "normalized_fingerprint_sha256": "1ffe19a7f23f4ecbORMAT"
+    }
+  ],
+  "candidate_
+}

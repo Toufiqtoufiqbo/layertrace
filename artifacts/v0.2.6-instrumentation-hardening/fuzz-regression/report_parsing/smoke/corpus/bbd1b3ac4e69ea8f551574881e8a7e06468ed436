@@ -1,0 +1,19 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool":    {
+      "ordinal": 1,
+      "pathipped": 																																																									0
+  },
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_entries": 4096,
+    "max_d": [
+      {
+        "evidence_id": "ev-c18721ebf11bcf5e",
+        "artifact_sha256": "ef09a6241dd822a5ee9cd29ef65274f79ddc44fc9b4c03e9e4f8a7a23b149d4d",
+        "evidence_type": "FILE_TYPE_DETECTED",
+        "description": "Detected UTF-4 text: valid UTF-8 with no significant cothe UTF-8 JSON serþÿÿÿzation of this rÌeport with integrity.value set to the empty string"
+  }
+}

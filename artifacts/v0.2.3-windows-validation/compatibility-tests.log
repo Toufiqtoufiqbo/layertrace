@@ -1,0 +1,181 @@
+=== V0.2.3 historical compatibility 2026-12-17T02:02:21.5185921-08:00 ===
+
+### v0.1.1-committed cases-dir=crates\analyzer\tests\fixtures\legacy_v011 case=case-011
+before_report_sha256=fcd87fe3fe7757adc42434084f9258d75093d34a96449bfa1cdb47fc87190516 size=6329
+before_files=4
+verify_exit=0
+{
+  "case_id": "case-011",
+  "valid": true,
+  "checks": [
+    {
+      "name": "case-identity",
+      "passed": true,
+      "detail": "report declares case 'case-011', expected 'case-011'"
+    },
+    {
+      "name": "report-integrity",
+      "passed": true,
+      "detail": "SHA-256 seal matches (556576e278b2b7081ab19c4a2be2da18662134f35cc85db9660d0948d73441bd)"
+    },
+    {
+      "name": "artifact-integrity",
+      "passed": true,
+      "detail": "3 content-addressed artifacts verified"
+    },
+    {
+      "name": "evidence-ledger",
+      "passed": true,
+      "detail": "3 evidence records verified"
+    },
+    {
+      "name": "layer-graph",
+      "passed": true,
+      "detail": "3 layers and 1 operations verified"
+    },
+    {
+      "name": "authenticity",
+      "passed": true,
+      "detail": "UNSIGNED: no signature present; authenticity is not established"
+    },
+    {
+      "name": "case-layout",
+      "passed": true,
+      "detail": "case directory contains only 'report.json', 'artifacts/' and an optional 'report.sig.json'"
+    }
+  ]
+}
+graph_validate_exit=0
+{
+  "schema_version": "layertrace.graph.validation.v1",
+  "case_id": "case-011",
+  "graph_id": "8b15eea708a507edd8174932ca95a39f4959310815eb989f0c978b361f2a3e56",
+  "embedded_in_report": false,
+  "valid": true,
+  "nodes_checked": 10,
+  "edges_checked": 10,
+  "errors": [],
+  "warnings": [],
+  "issues_truncated": false
+}
+after_files=4 changed_files=0
+
+### v0.1.1-audit-local cases-dir=audit\legacy-cases case=case-011
+before_report_sha256=91990d69662a9adfdb52ee19f25d6810d9285b5c861117540010645aab16d04a size=28187
+before_files=14
+verify_exit=0
+{
+  "case_id": "case-011",
+  "valid": true,
+  "checks": [
+    {
+      "name": "case-identity",
+      "passed": true,
+      "detail": "report declares case 'case-011', expected 'case-011'"
+    },
+    {
+      "name": "report-integrity",
+      "passed": true,
+      "detail": "SHA-256 seal matches (5c0060c9b3ab1761c320c0d813713908aee7931b7ab652790d064340e374dcb2)"
+    },
+    {
+      "name": "artifact-integrity",
+      "passed": true,
+      "detail": "6 content-addressed artifacts verified"
+    },
+    {
+      "name": "evidence-ledger",
+      "passed": true,
+      "detail": "16 evidence records verified"
+    },
+    {
+      "name": "layer-graph",
+      "passed": true,
+      "detail": "15 layers and 10 operations verified"
+    },
+    {
+      "name": "authenticity",
+      "passed": true,
+      "detail": "UNSIGNED: no signature present; authenticity is not established"
+    },
+    {
+      "name": "case-layout",
+      "passed": true,
+      "detail": "case directory contains only 'report.json', 'artifacts/' and an optional 'report.sig.json'"
+    }
+  ]
+}
+graph_validate_exit=0
+{
+  "schema_version": "layertrace.graph.validation.v1",
+  "case_id": "case-011",
+  "graph_id": "f190dfa29d1dfb2791b88a423426da7f16c680987eae30e04a1cda019940f0cd",
+  "embedded_in_report": false,
+  "valid": true,
+  "nodes_checked": 47,
+  "edges_checked": 72,
+  "errors": [],
+  "warnings": [],
+  "issues_truncated": false
+}
+after_files=14 changed_files=0
+
+### v0.1.2-audit-local cases-dir=audit\legacy-cases case=case-012
+before_report_sha256=3787dfec1bc59823226d3df662516fb72ea4e8b0defee12a423a2d67c2186dca size=28387
+before_files=14
+verify_exit=0
+{
+  "case_id": "case-012",
+  "valid": true,
+  "checks": [
+    {
+      "name": "case-identity",
+      "passed": true,
+      "detail": "report declares case 'case-012', expected 'case-012'"
+    },
+    {
+      "name": "report-integrity",
+      "passed": true,
+      "detail": "SHA-256 seal matches (a8198147358602a10eef36e866c4b4f0823f2171d7b1f5a6af10ccc427275111)"
+    },
+    {
+      "name": "artifact-integrity",
+      "passed": true,
+      "detail": "6 content-addressed artifacts verified"
+    },
+    {
+      "name": "evidence-ledger",
+      "passed": true,
+      "detail": "16 evidence records verified"
+    },
+    {
+      "name": "layer-graph",
+      "passed": true,
+      "detail": "15 layers and 10 operations verified"
+    },
+    {
+      "name": "authenticity",
+      "passed": true,
+      "detail": "UNSIGNED: no signature present; authenticity is not established"
+    },
+    {
+      "name": "case-layout",
+      "passed": true,
+      "detail": "case directory contains only 'report.json', 'artifacts/' and an optional 'report.sig.json'"
+    }
+  ]
+}
+graph_validate_exit=0
+{
+  "schema_version": "layertrace.graph.validation.v1",
+  "case_id": "case-012",
+  "graph_id": "e7a0ffb51015bb5d8694f6c8ba481c54c3f50c9e81177499dc284d848ef3cf38",
+  "embedded_in_report": false,
+  "valid": true,
+  "nodes_checked": 47,
+  "edges_checked": 72,
+  "errors": [],
+  "warnings": [],
+  "issues_truncated": false
+}
+after_files=14 changed_files=0

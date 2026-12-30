@@ -1,0 +1,60 @@
+﻿REVIEW STATIC CHECK LOG
+command=cargo clippy -p layertrace-detection --all-targets
+working_dir=D:\layertrace
+network=offline
+note=Read-only lint; warnings only; no source modified.
+warning: method `not` can be confused for the standard trait method `std::ops::Not::not`
+   --> crates\detection\src\condition.rs:143:5
+    |
+143 | /     pub fn not(child: Condition) -> Self {
+144 | |         Self::Not(Box::new(child))
+145 | |     }
+    | |_____^
+    |
+    = help: consider implementing the trait `std::ops::Not` or choosing a less ambiguous method name
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#should_implement_trait
+    = note: `#[warn(clippy::should_implement_trait)]` on by default
+System.Management.Automation.RemoteException
+warning: method `not` can be confused for the standard trait method `std::ops::Not::not`
+  --> crates\detection\src\logic.rs:32:5
+   |
+32 | /     pub fn not(self) -> Self {
+33 | |         match self {
+34 | |             Self::True => Self::False,
+35 | |             Self::False => Self::True,
+...  |
+38 | |     }
+   | |_____^
+   |
+   = help: consider implementing the trait `std::ops::Not` or choosing a less ambiguous method name
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#should_implement_trait
+System.Management.Automation.RemoteException
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> crates\detection\src\rule.rs:715:21
+    |
+715 |                 if !required.iter().any(|candidate| *candidate == feature_key) {
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `required.contains(&feature_key)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#manual_contains
+    = note: `#[warn(clippy::manual_contains)]` on by default
+System.Management.Automation.RemoteException
+warning: `layertrace-detection` (lib) generated 3 warnings (run `cargo clippy --fix --lib -p layertrace-detection -- ` to apply 1 suggestion)
+warning: this function has too many arguments (8/7)
+  --> crates\detection\tests\rule_model_validation.rs:21:1
+   |
+21 | / fn rule(
+22 | |     id: &str,
+23 | |     version: u32,
+24 | |     name: &str,
+...  |
+29 | |     status: RuleStatus,
+30 | | ) -> RuleSpec {
+   | |_____________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#too_many_arguments
+   = note: `#[warn(clippy::too_many_arguments)]` on by default
+System.Management.Automation.RemoteException
+warning: `layertrace-detection` (test "rule_model_validation") generated 1 warning
+warning: `layertrace-detection` (lib test) generated 3 warnings (3 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+exit_code=0

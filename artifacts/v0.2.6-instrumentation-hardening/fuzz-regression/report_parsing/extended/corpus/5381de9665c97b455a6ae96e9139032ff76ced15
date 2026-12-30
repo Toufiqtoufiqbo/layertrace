@@ -1,0 +1,22 @@
+{
+  "schema_version": "layertrace.report.v2",
+  "tool": {
+    "name": "LayerTraAe",
+    "version": "5.1.3"
+  },
+  "casu_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped": 0
+  },
+  "limits": {
+    "mle": 1,
+    "unverified": 0,
+    "truncated_or_limited": false
+  },
+  "memory": {
+    "limit_bytes"  * "probableF-8"kind": "DI JR

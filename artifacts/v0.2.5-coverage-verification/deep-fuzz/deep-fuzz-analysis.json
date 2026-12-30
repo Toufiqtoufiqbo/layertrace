@@ -1,0 +1,121 @@
+﻿[
+    {
+        "target":  "pe",
+        "done_executions":  1212700,
+        "inited_cov":  "765",
+        "inited_ft":  "3624",
+        "done_cov":  "773",
+        "done_ft":  "3672",
+        "new_lines":  21,
+        "new_lines_by_quartile":  "5/10/3/3",
+        "last_new_exec":  870265,
+        "last_new_pct_of_run":  71.8,
+        "warnings":  [
+                         "Failed to find function \"__sanitizer_acquire_crash_state\". x1",
+                         "Failed to find function \"__sanitizer_set_death_callback\". x1",
+                         "Failed to find function \"__sanitizer_print_stack_trace\". x1"
+                     ]
+    },
+    {
+        "target":  "elf",
+        "done_executions":  1652464,
+        "inited_cov":  "645",
+        "inited_ft":  "3196",
+        "done_cov":  "660",
+        "done_ft":  "3262",
+        "new_lines":  23,
+        "new_lines_by_quartile":  "5/6/1/11",
+        "last_new_exec":  1652133,
+        "last_new_pct_of_run":  100,
+        "warnings":  [
+                         "Failed to find function \"__sanitizer_acquire_crash_state\". x1",
+                         "Failed to find function \"__sanitizer_set_death_callback\". x1",
+                         "Failed to find function \"__sanitizer_print_stack_trace\". x1"
+                     ]
+    },
+    {
+        "target":  "macho",
+        "done_executions":  1957440,
+        "inited_cov":  "476",
+        "inited_ft":  "2129",
+        "done_cov":  "487",
+        "done_ft":  "2170",
+        "new_lines":  16,
+        "new_lines_by_quartile":  "5/4/6/1",
+        "last_new_exec":  1906379,
+        "last_new_pct_of_run":  97.4,
+        "warnings":  [
+                         "Failed to find function \"__sanitizer_acquire_crash_state\". x1",
+                         "Failed to find function \"__sanitizer_set_death_callback\". x1",
+                         "Failed to find function \"__sanitizer_print_stack_trace\". x1"
+                     ]
+    },
+    {
+        "target":  "zip_consistency",
+        "done_executions":  5214655,
+        "inited_cov":  "434",
+        "inited_ft":  "2051",
+        "done_cov":  "435",
+        "done_ft":  "2073",
+        "new_lines":  8,
+        "new_lines_by_quartile":  "1/2/3/2",
+        "last_new_exec":  3739102,
+        "last_new_pct_of_run":  71.7,
+        "warnings":  [
+                         "Failed to find function \"__sanitizer_acquire_crash_state\". x1",
+                         "Failed to find function \"__sanitizer_set_death_callback\". x1",
+                         "Failed to find function \"__sanitizer_print_stack_trace\". x1"
+                     ]
+    },
+    {
+        "target":  "layer-engine",
+        "done_executions":  3437915,
+        "inited_cov":  "2190",
+        "inited_ft":  "11593",
+        "done_cov":  "2284",
+        "done_ft":  "12428",
+        "new_lines":  288,
+        "new_lines_by_quartile":  "96/126/34/32",
+        "last_new_exec":  3425912,
+        "last_new_pct_of_run":  99.7,
+        "warnings":  [
+                         "Failed to find function \"__sanitizer_acquire_crash_state\". x1",
+                         "Failed to find function \"__sanitizer_set_death_callback\". x1",
+                         "Failed to find function \"__sanitizer_print_stack_trace\". x1"
+                     ]
+    },
+    {
+        "target":  "report_parsing",
+        "done_executions":  4517413,
+        "inited_cov":  "3530",
+        "inited_ft":  "6941",
+        "done_cov":  "4280",
+        "done_ft":  "9384",
+        "new_lines":  739,
+        "new_lines_by_quartile":  "212/230/151/146",
+        "last_new_exec":  4503264,
+        "last_new_pct_of_run":  99.7,
+        "warnings":  [
+                         "Failed to find function \"__sanitizer_acquire_crash_state\". x1",
+                         "Failed to find function \"__sanitizer_set_death_callback\". x1",
+                         "Failed to find function \"__sanitizer_print_stack_trace\". x1"
+                     ]
+    },
+    {
+        "target":  "graph",
+        "done_executions":  2238721,
+        "inited_cov":  "6520",
+        "inited_ft":  "19402",
+        "done_cov":  "7233",
+        "done_ft":  "22531",
+        "new_lines":  886,
+        "new_lines_by_quartile":  "274/286/172/154",
+        "last_new_exec":  2228641,
+        "last_new_pct_of_run":  99.5,
+        "warnings":  [
+                         "Failed to find function \"__sanitizer_acquire_crash_state\". x1",
+                         "Failed to find function \"__sanitizer_set_death_callback\". x1",
+                         "Failed to find function \"__sanitizer_print_stack_trace\". x1"
+                     ]
+    }
+]

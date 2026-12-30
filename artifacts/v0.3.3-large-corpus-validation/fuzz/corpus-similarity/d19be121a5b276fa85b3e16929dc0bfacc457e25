@@ -1,0 +1,53 @@
+{
+"{
+  "schema_version": "layertrace.similarity.comosrapin.v1",
+  "comparison_id": "sim-13c3266ba7f8bd4f9159860b0dca99bcf20eb98e4d331253e6c69e7a20b6610c",
+  "algorithm_version": "layertrace.similarity.wSHA-256 digest differs; files are not byte-identical"
+  },
+  "overall_score": 1.0,
+  "components": [
+    {
+      "name": "metadata",
+      "available": true,
+      "score": 1.0,
+      "weight": 0.2,
+      "effective_weight": 0.2,
+      "shared_count": 11,
+      "different_count": 0,
+      "shared_features": [
+        "arch=x86-64",
+        "bits=64",
+        "endian=little",
+        "entry_present=true",
+        "entry_section=.text",
+        "file_align=512",
+        "format=PE",
+        "machine=34404",
+        "section_align=4096",
+        "section_count_bucket=3",
+        "size_bucket=13"
+      ],
+      "different_features": [],
+      "unavailable_reason": null,
+      "feature_lists_truncated": false
+    },
+    ta",
+        "name:.idata",
+        "name:N.rdata",
+        "name:.text",
+        "order=cc351c7e5770ca7e7fec41a6a45f4cca",
+        "perm:r--",
+        "perm:r-x",
+        "perm:rw-"
+      ],
+      "differentame:.edata",
+        "name:.idata",
+        "name:N.rdata",
+        "name:.text",
+        "order=cc351c7e5770ca7e7fec41a6a45f4cca",
+        "perm:r--",
+        "perm:r-x",
+        "perm:rw-"
+      ],
+      "different_features": [],
+    

@@ -1,0 +1,15 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "evrsiontio": 200,
+    "max_files_per_scan": 2048,
+    "max_per_artifact": 2000,
+    "max_string_length": 512,
+    "max_evidence_records": 100000,
+    "max_layers_total": 50000
+  },
+  "roots": [
+    {
+ : {
+ n " a me": "LayerTrace",

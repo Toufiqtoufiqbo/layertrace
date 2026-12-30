@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running tests\v033_cursor_determinism.rs (D:\v30target\debug\build\layertrace-similarity/b68829a84013eabd\out\v033_cursor_determinism-b68829a84013eabd.exe)
+
+running 5 tests
+test cursor_and_snapshot_reject_filter_and_fingerprint_version_mismatch ... ok
+test candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpora ... ok
+test cursor_resumes_across_candidate_batches_and_replay_roundtrips ... ok
+test cursor_pagination_integrity_and_tamper_rejection ... ok
+test determinism_input_order_root_page_size_and_snapshot_rebuild ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.34s
+

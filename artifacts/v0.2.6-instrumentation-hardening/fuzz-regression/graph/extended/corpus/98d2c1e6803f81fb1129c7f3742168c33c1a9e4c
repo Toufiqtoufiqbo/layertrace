@@ -1,0 +1,16 @@
+{  "schema_version": "layertrace.graph.export.v1",  "source": {    "case_id": "fuzz-graph-seed",    "report_schema_version": "layertrace.report.v1",    "report_integrity_sha256": "d31e64f7ff2f07cf64635bdcd2ab0fb60b5166d67605da23c0360a8560176550",    "": "layertrace.report.v1ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ7c85ad7ecfa4649de489fe5545a76c74943ebc469e85ce8fc3b9e96", 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+f4e4864b23e1a054b8313637f2-operation-produced-layer"      }    ]  },  "validation": {    "valid": true,    "nodes_checked": 17,    "edges_checked": 18,    "errors": [],    "warnings": [],    "issues_truncated": false  }}

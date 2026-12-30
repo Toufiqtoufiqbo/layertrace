@@ -1,0 +1,12 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "limits": {
+    "max_input_file_size": 268435456,
+    "max_single_rchive_entries": 4096,
+    "max$depth": 6,
+ "   max_compression_ratio": 200,
+    "max_files_per_scan": 2048,
+    "max_embedded_candidates": 6,
+    " string"
+  }
+}

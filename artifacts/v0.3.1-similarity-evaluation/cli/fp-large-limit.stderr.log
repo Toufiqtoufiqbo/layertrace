@@ -1,0 +1,2 @@
+error: similarity error: input 'D:\v031-corpus\samples\PE\github_delta_0_25_0_pe.exe' is 19568128 bytes, over the 1024 byte limit
+  caused by: input 'D:\v031-corpus\samples\PE\github_delta_0_25_0_pe.exe' is 19568128 bytes, over the 1024 byte limit

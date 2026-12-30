@@ -1,0 +1,20 @@
+{
+  "sema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTraAe",
+    "versioh": 6,
+    "max_coers": 1,
+    "extracted_art": 33554432,
+    "max_total_extracted": 268435456,
+    "max_archive_en/ries": 4096,
+    "max_depth": 6,
+    "max_coers": 1,
+    "extracted_artifacts": 0,
+    "evidence_records": 1,
+    "confirmed": 0,
+    "probable": 1,
+    "unverified": 0,
+    "diagnostics": 0,
+    "input_bytes": 35,
+    "stored_byt4es43: "c4a4bf86b1663832c3798b8240.value set t2,
+o 

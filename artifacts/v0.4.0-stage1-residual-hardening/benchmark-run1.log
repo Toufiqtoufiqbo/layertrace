@@ -1,0 +1,17 @@
+COMMAND=D:\layertrace-residual-cargo-target\release\examples\bench_detection.exe
+RUN=1
+TIMESTAMP_UTC=2026-12-28T23:07:36Z
+fixture rule5_nodes=5 rule64_nodes=64 context_observations=4 outcome5_json_bytes=4725 outcome64_json_bytes=38676 finding64_conditions=63
+metric=rule_validation_5_node reps=10000 total_ns=45374100 ns_per_op=4537.410 checksum=0000000002fadcf8
+metric=rule_validation_64_node reps=10000 total_ns=1179856300 ns_per_op=117985.630 checksum=0000000002fadcf8
+metric=feature_lookup_hit reps=200000 total_ns=6341200 ns_per_op=31.706 checksum=00000004a8811120
+metric=feature_lookup_miss reps=200000 total_ns=3831100 ns_per_op=19.155 checksum=00000004a8164160
+metric=evaluate_5_node reps=20000 total_ns=531492800 ns_per_op=26574.640 checksum=000000000bebe910
+metric=evaluate_64_node reps=5000 total_ns=1331328300 ns_per_op=266265.660 checksum=0000000000c380d4
+metric=finding_id_5_node reps=50000 total_ns=889623700 ns_per_op=17792.474 checksum=000000004ab438c8
+metric=finding_id_64_node reps=20000 total_ns=2607384600 ns_per_op=130369.230 checksum=000000000c000d50
+metric=serialize_finding_64_node reps=5000 total_ns=132004000 ns_per_op=26400.800 checksum=000000000678fd74
+metric=serialize_outcome_64_node reps=2000 total_ns=114255100 ns_per_op=57127.550 checksum=0000000004baccd8
+metric=deserialize_outcome_64_node reps=1000 total_ns=496382300 ns_per_op=496382.300 checksum=000000000007a314
+metric=deserialize_finding_64_node reps=2000 total_ns=596297900 ns_per_op=298148.950 checksum=0000000000206cc8
+EXIT_CODE=0 WALL_DURATION_SECONDS=8.342

@@ -205,6 +205,26 @@ pub struct StringsFact {
     pub categories: BTreeMap<String, StringCategoryFact>,
 }
 
+/// One structured binary-finding fact produced by the similarity engine.
+///
+/// Similarity facts are materialized as existing `BINARY_FINDING` nodes (with
+/// the existing `INDICATOR` finding type) plus existing `ANALYZED_BY`,
+/// `LOCATED_IN` and optional `SUPPORTED_BY` edges. This preserves the graph
+/// schema and every validation invariant without adding a new node type.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SimilarityFindingFact {
+    /// Artifact this finding is anchored to (must already be collected).
+    pub artifact_sha256: String,
+    /// Deterministic subtype, e.g. `similarity_fingerprint`.
+    pub subtype: String,
+    pub confidence: Confidence,
+    /// Bounded structured metadata (the builder inserts `finding_subtype`).
+    pub metadata: BTreeMap<String, String>,
+    /// Optional comparison evidence node that supports this finding.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub evidence_id: Option<String>,
+}
+
 /// One classified string category.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StringCategoryFact {

@@ -1,0 +1,1 @@
+{"rule_id":"LT-INTEGRITY-9900","rule_version":1,"name":"Synthetic deterministic benchmark rule","description":"Synthetic determinist`c bedes","operator":"SET_CONTAINS","expected":{"kind":"SCALAR","value":{"kind":"STRING","value":"PE_SECTION_OUÿ„OF_BOUNDS"}}}},{"kind":d":"ALL","value":[{"kind":"},{"kind":"PREDICATE","value":{"feature":"binary.sees.v0"},"status":"ACTIVE"}

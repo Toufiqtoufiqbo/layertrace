@@ -1,0 +1,11 @@
+﻿{
+    "name":  "workspace",
+    "command":  "cargo test --workspace",
+    "exit_code":  0,
+    "suites":  49,
+    "passed":  407,
+    "failed":  0,
+    "ignored":  3,
+    "duration_s":  89.8,
+    "log":  "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/tests/workspace.log"
+}

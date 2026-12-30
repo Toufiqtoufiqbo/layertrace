@@ -1,0 +1,67 @@
+{
+  "designs": {
+    "A_streaming_full_section_chunking": {
+      "description": "stream whole section, retain every chunk hash (no bounded fingerprint set)",
+      "determinism": "deterministic for identical bytes and section order",
+      "insertion_shift_resistance": "CDCs resynchronize locally; most chunks shared",
+      "large_file_behavior": "coverage FULL but memory grows linearly with file size; for 64 MiB worst case ~65k chunks (~2.6 MB per file at 40 B/hash, more in JSON hex strings)",
+      "memory_8mib": {
+        "estimated_hash_set_bytes": 301800,
+        "scales_with": "chunk count / file size (O(bytes))",
+        "unique_chunks": 7545
+      },
+      "recall_sensitivity": "detects every chunk-level change; full chunk Jaccard on 8 MiB tail edit = 0.999470",
+      "throughput": "same single CDC pass + hash per chunk"
+    },
+    "B_deterministic_distributed_sampling": {
+      "description": "start/middle/end 64 KiB deterministic windows hashed from full section",
+      "determinism": "deterministic",
+      "insertion_shift_resistance": "only sampled windows resynchronize; edits between windows are invisible",
+      "large_file_behavior": "constant memory but deterministic blind spots; a 1200 KiB edit in 1.5 MiB is missed by all three windows",
+      "memory_bytes": 65632,
+      "near_end_edit_detected": true,
+      "tail_edit_at_1200kib_in_1.5mib_detected": false,
+      "throughput": "reads only 192 KiB of 1.5 MiB (~12.5%)",
+      "verdict": "rejected: sensitivity blind spots reproduce the false-completeness problem",
+      "window_bytes": 65536,
+      "windows_tested": 3
+    },
+    "C_hybrid_streaming_bounded_fingerprints": {
+      "cdc_matches_single_slice_reference": true,
+      "chosen": true,
+      "chunk_hash_retained": 1400,
+      "description": "stream all valid section bytes in 64 KiB blocks through Gear CDC; retain deterministic bottom-k 4096 chunk hashes + per-section examined-byte digest + explicit coverage status/unexamined ranges",
+      "determinism": "repeat fingerprint equal; cursor/snapshot deterministic",
+      "insertion_shift_resistance": "Gear CDC resynchronizes; insertion/deletion cases below keep partial chunk overlap",
+      "large_8mib_tail_detected": true,
+      "large_file_behavior": "all bytes examined up to explicit max_content_bytes_per_file; chunk set SAMPLED above 4096 unique hashes; byte-digest mismatch flag prevents 1.0 from being read as full identity",
+      "memory_8mib": {
+        "estimated_working_bytes": 231424,
+        "retained_chunks": 4096,
+        "scales_with": "max_content_chunks (bounded), not total bytes; parser buffer still holds the file up to max_file_size"
+      },
+      "streaming_block_bytes": 65536,
+      "tail_edit_at_1200kib_1_5mib_full": {
+        "content_score": 0.998572,
+        "coverage_status": "FULL"
+      },
+      "throughput": {
+        "8mib_fingerprint_ms": 307.31829999999997,
+        "mib_per_s": 26.033230957121656
+      },
+      "verdict": "chosen: simplest design that keeps full-byte coverage, bounded chunk memory and no false 1.0 completeness"
+    }
+  },
+  "insertion_deletion_resync_scores": {
+    "delete_256_mid_content_score": 0.998572,
+    "edit_first_1kib_content_score": 0.998572,
+    "insert_512_mid_content_score": 0.99786
+  },
+  "schema_version": "layertrace.v032.content-design-comparison.v1",
+  "selection_rationale": "Design C is the only tested design that combines full-byte coverage (no distributed blind spots), bounded memory independent of file size for chunk fingerprints, determinism and an explicit byte-difference guard for sampled 1.0 scores. Runtime binary parsing remains bounded by max_file_size; content processing itself is a 64 KiB block stream with O(max_content_chunks) retained state.",
+  "tail_edit_offset_1200kib_task": {
+    "design_a_detected": true,
+    "design_b_detected": false,
+    "design_c_detected_with_full_api": true
+  }
+}

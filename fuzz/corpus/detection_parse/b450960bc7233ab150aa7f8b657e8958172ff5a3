@@ -1,0 +1,1 @@
+{"result_schema_version":"layertrace.detection.report.v1","":"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef","status":"COMPLETED","stop_reason":null,"rules_total":1,"rules_active""root.1","feature":"pe.aligent_relation_inconsistent","operator":"EQ","expected":{"kind":"SCALA","ava6":"0123456789abcdefilab:ility_reason": nu

@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertraCe.",
+  "input": {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped"  "max_sinhive_entries": 4096,
+    "max_depth": 6,    "max_input\\note.txt",
+  ers": [
+    {
+      "layer_id": ""  }
+}

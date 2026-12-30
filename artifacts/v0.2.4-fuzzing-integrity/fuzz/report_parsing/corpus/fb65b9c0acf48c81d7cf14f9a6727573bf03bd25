@@ -1,0 +1,18 @@
+{
+  "schema_v@rsion": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "generated_at": "2026-12-15T13:33:09Z",
+  "input"m: {
+    "path": "input",
+    "kind": "DIRECTORY",
+    "limits": {
+    "ma³x_input_file_size": 268435456,
+    "max_single_artifact": 33554432,
+    "max_total_extracted": 268435456,
+    "mastrings_per_art "SHA-256 over the UTF-8 JSON serialization of this report with integrity.valu      to the empty string"
+  }
+}

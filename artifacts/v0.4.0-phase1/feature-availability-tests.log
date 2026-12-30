@@ -1,0 +1,18 @@
+﻿PHASE1_COMMAND_LOG
+COMMAND: cargo test -p layertrace-detection --test feature_availability_tests
+WORKDIR: D:\layertrace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running tests\feature_availability_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/2fff84c37e2008db\out\feature_availability_tests-2fff84c37e2008db.exe)
+
+running 7 tests
+test context_rejects_duplicate_observation_and_preserves_provenance ... ok
+test format_availability_scope_and_unavailability_are_explicit_and_truth_preserving ... ok
+test every_unknown_reason_is_preserved ... ok
+test missing_feature_is_unknown_never_absent_confirmed ... ok
+test partial_feature_is_unknown_and_never_used_as_complete_value_or_absence ... ok
+test unsupported_format_is_not_applicable_not_no_match ... ok
+test present_absent_unknown_truth_preservation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+EXIT_CODE=0

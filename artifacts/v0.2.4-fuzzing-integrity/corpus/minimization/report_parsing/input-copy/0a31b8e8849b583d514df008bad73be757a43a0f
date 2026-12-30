@@ -1,0 +1,13 @@
+{
+  "schema_version": "layertrace.signaturררררררררררררררררררררררררררררררררררררררררafdf90970e1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+    "path": "input",
+    "kind": "DIRECTORY",
+    "files_seen": 1,
+    "files_analyzed": 1,
+    "files_skipped":trace.signaturרררררררררררררs_skipped": 0ÿÿÿÿÿÿÿÿÿÿÿ211614561620b43db9f",
+    "covers": "SHA-256 over the UTF-8 JS 0ÿÿÿÿÿÿÿÿÿÿÿ211614561620b43db9f",
+    "covers": "SHA-256 over the UTF-8 JSON serial98b1d

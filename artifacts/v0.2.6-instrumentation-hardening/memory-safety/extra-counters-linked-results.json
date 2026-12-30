@@ -1,0 +1,124 @@
+﻿[
+    {
+        "variant":  0,
+        "name":  "zero_counters",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  6,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=0 status=0 fail=0"
+    },
+    {
+        "variant":  1,
+        "name":  "one_counter_desc",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  6,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=1 status=0 fail=0"
+    },
+    {
+        "variant":  2,
+        "name":  "one_counter_no_desc_unproven",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  5,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=2 status=-12 fail=0"
+    },
+    {
+        "variant":  3,
+        "name":  "normal_32",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  6,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=3 status=0 fail=0"
+    },
+    {
+        "variant":  4,
+        "name":  "region_32k",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  6,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=4 status=0 fail=0"
+    },
+    {
+        "variant":  5,
+        "name":  "region_64k",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  6,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=5 status=0 fail=0"
+    },
+    {
+        "variant":  6,
+        "name":  "region_64k_plus1_over_limit",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  4,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=6 status=-3 fail=0"
+    },
+    {
+        "variant":  7,
+        "name":  "unaligned_region_desc",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  7,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=7 status=0 fail=0"
+    },
+    {
+        "variant":  8,
+        "name":  "multiple_regions_padded",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  6,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=8 status=0 fail=0"
+    },
+    {
+        "variant":  9,
+        "name":  "reversed_marker_order",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  4,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=9 status=-2 fail=0"
+    },
+    {
+        "variant":  10,
+        "name":  "descriptor_out_of_bounds",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  4,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=10 status=-9 fail=0"
+    },
+    {
+        "variant":  11,
+        "name":  "descriptor_overlap",
+        "link_exit":  0,
+        "run_exit":  0,
+        "pass_checks":  4,
+        "fail_checks":  0,
+        "result_line":  "RESULT | variant=11 status=-10 fail=0"
+    },
+    {
+        "variant":  "link",
+        "name":  "missing_start_marker",
+        "link_exit":  1,
+        "exe_exists":  false,
+        "undefined_reference":  ""
+    },
+    {
+        "variant":  "link",
+        "name":  "missing_end_marker",
+        "link_exit":  1,
+        "exe_exists":  false,
+        "undefined_reference":  ""
+    }
+]

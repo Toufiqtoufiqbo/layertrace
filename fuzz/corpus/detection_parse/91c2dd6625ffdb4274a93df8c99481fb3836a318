@@ -1,0 +1,1 @@
+{"condition_path":"root.0.format","operator":"EQ","expected":{"kind":"SCALAR","value":{"kind":"ENUM","value":"PE"}},"availability":{"state":"PRÿÿÿÿÿÿdata":{"kind":"ENUM","va"~null,"provenance":null}

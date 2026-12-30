@@ -1,0 +1,79 @@
+﻿=== coverage retention target=report_parsing exe_sha256=44502f1cf357944f58fa8ebd60fcdb48073293aef24a38e38a30b7cd888b8c6f ===
+--- before rep=1 exit=0 duration_ms=4218.2 cov=4280 ft=9384 counters=99360 pcs=99359 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff79f6eb008, 00007ff79f703428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff79f7c5008,00007ff79f9491f8), 
+INFO:    15102 files found in input-copy
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 15102 min: 1b max: 3834b total: 6537910b rss: 31Mb
+#8192	pulse  cov: 2196 ft: 5688 corp: 2093/122Kb exec/s: 4096 rss: 32Mb
+#15103	INITED cov: 4280 ft: 9384 corp: 3334/1334Kb exec/s: 3775 rss: 35Mb
+#15103	DONE   cov: 4280 ft: 9384 corp: 3334/1334Kb lim: 3834 exec/s: 3775 rss: 35Mb
+Done 15103 runs in 4 second(s)
+stat::number_of_executed_units: 15103
+stat::average_exec_per_sec:     3775
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              35
+--- after rep=1 exit=0 duration_ms=1329 cov=4280 ft=9382 counters=99360 pcs=99359 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff79f6eb008, 00007ff79f703428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff79f7c5008,00007ff79f9491f8), 
+INFO:     3337 files found in minimized
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 3337 min: 1b max: 3834b total: 1367368b rss: 28Mb
+#3338	INITED cov: 4280 ft: 9382 corp: 3293/1324Kb exec/s: 3338 rss: 34Mb
+#3338	DONE   cov: 4280 ft: 9382 corp: 3293/1324Kb lim: 3834 exec/s: 3338 rss: 34Mb
+Done 3338 runs in 1 second(s)
+stat::number_of_executed_units: 3338
+stat::average_exec_per_sec:     3338
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              34
+--- before rep=2 exit=0 duration_ms=4314.6 cov=4280 ft=9384 counters=99360 pcs=99359 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff79f6eb008, 00007ff79f703428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff79f7c5008,00007ff79f9491f8), 
+INFO:    15102 files found in input-copy
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 15102 min: 1b max: 3834b total: 6537910b rss: 31Mb
+#8192	pulse  cov: 2196 ft: 5690 corp: 2100/123Kb exec/s: 4096 rss: 32Mb
+#15103	INITED cov: 4280 ft: 9384 corp: 3337/1331Kb exec/s: 3775 rss: 35Mb
+#15103	DONE   cov: 4280 ft: 9384 corp: 3337/1331Kb lim: 3834 exec/s: 3775 rss: 35Mb
+Done 15103 runs in 4 second(s)
+stat::number_of_executed_units: 15103
+stat::average_exec_per_sec:     3775
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              35
+--- after rep=2 exit=0 duration_ms=1670.2 cov=4280 ft=9382 counters=99360 pcs=99359 ---
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: Loaded 1 modules   (99360 inline 8-bit counters): 99360 [00007ff79f6eb008, 00007ff79f703428), 
+INFO: Loaded 1 PC tables (99359 PCs): 99359 [00007ff79f7c5008,00007ff79f9491f8), 
+INFO:     3337 files found in minimized
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 3337 min: 1b max: 3834b total: 1367368b rss: 28Mb
+#3338	INITED cov: 4280 ft: 9382 corp: 3293/1328Kb exec/s: 3338 rss: 34Mb
+#3338	DONE   cov: 4280 ft: 9382 corp: 3293/1328Kb lim: 3834 exec/s: 3338 rss: 34Mb
+Done 3338 runs in 1 second(s)
+stat::number_of_executed_units: 3338
+stat::average_exec_per_sec:     3338
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              34

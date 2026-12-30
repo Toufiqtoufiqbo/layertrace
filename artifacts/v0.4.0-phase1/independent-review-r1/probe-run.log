@@ -1,0 +1,11 @@
+REVIEW PROBE RUN LOG
+command=cargo run --quiet -- C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace-review-r1-probe-rerun.json
+working_dir=artifacts/v0.4.0-phase1/independent-review-r1/probe
+network=offline
+target_dir=C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace-review-r1-target
+note=Second deterministic probe run written outside repo temp path to preserve primary probe-results.json; source/tests unchanged.
+probe report written to C:\Users\Rahim\AppData\Local\Temp\opencode\layertrace-review-r1-probe-rerun.json
+exit_code=0
+duration_seconds=0.983
+PRIMARY_PROBE_SHA256=7ae6bd488b18bb8236307f6b08f262bc8a7f1b990a3b3323633c798f15aebce8
+RERUN_PROBE_SHA256=8109bd76fa0ce1abe5a1a22953e4c129c5610cc12e29e4dd8a5a25c3aa3cc08d

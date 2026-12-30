@@ -1,0 +1,394 @@
+{
+  "schema_version": "layertrace.v040.phase1.independent-review.findings.v1",
+  "reviewed_phase": "V0.4.0 Phase 1.1 - Independent Adversarial Review of Detection Rule Model & Validation Core",
+  "reviewed_commit_baseline": "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+  "verdict": "REVIEW BLOCKED",
+  "summary": {
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 7,
+    "info": 3,
+    "total": 15,
+    "blocking_findings": ["R-01", "R-02"],
+    "notes": "R-01 (activation authorization) and R-02 (empty/zero-active registry reports COMPLETED clean) are HIGH and block Phase 2 progression under the review acceptance rule. Strong Kleene logic, operator type safety, availability/partial collection semantics, approved rule definitions, deterministic encoding, and core resource stops otherwise verified."
+  },
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Activation authorization is not enforced: pending approved rules and arbitrary rule sets can be made ACTIVE through public APIs and are stamped with the frozen rule-set version",
+      "location": "crates/detection/src/rule.rs:254-301 (RuleSpec::new + public with_status/with_condition/with_rule_version), crates/detection/src/rule.rs:371-447 (RuleRegistry::new), crates/detection/src/rule.rs:469-474 (RuleRegistry::approved), crates/detection/src/lib.rs:48-51 (public exports), crates/detection/src/model.rs (constant DETECTION_RULE_SET_VERSION stamped in findings/outcome)",
+      "root_cause": "RuleStatus is a freely mutable public enum field with an unconditional public builder setter; RuleRegistry::new validates structure/duplicates only and accepts any ACTIVE rule without an approval/authorization capability or rule-set identity check. Approval, activation and rule-set membership are not enforced by types or registry construction; findings/outcome always stamp the frozen constant rule_set_version regardless of registry contents.",
+      "expected_behavior": "Pending/disabled/deprecated/proposed rules must not be able to transition to ACTIVE through generic public mutation; activation must be an explicit authorized transition (e.g., immutable approved active registry, compile-time/controlled activation, or registry enforcing approved definition/status for the frozen rule set). Findings/outcome must not claim layertrace.ruleset.v040.1 for arbitrary active rules outside that reviewed set.",
+      "actual_behavior": "approved_rule_specs() returns five pending rules and RuleRegistry::approved has active_rule_count=0, but cloning LT-INTEGRITY-0001 and calling public .with_status(RuleStatus::Active) then RuleRegistry::new registers and evaluates it to a MATCH finding stamped rule_set_version=layertrace.ruleset.v040.1. An arbitrary active rule LT-BOGUS-0001 with category FormatIntegrity validates with [] issues, registers, evaluates to MATCH, and is also stamped layertrace.ruleset.v040.1. All 25 from->to status transitions are accepted by with_status; no transition is rejected.",
+      "reproduction_steps": [
+        "Run review probe in artifacts/v0.4.0-phase1/independent-review-r1/probe (offline; see probe-results.json).",
+        "Read registry_activation.approved_registry: active_rule_count=0, all_match_context_outcome findings_len=0, not_evaluated_total=5 RULE_NOT_ACTIVE.",
+        "Clone approved_rule_specs()[0] (LT-INTEGRITY-0001, status APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW), call .with_status(RuleStatus::Active), construct RuleRegistry::new(vec![activated], &FeatureCatalog::mvp(), &default_limits).",
+        "Evaluate with FeatureContext PE + binary.parser_diagnostic_codes={PE_SECTION_OUT_OF_BOUNDS}: observe finding status MATCH, rule_id LT-INTEGRITY-0001, rule_set_version layertrace.ruleset.v040.1.",
+        "Construct active RuleSpec with id LT-BOGUS-0001/category FormatIntegrity; validate_rule_spec returns []; register and evaluate: finding MATCH stamped layertrace.ruleset.v040.1."
+      ],
+      "evidence": [
+        "probe-results.json#registry_activation",
+        "probe/src/main.rs (registry_activation_probe)",
+        "rule-registry-activation-review.md sections 2-5",
+        "api-boundary-review.md section 2-3",
+        "crates/detection/src/rule.rs:288-291,371-447,469-474",
+        "crates/detection/src/lib.rs:48-51",
+        "test-results.log (probe not part of tests; cargo tests exit 0)"
+      ],
+      "impact": "The shipped approved registry is pending-only, but the public API does not enforce activation safety: a consumer can activate pending approved rules or arbitrary active rules with one public builder/constructor call. Rule-set identity in findings/outcome can be misattributed to the frozen v040.1 set, undermining deterministic/audit provenance and Phase 2 activation gates. Violates review acceptance criteria 'Rule activation is enforced correctly' and 'Pending rules cannot accidentally become active'.",
+      "blocks_phase2": true,
+      "recommended_action": "Separate immutable rule definition/approval from activation: remove/restrict public status mutation (make status immutable or enforce an explicit activation API that verifies approved definition/version/tests-state), have RuleRegistry enforce allowed active set/membership or carry an explicit rule-set version identity and reject unapproved ACTIVE rules; isolate test-only activation in test configuration/constructors not exported in production API; add denial tests (pending cannot activate, disabled/deprecated cannot activate, arbitrary rule set not stamped v040.1). Do not change statuses during this review."
+    },
+    {
+      "id": "R-02",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Empty or zero-active-rule registry returns EvaluationStatus::Completed with zero findings and no not-evaluated disclosure, allowing a false clean/successful run",
+      "location": "crates/detection/src/evaluate.rs:136-144 (status computation), crates/detection/src/evaluate.rs:81-134 (empty/inactive loop), crates/detection/src/model.rs:65-70 (EvaluationStatus enum), crates/detection/src/model.rs:673-768 (EvaluationOutcome fields)",
+      "root_cause": "evaluate() sets EvaluationStatus::Partial only if state.stop.is_some() || any_failed; it never checks registry.is_empty()/active_rule_count()==0 or rule validity counts. EvaluationStatus has no Failed variant and EvaluationOutcome has no rules_total/rules_valid/rules_evaluated/no-valid-rules stop. An empty registry loop performs zero iterations and yields Completed/0 findings/results/not_evaluated/work with no error. Pending-only registry records RuleNotActive but still returns Completed/0 findings.",
+      "expected_behavior": "No valid/active rules or empty registry must be an explicit failure or at minimum non-Completed outcome with clear no-valid-rules/zero-active disclosure; cannot be indistinguishable from a completed clean detection run (frozen report stop semantics: no valid rules -> FAILED, NO_VALID_RULES; no safe/clean verdict).",
+      "actual_behavior": "RuleRegistry::new(vec![]) succeeds; evaluate returns status=COMPLETED, stop_reason=null, results_len=0, findings_len=0, not_evaluated_total=0, not_evaluated_len=0, work_units_used=0, memory_peak=0. Outcome JSON contains no rule count and is indistinguishable from successful clean detection. Two inactive-only rules and the five-rule pending approved registry also return outcome status COMPLETED with zero findings (not_evaluated_total=2/5 RuleNotActive disclosed).",
+      "reproduction_steps": [
+        "In review probe, call RuleRegistry::new(Vec::new(), &FeatureCatalog::mvp(), &DetectionLimits::provisional_default()) -> Ok registry.",
+        "Call evaluate(&empty_registry, &context(\"PE\"), &default_limits(), &mut NeverDeadline).",
+        "Observe probe-results.json#registry_activation.empty_registry.outcome: status COMPLETED, stop_reason null, findings_len 0, results_len 0, not_evaluated_total 0, work_units_used 0.",
+        "Call RuleRegistry::approved(...) and evaluate with all-match context: observe status COMPLETED, findings 0, not_evaluated_total 5 RULE_NOT_ACTIVE.",
+        "Compare code evaluate.rs:136-144: status Completed because stop none and any_failed false."
+      ],
+      "evidence": [
+        "probe-results.json#registry_activation.empty_registry",
+        "probe-results.json#registry_activation.inactive_only_registry",
+        "probe-results.json#registry_activation.approved_registry.all_match_context_outcome",
+        "evaluator-semantics-review.md section 4",
+        "rule-registry-activation-review.md section 4 question 12",
+        "crates/detection/src/evaluate.rs:136-144",
+        "crates/detection/src/model.rs:65-70"
+      ],
+      "impact": "Any caller/report consumer can mistake an empty registry or all-pending registry for a completed successful scan with no matches; empty registry has zero disclosure fields. This directly conflicts with no-valid-rules FAILED semantics and no-safe/clean guarantee, creating a false-clean risk at the core result boundary. In Phase 1 the approved default registry is pending-only, so evaluating it normally yields COMPLETED/0 findings.",
+      "blocks_phase2": true,
+      "recommended_action": "Add explicit outcome status Failed/no-valid-rules or stop reason (e.g., RULE_VALIDATION_ERROR/NO_VALID_RULES), include rule counts (total/valid/active/evaluated) in EvaluationOutcome/report summary, and ensure zero active rules/empty registry cannot return Completed-clean. Add tests for empty registry, all-pending/inactive registry, all-invalid rules, zero active evaluated. Keep pending approved rules inactive; no status changes in review."
+    },
+    {
+      "id": "R-03",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Rule ID validation accepts arbitrary uppercase category tokens and does not cross-check RuleCategory against the rule ID",
+      "location": "crates/detection/src/rule.rs:668-689 (is_valid_rule_id), crates/detection/src/rule.rs:495-506 (InvalidRuleId check), crates/detection/src/rule.rs:254-286 (RuleSpec::new category field)",
+      "root_cause": "is_valid_rule_id only checks prefix LT-, uppercase-or-digit-or-underscore token starting uppercase, and exactly 4 digits. It does not constrain category token to frozen tokens (STRUCT, IMPORT, CONTENT, INTEGRITY, CROSS, SIM) and validator never compares the token with rule.category().",
+      "expected_behavior": "Stable immutable rule IDs must follow LT-<CATEGORY>-<4 digits> with approved category tokens and consistent RuleCategory; invalid category token or mismatched category/category enum should produce INVALID_RULE_ID/diagnostic.",
+      "actual_behavior": "Rule LT-BOGUS-0001 with RuleCategory::FormatIntegrity validates with zero issues, registers, evaluates to MATCH finding stamped with rule_set_version v040.1. Rule LT-STRUCT-0002 with RuleCategory::FormatIntegrity also validates with zero issues. Token allowlist/category mapping absent.",
+      "reproduction_steps": [
+        "Construct active RuleSpec with RuleId::new(\"LT-BOGUS-0001\"), RuleCategory::FormatIntegrity, valid PE format/features/condition.",
+        "Call validate_rule_spec -> probe registry_activation.bogus_rule_id_category.validation_issues = [].",
+        "Call RuleRegistry::new -> Ok; evaluate PE context -> finding status MATCH rule_id LT-BOGUS-0001.",
+        "Construct RuleId LT-STRUCT-0002 with RuleCategory::FormatIntegrity; validate -> [] issues."
+      ],
+      "evidence": [
+        "probe-results.json#registry_activation.bogus_rule_id_category",
+        "probe-results.json#registry_activation.mismatched_rule_id_category_enum",
+        "rule-validation-review.md section 2",
+        "crates/detection/src/rule.rs:668-689"
+      ],
+      "impact": "Malformed or inconsistent rule identifiers can enter registry/finding identities; stable ID/category governance and deterministic finding identity semantics undermined. Approved five rules use valid tokens and are unaffected; no unsafe match logic caused by this alone.",
+      "blocks_phase2": false,
+      "recommended_action": "Define explicit mapping/allowed category tokens (and consistent RuleCategory) and reject invalid/mismatched IDs; add tests for each token and mismatch; document token rules in frozen model."
+    },
+    {
+      "id": "R-04",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Operand/literal and FeatureValue payloads are unbounded; work/memory budgets charge constant per leaf and do not scale with collection/string size",
+      "location": "crates/detection/src/condition.rs:65-72 (ExpectedValue), crates/detection/src/feature.rs:73-83 (FeatureValue String/StringSet), crates/detection/src/rule.rs:756-1017 (validate_predicate InSet/SetContainsAny/string checks without length/cardinality limits), crates/detection/src/evaluate.rs (leaf charge 1, estimate_* and canonical encoder loops)",
+      "root_cause": "Validation enforces AST node/depth caps and non-empty/duplicate checks but has no maximum for InSet/Values cardinality, SetContainsAny/Strings cardinality, expected string length, FeatureValue::String bytes or StringSet cardinality/element bytes. Evaluator charges 1 work unit per leaf regardless of operand/context payload size; memory estimators and canonical finding ID encoder iterate sets/values without separate charge.",
+      "expected_behavior": "Frozen model requires bounded values/expected literals (BoundedString/BoundedSet or equivalent limits) and resource controls charged before expensive loops; oversized literals/context sets/strings should be rejected or explicitly bounded and work accounted.",
+      "actual_behavior": "Rule with InSet containing 2,000 distinct UInt values validates with zero issues, registers, evaluates to MATCH; work_units_used=5 (same as one-value rule) while evaluator scans values with values.iter().any(). Context StringSet/String accepts arbitrary sizes with no validation; estimators and canonical encoder iterate them. No central max length/cardinality constant exists.",
+      "reproduction_steps": [
+        "Construct PE rule with pe.entry_point_rva InSet Values(UInt(0)..UInt(1999)).",
+        "Call validate_rule_spec -> [] issues (probe condition_ast.unbounded_literal.validation_issues=[]).",
+        "RuleRegistry::new -> Ok; context artifact.format=PE, pe.entry_point_rva=UInt(1999); evaluate -> MATCH/COMPLETED, work_units_used=5.",
+        "Inspect rule.rs validate_predicate and feature.rs FeatureValue: no length/cardinality caps; evaluate.rs leaf charge constant."
+      ],
+      "evidence": [
+        "probe-results.json#condition_ast.unbounded_literal",
+        "condition-ast-type-safety-review.md sections 2 and 6",
+        "resource-controls-review.md sections 2 and 7",
+        "crates/detection/src/rule.rs:756-1017",
+        "crates/detection/src/feature.rs:74-83"
+      ],
+      "impact": "A structurally valid rule or FeatureContext with very large literal/set/string payload can consume CPU/memory in predicate scans, memory estimation, serialization and canonical hashing far beyond work-unit accounting; violates bounded-values requirement and can undermine resource controls if inputs are large/untrusted. Static rules/internal contexts reduce current exposure; Phase 2 extractor descriptors need bounds.",
+      "blocks_phase2": false,
+      "recommended_action": "Define and enforce hard limits for expected literal cardinalities/string byte lengths and FeatureContext string/set sizes (validation errors and context insertion or evaluator rejection); charge work/memory proportional to payload size or reject over-limit payloads before evaluation; add boundary tests and include in benchmarks/fuzz."
+    },
+    {
+      "id": "R-05",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "FeatureContext artifact SHA and feature-model version are unvalidated and freely overridable; evaluator propagates them into outcome/finding identity without rule-compatibility checks",
+      "location": "crates/detection/src/feature.rs:603-623 (FeatureContext::new/with_feature_model_version), crates/detection/src/feature.rs:642-663 (insert API no type/catalog validation), crates/detection/src/evaluate.rs:146-149 and 562-565 (finding/outcome use context feature_model_version/artifact_sha256), crates/detection/src/model.rs (DetectionFinding::from_evaluation/EvaluationOutcome::new)",
+      "root_cause": "FeatureContext::new accepts impl Into<String> for artifact_sha256 with no 64-hex validation; with_feature_model_version accepts arbitrary version string and is public. evaluate() never checks context.feature_model_version against DETECTION_FEATURE_MODEL_VERSION or rule.compatibility().min_feature_model_version(); it passes context value directly into finding and outcome version fields/canonical ID.",
+      "expected_behavior": "Artifact identity must be validated as lowercase 64-hex SHA-256; feature_model_version must be the frozen supported version (or explicitly compatibility-checked/rejected) and not caller-overridable to arbitrary strings; incompatible context should produce EVALUATION_FAILED/validation error, never MATCH.",
+      "actual_behavior": "Context with artifact_sha256=\"\" and valid PE observations evaluates to MATCH finding artifact_sha256=\"\". Context with feature_model_version=\"layertrace.detection.features.v99\" (while rule was validated against features.v1) evaluates to MATCH finding/outcome feature_model_version=\"...v99\". Both values feed deterministic finding ID without validation.",
+      "reproduction_steps": [
+        "Construct active rule valid for features.v1: Eq(pe.alignment_relation_inconsistent,true), required feature.",
+        "Build FeatureContext::new(\"\").with_feature_model_version(\"layertrace.detection.features.v99\"), insert artifact.format=PE and feature Present(true).",
+        "Evaluate via RuleRegistry::new -> probe provenance.feature_model_version_override shows context/outcome/finding version v99 and finding MATCH; invalid_artifact_sha shows empty sha/MATCH."
+      ],
+      "evidence": [
+        "probe-results.json#provenance.feature_model_version_override",
+        "probe-results.json#provenance.invalid_artifact_sha",
+        "feature-availability-review.md section 6",
+        "deterministic-identity-review.md section 3",
+        "crates/detection/src/feature.rs:603-623",
+        "crates/detection/src/evaluate.rs:146-149,562-565"
+      ],
+      "impact": "Findings and canonical IDs can claim unsupported feature-model versions or invalid artifact identities while being produced by rules validated against the frozen model; historical reproducibility/audit provenance and artifact identity trust are weakened. Could enable accidental cross-version evaluation/misattributed IDs if consumer uses public context builders.",
+      "blocks_phase2": false,
+      "recommended_action": "Validate artifact_sha256 (lowercase 64 hex) on context construction/insertion; remove or restrict public arbitrary feature-model override (test-only constructor under cfg/test or explicit controlled API); evaluator must verify context feature_model_version compatibility/current constant or fail EVALUATION_FAILED; add tests for invalid SHA/version mismatch."
+    },
+    {
+      "id": "R-06",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Direct contradiction validation misses FeaturePresent/FeatureAbsent with their direct negations, and implementation docs overstate coverage",
+      "location": "crates/detection/src/rule.rs:1019-1083 (detect_direct_contradictions, especially lines 1067-1075), docs/V0.4.0_PHASE1_IMPLEMENTATION.md section 7 (claims positive FeaturePresent/FeatureAbsent and direct negation rejected)",
+      "root_cause": "Positive-vs-negative contradiction loop only tests left.operator()==Eq && right.operator()==Eq && expected equal; presence predicates are not handled. Positive-vs-positive checks catch Present+Absent and Eq unequal values but not P and Not(P) for presence operators.",
+      "expected_behavior": "Simple direct contradictions in an All, including FeaturePresent(x) AND Not(FeaturePresent(x)) and FeatureAbsent(x) AND Not(FeatureAbsent(x)), should be rejected as contradictory definitions (or documentation should not claim them).",
+      "actual_behavior": "All(FeaturePresent(x), Not(FeaturePresent(x))) and All(FeatureAbsent(x), Not(FeatureAbsent(x))) validate with zero issues. Probe condition_ast.contradictions shows present_and_not_present=[] and absent_and_not_absent=[]; Eq and Present/Absent direct conflicts are rejected correctly.",
+      "reproduction_steps": [
+        "Construct active rule condition All(FeaturePresent(pe.alignment_relation_inconsistent), Not(FeaturePresent(pe.alignment_relation_inconsistent))).",
+        "Call validate_rule_spec -> [] issues (probe condition_ast.contradictions.present_and_not_present=[]).",
+        "Repeat with FeatureAbsent -> [] issues (probe absent_and_not_absent=[])."
+      ],
+      "evidence": [
+        "probe-results.json#condition_ast.contradictions",
+        "rule-validation-review.md section 2",
+        "condition-ast-type-safety-review.md section 5",
+        "crates/detection/src/rule.rs:1067-1075"
+      ],
+      "impact": "Semantically unsatisfiable invalid rules pass validation; no unsafe MATCH (these conditions cannot both be true; result false/unknown), but validation correctness/doc claim inconsistency. Low maintainability/quality impact.",
+      "blocks_phase2": false,
+      "recommended_action": "Extend direct contradiction check for presence operators vs direct negation and update docs; add tests for Present/Not(Present), Absent/Not(Absent), and nested/direct combinations."
+    },
+    {
+      "id": "R-07",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Frozen feature-contract usage roles are not enforced: context-only artifact.sha256 and source-only features can be used as rule predicates",
+      "location": "crates/detection/src/feature.rs:409-453 (FeatureSpec has no role/eligibility field), crates/detection/src/rule.rs:691-754 and validate_predicate (no role check), crates/detection/src/feature.rs:474-567 (mvp catalog contains artifact.sha256 with all formats/String type)",
+      "root_cause": "FeatureSpec models key/type/formats/allowed enum values only; frozen feature contract roles (CONTEXT_ONLY artifact.sha256, SOURCE_ONLY pe.section_alignment/pe.file_alignment/pe.sections.parsed_complete/binary.sections.parse_complete/macho.load_commands_complete) are not represented/enforced in validation.",
+      "expected_behavior": "Rules should not be able to predicate on context-only artifact.sha256 (contract: not a predicate feature) or violate declared source-only usage; validation should enforce feature role eligibility.",
+      "actual_behavior": "Rule condition All(Eq(artifact.format,PE), Eq(artifact.sha256,SHA)) validates with zero issues, registers, and evaluates to MATCH when context includes artifact.sha256=that value. FeatureSpec exposes no role API; catalog includes artifact.sha256 as String feature usable by predicates.",
+      "reproduction_steps": [
+        "Construct PE active rule required feature list artifact.format + artifact.sha256, condition Eq(artifact.format,\"PE\") AND Eq(artifact.sha256,SHA).",
+        "validate_rule_spec -> [] issues (probe approved_and_catalog.context_only_artifact_sha256_rule.validation_issues=[]).",
+        "Register and evaluate context artifact.format=PE, artifact.sha256=SHA -> finding MATCH."
+      ],
+      "evidence": [
+        "probe-results.json#approved_and_catalog.context_only_artifact_sha256_rule",
+        "feature-catalog-review.csv",
+        "rule-validation-review.md section 2",
+        "crates/detection/src/feature.rs:409-453"
+      ],
+      "impact": "Rule authors can write rules contrary to the frozen feature contract (e.g., matching on content hash as a predicate or directly using source-only fields), risking future feature extraction/evidence mismatches. Approved five rules do not use these invalid roles; no current approved-rule defect.",
+      "blocks_phase2": false,
+      "recommended_action": "Add feature role/usage metadata to FeatureSpec (and validation) distinguishing direct predicate/source-only/context-only features; reject invalid predicate usage and add tests; ensure Phase 2 extractors align."
+    },
+    {
+      "id": "R-08",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "FeatureProvenance invariants are unenforced: fabricated parser_version accepted with NOT_INDEPENDENTLY_VERSIONED, reproducible=false can yield MATCH/CONFIRMED, artifact_sha256 omitted from provenance",
+      "location": "crates/detection/src/feature.rs:240-328 (FeatureProvenance fields/new), crates/detection/src/model.rs:624-642 (evidence_strength_for ignores reproducible); evaluate.rs uses provenance without checks",
+      "root_cause": "FeatureProvenance::new is a public unchecked constructor; ParserProvenanceStatus enum has only NotIndependentlyVersioned but parser_version is independent Option<String>; reproducible bool not consulted in predicate/finding evidence strength; no artifact_sha256 field in FeatureProvenance struct relative to frozen schema section 6.",
+      "expected_behavior": "In MVP parser_version must be None when parser_provenance_status is NOT_INDEPENDENTLY_VERSIONED (or inconsistency rejected); reproducible=false must not support MATCH/CONFIRMED per frozen schema; provenance schema should include artifact identity binding (or documented additive deferral).",
+      "actual_behavior": "Probe constructs FeatureProvenance::new(..., Some(\"fabricated-parser-9.9\"), ParserProvenanceStatus::NotIndependentlyVersioned, ..., true) -> finding MATCH with provenance parser_version \"fabricated-parser-9.9\" and status NOT_INDEPENDENTLY_VERSIONED. With reproducible=false -> finding status MATCH and evidence_strength CONFIRMED. Valid provenance with parser_version null/status fixed serializes correctly; crate itself does not fabricate parser_version.",
+      "reproduction_steps": [
+        "Construct active rule Eq(pe.alignment_relation_inconsistent,true) required feature.",
+        "Insert FeatureObservation::new(key, Present(Bool(true)), Complete, Some(FeatureProvenance::new(..., Some(\"fabricated-parser-9.9\"), NotIndependentlyVersioned, ..., true))).",
+        "Evaluate -> probe provenance.parser_version_present_when_none_invalid_constructor_accepted shows MATCH + fabricated parser_version.",
+        "Repeat with reproducible=false -> probe non_reproducible_provenance shows MATCH/CONFIRMED despite false."
+      ],
+      "evidence": [
+        "probe-results.json#provenance.parser_version_present_when_none_invalid_constructor_accepted",
+        "probe-results.json#provenance.non_reproducible_provenance",
+        "feature-availability-review.md section 6",
+        "deterministic-identity-review.md section 3",
+        "crates/detection/src/feature.rs:240-328",
+        "crates/detection/src/model.rs:624-642"
+      ],
+      "impact": "Caller-supplied inconsistent/non-reproducible provenance can reach matching findings and canonical IDs; undermines parser-version honesty limitation and reproducibility evidence. No fabricated version is generated by the crate itself and Phase 1 context is caller-supplied, so risk is bounded/guardrail-oriented.",
+      "blocks_phase2": false,
+      "recommended_action": "Enforce provenance invariants (parser_version must be None or reject non-independent status; reject/downgrade reproducible=false for MATCH; validate/source artifact_sha256 or document explicit Phase 3 binding); add tests and ensure Phase 2 extractor constructs consistent provenance."
+    },
+    {
+      "id": "R-09",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "DetectionFinding deserialization accepts a tampered finding_id inconsistent with computed canonical ID",
+      "location": "crates/detection/src/model.rs:398-399 (DetectionFinding derives Deserialize), crates/detection/src/model.rs:478-514 (computed_id), model.rs from_evaluation sets ID",
+      "root_cause": "DetectionFinding derives serde Deserialize with private fields; serde directly populates finding_id without recomputing/validating it against the canonical fields. No custom Deserialize/verify hook exists.",
+      "expected_behavior": "Deserialized findings should either reject inconsistent finding_id or recompute/verify it; finding_id() should not return an unverified spoofed ID on successful deserialization.",
+      "actual_behavior": "Probe serializes a valid finding, replaces JSON field finding_id with df-0000...0000, deserializes successfully; finding_id() returns tampered value, computed_id() returns original hash, finding_id_matches_computed=false. Normal evaluation and serialization roundtrip do produce consistent IDs.",
+      "reproduction_steps": [
+        "Serialize a MATCH DetectionFinding to serde_json::Value.",
+        "Set value[\"finding_id\"]=\"df-\" + 64 zeros; serde_json::from_value::<DetectionFinding> succeeds.",
+        "Compare finding_id() vs computed_id() -> differ; probe deterministic_identity.tampered_finding_deserialization."
+      ],
+      "evidence": [
+        "probe-results.json#deterministic_identity.tampered_finding_deserialization",
+        "deterministic-identity-review.md section 3",
+        "crates/detection/src/model.rs:398-399,478-514"
+      ],
+      "impact": "A consumer loading serialized findings from untrusted/stale/tampered data can read a forged finding_id without recomputing computed_id(); later report sealing/signature (Phase 3) may detect tampering at report level, but core model invariant is not preserved on deserialization. No normal evaluation/API setter can mutate ID.",
+      "blocks_phase2": false,
+      "recommended_action": "Implement custom Deserialize or explicit verify()/try_from that recomputes and validates finding_id (and/or derive ID rather than serialize as authoritative), or document that finding_id must never be trusted without verify; add tamper tests."
+    },
+    {
+      "id": "R-10",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Outcome-level PARTIAL/stop semantics inconsistencies: EVALUATION_FAILED has stop_reason null/no Failed status; post-finalization deadline yields PARTIAL with zero incomplete work",
+      "location": "crates/detection/src/evaluate.rs:136-144 (outcome status), crates/detection/src/evaluate.rs:502-552 (finding status/stop and post-finalization check), crates/detection/src/model.rs:65-98 (EvaluationStatus/StopReason), crates/detection/src/model.rs:673-768 (EvaluationOutcome)",
+      "root_cause": "EvaluationStatus only has Completed/Partial; outcome Partial is triggered by any_failed or state.stop; stop_reason is only state.stop (never set for EvaluationFailed), so EvaluationFailed -> Partial with null stop_reason. Deadline check after finalization (evaluate.rs:551) sets state.stop Deadline even when current finding already completed and no further work exists; aggregate outcome becomes Partial/DEADLINE without not_evaluated/incomplete finding.",
+      "expected_behavior": "Aggregate outcome status/stop should accurately distinguish evaluation failure/partial/deadline and incomplete work; EVALUATION_FAILED should have explicit error/stop reason and Failed/Partial-with-error status; completed single-rule evaluation should not be marked PARTIAL with zero incomplete work solely due to post-finalization check (or should clearly document why deadline stop yields completed finding).",
+      "actual_behavior": "Wrong-type context valid rule -> finding EVALUATION_FAILED with evaluation_error FEATURE_VALUE_TYPE_MISMATCH, outcome status PARTIAL, stop_reason null. Single-rule fake deadline expiring on call 5 (after finalization) -> outcome status PARTIAL stop DEADLINE, finding status MATCH analysis_completeness COMPLETE, not_evaluated_total 0. Multi-rule expire call 5 -> completed MATCH prefix + second rule not_evaluated Deadline (acceptable prefix semantics, but single/last rule edge misleading).",
+      "reproduction_steps": [
+        "Evaluate valid Bool rule with context value UInt(1): probe evaluator.six_statuses.EVALUATION_FAILED.outcome.stop_reason=null, status PARTIAL; finding EVALUATION_FAILED err FEATURE_VALUE_TYPE_MISMATCH.",
+        "Create CountingDeadline expire_at=5 around single simple PE format rule; evaluate -> probe evaluator.post_finalization_deadline_edge: calls 5, outcome PARTIAL/DEADLINE, finding MATCH/COMPLETE, not_evaluated_total 0."
+      ],
+      "evidence": [
+        "probe-results.json#evaluator.six_statuses.EVALUATION_FAILED",
+        "probe-results.json#evaluator.post_finalization_deadline_edge",
+        "evaluator-semantics-review.md section 4",
+        "crates/detection/src/evaluate.rs:136-144,550-552",
+        "crates/detection/src/model.rs:65-98"
+      ],
+      "impact": "Report aggregators can misclassify evaluation failure stop reason or mark fully completed single-rule evaluation Partial; not a false clean or unsafe match, finding-level statuses remain truthful, but PARTIAL/stop disclosure semantics are inconsistent. Must be reconciled before Phase 3 report summary integration.",
+      "blocks_phase2": false,
+      "recommended_action": "Define outcome status/stop model explicitly (e.g., Failed/Partials with EvaluationError stop reason, separate deadline stop for current completed rule vs unevaluated work); only mark global PARTIAL if at least one rule/condition is incomplete or error report requires; add edge tests."
+    },
+    {
+      "id": "R-11",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Resource accounting does not charge every constructed/retained allocation or operation; memory stop drops started rule results to not_evaluated",
+      "location": "crates/detection/src/evaluate.rs:62-75 (not_evaluated records allocated uncharged), 468-472 and 555-575 (memory rejection drops rule result; finding charge), 496-500 (finalization work attempted/uncharged partial finding), crates/detection/src/limits.rs:182-272 (accounts); estimate/canonical encoder in evaluate.rs/model.rs",
+      "root_cause": "Work finalization charge is attempted after condition evaluation; if work budget rejects it, evaluator still constructs PARTIAL finding/result uncharged to preserve disclosure. MemoryAccount charges only condition results and findings; not_evaluated Vec/RuleId, seen_features BTreeSet, rule registry/context, canonical encoder serialization Vec, rule diagnostics are uncharged. On memory rejection mid-rule (including finding charge), evaluator releases rule memory and returns NotEvaluated(MemoryBudget) dropping evaluated condition results instead of emitting bounded PARTIAL finding (documented limitation).",
+      "expected_behavior": "Frozen plan expects deterministic work charges for every result/finding construction and memory accounting for retained outputs including not-evaluated sample/scratch; memory rejection should yield PARTIAL with evaluated conditions where bounded result can be produced or explicit fatal resource error; no silent omission. Current docs call memory estimate not hard limit and disclose limitation, but accounting is partial.",
+      "actual_behavior": "Work budget 3 on 4-unit rule: PARTIAL finding constructed with work_units_used=3 (finalization unit uncharged). Memory budget 0 with 5 inactive approved rules: outcome COMPLETED, not_evaluated_len=5, memory_peak_accounted_bytes=0 (five RuleNotEvaluated records allocated unaccounted). Memory budget 500: condition result charged 257, finding ~1041 rejected, rule released and dropped, outcome PARTIAL/MEMORY_BUDGET findings0 not_evaluated1, peak257. No budget exceeded; no silent omission; earlier findings retained.",
+      "reproduction_steps": [
+        "Probe resource_controls.work_sweep budget=3: work_used=3, findings_len=1 finding PARTIAL (finalization constructed beyond charged units).",
+        "Probe resource_controls.inactive_rules_memory_budget_zero: memory_budget_bytes=0, not_evaluated_total=5/len=5, memory_peak_accounted_bytes=0, outcome COMPLETED.",
+        "Probe resource_controls.memory_500: peak 257, findings 0, not_evaluated_total 1 MEMORY_BUDGET, work 4."
+      ],
+      "evidence": [
+        "probe-results.json#resource_controls.work_sweep",
+        "probe-results.json#resource_controls.inactive_rules_memory_budget_zero",
+        "probe-results.json#resource_controls.memory_500",
+        "resource-controls-review.md sections 2-3",
+        "evaluator-semantics-review.md section 3",
+        "crates/detection/src/evaluate.rs:62-75,468-472,496-500,555-575"
+      ],
+      "impact": "Accounted work/memory values under-report actual detection operations/retained allocations; budget enforcement still hard on charged items, but benchmark/freeze Phase 5 and memory stop partial disclosure semantics may be inaccurate. No unsafe match/no-match or false clean from these paths.",
+      "blocks_phase2": false,
+      "recommended_action": "Document exact accounted vs unaccounted items; charge not-evaluated sample/scratch/feature cache or include bounded maximum by limits; decide whether partial finding construction should consume reserved/finalization unit or be explicitly exempt; consider retaining bounded PARTIAL result on memory stop only if accounting allows; add accounting tests."
+    },
+    {
+      "id": "R-12",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Validation does not reject over-limit rule count/depth early: O(n^2) duplicate scan and full path-string AST traversal continue after limit errors",
+      "location": "crates/detection/src/rule.rs:378-435 (RuleRegistry::new continues after RuleCountLimitExceeded), crates/detection/src/rule.rs:592-617 (validate_rule_spec still traverses after count/depth issues), crates/detection/src/rule.rs:691-753 and 1019-1100 (path string expansions)",
+      "root_cause": "Rule count check only appends an issue; nested duplicate/active loops and per-rule validation still run for all rules. validate_rule_spec appends node/depth issues then unconditionally calls validate_condition_structure and detect_direct_contradictions, which traverse full AST and allocate increasing path strings (`format!(\"{path}.not\")`, `format!(\"{path}.{index}\")`). No early return on limit failure and no path depth/length cap; diagnostics for over-limit structure still include full paths. RuleSpec derives recursive trait impls/drop for programmatic deep ASTs.",
+      "expected_behavior": "Validation should reject over-limit count/depth promptly without scanning/formatting entire oversized structure; bounded work/memory for validator; no unnecessary O(n^2) walk after first rule-count limit error.",
+      "actual_behavior": "Probe 200 rules (all empty name) with max_rules=1 returns 201 issues (RULE_COUNT_LIMIT_EXCEEDED + 200 EMPTY_NAME), proving all rules validated and O(n^2) duplicate scan ran. Deep nested Not depth 100/1000/4000 all return both limit issues; times ~196us/2939us/16250us respectively, indicating superlinear path construction after limit exceeded. No crash observed; external rule loading deferred.",
+      "reproduction_steps": [
+        "Create 200 rules with empty name, max_rules=1; RuleRegistry::new -> report issue_count=201, empty_name_issues=200 (probe condition_ast.rule_count_over_limit_validation).",
+        "Create nested Not chain depths 100/1000/4000 around a predicate; validate_rule_spec with default limits; observe issues both count/depth and timing 196/2939/16250 micros (probe condition_ast.deep_nesting_timing)."
+      ],
+      "evidence": [
+        "probe-results.json#condition_ast.deep_nesting_timing",
+        "probe-results.json#condition_ast.rule_count_over_limit_validation",
+        "condition-ast-type-safety-review.md section 4",
+        "rule-validation-review.md section 4",
+        "crates/detection/src/rule.rs:378-435,592-617,691-753"
+      ],
+      "impact": "Over-limit programmatic/serialized rules can consume avoidable CPU/memory during validation despite limit failure; extreme depth may risk stack/memory in drop/derived traits, though approved static rules are small and validated before evaluation. No impact on approved set or normal tests; boundedness/DoS hardening gap.",
+      "blocks_phase2": false,
+      "recommended_action": "Short-circuit/abort further validation after count/depth limit failure while preserving deterministic minimal diagnostics; avoid full path construction for over-limit/rejected nodes (cap diagnostic path length/depth); validate max rules before O(n^2) scan or bound duplicate detection (e.g., BTreeMap keyed id/version); test deep/oversized inputs in fuzz."
+    },
+    {
+      "id": "R-13",
+      "severity": "INFO",
+      "classification": "DESIGN_LIMITATION",
+      "title": "RuleRegistry::new rejects entire rule set if any rule invalid, with no valid-subset partition API despite frozen preference invalid rules excluded without blocking valid rules",
+      "location": "crates/detection/src/rule.rs:437-440 (strict return Err on any issue), crates/detection/src/rule.rs:477-666 (validate_rule_spec returns diagnostics only)",
+      "root_cause": "Single strict constructor returns Result<RuleRegistry, DetectionError> with no partial-valid builder or report-level rule_diagnostics partition; docs section 14 acknowledges strict registry construction deferred.",
+      "expected_behavior": "Frozen MVP validation says invalid rules are excluded without blocking valid rules; report-level diagnostics/rule summary should identify invalid rules while valid rules evaluate. At minimum caller should have deterministic partition helper or documented strict error contract.",
+      "actual_behavior": "Probe mixed vec![invalid rule, valid disabled rule] -> Err(RuleValidation); valid rule alone registers len=1. Caller must pre-filter rules using validate_rule_spec and rebuild; no built-in partition API. Empty/valid subsets behave as R-02.",
+      "reproduction_steps": [
+        "Construct invalid bad-ID/empty-name rule plus valid rule; RuleRegistry::new -> Err(RuleValidation) (probe registry_activation.invalid_rule_partial_entry.mixed_registry_result).",
+        "Register valid rule alone -> Ok len=1."
+      ],
+      "evidence": [
+        "probe-results.json#registry_activation.invalid_rule_partial_entry",
+        "rule-validation-review.md section 5",
+        "rule-registry-activation-review.md section 3",
+        "crates/detection/src/rule.rs:437-440"
+      ],
+      "impact": "One invalid static rule can block evaluation of all valid rules if caller uses strict registry without pre-filtering; approved five rules all valid so Phase 1/2 approved set unaffected. Report-level diagnostics/partial-valid behavior deferred to integration.",
+      "blocks_phase2": false,
+      "recommended_action": "Provide deterministic partition/diagnostics API (or report-layer rule_diagnostics handling) that returns valid rules and excluded rule diagnostics; add tests that invalid rules do not block valid ones while never evaluating invalid rules."
+    },
+    {
+      "id": "R-14",
+      "severity": "INFO",
+      "classification": "DESIGN_LIMITATION",
+      "title": "deadline_ms is configuration-only; enforcement depends on caller-supplied DeadlineCheck and public NeverDeadline ignores deadline_ms",
+      "location": "crates/detection/src/limits.rs:14-174 (DetectionLimits.deadline_ms + getters/builders), limits.rs:275-289 (DeadlineCheck/NeverDeadline), crates/detection/src/evaluate.rs:38-56,78-111,259-265 (deadline hook usage)",
+      "root_cause": "Phase 1 evaluator intentionally reads no wall clock; deadline checks call injected trait only. deadline_ms is reported/stored but never consulted by library; NeverDeadline always returns false.",
+      "expected_behavior": "Phase 1 design requires injectable deterministic deadline for tests; caller/report layer must construct a clock-backed DeadlineCheck honoring deadline_ms. Docs section 14 explicitly documents cooperative injected limitation; no wall clock in findings/IDs.",
+      "actual_behavior": "Probe fake StepDeadline expiry calls produce expected PARTIAL/DEADLINE prefixes and cooperative checks; NeverDeadline never expires regardless of deadline_ms=0/60,000 (phase1 tests use NeverDeadline for non-deadline cases). No built-in real-clock implementation is provided.",
+      "reproduction_steps": [
+        "Inspect evaluate signature accepts &mut dyn DeadlineCheck; grep confirms deadline_ms getter used only in docs/limits tests, not evaluator.",
+        "Construct limits with deadline_ms=0 and pass NeverDeadline; evaluation completes (no expiry) because hook returns false."
+      ],
+      "evidence": [
+        "resource-controls-review.md section 6",
+        "probe-results.json#resource_controls.deadline_cases",
+        "crates/detection/src/limits.rs:275-289",
+        "crates/detection/src/evaluate.rs:78-111"
+      ],
+      "impact": "Callers who fail to wire a clock-backed DeadlineCheck get no deadline enforcement despite configuring deadline_ms; acceptable for pure Phase 1 and documented, but must be addressed in analyzer/CLI integration or report; cooperative bounded gap unbenchmarked until Phase 5.",
+      "blocks_phase2": false,
+      "recommended_action": "Keep injectable design; in Phase 2/3 provide a deterministic/clock-backed adapter and integration tests tying deadline_ms to hook, and document NeverDeadline as test-only/unbounded; measure gap in Phase 5."
+    },
+    {
+      "id": "R-15",
+      "severity": "INFO",
+      "classification": "DEFERRED_CAPABILITY",
+      "title": "Fuzzing and benchmark campaigns are not present in Phase 1; omission acceptable only as Phase 1 deferral with hardening plan before production/external rules",
+      "location": "Phase 1 scope/docs section 14, future fuzzing plan in docs/V0.4.0_PHASE1_IMPLEMENTATION.md; no fuzz target/benchmark harness in repository for detection; review artifact plan in resource-controls-review.md section 7",
+      "root_cause": "Phase 1 explicitly deferred fuzzing/benchmarks to Phase 5; DetectionLimits remain provisional/unbenchmarked; no corpus/accuracy claims allowed.",
+      "expected_behavior": "Before production/external rule loading/Phase 5 exit, bounded fuzz targets and benchmark matrix must run and record SHA-256/executions/crashes/timeouts/OOM/artifacts/platform and measured limits; Phase 1 can defer if scope records limitation and plan.",
+      "actual_behavior": "No fuzz targets or benchmark harness exist for layertrace-detection; tests and independent probe exercise deterministic cases but not randomized campaign; Finding R-04/R-12 show stress/bounds gaps that fuzz/benchmark should cover. Omission explicitly documented; no false claim of fuzz/benchmark coverage in Phase 1 report.",
+      "reproduction_steps": [
+        "Inspect repository fuzz targets (only existing graph/similarity targets; no detection target) and crates/detection (no benches/examples).",
+        "Read docs/V0.4.0_PHASE1_IMPLEMENTATION.md sections 11,14 and future fuzzing plan; review resource-controls-review.md section 7 for concrete benchmark/fuzz plan."
+      ],
+      "evidence": [
+        "resource-controls-review.md section 7",
+        "dependency-maintainability-review.md section 5",
+        "docs/V0.4.0_PHASE1_IMPLEMENTATION.md section 14",
+        "artifacts/v0.4.0-phase1/V040_PHASE1_FINAL_REPORT.md known limitations"
+      ],
+      "impact": "Residual confidence/resource calibration gap; not an immediate correctness failure for Phase 1 scope, but unbounded payload/validation findings raise priority. Malicious ground truth NOT AVAILABLE; no malware accuracy/precision/recall claims.",
+      "blocks_phase2": false,
+      "recommended_action": "Before Phase 5/product/external rules, implement bounded fuzz targets for validator/evaluator/finding serialization and benchmark plan in resource-controls-review.md section 7; fix R-04/R-05/R-12 first; record campaign/benchmark evidence and freeze/revise limits via dated ADR."
+    }
+  ]
+}

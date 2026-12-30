@@ -1,0 +1,120 @@
+{
+  "schema_version": "layertrace.v034.independent-review.findings.v1",
+  "reviewed_phase": "V0.3.4 Similarity Engine Correctness Closure - Revision 2",
+  "verdict": "REVIEW PASSED WITH FINDINGS",
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "HIGH",
+      "title": "V3 Jaccard channel has unbounded overlap-pair enumeration work and no deadline check inside candidate generation",
+      "location": "crates/similarity/src/corpus.rs:731-782 (full_index/shared_counts loops); crates/similarity/src/corpus.rs:1927-1929 (deadline checked only before/after build_candidate_basis)",
+      "description": "The additive channel enumerates C(df,2) pair increments for every evidence token across all files (sum_t C(df_t,2)) before applying the Jaccard threshold. The candidate cap bounds distinct stored pairs, not increments when C(n,2) < cap. check_deadline is only called before and after candidate basis construction, so candidate generation can run far past the configured wall-clock timeout.",
+      "repro": "Release probe probe/src/main.rs: `stress 200 500` -> v2 39.0 ms, v3 793.8 ms (19,900 pairs, 9.95M increments); `stress 300 1000` -> v2 116.1 ms, v3 3377.8 ms (44,850 pairs, 44.85M increments, ~75 ns/increment). Linear extrapolation to documented defaults max_files=512 with 5,000 shared tokens over 130,816 pairs is ~654M increments (~49 s) before the post-filter timeout check; 7,000 tokens ~69 s exceeds default 60 s timeout only after completion.",
+      "evidence": [
+        "independent-review-r1/probe-stress-200-500.log",
+        "independent-review-r1/probe-stress-300-1000.log",
+        "independent-review-r1/probe/src/main.rs"
+      ],
+      "impact": "Valid same-format corpora within documented max_files can consume CPU proportional to shared token count x pairs and block past configured timeout; availability/performance defect and effective timeout bypass. Does not by itself corrupt results.",
+      "status": "NEW_IN_V034",
+      "proposed_next_action": "Bound overlap-counting work with an explicit deterministic work/deadline budget (and check deadline inside candidate generation), preserving cap/truncation honesty; add large-overlap regression tests."
+    },
+    {
+      "id": "F-02",
+      "severity": "HIGH",
+      "title": "Overlap-map cap conflates overlapping pairs with candidate pairs: false truncation and total loss of Jaccard candidates",
+      "location": "crates/similarity/src/corpus.rs:743-780 (shared_counts cap check and skipped Jaccard loop)",
+      "description": "shared_counts is capped by the candidate cap. When overlapping pairs exceed cap, truncated=true is set and the Jaccard insertion loop is skipped via `if !truncated`, returning zero Jaccard candidates even when many qualify. Truncation is also reported when none of the overlapping pairs meet Jaccard>=1/4, producing false PARTIAL/truncated status for an empty true candidate set.",
+      "repro": "probe edge: (1) n=1001 PE files, each one shared token api:common + 10 unique tokens, cap=500000: every pair shared=1 union=21 Jaccard=0.0476; v2 returns 0 pairs truncated=false; v3 returns 0 pairs truncated=true. (2) n=32 identical 8-token files (496 qualifying pairs): cap=495 -> v3 pairs=0 truncated=true; cap=496 -> pairs=496 truncated=false.",
+      "evidence": [
+        "independent-review-r1/probe-edge.log",
+        "independent-review-r1/filter-v3-adversarial-review.md",
+        "crates/similarity/tests/v034_filter_v3.rs (test only asserts capped.len() <= cap)"
+      ],
+      "impact": "For corpora with >=1001 overlapping files (valid under hard max_files=4096), INDEXED can report search_status=PARTIAL, complete_search=false, candidate_pairs_available=0, pairs_unexamined=0, CANDIDATE_ENUMERATION_CAP with no continuation cursor even when the true candidate set is empty; conversely qualifying Jaccard candidates are discarded entirely when overlap count hits cap. False/incoherent truncation contract and candidate loss (always signaled truncated, never false COMPLETE).",
+      "status": "NEW_IN_V034",
+      "proposed_next_action": "Track/cap qualifying candidate pairs separately from overlap-count work, return up to cap Jaccard candidates deterministically, distinguish work-limit from candidate-list truncation accurately, and add cap-boundary tests including non-qualifying overlaps."
+    },
+    {
+      "id": "F-03",
+      "severity": "MEDIUM",
+      "title": "Memory accounting underestimates candidate pair BTreeSet; L1 estimate is not a strict upper bound",
+      "location": "crates/similarity/src/corpus.rs:1188-1221 (estimate_candidate_filter_work), 1240-1267 (charge/release)",
+      "description": "The candidate pair set is charged as formats.len()*64 bytes rather than up to min(same_format_pairs, cap)*64; at cap=500000 the BTreeSet can hold ~500k entries (~24 MB at ~48 B/entry) while charged 64 KB for n=1000. V0.3.4 correctly added overlap_pair_bound*64 for shared_counts, but pairs BTreeSet remains undercounted; full_index and BTreeMap overhead are heuristic (token_total*3), not provable upper bounds. Inherited from V0.3.3, partially touched in V0.3.4.",
+      "repro": "Static arithmetic from corpus.rs:1216-1220 plus stress probe n=300 k=1000 producing 44,850 candidates while pair-set charge is 300*64=19,200 B (~2+ MB actual BTreeSet). For n=1000/499,500 candidates: 64,000 B charged vs ~24 MB actual.",
+      "evidence": [
+        "crates/similarity/src/corpus.rs:1212-1220",
+        "independent-review-r1/memory-accounting-review.md",
+        "revision2-investigation/validation/real_indexed_snapshot_{create,reuse}_v3.out.json"
+      ],
+      "impact": "Tight-budget operations near cap can exceed the intended accounted upper bound; accounted peak is an estimate, not a strict bound. Default 512 MiB corpus run remains far below budget (64.25 MB accounted).",
+      "status": "PRE_EXISTING_PARTIALLY_ADDRESSED",
+      "proposed_next_action": "Charge the pair-set BTreeSet by min(same_format_pairs, cap)*node estimate (and document estimates as non-exact); add tight-budget tests near cap."
+    },
+    {
+      "id": "F-04",
+      "severity": "MEDIUM",
+      "title": "Revision 2 integrity evidence/claim is stale and not reproducible: changed CLI file omitted from exclusion list",
+      "location": "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/integrity-v034.json; docs/V0.3.4_SIMILARITY_CORRECTNESS_CLOSURE.md section 3",
+      "description": "integrity-v034.json (captured 2026-12-25T02:48:15) records v033_deliverables_checked_excluding_v034_source_changes=3463, mismatches=0, missing=0 but its skipped list contains only 4 files and omits apps/layertrace-cli/src/similarity_cli.rs, which was modified later for CLI help text and is listed in changed_source_files. Reproducing the recorded check (skip 4 files) yields 3,463 checked and 1 mismatch (similarity_cli.rs: expected ed1a7eef..., actual d653d119...). Excluding all 5 expected source changes yields 3,462 checked, 0 mismatches, 0 missing. The report's 3,463 checked / 0 mismatches claim is stale.",
+      "repro": "Hash all v033 manifest entries excluding the recorded 4 files -> 1 mismatch at apps/layertrace-cli/src/similarity_cli.rs. Excluding the 5 V0.3.4 source changes -> 3,462/0/0. Revision 2 manifest itself still verifies 91/91 entries (it was regenerated after CLI change).",
+      "evidence": [
+        "independent-review-r1/integrity-report.json",
+        "revision2-investigation/integrity-v034.json",
+        "revision2-investigation/manifest.sha256"
+      ],
+      "impact": "Integrity attestation is inaccurate/stale; prior V0.3.3 production files other than expected changes are intact (verified 3,462/0 excluding five files), but the evidence report cannot be cited as-is.",
+      "status": "NEW_EVIDENCE_DEFECT",
+      "proposed_next_action": "Regenerate integrity evidence with the correct 5-file exclusion set and accurate status count; do not overwrite existing evidence, record corrected manifest/report in a new revision."
+    },
+    {
+      "id": "F-05",
+      "severity": "MEDIUM",
+      "title": "Fuzz target v3 cap assertion contradicts implementation; overlap-cap path not covered by campaign",
+      "location": "fuzz/fuzz_targets/similarity.rs:332-333 (`if trunc_v3 { assert_eq!(pairs_v3.len(), cap); }`); interaction with corpus.rs:758-767",
+      "description": "The new fuzz assertion assumes truncated v3 always returns exactly cap pairs. When the overlap map hits cap, v3 skips Jaccard insertion and may return fewer (even 0) pairs with truncated=true, so valid inputs can trip a false fuzz panic. Input geometry in the target (<=6 files, cap<=14) did not reach this combination in the 13,729-execution campaign, so the cap path is not actually validated by fuzzing.",
+      "repro": "Probe fuzzcase: 6 PE files, cap=14, one shared non-rare token, profiles p0,p1,p2,p3,p0,p1 -> v2 2 pairs trunc=false; v3 2 pairs trunc=true; assertion expects 14.",
+      "evidence": [
+        "independent-review-r1/probe-fuzzcase.log",
+        "independent-review-r1/probe/src/main.rs",
+        "fuzz/fuzz_targets/similarity.rs:310-358",
+        "revision2-investigation/fuzz/similarity-fuzz-results.json"
+      ],
+      "impact": "Future fuzz runs can report a false crash on valid v3 behavior; proof of fuzz coverage for cap semantics is weaker than claimed.",
+      "status": "NEW_IN_V034",
+      "proposed_next_action": "Fix fuzz assertion to match corrected cap semantics (after F-02); add explicit cap/overlap oversubscription seed/case."
+    },
+    {
+      "id": "F-06",
+      "severity": "MEDIUM",
+      "title": "candidate_basis label remains INDEXED_V2_EVIDENCE_BLOCKS for v3 results; schema ambiguity between v2/v3 saved results",
+      "location": "crates/similarity/src/corpus.rs:101-105 (SearchMode::candidate_basis), 2245-2258 (envelope), 2505-2519 (validate_corpus_result)",
+      "description": "V0.3.4 introduced candidate_filter_version v3 but left candidate_basis = INDEXED_V2_EVIDENCE_BLOCKS in the result envelope (observed in real_indexed_v3.out.json and compiler_indexed_v3.out.json). validate_corpus_result accepts both v2 and v3 filter versions under the same basis label; a consumer keying only on candidate_basis cannot distinguish historical v2 candidate sets from v3 results. Query identity and snapshot validation do bind the filter version, so cursors/snapshots are safe and no result mixes both versions.",
+      "repro": "Inspect revision2-investigation/validation/real_indexed_v3.out.json: mode=INDEXED, candidate_basis=INDEXED_V2_EVIDENCE_BLOCKS, candidate_filter_version=layertrace.candidate-filter.v3, pairs_skipped_by_candidate_filter=471. SearchMode::candidate_basis returns the V2 label at corpus.rs:104.",
+      "evidence": [
+        "revision2-investigation/validation/real_indexed_v3.out.json",
+        "revision2-investigation/validation/compiler_indexed_v3.out.json",
+        "crates/similarity/src/corpus.rs:101-105, 2505-2519"
+      ],
+      "impact": "Contract/schema labeling ambiguity; external tooling grouping by candidate_basis may conflate v2/v3. Internal execution is version-bound and correct.",
+      "status": "NEW_IN_V034_CONSEQUENCE",
+      "proposed_next_action": "Clarify/document basis-label semantics or evolve schema compatibly in next release; keep old reports readable."
+    },
+    {
+      "id": "F-07",
+      "severity": "LOW",
+      "title": "Factual inaccuracies in V0.3.4 root-cause narrative",
+      "location": "docs/V0.3.4_SIMILARITY_CORRECTNESS_CLOSURE.md section 4 (line ~143), section 4 paragraph (~157), section 4 kept-pairs explanation (~155)",
+      "description": "(a) Report states skipped pairs share '12 or more' content chunks; actual shared_chunk_count min=6, max=23, mean=9.80 across 93 skipped pairs. (b) Report states 64 >=0.50 and 26 >=0.75 pairs have section-descriptor Jaccard 0.80-0.89; actual >=0.50 range is 0.1600-0.8947 (mean 0.4832), >=0.75 range 0.7143-0.8947 (mean 0.8225). (c) Report states each retained pair had 'at least one shared rare content chunk'; actual 27 kept pairs split into 13 chunk-only, 8 chunk+desc, 6 desc-only rare tokens (all 27 did have at least one rare token; 21/27 had a rare chunk). Root-cause classification B and all quantitative recall metrics remain valid.",
+      "repro": "Aggregate revision2-investigation/filter-v2-rootcause.json cases and documents with PowerShell; values above. false-negative-cases.csv supports chunk counts/reasons.",
+      "evidence": [
+        "revision2-investigation/filter-v2-rootcause.json",
+        "revision2-investigation/false-negative-cases.csv",
+        "independent-review-r1/claims-audit.csv"
+      ],
+      "impact": "Documentation credibility; no production/code impact. Three claims marked CONTRADICTED in claims audit.",
+      "status": "NEW_DOCUMENTATION_DEFECT",
+      "proposed_next_action": "Correct narrative ranges/counts in next documentation revision; preserve historical evidence and note errata."
+    }
+  ]
+}

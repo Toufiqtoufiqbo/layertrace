@@ -1,0 +1,294 @@
+﻿{
+    "schema_version":  "layertrace.v0341.repair.integrity-report.v1",
+    "captured":  "2026-12-25T09:39:17.3688246-08:00",
+    "git":  {
+                "branch":  "feature/v0.2-evidence-graph",
+                "head":  "fc97d1e32ee88b0691fb2b3da16050f8213c58a2",
+                "main":  "ce6d0ca0d593e33cbc561d96863e040db0e3f8f2",
+                "staged_count":  0,
+                "status_entry_count":  50,
+                "tracked_modified_files":  17,
+                "branch_unchanged":  true,
+                "head_unchanged":  true,
+                "commit_push_merge_rebase_reset_clean_checkout_stash":  "none"
+            },
+    "supplied_evidence":  {
+                              "v033_corrected":  {
+                                                     "excluded_count":  4,
+                                                     "manifest":  "artifacts/v0.3.3-large-corpus-validation/checksums/v033-deliverables.sha256",
+                                                     "missing":  0,
+                                                     "unreadable":  0,
+                                                     "checked":  3462,
+                                                     "mismatches":  0
+                                                 },
+                              "previous_claim_reproduced":  {
+                                                                "recorded_4_file_exclusion":  {
+                                                                                                  "mismatches":  1,
+                                                                                                  "checked":  3463
+                                                                                              },
+                                                                "mismatch_file":  "apps/layertrace-cli/src/similarity_cli.rs"
+                                                            },
+                              "revision2_preserved":  {
+                                                          "checked":  85,
+                                                          "expected_changed_sources":  [
+                                                                                           "apps/layertrace-cli/src/similarity_cli.rs",
+                                                                                           "crates/similarity/src/corpus.rs",
+                                                                                           "crates/similarity/src/lib.rs",
+                                                                                           "crates/similarity/tests/v032_regressions.rs",
+                                                                                           "crates/similarity/tests/v034_filter_v3.rs",
+                                                                                           "fuzz/fuzz_targets/similarity.rs"
+                                                                                       ],
+                                                          "missing":  0,
+                                                          "mismatches":  0,
+                                                          "manifest":  "artifacts/v0.3.4-similarity-correctness-closure/revision2-investigation/manifest.sha256"
+                                                      },
+                              "independent_review_r1_preserved":  {
+                                                                      "checked":  34,
+                                                                      "missing":  0,
+                                                                      "mismatches":  0,
+                                                                      "manifest":  "artifacts/v0.3.4-similarity-correctness-closure/independent-review-r1/manifest.sha256"
+                                                                  },
+                              "external_corpus":  {
+                                                      "count":  83,
+                                                      "bytes":  218378108,
+                                                      "mismatches":  0,
+                                                      "missing":  0
+                                                  },
+                              "overall":  "PASS"
+                          },
+    "source_and_doc_hashes_v0341":  [
+                                        {
+                                            "file":  "crates/similarity/src/corpus.rs",
+                                            "sha256":  "1876151ffd4c10936b5ee1711e2c1cca38bd6ee08d4aaef897b23060eb7141e8"
+                                        },
+                                        {
+                                            "file":  "crates/similarity/src/lib.rs",
+                                            "sha256":  "0659a0a4e36acca7d2b901aa989ca0889da20137f98eabd2b51cfaf6f8aa2562"
+                                        },
+                                        {
+                                            "file":  "crates/similarity/tests/v032_regressions.rs",
+                                            "sha256":  "c5467fafbd1e3b6213b58b6d8f0143acb16ae958f4e3efa03c596060717727a0"
+                                        },
+                                        {
+                                            "file":  "crates/similarity/tests/v034_filter_v3.rs",
+                                            "sha256":  "e0300155f4ac418e7099463545f2adb220688fcedc2c653f053c7d66d32d9baf"
+                                        },
+                                        {
+                                            "file":  "fuzz/fuzz_targets/similarity.rs",
+                                            "sha256":  "7363fa8c458077fa1ae4da2cf9d20f1aecacb0e288d3818e0ecf899350bbb11b"
+                                        },
+                                        {
+                                            "file":  "apps/layertrace-cli/src/similarity_cli.rs",
+                                            "sha256":  "090991ce0d03700d492ff5d4e73677069817f6ce99a763db593a9587d8b67ec4"
+                                        },
+                                        {
+                                            "file":  "docs/V0.3.4_SIMILARITY_CORRECTNESS_CLOSURE.md",
+                                            "sha256":  "13fca272450d86e67bfec99b36cbbddc7df909ef976d9da441aae65b136bf633"
+                                        },
+                                        {
+                                            "file":  "crates/similarity/tests/v0341_filter_v4.rs",
+                                            "sha256":  "1d0487459abb71ef30eb8810434d43a920b888e86a1e5fa7b744826583bf11f1"
+                                        },
+                                        {
+                                            "file":  "crates/similarity/examples/evaluate_v0341.rs",
+                                            "sha256":  "16689778e2a642c5eb0e7711d270560a09d881453ab16d1ed2dd5fe652aa6270"
+                                        },
+                                        {
+                                            "file":  "fuzz/seeds/similarity/candidate-v041-6files-cap14.bin",
+                                            "sha256":  "1e76efdd17a11bb130cde626d3f68c6818b2d76e7c5bc092b9516e06d8e950e2"
+                                        },
+                                        {
+                                            "file":  "docs/V0.3.4.1_CORRECTNESS_RESOURCE_CONTROL_REPAIR.md",
+                                            "sha256":  "b5003eb4d6db3040147d794e59d8cc07d8fc3e5efb1eeeec59c792d64eb79bd7"
+                                        }
+                                    ],
+    "tests":  {
+                  "workspace":  {
+                                    "passed":  418,
+                                    "exit_code":  0,
+                                    "failed":  0,
+                                    "suites":  50,
+                                    "note":  "initial C: disk-full link attempt preserved in workspace-tests-attempt1-diskfull.log; rerun used CARGO_TARGET_DIR=D:\\\\v0341-cargo-target",
+                                    "ignored":  3,
+                                    "log":  "v0341-repair/workspace-tests.log"
+                                },
+                  "similarity_crate":  {
+                                           "passed":  77,
+                                           "exit_code":  0,
+                                           "failed":  0,
+                                           "suites":  11,
+                                           "ignored":  0,
+                                           "log":  "v0341-repair/similarity-tests.log"
+                                       },
+                  "v0341_filter_v4":  {
+                                          "log":  "v0341-repair/f02-candidate-cap-regressions.log (+f01/f03/f05/f06 logs)",
+                                          "failed":  0,
+                                          "passed":  8
+                                      },
+                  "v0341_unit_tests":  {
+                                           "log":  "v0341-repair/f01-deadline-tests.log",
+                                           "failed":  0,
+                                           "passed":  3
+                                       }
+              },
+    "dataset_evaluation":  {
+                               "file":  "v0341-repair/filter-evaluation-after-repair.json",
+                               "datasets":  11,
+                               "v4_equals_v3_metrics":  true,
+                               "note":  "v4 candidate/recall/reduction identical to v3 on all 11 datasets; cap/work/deadline flags all false"
+                           },
+    "fuzz":  {
+                 "binary_sha256":  "545e742a12029b3def1a2ab698b29e7041fbe869459ad21424c25430fb252d6a",
+                 "executions":  14845,
+                 "average_exec_per_sec":  122,
+                 "duration_s":  121.33,
+                 "crashes":  0,
+                 "timeouts":  0,
+                 "oom":  0,
+                 "artifact_files":  0,
+                 "smoke_status":  "PASSED",
+                 "new_directed_seed":  "candidate-v041-6files-cap14.bin",
+                 "new_directed_seed_in_smoke":  true,
+                 "new_directed_seed_in_corpus":  true,
+                 "platform_note":  "Windows x86-64 GNU/libFuzzer with the verified V0.2.6 hardened local archive; no Linux/sanitizer/ASan/MSVC validation is claimed."
+             },
+    "snapshot_cursor":  {
+                            "v4_snapshot_size":  15545916,
+                            "v4_snapshot_sha256":  "45ccede5f6a6a69a671aef5af3c32eea7306a3655ddd9c8d2867eb71d6c2e3d2",
+                            "old_v2_preserved":  true,
+                            "old_v3_preserved":  true,
+                            "cases":  [
+                                          {
+                                              "case":  "real_indexed_v4",
+                                              "exit_code":  0
+                                          },
+                                          {
+                                              "case":  "real_complete_v4",
+                                              "exit_code":  0
+                                          },
+                                          {
+                                              "case":  "compiler_indexed_v4",
+                                              "exit_code":  0
+                                          },
+                                          {
+                                              "case":  "compiler_complete_v4",
+                                              "exit_code":  0
+                                          },
+                                          {
+                                              "case":  "real_indexed_snapshot_create_v4",
+                                              "exit_code":  0
+                                          },
+                                          {
+                                              "case":  "real_indexed_snapshot_reuse_v4",
+                                              "exit_code":  0
+                                          },
+                                          {
+                                              "case":  "old_v2_snapshot_rejected_v4",
+                                              "exit_code":  4
+                                          },
+                                          {
+                                              "case":  "old_v3_snapshot_rejected_v4",
+                                              "exit_code":  4
+                                          },
+                                          {
+                                              "case":  "old_v3_cursor_rejected_v4",
+                                              "exit_code":  4
+                                          },
+                                          {
+                                              "case":  "memory_budget_1_rejected_v4",
+                                              "exit_code":  6
+                                          }
+                                      ]
+                        },
+    "required_deliverables":  [
+                                  {
+                                      "file":  "V0341_FINAL_REPAIR_REPORT.md",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "baseline-git-state.txt",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "final-git-state.txt",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "finding-resolution-matrix.csv",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f01-performance-results.csv",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f01-deadline-tests.log",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f02-candidate-cap-regressions.log",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f03-memory-accounting-results.json",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f04-integrity-correction.json",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f05-fuzz-regression.log",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f06-metadata-compatibility.log",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "f07-documentation-corrections.csv",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "filter-evaluation-after-repair.json",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "complete-indexed-contract-validation.json",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "snapshot-cursor-compatibility.json",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "workspace-tests.log",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "similarity-tests.log",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "fuzz-results.json",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "claims-audit.csv",
+                                      "present":  true
+                                  },
+                                  {
+                                      "file":  "findings-after-repair.json",
+                                      "present":  true
+                                  }
+                              ],
+    "manifest_policy":  {
+                            "file":  "v0341-repair/manifest.sha256",
+                            "covers":  "all files under v0341-repair/ including probe source/logs, validation outputs, fuzz binary/logs, tests, docs reference and report; excludes manifest.sha256 itself (self)",
+                            "excluded":  [
+                                             "v0341-repair/manifest.sha256",
+                                             "build cache directories (none retained; repair probe target removed after probe capture)"
+                                         ],
+                            "historical_manifests_untouched":  true
+                        }
+}

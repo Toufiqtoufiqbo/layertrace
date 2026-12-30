@@ -1,0 +1,2 @@
+error: similarity error: similarity memory budget exceeded while accounting 'walk_corpus_entries': used 0 + requested 2524 = 2524 > limit 1024
+  caused by: similarity memory budget exceeded while accounting 'walk_corpus_entries': used 0 + requested 2524 = 2524 > limit 1024

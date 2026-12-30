@@ -1,0 +1,185 @@
+{
+  "by_format": {
+    "ELF": {
+      "candidate_pairs": 427,
+      "candidate_recall": 0.6777777777777778,
+      "candidate_reduction": 0.3222222222222222,
+      "high_score_candidates": 2,
+      "high_score_ge_0_75_total": 2,
+      "high_score_recall": 1.0,
+      "possible_comparable_pairs": 630,
+      "skipped_pairs": 203
+    },
+    "MACH_O": {
+      "candidate_pairs": 66,
+      "candidate_recall": 1.0,
+      "candidate_reduction": 0.0,
+      "high_score_candidates": 1,
+      "high_score_ge_0_75_total": 1,
+      "high_score_recall": 1.0,
+      "possible_comparable_pairs": 66,
+      "skipped_pairs": 0
+    },
+    "PE": {
+      "candidate_pairs": 327,
+      "candidate_recall": 0.5495798319327732,
+      "candidate_reduction": 0.45042016806722684,
+      "high_score_candidates": 4,
+      "high_score_ge_0_75_total": 4,
+      "high_score_recall": 1.0,
+      "possible_comparable_pairs": 595,
+      "skipped_pairs": 268
+    }
+  },
+  "candidate_filter_pure_time_ms": 287.2539,
+  "candidate_filter_rule": "same-format; rare evidence token (within-format df <= max(3, ceil(25% of format files))) OR same structural profile bucket (desc+arch/bits/endian or empty-surface profile) OR incomplete-surface safety bucket (parser notes marking unavailable/truncated features or SAMPLED/PARTIAL content coverage); section names alone never evidence tokens",
+  "candidate_filter_version": "layertrace.candidate-filter.v2",
+  "candidate_pairs": 820,
+  "candidate_recall": 0.635166537567777,
+  "candidate_reduction": 0.36483346243222303,
+  "dataset_files": 83,
+  "engine_matches_pure_filter": true,
+  "exhaustive_reference_time_ms": 2844.9151,
+  "false_negative_candidates": [],
+  "fingerprint_load_time_ms": 17985.983799999998,
+  "formats": {
+    "ELF": 36,
+    "MACH_O": 12,
+    "PE": 35
+  },
+  "high_score_ge_0_75_pairs_candidates": 7,
+  "high_score_ge_0_75_pairs_total": 7,
+  "high_score_recall": 1.0,
+  "max_score_among_skipped_pairs": 0.422031,
+  "missed_high_score_pairs": [],
+  "missed_same_origin_variants": [],
+  "mode": "INDEXED",
+  "pairs_evaluated": 820,
+  "pairs_skipped_by_candidate_filter": 471,
+  "per_split_format_on_preserved_ground_truth": {
+    "calibration:ELF": {
+      "candidate_recall_on_labeled": 0.5111111111111111,
+      "ground_truth_labeled_pairs": 45,
+      "high_score_candidates": 1,
+      "high_score_ge_0_75_total": 1,
+      "high_score_recall": 1.0,
+      "labeled_pairs_candidates": 23,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 4,
+      "same_origin_variants_candidates": 4
+    },
+    "calibration:MACH_O": {
+      "candidate_recall_on_labeled": 1.0,
+      "ground_truth_labeled_pairs": 6,
+      "high_score_candidates": 1,
+      "high_score_ge_0_75_total": 1,
+      "high_score_recall": 1.0,
+      "labeled_pairs_candidates": 6,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 2,
+      "same_origin_variants_candidates": 2
+    },
+    "calibration:PE": {
+      "candidate_recall_on_labeled": 0.5714285714285714,
+      "ground_truth_labeled_pairs": 28,
+      "high_score_candidates": 0,
+      "high_score_ge_0_75_total": 0,
+      "high_score_recall": null,
+      "labeled_pairs_candidates": 16,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 2,
+      "same_origin_variants_candidates": 2
+    },
+    "development:ELF": {
+      "candidate_recall_on_labeled": 0.675,
+      "ground_truth_labeled_pairs": 120,
+      "high_score_candidates": 0,
+      "high_score_ge_0_75_total": 0,
+      "high_score_recall": null,
+      "labeled_pairs_candidates": 81,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 6,
+      "same_origin_variants_candidates": 6
+    },
+    "development:MACH_O": {
+      "candidate_recall_on_labeled": 1.0,
+      "ground_truth_labeled_pairs": 6,
+      "high_score_candidates": 0,
+      "high_score_ge_0_75_total": 0,
+      "high_score_recall": null,
+      "labeled_pairs_candidates": 6,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 2,
+      "same_origin_variants_candidates": 2
+    },
+    "development:PE": {
+      "candidate_recall_on_labeled": 0.4065934065934066,
+      "ground_truth_labeled_pairs": 91,
+      "high_score_candidates": 3,
+      "high_score_ge_0_75_total": 3,
+      "high_score_recall": 1.0,
+      "labeled_pairs_candidates": 37,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 12,
+      "same_origin_variants_candidates": 12
+    },
+    "test:ELF": {
+      "candidate_recall_on_labeled": 0.8222222222222222,
+      "ground_truth_labeled_pairs": 45,
+      "high_score_candidates": 1,
+      "high_score_ge_0_75_total": 1,
+      "high_score_recall": 1.0,
+      "labeled_pairs_candidates": 37,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 3,
+      "same_origin_variants_candidates": 3
+    },
+    "test:MACH_O": {
+      "candidate_recall_on_labeled": 1.0,
+      "ground_truth_labeled_pairs": 6,
+      "high_score_candidates": 0,
+      "high_score_ge_0_75_total": 0,
+      "high_score_recall": null,
+      "labeled_pairs_candidates": 6,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 2,
+      "same_origin_variants_candidates": 2
+    },
+    "test:PE": {
+      "candidate_recall_on_labeled": 1.0,
+      "ground_truth_labeled_pairs": 78,
+      "high_score_candidates": 1,
+      "high_score_ge_0_75_total": 1,
+      "high_score_recall": 1.0,
+      "labeled_pairs_candidates": 78,
+      "positive_pair_recall": 1.0,
+      "same_origin_variants": 3,
+      "same_origin_variants_candidates": 3
+    }
+  },
+  "positive_pair_recall": 1.0,
+  "possible_comparable_same_format_pairs": 1291,
+  "pre_fix_baseline": {
+    "candidate_pairs": 1291,
+    "candidate_recall_all_comparable": 1.0,
+    "candidate_reduction_vs_exhaustive": 0.0,
+    "why_zero_reduction": "The legacy candidate token set includes raw normalized section names (`name:...`) and descriptors; standard section names such as .text/.data/.rdata/.rodata appear in nearly every file of the same format, so the inverted index connects every same-format pair. In addition, the token union is mostly shared standard names, so a single universal token suffices to make the pair a candidate."
+  },
+  "same_origin_variants_candidates": 36,
+  "same_origin_variants_total": 36,
+  "schema_version": "layertrace.v032.candidate-filtering.real.v1",
+  "search_time_ms": 11553.6032,
+  "skipped_pairs_by_relation": {
+    "negative_different_toolchain": 334,
+    "similar_structure_same_toolchain": 137
+  },
+  "top_missed_high_preview": [],
+  "total_unordered_pairs_all_files": 3403,
+  "validation": {
+    "complete_search_flag": true,
+    "engine_evaluated_all_candidates": true,
+    "engine_matches_pure_set": true,
+    "no_false_negative_candidates": true,
+    "replicated_pure_candidates_equal_engine_count": true
+  }
+}

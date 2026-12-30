@@ -1,0 +1,22 @@
+COMMAND: cargo test -p layertrace-detection --test phase1_2_regression
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+     Running tests\phase1_2_regression.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/4fcbea4530fe60cb\out\phase1_2_regression-4fcbea4530fe60cb.exe)
+
+running 13 tests
+test direct_presence_contradictions_are_rejected_and_scope_is_explicit ... ok
+test artifact_sha_and_feature_model_version_are_strictly_validated ... ok
+test feature_roles_reject_identity_and_metadata_only_predicates ... ok
+test empty_inactive_and_all_evaluation_states_obey_invariants ... ok
+test custom_registry_cannot_impersonate_official_ruleset_or_activate_official_id ... ok
+test monotonic_deadline_and_strict_registry_semantics_are_explicit ... ok
+test official_registry_is_authoritative_pending_and_fails_no_valid_rules ... ok
+test partial_collections_remain_unknown_across_collection_operators ... ok
+test provenance_invariants_are_enforced_and_parser_version_stays_null ... ok
+test rule_id_category_tokens_and_mismatches_are_validated ... ok
+test finding_deserialization_rejects_tampered_or_malformed_identity ... ok
+test operand_literals_and_feature_context_payloads_are_bounded_and_work_scales ... ok
+test work_memory_accounting_and_diagnostic_limits_are_complete_and_bounded ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+EXIT_CODE=0 DURATION_SECONDS=0.293

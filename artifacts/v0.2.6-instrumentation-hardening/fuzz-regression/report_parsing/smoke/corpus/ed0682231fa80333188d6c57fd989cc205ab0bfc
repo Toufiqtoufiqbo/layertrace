@@ -1,0 +1,27 @@
+{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case_id": "seed-case",
+  "genera_confidence": "PROBABLE",
+      "extension": "txt",
+      "extension_mismatch": false,
+      "extension_note": "extension '.txt' matches detected content (UTF-8 text)",
+      "modified_unix": 1797341588,
+      "readonly": false
+    al_path": "inputords": [
+      {
+        "evvamece_id": ÿÿÿÿÿÿ{
+  "schema_version": "layertrace.report.v1",
+  "tool": {
+    "name": "LayerTrace",
+    "version": "0.1.3"
+  },
+  "case"ev-c18721ebf11bcf5e",
+        "artifact_sha256": "ef09a6241d: "0.1.3",
+    "records": [
+      {
+        "evidence_id": "ev-c18721e_ibf11bcf5e",
+    d 
