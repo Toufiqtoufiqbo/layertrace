@@ -8,7 +8,27 @@
   `layertrace graph` CLI (`build`, `validate`, `show`, `trace`, `export`).
   See [V0.2-GRAPH.md](V0.2-GRAPH.md).
 
-## V0.2.x (remaining)
+## V0.2.x validation (delivered)
+
+- Security validation, Linux/Windows validation closure, extended fuzzing
+  campaigns, independent coverage and instrumentation hardening, each with
+  evidence bundles under `artifacts/`.
+
+## V0.3.x Similarity (delivered)
+
+- Binary Similarity Intelligence: exact identity plus explainable structural
+  fingerprints, pairwise comparison, bounded corpus search, graph-attached
+  similarity facts, large-corpus validation and memory engineering.
+
+## V0.4.0 Detection (Stage 0+1 delivered, integration remaining)
+
+- Deterministic detection rule model and validation core, three-valued logic,
+  missing-data model and deterministic findings. Approved MVP rules are
+  non-active.
+- Remaining: analyzer/evidence/report integration, rule activation policy,
+  and the V0.4.0 release cut (including the workspace version bump).
+
+## Remaining from V0.2.x
 
 - More container formats: 7-Zip, RAR (via optional pure-Rust parsers), XZ, Zstd,
   Bzip2, and ISO/OVB images.
@@ -22,7 +42,7 @@
 - Parallel artifact analysis with deterministic result ordering.
 - Optional SQLite case index for very large cases.
 
-## V0.3+
+## Later
 
 - HTML/PDF report renderers on top of the JSON schema.
 - GUI front-end reusing `layertrace-analyzer`.

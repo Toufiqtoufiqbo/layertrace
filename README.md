@@ -1,28 +1,70 @@
-# LayerTrace
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:00c9a7&height=230&section=header&text=LayerTrace&fontSize=76&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Evidence%20before%20conclusions&descAlignY=60&descSize=21" alt="LayerTrace neon banner" width="100%"/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=2600&pause=900&color=00C9A7&center=true&vCenter=true&width=920&lines=Static+digital+forensics+in+Rust;Evidence+Graph+Intelligence;Binary+Similarity+Engine;Deterministic+Detection+Core;No+execution.+No+network.+No+verdicts+without+evidence." alt="LayerTrace animated typing" />
+
+<br/>
+
+![Rust](https://img.shields.io/badge/Rust-Edition_2024-000000?style=for-the-badge&logo=rust&logoColor=00F5D4)
+![Status](https://img.shields.io/badge/Status-V0.4.0_Stage_0%2B1-302B63?style=for-the-badge)
+![Crates](https://img.shields.io/badge/Workspace-10_crates-0F0C29?style=for-the-badge)
+![Static only](https://img.shields.io/badge/Analysis-Static_only-00C9A7?style=for-the-badge)
+![No network](https://img.shields.io/badge/Network-None_during_analysis-00C9A7?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-302B63?style=for-the-badge)
 
 **Static digital forensics and layer analysis engine.**
+
+[Status](#status-v040-stage-01) · [Architecture](#architecture) · [CLI](#cli) · [Safety model](#safety-model) · [Evidence](#evidence-and-reports) · [Docs](#documentation) · [Limitations](#known-limitations)
+
+</div>
+
+---
 
 LayerTrace analyzes files and directories *without executing them*: it identifies
 content by binary signature, hashes every artifact with SHA-256, walks bounded
 layers (archives, nested files, Base64/hex payloads), performs static PE/ELF/Mach-O
-analysis, and records every finding as verifiable evidence in a sealed JSON report.
+analysis, builds a deterministic investigation graph, compares binaries with an
+explainable similarity engine, and records every finding as verifiable evidence
+in a sealed JSON report.
 
 > **Evidence before conclusions.** Nothing is asserted without a recorded
 > detection method, a confidence class and a traceable artifact digest.
 
-## Status: V0.2.0
+## Status: V0.4.0 Stage 0+1
 
-V0.2.0 introduces **Evidence Graph Intelligence**: a deterministic,
-provenance-first investigation graph derived from every sealed `CaseReport`,
-with typed nodes and edges, content-derived SHA-256 identifiers, strict bounded
-validation, bounded queries, a versioned JSON export and the `graph` CLI
-commands (`build`, `validate`, `show`, `trace`, `export`). The graph contains
-only facts already recorded in the report: no functions, execution events,
-malware identities, attribution or inferred relationships. Legacy V0.1.0–V0.1.3
-reports keep their exact bytes, seals, signatures and 7 verification checks;
-new reports embed the graph (8 checks, including `evidence-graph`). See
-`CHANGELOG.md`, `SECURITY.md`, `docs/LIMITS.md` and
-[`docs/V0.2-GRAPH.md`](docs/V0.2-GRAPH.md).
+
+The engine has grown in validated stages, each with its own evidence bundles
+under `artifacts/` and design/validation documents under `docs/`:
+
+| Stage | What landed |
+|---|---|
+| **V0.1.x** | Static layer analysis, PE/ELF/Mach-O parsing, sealed evidence ledger, Ed25519 signatures, Windows Job Object worker isolation, ZIP64 validation, fuzz targets |
+| **V0.2.0** | **Evidence Graph Intelligence**: deterministic provenance-first investigation graph, bounded queries, versioned JSON export, `graph` CLI |
+| **V0.2.x** | Security validation, Linux/Windows validation closure, extended fuzzing campaigns, coverage and instrumentation hardening |
+| **V0.3.x** | **Binary Similarity Intelligence**: exact byte identity plus explainable structural fingerprints for PE/ELF/Mach-O, pairwise comparison, bounded corpus search, graph-attached similarity facts, large-corpus and memory engineering |
+| **V0.4.0 Stage 0+1** | **Deterministic Detection Core**: declarative rule model and validation, bounded condition AST, Strong Kleene three-valued logic, missing-data model, deterministic findings with `df-<sha256>` identifiers |
+
+Honest boundary: the V0.4.0 detection crate is a validated core. Its five
+approved MVP rules are defined but intentionally **non-active**, and it is not
+yet integrated into the analyzer/report pipeline. LayerTrace still emits no
+malware or safe verdicts.
+
+## Architecture
+
+```mermaid
+%%{init: {"theme": "dark", "themeVariables": {"primaryColor": "#302b63", "primaryTextColor": "#ffffff", "primaryBorderColor": "#00f5d4", "lineColor": "#00c9a7", "secondaryColor": "#0f0c29", "tertiaryColor": "#1b1b3a"}}}%%
+flowchart LR
+    A["File / directory"] --> B["Bounded layer engine"]
+    B --> C["Binary analysis<br/>PE · ELF · Mach-O"]
+    B --> D["Content-addressed<br/>artifact store"]
+    C --> E["Sealed evidence<br/>ledger + report"]
+    E --> F["Investigation<br/>graph"]
+    C --> G["Similarity<br/>fingerprints"]
+    G --> F
+    F -. "facts, not verdicts" .-> H["Detection core<br/>V0.4.0 Stage 0+1"]
+    E --> I["Offline verify<br/>+ Ed25519 trust"]
+```
 
 It is a working, tested CLI first release:
 
@@ -48,6 +90,12 @@ It is a working, tested CLI first release:
   sealed report: typed nodes (`ARTIFACT`, `LAYER`, `OPERATION`, `EVIDENCE`,
   `BINARY_FINDING`) and edges, content-derived IDs, bounded validation,
   bounded queries and versioned JSON export,
+- explainable binary similarity: exact SHA-256 identity kept separate from
+  structural component scores, shared/different/unavailable features, bounded
+  corpus search with deterministic ranking,
+- a deterministic detection rule core (V0.4.0 Stage 0+1): validated rule
+  specs, three-valued logic for missing data, bounded evaluation and
+  content-derived finding identifiers — rules intentionally non-active,
 - a Windows 10 x64 CLI (`scan`, `inspect`, `report`, `verify`, `sign`,
   `keygen`, `trust`, `graph`, `version`).
 
@@ -150,6 +198,9 @@ layertrace/
     binary-analysis/         PE / ELF / Mach-O, sections, imports, strings
     investigation-graph/     deterministic evidence graph, bounded queries,
                              validation and JSON export
+    similarity/              binary fingerprints, pairwise comparison,
+                             bounded corpus search
+    detection/               V0.4.0 deterministic detection rule core
     reporting/               JSON serialization and integrity sealing
     analyzer/                case orchestration, artifact store, verification
   apps/
@@ -207,7 +258,7 @@ Details: [docs/EVIDENCE.md](docs/EVIDENCE.md),
 
 ## Tests
 
-`cargo test --workspace` runs 298 tests (3 ignored): unit tests, integration
+`cargo test --workspace` runs the full suite across all 10 crates: unit tests, integration
 tests (archive nesting, corrupt files, limits, traversal, tamper detection,
 reproducibility, adversarial parser abuse, memory-budget boundaries, watchdog
 termination, signature trust, graph construction/validation/traversal/export,
@@ -223,7 +274,7 @@ validation, queries and export on hostile input. Tests demonstrate the tested
 properties under synthetic fixtures; they are not a production-readiness or
 malware-verdict claim.
 
-## Known limitations (V0.2.0)
+## Known limitations
 
 - Mach-O symbol tables and code signing data are not parsed.
 - No executable-file carving: embedded executables are recorded, not extracted.
@@ -243,6 +294,11 @@ malware-verdict claim.
   functions, execution events, malware identities, attribution or inferred
   relationships, and there is no STIX 2.1 adapter yet (the export is
   format-neutral `layertrace.graph.export.v1`).
+- The V0.4.0 detection core is not yet integrated into the analyzer, evidence
+  ledger or report pipeline, and its approved MVP rules are non-active by
+  design; it produces findings models, not verdicts.
+- Similarity scores are explainable structural evidence, not proof of identity,
+  authorship or maliciousness; exact identity is reported separately.
 - The graph is built synchronously before sealing and stored inside
   `report.json` for new cases, increasing report size and analysis memory/time;
   `inspect` outputs are not `CaseReport`s and carry no graph. Graphs are
@@ -252,3 +308,24 @@ malware-verdict claim.
   is pushed. Tests passed so far are not a claim of production readiness.
 
 Further V0.2/V0.3 goals are listed in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Documentation
+
+<details>
+<summary><b>Design and validation documents</b></summary>
+
+- [Architecture](docs/ARCHITECTURE.md) · [Evidence](docs/EVIDENCE.md) · [Limits](docs/LIMITS.md) · [Report schema](docs/REPORT_SCHEMA.md) · [Roadmap](docs/ROADMAP.md)
+- V0.2: [Evidence Graph](docs/V0.2-GRAPH.md) and the V0.2.x security, fuzzing and coverage validation reports in `docs/`
+- V0.3: similarity design, engine, evaluation, robustness, content coverage, large-corpus validation and memory engineering reports in `docs/`
+- V0.4: [Detection engine architecture](docs/V0.4.0_DETECTION_ENGINE_ARCHITECTURE.md), [Phase 1 implementation](docs/V0.4.0_PHASE1_IMPLEMENTATION.md) and residual-hardening reports in `docs/`
+- Evidence bundles for each validation stage live under `artifacts/`
+
+</details>
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00c9a7,50:302b63,100:0f0c29&height=110&section=footer" alt="LayerTrace footer" width="100%"/>
+
+**LayerTrace — evidence before conclusions.**
+
+</div>

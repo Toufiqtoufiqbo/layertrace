@@ -1,5 +1,32 @@
 # Changelog
 
+## Unreleased — V0.4.0 Stage 0+1, V0.3.x similarity, V0.2.x validation
+
+### Added
+
+- **V0.4.0 Deterministic Detection Core** (`crates/detection`): declarative
+  rule model and validation, bounded condition AST with typed values,
+  feature-availability/missing-data model, Strong Kleene three-valued logic,
+  deterministic bounded evaluation and `df-<sha256>` finding identifiers.
+  The five approved MVP rules are defined but intentionally non-active; no
+  analyzer/report integration and no malware/safe verdicts yet.
+- **V0.3.x Binary Similarity Intelligence** (`crates/similarity`): exact
+  byte-identity fingerprints kept separate from explainable structural
+  fingerprints for PE/ELF/Mach-O, pairwise comparison with component scores
+  and shared/different/unavailable features, bounded corpus search with
+  deterministic ranking, and similarity facts attachable to the investigation
+  graph without changing its schema.
+- Validation evidence bundles and reports for V0.2.x security/fuzzing/coverage
+  hardening, V0.3.x similarity evaluation, robustness, content coverage,
+  large-corpus validation and memory engineering, and V0.4.0 Stage 0/1
+  baseline reconciliation and residual hardening (`docs/`, `artifacts/`).
+
+### Changed
+
+- Workspace grew to 10 crates plus the CLI app.
+- README and roadmap now describe the V0.4.0 Stage 0+1 state; the workspace
+  package version remains 0.2.0 until the V0.4.0 release is cut.
+
 ## 0.2.0 - Evidence Graph Intelligence
 
 ### Added
