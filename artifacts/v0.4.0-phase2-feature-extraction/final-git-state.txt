@@ -1,0 +1,15 @@
+branch: feature/v0.4.0-phase2-feature-extraction
+head: 1967321bd27c06badebca0007683fd3208c5f452
+main: 1967321bd27c06badebca0007683fd3208c5f452
+origin_main: 1967321bd27c06badebca0007683fd3208c5f452
+status_entries: 5
+--- git log -3 ---
+1967321bd Merge V0.4.0 Phase 1.3 remediation: hardened detection DTO deserialization + review/remediation evidence (#1)
+1fba2adf8 Harden ConditionResult validation (re-review RT-01/RT-02) and refresh evidence
+4f6c48531 Remediate V0.4.0 Phase 1.3 detection review findings
+--- git status --porcelain ---
+ M crates/detection/src/lib.rs
+?? artifacts/v0.4.0-phase2-feature-extraction/
+?? crates/detection/src/extract.rs
+?? crates/detection/tests/phase2_feature_extraction.rs
+?? docs/V0.4.0_PHASE2_FEATURE_EXTRACTION.md

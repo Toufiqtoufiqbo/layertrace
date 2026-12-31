@@ -1,0 +1,9 @@
+branch: feature/v0.4.0-phase2-feature-extraction
+baseline_commit: 1967321bd27c06badebca0007683fd3208c5f452
+main: 1967321bd27c06badebca0007683fd3208c5f452
+origin_main: 1967321bd27c06badebca0007683fd3208c5f452
+--- git log -3 ---
+1967321bd Merge V0.4.0 Phase 1.3 remediation: hardened detection DTO deserialization + review/remediation evidence (#1)
+1fba2adf8 Harden ConditionResult validation (re-review RT-01/RT-02) and refresh evidence
+4f6c48531 Remediate V0.4.0 Phase 1.3 detection review findings
+--- note: Phase 2 adds extract.rs + phase2 tests + report; no baseline file is modified except crates/detection/src/lib.rs (additive module wiring) ---

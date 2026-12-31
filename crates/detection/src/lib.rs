@@ -22,6 +22,7 @@ mod condition;
 mod dto;
 mod error;
 mod evaluate;
+mod extract;
 mod feature;
 mod limits;
 mod logic;
@@ -34,6 +35,7 @@ pub use error::{
     RuleValidationReport,
 };
 pub use evaluate::evaluate;
+pub use extract::extract_feature_context;
 pub use feature::{
     is_supported_feature_model_version, is_valid_sha256_hex, AvailabilityReason,
     FeatureAvailability, FeatureCatalog, FeatureContext, FeatureKey, FeatureObservation,
