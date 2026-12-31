@@ -1,0 +1,20 @@
+COMMAND: cargo run --offline --quiet (Phase 1.3 adversarial probe, post-remediation)
+EXIT: 0
+DURATION_S: 11.531
+---
+CASE 1 CONTROL (status=COMPLETED, stop_reason kept): REJECTED
+CASE 1: REJECTED (COMPLETED outcome cannot contain PARTIAL/stopped nested results)
+CASE 2: REJECTED (OFFICIAL_BUILT_IN detection finding is impossible: the frozen official ruleset is pending-only with zero active rules)
+CASE 3a (OFFICIAL_BUILT_IN result MATCH): REJECTED
+CASE 3b (OFFICIAL_BUILT_IN result MATCH with stop_reason=WORK_BUDGET): REJECTED
+CASE 3d: REJECTED (OFFICIAL_BUILT_IN rule evaluation result is impossible: the frozen official ruleset is pending-only with zero active rules)
+CASE 3c (CUSTOM result MATCH with stop_reason=WORK_BUDGET): REJECTED
+CASE 4: REJECTED (outcome result and finding disagree)
+CASE 5: REJECTED (evaluation outcome contains duplicate evaluated rule identity)
+CASE 6a: REJECTED (OFFICIAL_BUILT_IN outcome not_evaluated record is not a built-in rule)
+CASE 6b: REJECTED (FAILED/NO_VALID_RULES outcome requires RULE_NOT_ACTIVE not_evaluated records)
+CASE 6c: REJECTED (evaluation outcome contains duplicate not_evaluated rule identity)
+CASE 7a: REJECTED (PARTIAL/EVALUATION_FAILED result requires PARTIAL analysis_completeness)
+CASE 7b: REJECTED (evaluated condition result requires an availability)
+CASE 8 (MonotonicDeadline::from_limits with deadline_ms=u64::MAX): observed_deadline_ms=600000 clamped_limits_deadline_ms=600000 hard_max=600000
+CASE 9 (official registry baseline): active_rule_count=0 rule_count=5 provenance=OfficialBuiltIn version=layertrace.ruleset.v040.1 statuses=["APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW"] outcome_status=FAILED outcome_stop=Some("NO_VALID_RULES")

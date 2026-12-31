@@ -1,0 +1,12 @@
+61899994f1eb239722fb36ddeb6fc9a10719f5f1fb3152500213b816f525b8ed  artifacts/v0.4.0-stage3-phase1.3-remediation/baseline-git-state.txt
+07f12d515ee252fd6eafa3dac0909a5f70e7f98bf21dccd44d8aa32a2e8d8ecd  artifacts/v0.4.0-stage3-phase1.3-remediation/baseline-source-hashes.txt
+deaf290b24eeb677e0304f66db561c769e9054e1c0329a8c9450673d3b6a9ef1  artifacts/v0.4.0-stage3-phase1.3-remediation/clippy.log
+bd3435cb8e9839d960f74563fccf846e427d6e056c841f28b0d7834cdf6226a4  artifacts/v0.4.0-stage3-phase1.3-remediation/detection-tests.log
+625b71ae07348f9b86b4bf35d6df08630f23b7b385ee1f17f84968f1ebff979e  artifacts/v0.4.0-stage3-phase1.3-remediation/final-git-state.txt
+0d485a6b1bbcc7d5983924be76d93cabba1a01c6a048f950e030f97460de6d8c  artifacts/v0.4.0-stage3-phase1.3-remediation/final-source-hashes.txt
+2c905a291fbf0ebd902b97dff7d7323a0f08cf5658a257d456f3da280e327443  artifacts/v0.4.0-stage3-phase1.3-remediation/findings-disposition.json
+51f14e104d348e51813ac291bb4df0683bfdfd512b80858800b77fe86d7c1bbc  artifacts/v0.4.0-stage3-phase1.3-remediation/integrity-report.json
+b1ebcecdea53dfc9d79d146d6a31120e6a23c0139e452361ecf51bbbd8f355aa  artifacts/v0.4.0-stage3-phase1.3-remediation/probe-after.log
+0d491986b8a88cb25a8b0ab28626c4d0f3b5d4f2f85d3e50a90cfd558ed5157c  artifacts/v0.4.0-stage3-phase1.3-remediation/README.md
+aac5473ad0ed61fcdbf095a3932b8cd9ba23446e6ef1911b58417e6d5346561a  artifacts/v0.4.0-stage3-phase1.3-remediation/V040_PHASE13_REMEDIATION.md
+ed97e580d71c011d997ba6e7014292d80723d05b2c8b32226464992c9b5a7be1  artifacts/v0.4.0-stage3-phase1.3-remediation/workspace-tests.log

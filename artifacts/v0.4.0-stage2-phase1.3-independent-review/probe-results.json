@@ -1,0 +1,106 @@
+{
+  "schema_version": "layertrace.v040.phase1.3.independent-review.probe-results.v1",
+  "review_date": "2026-12-30",
+  "baseline_commit": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+  "probe_source": "probe/src/main.rs",
+  "probe_manifest": "probe/Cargo.toml",
+  "probe_lock": "probe/Cargo.lock",
+  "raw_log": "probe-run.log",
+  "command": "cargo run --offline --quiet",
+  "exit": 0,
+  "target_dir_outside_repo": "D:\\layertrace-phase13-probe-target",
+  "public_api_only": true,
+  "cases": [
+    {
+      "case": "CASE 1",
+      "finding": "P13-01",
+      "description": "Genuine PARTIAL outcome mutated only in outer status=COMPLETED and stop_reason=null; finding_id untouched",
+      "observed": "ACCEPTED status=COMPLETED nested_status=PARTIAL nested_stop=Some(\"WORK_BUDGET\") unaccounted=1",
+      "control": "CASE 1 CONTROL (status=COMPLETED, stop_reason kept): REJECTED"
+    },
+    {
+      "case": "CASE 2",
+      "finding": "P13-02, P13-03",
+      "description": "Standalone OFFICIAL_BUILT_IN DetectionFinding for pending LT-INTEGRITY-0001 with status MATCH, zero condition_results, CONFIRMED strength, self-consistent recomputed finding_id",
+      "observed": "ACCEPTED id=df-a5ca5737f5a0dec772a0b83e386f51f3f9dccabb53120bd2c0340c8c6effebce status=MATCH strength=Confirmed"
+    },
+    {
+      "case": "CASE 3a",
+      "finding": "P13-02",
+      "description": "Standalone OFFICIAL_BUILT_IN RuleEvaluationResult with status MATCH and empty conditions/counts",
+      "observed": "ACCEPTED"
+    },
+    {
+      "case": "CASE 3b",
+      "finding": "P13-02, P13-03",
+      "description": "OFFICIAL_BUILT_IN result MATCH with contradictory stop_reason=WORK_BUDGET",
+      "observed": "ACCEPTED"
+    },
+    {
+      "case": "CASE 3d",
+      "finding": "P13-02",
+      "description": "OFFICIAL_BUILT_IN result with non-existent official identity LT-INTEGRITY-9999 version 42",
+      "observed": "ACCEPTED rule_id=LT-INTEGRITY-9999 version=42"
+    },
+    {
+      "case": "CASE 3c",
+      "finding": "P13-03",
+      "description": "CUSTOM result MATCH with stop_reason=WORK_BUDGET",
+      "observed": "ACCEPTED"
+    },
+    {
+      "case": "CASE 4",
+      "finding": "P13-04",
+      "description": "Outcome result artifact_format=ELF changed while finding remains PE",
+      "observed": "ACCEPTED result_format=Elf finding_format=Pe"
+    },
+    {
+      "case": "CASE 5",
+      "finding": "P13-05",
+      "description": "Outcome with duplicated single-rule result/finding pair and rules_active=rules_evaluated=2",
+      "observed": "ACCEPTED results=2 findings=2 rules_active=2"
+    },
+    {
+      "case": "CASE 6a",
+      "finding": "P13-05",
+      "description": "OFFICIAL_BUILT_IN failed outcome with not_evaluated[0] identity forged to LT-CONTENT-9999 v42",
+      "observed": "ACCEPTED record=LT-CONTENT-9999 v42"
+    },
+    {
+      "case": "CASE 6b",
+      "finding": "P13-05",
+      "description": "FAILED/NO_VALID_RULES outcome with not_evaluated[0].reason=WORK_BUDGET",
+      "observed": "ACCEPTED reason=WORK_BUDGET"
+    },
+    {
+      "case": "CASE 6c",
+      "finding": "P13-05",
+      "description": "Outcome with duplicate not_evaluated records",
+      "observed": "ACCEPTED first=LT-INTEGRITY-0001 second=LT-INTEGRITY-0001"
+    },
+    {
+      "case": "CASE 7a",
+      "finding": "P13-03",
+      "description": "Result PARTIAL with analysis_completeness=COMPLETE and stop_reason=null",
+      "observed": "ACCEPTED status=PARTIAL completeness=Complete stop=None"
+    },
+    {
+      "case": "CASE 7b",
+      "finding": "P13-03",
+      "description": "Result MATCH with TRUE condition result but availability=null",
+      "observed": "ACCEPTED condition_result=TRUE availability=None"
+    },
+    {
+      "case": "CASE 8",
+      "finding": "P13-06",
+      "description": "MonotonicDeadline::from_limits with deadline_ms=u64::MAX",
+      "observed": "observed_deadline_ms=18446744073709551615 clamped_limits_deadline_ms=600000 hard_max=600000"
+    },
+    {
+      "case": "CASE 9",
+      "finding": "baseline verification",
+      "description": "Official registry baseline authorization state",
+      "observed": "active_rule_count=0 rule_count=5 provenance=OfficialBuiltIn version=layertrace.ruleset.v040.1 statuses=all APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW outcome_status=FAILED outcome_stop=Some(\"NO_VALID_RULES\")"
+    }
+  ]
+}

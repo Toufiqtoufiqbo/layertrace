@@ -1,0 +1,197 @@
+{
+  "schema_version": "layertrace.v040.phase1.3.remediation.integrity-report.v1",
+  "remediated_phase": "V0.4.0 Phase 1.3 remediation - detection core hardening",
+  "remediation_date": "2026-12-31",
+  "repository": "D:\\layertrace",
+  "remediation_directory": "artifacts/v0.4.0-stage3-phase1.3-remediation/",
+  "remediation_directory_preexisted": false,
+  "source_review_preserved": {
+    "review_report": "docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md",
+    "review_evidence_directory": "artifacts/v0.4.0-stage2-phase1.3-independent-review/",
+    "historical_review_verdict_preserved": "REVIEW BLOCKED",
+    "review_manifest_sha256": "3e61d996562fd8b4ed822bf292c1286fe21ec0e9eaaa7a6c65b646fc8e6f1356",
+    "review_manifest_entries": 22,
+    "review_manifest_mismatches": 0,
+    "review_manifest_missing": 0,
+    "review_report_doc_equals_evidence_copy": true
+  },
+  "git": {
+    "branch": "feature/v0.4.0-phase1.3-remediation",
+    "baseline_commit": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+    "main_at_baseline": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+    "origin_main_at_baseline": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+    "baseline_tracked_modified_count": 0,
+    "baseline_staged_count": 0,
+    "preexisting_untracked_review_deliverables_at_branch_start": [
+      "artifacts/v0.4.0-stage2-phase1.3-independent-review/",
+      "docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md"
+    ],
+    "precommit_status_entry_count": 10,
+    "precommit_staged_count": 0,
+    "precommit_tracked_modified_count": 5,
+    "precommit_status_entries": [
+      " M crates/detection/src/evaluate.rs",
+      " M crates/detection/src/limits.rs",
+      " M crates/detection/src/model.rs",
+      " M crates/detection/tests/stage1_residual_hardening.rs",
+      " M docs/V0.4.0_PHASE1_IMPLEMENTATION.md",
+      "?? artifacts/v0.4.0-stage2-phase1.3-independent-review/",
+      "?? artifacts/v0.4.0-stage3-phase1.3-remediation/",
+      "?? crates/detection/tests/phase1_3_remediation.rs",
+      "?? docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md",
+      "?? docs/V0.4.0_PHASE1.3_REMEDIATION.md"
+    ],
+    "commit_push_pr_pending_at_report_generation": true
+  },
+  "constraints": {
+    "detection_source_modified_for_remediation": true,
+    "regression_test_added": true,
+    "existing_tests_weakened_removed_or_skipped": false,
+    "cargo_manifest_or_lock_modified": false,
+    "fuzz_targets_or_seeds_modified": false,
+    "dependencies_added": false,
+    "rule_definitions_or_statuses_changed": false,
+    "reasoning_or_rule_activation_changed": false,
+    "similarity_or_evidence_graph_report_schema_changed": false,
+    "phase2_or_integration_started": false,
+    "official_rule_activation_performed": false,
+    "historical_evidence_or_manifests_overwritten": false,
+    "phase13_review_verdict_or_bundle_modified": false,
+    "files_or_build_caches_deleted": false,
+    "network_used": false,
+    "cargo_clean_used": false,
+    "offline_mode": true,
+    "target_dirs_outside_repo": [
+      "D:\\layertrace-residual-cargo-target",
+      "D:\\layertrace-phase13-probe-target"
+    ]
+  },
+  "source_hashes": {
+    "baseline_file": "baseline-source-hashes.txt",
+    "final_file": "final-source-hashes.txt",
+    "baseline_entries": 22,
+    "final_entries": 59,
+    "baseline_paths_changed": 5,
+    "baseline_paths_unchanged": 17,
+    "baseline_paths_missing_final": 0,
+    "changed_baseline_paths": [
+      "crates/detection/src/model.rs",
+      "crates/detection/src/limits.rs",
+      "crates/detection/src/evaluate.rs",
+      "crates/detection/tests/stage1_residual_hardening.rs",
+      "docs/V0.4.0_PHASE1_IMPLEMENTATION.md"
+    ],
+    "unchanged_invariance_paths": [
+      "Cargo.toml",
+      "Cargo.lock",
+      "crates/detection/Cargo.toml",
+      "crates/detection/src/rule.rs",
+      ".github/workflows/ci.yml",
+      "fuzz/Cargo.toml",
+      "fuzz/Cargo.lock",
+      "fuzz/fuzz_targets/detection_eval.rs",
+      "fuzz/fuzz_targets/detection_parse.rs",
+      "artifacts/v0.4.0-architecture/manifest.sha256",
+      "artifacts/v0.4.0-architecture/decision-closure-r1/manifest.sha256",
+      "artifacts/v0.4.0-architecture/decision-closure-r2/manifest.sha256",
+      "artifacts/v0.4.0-phase1/manifest.sha256",
+      "artifacts/v0.4.0-phase1/independent-review-r1/manifest.sha256",
+      "artifacts/v0.4.0-phase1.2/manifest.sha256",
+      "artifacts/v0.4.0-stage0-baseline-reconciliation/manifest.sha256",
+      "artifacts/v0.4.0-stage1-residual-hardening/manifest.sha256"
+    ],
+    "new_files_hashed_in_final": 37,
+    "new_files_note": "Includes crates/detection/tests/phase1_3_remediation.rs, docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md, docs/V0.4.0_PHASE1.3_REMEDIATION.md, all 23 files in the preserved Phase 1.3 review evidence directory (22 manifest-covered files plus manifest.sha256), and 11 remediation evidence files (all except final-source-hashes.txt and manifest.sha256)."
+  },
+  "historical_frozen_manifest_verification": [
+    {"manifest": "artifacts/v0.4.0-stage0-baseline-reconciliation/manifest.sha256", "entries": 8, "mismatches": 0, "missing": 0, "sha256": "c31a7459e6817dffa1966b482ff61cbb56aed6314fa2fad777e93a2138056e6f"},
+    {"manifest": "artifacts/v0.4.0-stage1-residual-hardening/manifest.sha256", "entries": 30, "mismatches": 0, "missing": 0, "sha256": "e689cf3d54c522f9b0610c1259efaea649695c7db456e5b4c03a4a8b98f0cb3e"},
+    {"manifest": "artifacts/v0.4.0-phase1/manifest.sha256", "entries": 18, "mismatches": 0, "missing": 0, "sha256": "ebd536d4639a2424fbbc5c5c2149baa74bde666811da99d508ba8abf0b769ccf"},
+    {"manifest": "artifacts/v0.4.0-phase1.2/manifest.sha256", "entries": 19, "mismatches": 0, "missing": 0, "sha256": "0304a06eeeaef75b0da9983570c86e2b635c6a296c02fd98c2356cb0661bf8d2"},
+    {"manifest": "artifacts/v0.4.0-architecture/manifest.sha256", "entries": 28, "mismatches": 0, "missing": 0, "sha256": "89ae168ad20044aa3370e4098ab50927bf746d16ff6bc1dbf64b98ceef5d2ac9"},
+    {"manifest": "artifacts/v0.4.0-architecture/decision-closure-r1/manifest.sha256", "entries": 15, "mismatches": 0, "missing": 0, "sha256": "ce380b6cc1838b2357710098f6332819ea7e0f48b01ceba1c01f323165953c79"},
+    {"manifest": "artifacts/v0.4.0-architecture/decision-closure-r2/manifest.sha256", "entries": 15, "mismatches": 0, "missing": 0, "sha256": "8cf6827c257548c2e473274efd156038887a2d3633c53840db815ee936c3f7c6"},
+    {"manifest": "artifacts/v0.4.0-phase1/independent-review-r1/manifest.sha256", "entries": 27, "mismatches": 0, "missing": 0, "sha256": "20d2b47aa26ad3ab9b17741e55517265ac50d65e73b2626083bb2b800023d5c9"}
+  ],
+  "official_rules_baseline": {
+    "rule_count": 5,
+    "active_rule_count": 0,
+    "statuses": "ALL APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+    "rule_set_version": "layertrace.ruleset.v040.1",
+    "provenance": "OfficialBuiltIn",
+    "outcome_status": "FAILED",
+    "outcome_stop_reason": "NO_VALID_RULES",
+    "verified_by": ["probe-after.log CASE 9", "phase1_3_remediation::valid_outcomes_findings_and_official_registry_are_intact"]
+  },
+  "tests": {
+    "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "platform": "Windows x86-64 GNU",
+    "network": "offline (CARGO_NET_OFFLINE=true)",
+    "target_dir": "D:\\layertrace-residual-cargo-target (existing cache, not cleaned)",
+    "commands": [
+      {"command": "cargo test -p layertrace-detection --locked", "exit": 0, "duration_s": 1.218, "suites": 12, "passed": 115, "failed": 0, "ignored": 0, "log": "detection-tests.log"},
+      {"command": "cargo test --workspace --locked", "exit": 0, "duration_s": 184.123, "suites": 62, "passed": 538, "failed": 0, "ignored": 3, "log": "workspace-tests.log"}
+    ],
+    "regression_test_target": "crates/detection/tests/phase1_3_remediation.rs (7 tests)",
+    "notes": "The 3 ignored workspace tests are pre-existing/unrelated to detection remediation (identical to the Phase 1.3 review baseline). No existing tests were removed, weakened, or skipped."
+  },
+  "lint": {
+    "command": "cargo clippy -p layertrace-detection --all-targets --locked",
+    "exit": 0,
+    "duration_s": 0.426,
+    "log": "clippy.log",
+    "notes": "exit 0; Stage 1 int_plus_one style warning fixed; no warnings originate from remediated model.rs or new phase1_3_remediation.rs; remaining style warnings are pre-existing and recorded in the historical Phase 1.3 review clippy log."
+  },
+  "probe": {
+    "source_bundle": "artifacts/v0.4.0-stage2-phase1.3-independent-review/probe/ (unchanged; review manifest verified 22/22)",
+    "raw_log": "probe-after.log",
+    "command": "cargo run --offline --quiet",
+    "exit": 0,
+    "duration_s": 11.531,
+    "target_dir": "D:\\layertrace-phase13-probe-target",
+    "public_api_only": true,
+    "output_case_lines": 16,
+    "rejected_outputs": 14,
+    "accepted_outputs": 0,
+    "post_remediation_results": {
+      "P13-01": "CASE 1 REJECTED (COMPLETED outcome cannot contain PARTIAL/stopped nested results)",
+      "P13-02": "CASE 2/3a/3b/3d REJECTED (OFFICIAL_BUILT_IN standalone DTOs impossible)",
+      "P13-03": "CASE 3c/7a/7b REJECTED (terminal stop / completeness / condition availability consistency)",
+      "P13-04": "CASE 4 REJECTED (outcome result/finding disagree)",
+      "P13-05": "CASE 5/6a/6b/6c REJECTED (duplicate identity / forged official catalog / invalid stop reason)",
+      "P13-06": "CASE 8 clamped to 600000 ms (hard ceiling)",
+      "P13-07": "documented behavior; no false MATCH/NO_MATCH; serialized PARTIAL mixed-stop reason explicitly allowed",
+      "official_baseline": "CASE 9 unchanged: 5 pending rules, active 0, FAILED/NO_VALID_RULES"
+    }
+  },
+  "findings_summary": {
+    "source_review_verdict_preserved": "REVIEW BLOCKED",
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 1,
+    "info": 1,
+    "total": 7,
+    "fixed": 6,
+    "documented": 1,
+    "blocking_findings_remediated": ["P13-01", "P13-02"],
+    "disposition_file": "findings-disposition.json",
+    "phase2_authorized": false,
+    "next_gate": "fresh independent re-review of repaired boundaries before any Phase 2 work"
+  },
+  "known_limitations_carried_forward": [
+    "R-11 memory accounting remains a conservative internal estimate, not OS-enforced memory.",
+    "R-12 generic serde raw-transport byte cap remains caller responsibility; canonical map order required; clone/serialization of arbitrarily deep unvalidated programmatic trees is not claimed hardened.",
+    "R-15 fuzz/benchmark scope remains bounded Windows GNU campaigns and a noisy single-host benchmark; provisional DetectionLimits remain unbenchmarked until Phase 5.",
+    "Finding IDs remain deterministic self-consistency/tamper evidence, not cryptographic signatures; report sealing/signing is Phase 3.",
+    "P13-07 mixed sequential-stop disclosure is documented, not changed.",
+    "Standalone OFFICIAL_BUILT_IN result/finding DTOs are intentionally rejected until official activation is approved in a later gated phase."
+  ],
+  "evidence_manifest": {
+    "file": "manifest.sha256",
+    "entries": 12,
+    "note": "Covers all 12 files in this remediation directory except manifest.sha256 itself, including integrity-report.json and final-source-hashes.txt; docs/V0.4.0_PHASE1.3_REMEDIATION.md is byte-identical to V040_PHASE13_REMEDIATION.md."
+  },
+  "final_git_state_file": "final-git-state.txt",
+  "final_source_hashes_file": "final-source-hashes.txt"
+}

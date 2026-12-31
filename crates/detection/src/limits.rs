@@ -418,9 +418,13 @@ impl MonotonicDeadline {
     }
 
     /// Start a monotonic deadline using the configured `deadline_ms` from
-    /// [`DetectionLimits`].
+    /// [`DetectionLimits`]. The configured value is clamped to
+    /// [`DetectionLimits::HARD_MAX_DEADLINE_MS`] so a caller-supplied limit
+    /// cannot silently exceed the hard ceiling the evaluator applies elsewhere.
     pub fn from_limits(limits: &DetectionLimits) -> Self {
-        Self::new(limits.deadline_ms())
+        Self::new(limits
+            .deadline_ms()
+            .min(DetectionLimits::HARD_MAX_DEADLINE_MS))
     }
 
     pub fn deadline_ms(&self) -> u64 {

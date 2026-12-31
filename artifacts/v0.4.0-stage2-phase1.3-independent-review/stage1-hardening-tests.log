@@ -1,0 +1,17 @@
+COMMAND: cargo test -p layertrace-detection --test stage1_residual_hardening --locked
+EXIT: 0
+DURATION_S: 7.123
+---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.15s
+     Running tests\stage1_residual_hardening.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/1b222f06b154e875\out\stage1_residual_hardening-1b222f06b154e875.exe)
+
+running 6 tests
+test feature_value_expected_operand_key_and_provenance_bounds_during_parse ... ok
+test finding_result_and_outcome_deserialization_bounds_are_enforced_during_parse ... ok
+test condition_deserialization_enforces_depth_nodes_and_bounded_cleanup ... ok
+test memory_accounting_boundaries_overflow_and_partial_stop_are_deterministic ... ok
+test condition_drop_is_iterative_for_deep_programmatic_trees ... ok
+test rule_spec_and_feature_context_parsing_are_bounded_and_valid_roundtrips_hold ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+

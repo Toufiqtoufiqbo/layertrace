@@ -1,0 +1,192 @@
+{
+  "schema_version": "layertrace.v040.phase1.3.independent-review.findings.v1",
+  "reviewed_phase": "V0.4.0 Phase 1.3 - Independent Adversarial Review of Detection Core",
+  "review_date": "2026-12-30",
+  "reviewed_commit_baseline": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+  "verdict": "REVIEW BLOCKED",
+  "summary": {
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 1,
+    "info": 1,
+    "total": 7,
+    "blocking_findings": ["P13-01", "P13-02"],
+    "gate_result": {
+      "no_unresolved_high": false,
+      "no_critical_trust_boundary_bypass": false,
+      "no_false_successful_evaluation_state": false,
+      "remaining_limitations_bounded_documented": true
+    },
+    "notes": "Public-API probes confirmed two HIGH defects: (1) EvaluationOutcome deserialization accepts an outer COMPLETED status with nested PARTIAL/stopped results and findings without any finding-ID recomputation, creating a false successful evaluation state; (2) standalone RuleEvaluationResult/DetectionFinding deserialization accepts impossible OFFICIAL_BUILT_IN successful states (including nonexistent official rule identity and MATCH with zero conditions), bypassing the official pending-only invariant. Several MEDIUM cross-field validation gaps, one LOW deadline-clamping gap, and one INFO mixed-stop-reason observation are also recorded. Official activation boundary itself remains intact (5 pending rules, active count 0, official outcome FAILED/NO_VALID_RULES). Phase 2 is not authorized."
+  },
+  "findings": [
+    {
+      "id": "P13-01",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "EvaluationOutcome deserialization accepts COMPLETED outer state containing PARTIAL/stopped nested results and findings (false successful evaluation state)",
+      "location": "crates/detection/src/model.rs:1377-1415 (Completed/Partial/Failed outer-state checks), crates/detection/src/model.rs:1431-1462 (result/finding agreement only compares nested objects to each other)",
+      "root_cause": "The EvaluationStatus::Completed branch requires stop_reason=None, rules_active>0, rules_evaluated==rules_active, non-empty results, and no nested EVALUATION_FAILED status. It does not require nested result/finding status != PARTIAL, stop_reason=None, analysis_completeness=COMPLETE, or work/memory/stop disclosure consistency. The result/finding comparison checks only that result and finding agree with each other, not with the outer Completed state.",
+      "expected_behavior": "A verified COMPLETED outcome must not contain PARTIAL/stopped nested results/findings or partial completeness; nested state must be consistent with the outer EvaluationStatus and documented state/stop invariants.",
+      "actual_behavior": "Serializing a genuine PARTIAL outcome (work_budget_units=2; nested finding status=PARTIAL, stop_reason=WORK_BUDGET, unaccounted work=1), then changing only outer status to COMPLETED and outer stop_reason to null, deserializes successfully with finding_id unchanged (no hash recomputation). Probe output: CASE 1 ACCEPTED status=COMPLETED nested_status=PARTIAL nested_stop=Some(\"WORK_BUDGET\") unaccounted=1. Control tamper keeping stop_reason was rejected.",
+      "reproduction_steps": [
+        "Run the independent probe in artifacts/v0.4.0-stage2-phase1.3-independent-review/probe (public APIs only).",
+        "Obtain a real PARTIAL outcome for a custom ACTIVE rule with work_budget_units=2.",
+        "Serialize to JSON, change top-level status to COMPLETED and stop_reason to null, leave results/findings untouched.",
+        "Deserialize as EvaluationOutcome: succeeds; outcome.status()==COMPLETED while findings[0].status()==PARTIAL and stop_reason()==WORK_BUDGET."
+      ],
+      "evidence": [
+        "probe-run.log (CASE 1)",
+        "probe-results.json (P13-01)",
+        "crates/detection/src/model.rs:1377-1415,1431-1462",
+        "docs/V0.4.0_PHASE1_IMPLEMENTATION.md sections 8-9"
+      ],
+      "impact": "A consumer trusting verified deserialization can observe a successful COMPLETED evaluation for an incomplete resource-stopped evaluation. This directly violates the Phase 1.3 gate criterion 'no false successful evaluation state' and contradicts documented outcome state/stop invariant enforcement. It requires no cryptographic recomputation because outer outcome fields are not covered by finding IDs.",
+      "blocks_phase2": true,
+      "recommended_action": "Reject COMPLETED outcomes unless every nested result/finding has analysis_completeness=COMPLETE, status not PARTIAL, stop_reason=None, evaluation_error/status consistent, and outer resource/stop disclosures are consistent; add negative regression tests for outer-state/nested-state mismatches. Fix under a separate authorized hardening stage; do not fix during this review."
+    },
+    {
+      "id": "P13-02",
+      "severity": "HIGH",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Standalone OFFICIAL_BUILT_IN RuleEvaluationResult/DetectionFinding deserialization accepts impossible official successful states and arbitrary official identities",
+      "location": "crates/detection/src/model.rs:510-574 (RuleEvaluationResult::deserialize), crates/detection/src/model.rs:918-1046 (DetectionFinding::deserialize official metadata check at 980-997), crates/detection/src/rule.rs:687-698 (is_valid_ruleset_identity)",
+      "root_cause": "RuleEvaluationResult::deserialize validates ruleset version/provenance, artifact SHA, syntactic rule ID, version>0, counts, provenance binding, and evaluation_error<->EVALUATION_FAILED, but never binds OFFICIAL_BUILT_IN to the frozen five-rule built-in catalog or to any permitted official state; it accepts a non-existent official rule ID/version and MATCH status with empty conditions or contradictory stop_reason. DetectionFinding::deserialize checks exact built-in metadata for OFFICIAL_BUILT_IN but does not enforce the pending-only/zero-active official invariant or reject evaluated statuses such as MATCH/NO_MATCH for pending official rules; its conditions are likewise not bound to the official rule definition. EvaluationOutcome enforces the official pending-only FAILED/NO_VALID_RULES branch, but standalone DTOs do not share that invariant.",
+      "expected_behavior": "OFFICIAL_BUILT_IN provenance on all public result/finding/outcome DTOs must enforce the same trusted official catalog/version/pending-only semantic invariants as the official registry; impossible official successful results/findings (nonexistent rule identity, MATCH for a pending zero-active official rule) must be rejected.",
+      "actual_behavior": "Probe results: CASE 3a OFFICIAL_BUILT_IN result MATCH ACCEPTED; CASE 3b OFFICIAL_BUILT_IN result MATCH with stop_reason=WORK_BUDGET ACCEPTED; CASE 3d OFFICIAL_BUILT_IN result with non-existent identity LT-INTEGRITY-9999 version 42 ACCEPTED (no finding ID exists/recomputation needed); CASE 2 OFFICIAL_BUILT_IN finding for LT-INTEGRITY-0001 with status MATCH, zero condition_results and recomputed self-consistent df-<sha256> id ACCEPTED with strength=Confirmed. The official registry baseline is still active_rule_count=0, 5 pending rules, outcome FAILED/NO_VALID_RULES (CASE 9).",
+      "reproduction_steps": [
+        "Run the independent probe in artifacts/v0.4.0-stage2-phase1.3-independent-review/probe.",
+        "Deserialize official_result_json() as RuleEvaluationResult: CASE 3a accepted.",
+        "Set stop_reason='WORK_BUDGET' (CASE 3b) or rule_id='LT-INTEGRITY-9999', rule_version=42 (CASE 3d): still accepted.",
+        "Deserialize the official finding JSON with status=MATCH, empty condition_results, strength CONFIRMED and matching canonical finding_id (CASE 2): accepted."
+      ],
+      "evidence": [
+        "probe-run.log (CASE 2, CASE 3a, CASE 3b, CASE 3d, CASE 9)",
+        "probe-results.json (P13-02)",
+        "crates/detection/src/model.rs:510-574,980-1031,1416-1430",
+        "docs/V0.4.0_PHASE1_IMPLEMENTATION.md sections 3,9"
+      ],
+      "impact": "The official provenance/deserialization trust boundary can be bypassed on standalone DTOs to assert successful official findings/results for rules that are not active and cannot be emitted by the official evaluator. This is a false successful evaluation state and contradicts official provenance/pending-only invariant claims. The documented finding-ID non-signature limitation explains self-consistent ID recomputation, but does not justify accepting semantically impossible official DTOs or arbitrary official result identities.",
+      "blocks_phase2": true,
+      "recommended_action": "Apply the official pending-only/catalog invariant consistently to standalone RuleEvaluationResult and DetectionFinding deserialization (or reject all OFFICIAL_BUILT_IN result/finding DTOs while official active count is 0), verify official rule identity/version against the trusted catalog in results, and reject evaluated/contradictory official states; add negative tests. Fix under a separate authorized hardening stage."
+    },
+    {
+      "id": "P13-03",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Result/finding/condition deserialization accepts semantically contradictory status, completeness, stop, availability and evidence-strength states",
+      "location": "crates/detection/src/model.rs:215-233 (ConditionResult deserialize), 510-574 (RuleEvaluationResult), 623-645 (evidence_strength_for_conditions), 918-1046 (DetectionFinding)",
+      "root_cause": "ConditionResult::deserialize performs no cross-field validation. RuleEvaluationResult and DetectionFinding validate counts/provenance/evidence-strength consistency but do not enforce status<->stop_reason<->analysis_completeness<->status_reason semantics; DetectionFinding also omits the evaluation_error<->EVALUATION_FAILED check present for results. evidence_strength_for_conditions uses conditions.iter().all(...), which is vacuously true for an empty condition list and yields Confidence::Confirmed for MATCH/NO_MATCH with zero condition results.",
+      "expected_behavior": "Deserialization should reject impossible combinations such as MATCH with stop_reason=WORK_BUDGET, PARTIAL with analysis_completeness=COMPLETE and stop_reason=null, TRUE condition results with availability=null, and CONFIRMED strength for vacuous zero-condition MATCH; finding evaluation_error must match EVALUATION_FAILED.",
+      "actual_behavior": "Probe results: CASE 3c CUSTOM result MATCH with stop_reason=WORK_BUDGET ACCEPTED; CASE 7a result PARTIAL + COMPLETE + stop_reason=null ACCEPTED; CASE 7b result MATCH with TRUE condition result but availability=null ACCEPTED; CASE 2 empty-condition MATCH finding accepted with strength=Confirmed. Code inspection confirms DetectionFinding lacks the evaluation_error/status check.",
+      "reproduction_steps": [
+        "Run the independent probe in artifacts/v0.4.0-stage2-phase1.3-independent-review/probe.",
+        "Observe CASE 3c, CASE 7a, CASE 7b, CASE 2 acceptance outputs."
+      ],
+      "evidence": [
+        "probe-run.log (CASE 2, CASE 3c, CASE 7a, CASE 7b)",
+        "probe-results.json (P13-03)",
+        "crates/detection/src/model.rs:215-233,510-574,623-645,918-1046"
+      ],
+      "impact": "Public verified deserialization can yield internally contradictory result/finding DTOs, including a custom result claiming MATCH while stopped by WORK_BUDGET and vacuous CONFIRMED evidence strength. Not all combinations are reachable from evaluate, but the DTO validation boundary is documented as enforcing cross-field invariants and is used by external consumers.",
+      "blocks_phase2": false,
+      "recommended_action": "Add shared semantic validation for result/finding/condition DTOs (status/completeness/stop/error/availability consistency; non-vacuous evidence strength) and regression tests; fix under a separate authorized hardening stage."
+    },
+    {
+      "id": "P13-04",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Outcome result/finding agreement check omits artifact_format",
+      "location": "crates/detection/src/model.rs:1431-1462",
+      "root_cause": "The pairing check compares rule identity/status/completeness/conditions/counts/stop/error and result/finding identity/provenance/artifact SHA/feature-model version, but never compares result.artifact_format == finding.artifact_format. Outcome has no independent artifact_format field.",
+      "expected_behavior": "Result and finding for the same evaluated rule/artifact must report the same artifact_format.",
+      "actual_behavior": "Taking a valid COMPLETED custom outcome (PE/PE) and changing only results[0].artifact_format to ELF deserializes successfully as EvaluationOutcome with result_format=Elf and finding_format=Pe (CASE 4 ACCEPTED).",
+      "reproduction_steps": [
+        "Run the independent probe in artifacts/v0.4.0-stage2-phase1.3-independent-review/probe.",
+        "Serialize a valid completed custom outcome; set results[0].artifact_format='ELF'; deserialize EvaluationOutcome (CASE 4)."
+      ],
+      "evidence": [
+        "probe-run.log (CASE 4)",
+        "probe-results.json (P13-04)",
+        "crates/detection/src/model.rs:1431-1462"
+      ],
+      "impact": "Contradicts documented result/finding agreement and identity consistency claims; a consumer can see conflicting artifact formats within one verified outcome.",
+      "blocks_phase2": false,
+      "recommended_action": "Include artifact_format equality in the outcome result/finding agreement check and add a regression test."
+    },
+    {
+      "id": "P13-05",
+      "severity": "MEDIUM",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "Outcome rule identity uniqueness and not_evaluated disclosure are not validated or bound to the official catalog/stop",
+      "location": "crates/detection/src/model.rs:1053-1058 (RuleNotEvaluated derived Deserialize), 1328-1376 (not_evaluated record checks), 1377-1430 (outcome state and official branch)",
+      "root_cause": "Outcome deserialization checks total counts and syntactic not_evaluated identities, but does not reject duplicate (rule_id, rule_version) results/findings, duplicate evaluated identities, duplicate not_evaluated entries, overlap between evaluated and not_evaluated identities, not_evaluated reasons inconsistent with outcome status/stop_reason, or arbitrary/forged official rule identities/versions/reasons in not_evaluated for OFFICIAL_BUILT_IN outcomes.",
+      "expected_behavior": "Outcome deserialization should enforce unique sorted rule identities, no overlap between evaluated and not_evaluated sets, not_evaluated reason consistency with stop/status, and official catalog membership for OFFICIAL_BUILT_IN not_evaluated records.",
+      "actual_behavior": "Probe results: CASE 5 duplicate single-rule result/finding accepted with rules_active=rules_evaluated=2; CASE 6a OFFICIAL_BUILT_IN failed outcome with not_evaluated[0] rewritten to LT-CONTENT-9999 v42 accepted; CASE 6b FAILED/NO_VALID_RULES outcome with not_evaluated[0].reason=WORK_BUDGET accepted; CASE 6c duplicate not_evaluated records accepted.",
+      "reproduction_steps": [
+        "Run the independent probe in artifacts/v0.4.0-stage2-phase1.3-independent-review/probe.",
+        "Observe CASE 5 (duplicate result/finding), CASE 6a (forged official not_evaluated identity), CASE 6b (reason mismatch), CASE 6c (duplicate not_evaluated records)."
+      ],
+      "evidence": [
+        "probe-run.log (CASE 5, CASE 6a, CASE 6b, CASE 6c)",
+        "probe-results.json (P13-05)",
+        "crates/detection/src/model.rs:1053-1058,1328-1430"
+      ],
+      "impact": "Undermines registry uniqueness/sorted-identity invariants and official disclosure integrity; forged official not-evaluated diagnostics and duplicated evaluated rules can pass verified outcome deserialization.",
+      "blocks_phase2": false,
+      "recommended_action": "Validate unique/sorted identities, evaluated/not_evaluated disjointness, reason/stop consistency, and official catalog membership for official not_evaluated records; add negative tests."
+    },
+    {
+      "id": "P13-06",
+      "severity": "LOW",
+      "classification": "CONFIRMED_DEFECT",
+      "title": "MonotonicDeadline::from_limits bypasses the deadline_ms hard ceiling",
+      "location": "crates/detection/src/limits.rs:75,104-136,409-429; crates/detection/src/evaluate.rs:164",
+      "root_cause": "evaluate() clamps a local clone of DetectionLimits, but the deadline is a separately constructed DeadlineCheck. MonotonicDeadline::from_limits reads limits.deadline_ms() directly without clamping to DetectionLimits::HARD_MAX_DEADLINE_MS (600,000 ms).",
+      "expected_behavior": "Production deadline construction from DetectionLimits should honor the documented hard ceiling for deadline_ms.",
+      "actual_behavior": "With deadline_ms=u64::MAX, MonotonicDeadline::from_limits reports deadline_ms()=18446744073709551615 while limits.clamped().deadline_ms()==600000 (CASE 8).",
+      "reproduction_steps": [
+        "Run the independent probe in artifacts/v0.4.0-stage2-phase1.3-independent-review/probe.",
+        "Observe CASE 8 output."
+      ],
+      "evidence": [
+        "probe-run.log (CASE 8)",
+        "probe-results.json (P13-06)",
+        "crates/detection/src/limits.rs:75,104-136,409-429",
+        "crates/detection/src/evaluate.rs:164"
+      ],
+      "impact": "A caller-configured cooperative deadline can silently exceed the documented hard ceiling. Deadline remains cooperative and not an OS timeout, and evaluate still clamps other limits, so impact is bounded.",
+      "blocks_phase2": false,
+      "recommended_action": "Clamp deadline_ms in MonotonicDeadline::new/from_limits (or document explicitly that deadline construction is outside clamping) and add a boundary test."
+    },
+    {
+      "id": "P13-07",
+      "severity": "INFO",
+      "classification": "CODE_INSPECTION_OBSERVATION_NOT_PROBE_REPRODUCED",
+      "title": "Sequential resource failure can record not_evaluated MEMORY_BUDGET while outcome.stop_reason preserves an earlier WORK_BUDGET/DEADLINE stop",
+      "location": "crates/detection/src/evaluate.rs:250-258,323-327,399-413,485-487,564-572,583-587,652-655,698-701,783-786,820-834",
+      "root_cause": "EvalState::set_stop preserves the first stop reason. If a rule first hit WORK_BUDGET/DEADLINE and a later memory charge fails, memory_rejected is set and set_stop(MemoryBudget) is a no-op, while memory-rejection paths return NotEvaluated(MemoryBudget); record_rule_not_evaluated records MEMORY_BUDGET under an outcome whose stop_reason is the earlier reason.",
+      "expected_behavior": "Documented behavior says memory rejection sets MEMORY_BUDGET and lists the rule with MEMORY_BUDGET, and never-started rules due to a stop are listed with the stop reason; mixed sequential-stop semantics should be defined consistently.",
+      "actual_behavior": "Source inspection indicates not_evaluated[].reason can be MEMORY_BUDGET while outcome.stop_reason() is WORK_BUDGET or DEADLINE. No public-API probe reproduced this edge; no false MATCH/NO_MATCH is produced.",
+      "reproduction_steps": [
+        "Not independently reproduced in this review; see location code inspection."
+      ],
+      "evidence": [
+        "crates/detection/src/evaluate.rs:250-258,399-413,820-834",
+        "docs/V0.4.0_PHASE1_IMPLEMENTATION.md section 8"
+      ],
+      "impact": "Disclosure reason can differ from outcome stop reason in a narrow sequential-resource-failure edge, potentially confusing consumers; evaluation integrity/false-success invariants are not affected.",
+      "blocks_phase2": false,
+      "recommended_action": "Either derive not_evaluated reason from the preserved outcome stop or document/test the sequential mixed-reason behavior explicitly."
+    }
+  ],
+  "documented_limitations_not_counted_as_findings": [
+    "R-11: memory accounting is a conservative internal estimate, not OS-enforced memory; validation/caller input/container overhead is not fully charged.",
+    "R-12: generic serde raw transport byte cap is caller responsibility; canonical map order is required; clone/serialization of arbitrarily deep unvalidated programmatic trees is not claimed hardened; external/dynamic rule loading is out of scope.",
+    "R-15: bounded Windows GNU fuzz campaigns (-s none) and noisy single-host synthetic benchmark only; not proof of defect absence; limits provisional/unbenchmarked until Phase 5.",
+    "Finding IDs are deterministic self-consistency/tamper evidence, not cryptographic signatures; report sealing/signing is Phase 3.",
+    "All five official rules remain APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW; official active count 0; no Phase 2 extraction/integration/activation exists.",
+    "Deadline checks are cooperative; external supervisor remains hard watchdog."
+  ]
+}
