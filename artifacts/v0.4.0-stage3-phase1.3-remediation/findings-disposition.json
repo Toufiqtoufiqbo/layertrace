@@ -16,13 +16,34 @@
     "fixed": 6,
     "documented": 1,
     "blocking_high_findings_remediated": ["P13-01", "P13-02"],
-    "phase2_authorized": false,
+    "re_review_hardening_findings_fixed": ["RT-01", "RT-02"],
+    "re_review_gate": "PASS",
+    "re_review_gate_reviewers": ["fix-verification", "adversarial-hunt", "invariant/evidence-integrity"],
+    "phase2_authorized": true,
     "phase2_started": false,
     "official_rule_count": 5,
     "official_active_rule_count": 0,
     "official_rule_status": "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
-    "next_gate": "fresh independent re-review of repaired boundaries before any Phase 2 work"
+    "next_stage": "Phase 2 real feature extraction from BinaryAnalysis per V040_FEATURE_CONTRACT.csv; rules activate only after activation tests + benign review"
   },
+  "re_review_hardening": [
+    {
+      "id": "RT-01",
+      "severity": "LOW",
+      "status": "FIXED",
+      "source": "fresh adversarial re-review (post-remediation)",
+      "fix": "NOT_EVALUATED condition results reject outcome-level stop_reason (NO_VALID_RULES/EVALUATION_ERROR); only resource stops allowed.",
+      "regression_test": "crates/detection/tests/phase1_3_remediation.rs::p13_rereview_condition_result_semantic_consistency"
+    },
+    {
+      "id": "RT-02",
+      "severity": "LOW",
+      "status": "FIXED",
+      "source": "fresh adversarial re-review (post-remediation)",
+      "fix": "ConditionResult availability/result alignment mirrors the evaluator truth table: UNKNOWN not Present; EVALUATION_FAILED requires Present; TRUE/FALSE not Unknown.",
+      "regression_test": "crates/detection/tests/phase1_3_remediation.rs::p13_rereview_condition_result_semantic_consistency"
+    }
+  ],
   "dispositions": [
     {
       "id": "P13-01",

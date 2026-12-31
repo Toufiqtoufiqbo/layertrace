@@ -231,10 +231,15 @@ impl<'de> Deserialize<'de> for ConditionResult {
             stop_reason: repr.stop_reason,
             provenance: repr.provenance,
         };
-        // Condition result state consistency (Phase 1.3 review P13-03): the
-        // evaluator only produces a definite/unknown/failed result with an
-        // observed availability and no stop reason, and only a not-evaluated
-        // condition carries no availability plus a stop reason.
+        // Condition result state consistency (Phase 1.3 review P13-03, and
+        // re-review hardening RT-01/RT-02): the evaluator only produces a
+        // definite/unknown/failed result with an observed availability and no
+        // stop reason, and only a not-evaluated condition carries no
+        // availability plus a resource stop reason. The availability/result
+        // alignment below mirrors the evaluator truth table in
+        // `evaluate_predicate`: a Present value resolves to True/False/
+        // EvaluationFailed, only AbsentConfirmed/Unknown availability can
+        // yield Unknown, and EvaluationFailed requires a Present value.
         match result.result {
             ConditionResultValue::NotEvaluated => {
                 if result.availability.is_some() {
@@ -242,10 +247,21 @@ impl<'de> Deserialize<'de> for ConditionResult {
                         "NOT_EVALUATED condition result cannot carry an availability",
                     ));
                 }
-                if result.stop_reason.is_none() {
-                    return Err(serde::de::Error::custom(
-                        "NOT_EVALUATED condition result requires a stop_reason",
-                    ));
+                match result.stop_reason {
+                    None => {
+                        return Err(serde::de::Error::custom(
+                            "NOT_EVALUATED condition result requires a stop_reason",
+                        ));
+                    }
+                    // Outcome-level stops never reach a condition result;
+                    // `push_not_evaluated_condition` only records resource
+                    // stops (WORK_BUDGET/MEMORY_BUDGET/DEADLINE/MAX_FINDINGS).
+                    Some(StopReason::NoValidRules) | Some(StopReason::EvaluationError) => {
+                        return Err(serde::de::Error::custom(
+                            "NOT_EVALUATED condition result cannot carry an outcome-level stop_reason",
+                        ));
+                    }
+                    Some(_) => {}
                 }
             }
             ConditionResultValue::True
@@ -261,6 +277,33 @@ impl<'de> Deserialize<'de> for ConditionResult {
                     return Err(serde::de::Error::custom(
                         "evaluated condition result cannot carry a stop_reason",
                     ));
+                }
+                let availability = result.availability.as_ref().expect("checked above");
+                match (result.result, availability) {
+                    (
+                        ConditionResultValue::Unknown,
+                        FeatureAvailability::Present(_),
+                    ) => {
+                        return Err(serde::de::Error::custom(
+                            "UNKNOWN condition result cannot carry a PRESENT availability",
+                        ));
+                    }
+                    (ConditionResultValue::EvaluationFailed, availability)
+                        if !matches!(availability, FeatureAvailability::Present(_)) =>
+                    {
+                        return Err(serde::de::Error::custom(
+                            "EVALUATION_FAILED condition result requires a PRESENT availability",
+                        ));
+                    }
+                    (
+                        ConditionResultValue::True | ConditionResultValue::False,
+                        FeatureAvailability::Unknown(_),
+                    ) => {
+                        return Err(serde::de::Error::custom(
+                            "TRUE/FALSE condition result cannot carry an UNKNOWN availability",
+                        ));
+                    }
+                    _ => {}
                 }
             }
         }

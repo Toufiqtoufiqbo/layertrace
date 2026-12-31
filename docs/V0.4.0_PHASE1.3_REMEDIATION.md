@@ -24,13 +24,22 @@ Machine-readable mapping: `artifacts/v0.4.0-stage3-phase1.3-remediation/findings
 | P13-06 | LOW | **FIXED** | `MonotonicDeadline::from_limits` clamps `deadline_ms` to `DetectionLimits::HARD_MAX_DEADLINE_MS` (600,000 ms), matching the ceiling the evaluator applies elsewhere. | `p13_06_monotonic_deadline_from_limits_is_clamped` |
 | P13-07 | INFO | **DOCUMENTED** | Sequential resource-stop disclosure (`not_evaluated` reason `MEMORY_BUDGET` while `outcome.stop_reason` preserves an earlier `WORK_BUDGET`/`DEADLINE`) is intentional first-stop-preserving behavior; documented with a code comment in `EvalState::set_stop`. Not probe-reproduced; no false MATCH/NO_MATCH results. | n/a (documented) |
 
+## 2b. Phase 1.3 re-review hardening (RT-01/RT-02)
+
+After the initial remediation, a fresh three-reviewer re-review gate (fix verification, adversarial hunt, invariant/evidence integrity) confirmed the remediation is sound and the gate **PASSES**. The adversarial re-review confirmed **no false rejections** (all 13 evaluator outcome shapes round-trip), **no round-trip breakage**, and **no new DoS/resource issues**, and identified two LOW-severity semantic-consistency gaps in the newly added `ConditionResult` validation. These are incompleteness in new validation, not regressions (the pre-remediation code had no `ConditionResult` validation at all), and they cannot forge a `CONFIRMED`/successful detection because `DetectionFinding` still binds `evidence_strength` to status/observations and recomputes `finding_id`. Both were fixed on the same branch:
+
+| ID | Severity | Gap | Fix | Regression test |
+|---|---|---|---|---|
+| RT-01 | LOW | A `NOT_EVALUATED` condition accepted an outcome-level `stop_reason` (`NO_VALID_RULES`/`EVALUATION_ERROR`), although the evaluator only writes resource stops onto conditions. | `NOT_EVALUATED` condition results now reject outcome-level stops; only `WORK_BUDGET`/`MEMORY_BUDGET`/`DEADLINE`/`MAX_FINDINGS` are allowed. | `p13_rereview_condition_result_semantic_consistency` |
+| RT-02 | LOW | An `UNKNOWN` result accepted a `PRESENT` availability (a `Present` value never resolves to `Unknown`); likewise `EVALUATION_FAILED` with non-`Present` availability and `TRUE`/`FALSE` with `Unknown` availability were accepted. | Availability/result alignment now mirrors the evaluator truth table: `UNKNOWN` ⇒ not `Present`; `EVALUATION_FAILED` ⇒ `Present`; `TRUE`/`FALSE` ⇒ not `Unknown`. | `p13_rereview_condition_result_semantic_consistency` |
+
 ## 3. Behavior changes (deserialization contract)
 
 The public verified-deserialization contract is now stricter. All changes are rejections of previously-accepted impossible/contradictory DTOs; valid evaluator-produced DTOs are unchanged and still round-trip byte-deterministically.
 
 - **Official provenance:** a standalone `OFFICIAL_BUILT_IN` `RuleEvaluationResult` or `DetectionFinding` is rejected. Rationale: `RuleRegistry::approved` requires all five rules non-active and verifies the frozen ruleset digest, so the official evaluator has zero active rules and emits no result/finding. This is revisited only if official activation is approved in a later gated phase. `OFFICIAL_BUILT_IN` `EvaluationOutcome` remains restricted to `FAILED`/`NO_VALID_RULES` with zero active/evaluated rules.
 - **Status/completeness/stop consistency:** `MATCH`/`NO_MATCH`/`INDETERMINATE`/`NOT_APPLICABLE` require `analysis_completeness = COMPLETE` and `stop_reason = None`; `PARTIAL`/`EVALUATION_FAILED` require `analysis_completeness = PARTIAL`. Finding `evaluation_error` is present iff status is `EVALUATION_FAILED`.
-- **Condition results:** a definite/unknown/failed condition result requires an availability and no `stop_reason`; only `NOT_EVALUATED` carries no availability and must carry a `stop_reason`.
+- **Condition results:** a definite/unknown/failed condition result requires an availability and no `stop_reason`; only `NOT_EVALUATED` carries no availability and must carry a `stop_reason`. Additionally (re-review RT-01/RT-02) a `NOT_EVALUATED` result rejects outcome-level stops, and availability/result alignment mirrors the evaluator truth table (`UNKNOWN` ⇒ not `Present`; `EVALUATION_FAILED` ⇒ `Present`; `TRUE`/`FALSE` ⇒ not `Unknown`).
 - **Evidence strength:** `Confirmed` requires at least one condition with a complete observation; an empty condition list can never be `Confirmed`.
 - **Outcome identity/disclosure:** evaluated rule identities are unique, sorted ascending, and disjoint from `not_evaluated` identities; `not_evaluated` samples are unique and sorted ascending; `OFFICIAL_BUILT_IN` `not_evaluated` records must be built-in rules; `FAILED`/`NO_VALID_RULES` and `COMPLETED` outcomes disclose only `RULE_NOT_ACTIVE`; `PARTIAL` reasons must match the outcome stop (with the documented sequential `MEMORY_BUDGET` exception after `WORK_BUDGET`/`DEADLINE`).
 - **Result/finding agreement:** includes `artifact_format`.
@@ -42,11 +51,12 @@ Toolchain: `rustc 1.100.1`, `cargo 1.100.1`, Windows x86-64 GNU, offline (`CARGO
 
 | Command | Exit | Result |
 |---|---:|---|
-| `cargo test -p layertrace-detection --locked` | 0 | **115 passed, 0 failed, 0 ignored** (108 prior + 7 new `phase1_3_remediation`) |
-| `cargo test -p layertrace-detection --test phase1_3_remediation --locked` | 0 | **7 passed, 0 failed** |
-| `cargo test --workspace --locked` | 0 | **538 passed, 0 failed, 3 ignored** (62 suites; 3 ignored pre-existing/unrelated) |
+| `cargo test -p layertrace-detection --locked` | 0 | **116 passed, 0 failed, 0 ignored** (108 prior + 8 new `phase1_3_remediation`, incl. the RT-01/RT-02 test) |
+| `cargo test -p layertrace-detection --test phase1_3_remediation --locked` | 0 | **8 passed, 0 failed** |
+| `cargo test --workspace --locked` | 0 | **539 passed, 0 failed, 3 ignored** (62 suites; 3 ignored pre-existing/unrelated) |
 | `cargo clippy -p layertrace-detection --all-targets --locked` | 0 | exit 0; the Stage 1 `int_plus_one`/`x-1` warning fixed; only pre-existing style warnings remain |
-| Phase 1.3 probe (post-remediation) | 0 | every adversarial case `REJECTED`; `MonotonicDeadline` clamped; official registry still pending/zero-active |
+| Phase 1.3 probe (post-remediation + re-review hardening) | 0 | **14 `REJECTED`, 0 `ACCEPTED`**; `MonotonicDeadline` clamped; official registry still pending/zero-active |
+| Phase 1.3 re-review gate (3 fresh reviewers) | — | fix-verification **PASS**, adversarial hunt **sound (RT-01/RT-02 fixed)**, invariant/evidence **PASS** |
 
 No tests were removed, weakened, or skipped. The new regression target `crates/detection/tests/phase1_3_remediation.rs` pins each repaired defect through the public API and `serde_json`, plus positive round-trip controls.
 
@@ -68,4 +78,4 @@ No tests were removed, weakened, or skipped. The new regression target `crates/d
 
 ## 7. Next stage
 
-Phase 1.3 remediation is complete and regression-tested. The review gate blockers (`P13-01`, `P13-02`) are resolved with dedicated tests. **Phase 2 remains gated**: a fresh independent review should re-verify the repaired boundaries before any Phase 2 feature extraction / rule activation begins. Do not start Phase 2 automatically.
+Phase 1.3 remediation is complete and regression-tested. The review gate blockers (`P13-01`, `P13-02`) are resolved with dedicated tests, and the fresh three-reviewer re-review gate **passed** (fix verification, adversarial hunt, invariant/evidence integrity), with the two LOW re-review findings (RT-01/RT-02) fixed on the same branch. The project owner has authorized continuing the roadmap. **Phase 2 (real feature extraction from `BinaryAnalysis` per `V040_FEATURE_CONTRACT.csv`, full activation tests, and benign false-positive review for the five approved rules) is the next stage.** The five official rules remain `APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW` (active count 0) and are activated only after the Phase 2 activation tests and benign review pass; no malware/safe verdict is emitted.

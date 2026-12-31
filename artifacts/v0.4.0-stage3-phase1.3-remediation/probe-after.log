@@ -1,6 +1,6 @@
-COMMAND: cargo run --offline --quiet (Phase 1.3 adversarial probe, post-remediation)
+COMMAND: cargo run --offline --quiet (Phase 1.3 adversarial probe, post-remediation + re-review hardening)
 EXIT: 0
-DURATION_S: 11.531
+DURATION_S: 22.561
 ---
 CASE 1 CONTROL (status=COMPLETED, stop_reason kept): REJECTED
 CASE 1: REJECTED (COMPLETED outcome cannot contain PARTIAL/stopped nested results)

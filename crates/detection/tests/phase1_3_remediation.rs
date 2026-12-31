@@ -11,10 +11,10 @@ mod common;
 use common::*;
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
-    evaluate, DetectionFinding, DetectionLimits, EvaluationOutcome, FeatureCatalog, FindingStatus,
-    MonotonicDeadline, NeverDeadline, NotEvaluatedReason, RuleEvaluationResult, RuleRegistry,
-    RuleSpec, DETECTION_ENGINE_VERSION, DETECTION_FEATURE_MODEL_VERSION,
-    DETECTION_RESULT_SCHEMA_VERSION, DETECTION_RULE_SET_VERSION,
+    evaluate, ConditionResult, DetectionFinding, DetectionLimits, EvaluationOutcome,
+    FeatureCatalog, FindingStatus, MonotonicDeadline, NeverDeadline, NotEvaluatedReason,
+    RuleEvaluationResult, RuleRegistry, RuleSpec, DETECTION_ENGINE_VERSION,
+    DETECTION_FEATURE_MODEL_VERSION, DETECTION_RESULT_SCHEMA_VERSION, DETECTION_RULE_SET_VERSION,
 };
 use serde_json::{json, Value};
 
@@ -377,6 +377,96 @@ fn p13_06_monotonic_deadline_from_limits_is_clamped() {
     // A normal deadline below the ceiling is preserved.
     let normal = DetectionLimits::provisional_default().with_deadline_ms(1_000);
     assert_eq!(MonotonicDeadline::from_limits(&normal).deadline_ms(), 1_000);
+}
+
+/// Phase 1.3 re-review hardening (RT-01/RT-02): a `ConditionResult` must not
+/// pair a not-evaluated marker with an outcome-level stop, and the
+/// availability/result alignment must mirror the evaluator truth table.
+#[test]
+fn p13_rereview_condition_result_semantic_consistency() {
+    let completed = custom_completed_outcome();
+    let result_value = serde_json::to_value(&completed.results()[0]).expect("result");
+    let base = result_value["condition_results"][0].clone();
+    assert!(
+        base["availability"].get("state").is_some(),
+        "baseline condition should carry an availability"
+    );
+
+    let decode = |value: Value| serde_json::from_value::<ConditionResult>(value);
+
+    // RT-01: a NOT_EVALUATED condition cannot carry an outcome-level stop.
+    let mut not_eval_no_valid = base.clone();
+    not_eval_no_valid["result"] = json!("NOT_EVALUATED");
+    not_eval_no_valid["availability"] = Value::Null;
+    not_eval_no_valid["stop_reason"] = json!("NO_VALID_RULES");
+    let error = decode(not_eval_no_valid).expect_err("NOT_EVALUATED + NO_VALID_RULES");
+    assert!(
+        error.to_string().contains("outcome-level stop_reason"),
+        "unexpected error: {error}"
+    );
+
+    let mut not_eval_eval_error = base.clone();
+    not_eval_eval_error["result"] = json!("NOT_EVALUATED");
+    not_eval_eval_error["availability"] = Value::Null;
+    not_eval_eval_error["stop_reason"] = json!("EVALUATION_ERROR");
+    let error = decode(not_eval_eval_error).expect_err("NOT_EVALUATED + EVALUATION_ERROR");
+    assert!(
+        error.to_string().contains("outcome-level stop_reason"),
+        "unexpected error: {error}"
+    );
+
+    // RT-02: an UNKNOWN result cannot carry a PRESENT availability.
+    let mut unknown_present = base.clone();
+    unknown_present["result"] = json!("UNKNOWN");
+    let error = decode(unknown_present).expect_err("UNKNOWN + PRESENT availability");
+    assert!(
+        error.to_string().contains("PRESENT availability"),
+        "unexpected error: {error}"
+    );
+
+    // EVALUATION_FAILED requires a PRESENT availability.
+    let mut failed_absent = base.clone();
+    failed_absent["result"] = json!("EVALUATION_FAILED");
+    failed_absent["availability"] = json!({"state": "ABSENT_CONFIRMED"});
+    let error = decode(failed_absent).expect_err("EVALUATION_FAILED + ABSENT_CONFIRMED");
+    assert!(
+        error.to_string().contains("PRESENT availability"),
+        "unexpected error: {error}"
+    );
+
+    // A definite TRUE/FALSE result cannot carry an UNKNOWN availability.
+    let mut true_unknown = base.clone();
+    true_unknown["result"] = json!("TRUE");
+    true_unknown["availability"] = json!({"state": "UNKNOWN", "data": "HEADER_UNPARSED"});
+    let error = decode(true_unknown).expect_err("TRUE + UNKNOWN availability");
+    assert!(
+        error.to_string().contains("UNKNOWN availability"),
+        "unexpected error: {error}"
+    );
+
+    // Positive controls: valid evaluator combinations still deserialize.
+    let mut ok_not_eval = base.clone();
+    ok_not_eval["result"] = json!("NOT_EVALUATED");
+    ok_not_eval["availability"] = Value::Null;
+    ok_not_eval["stop_reason"] = json!("WORK_BUDGET");
+    assert!(decode(ok_not_eval).is_ok(), "NOT_EVALUATED + WORK_BUDGET");
+
+    let mut ok_unknown = base.clone();
+    ok_unknown["result"] = json!("UNKNOWN");
+    ok_unknown["availability"] = json!({"state": "UNKNOWN", "data": "HEADER_UNPARSED"});
+    assert!(decode(ok_unknown).is_ok(), "UNKNOWN + Unknown availability");
+
+    let mut ok_failed = base.clone();
+    ok_failed["result"] = json!("EVALUATION_FAILED");
+    assert!(decode(ok_failed).is_ok(), "EVALUATION_FAILED + PRESENT");
+
+    let mut ok_false_absent = base.clone();
+    ok_false_absent["result"] = json!("FALSE");
+    ok_false_absent["availability"] = json!({"state": "ABSENT_CONFIRMED"});
+    assert!(decode(ok_false_absent).is_ok(), "FALSE + ABSENT_CONFIRMED");
+
+    // The original baseline condition (TRUE + PRESENT) still decodes.
+    assert!(decode(base).is_ok(), "baseline TRUE + PRESENT");
 }
 
 /// Positive controls: valid evaluator-produced DTOs still round-trip and the

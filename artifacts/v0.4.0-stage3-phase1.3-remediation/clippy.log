@@ -1,7 +1,8 @@
 COMMAND: cargo clippy -p layertrace-detection --all-targets --locked
 EXIT: 0
-DURATION_S: 0.426
+DURATION_S: 15.492
 ---
+    Checking layertrace-detection v0.2.0 (D:\layertrace\crates\detection)
 warning: method `not` can be confused for the standard trait method `std::ops::Not::not`
    --> crates\detection\src\condition.rs:656:5
     |
@@ -79,52 +80,7 @@ warning: using `contains()` instead of `iter().any()` is more efficient
      = note: `#[warn(clippy::manual_contains)]` on by default
 System.Management.Automation.RemoteException
 warning: `layertrace-detection` (lib) generated 6 warnings (run `cargo clippy --fix --lib -p layertrace-detection -- ` to apply 2 suggestions)
-warning: equality checks against false can be replaced by a negation
-   --> crates\detection\tests\phase1_2_regression.rs:732:17
-    |
-732 |         assert!(is_valid_sha256_hex(&bad) == false, "bad sha accepted: {bad}");
-    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `!is_valid_sha256_hex(&bad)`
-    |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_comparison
-    = note: `#[warn(clippy::bool_comparison)]` on by default
-System.Management.Automation.RemoteException
-warning: used `assert_eq!` with a literal bool
-   --> crates\detection\tests\phase1_2_regression.rs:968:5
-    |
-968 |     assert_eq!(valid.reproducible(), true);
-    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_assert_comparison
-    = note: `#[warn(clippy::bool_assert_comparison)]` on by default
-help: replace it with `assert!(..)`
-    |
-968 -     assert_eq!(valid.reproducible(), true);
-968 +     assert!(valid.reproducible());
-    |
-System.Management.Automation.RemoteException
-warning: used `assert_eq!` with a literal bool
-    --> crates\detection\tests\phase1_2_regression.rs:1156:5
-     |
-1156 |     assert_eq!(cond_prov.reproducible(), true);
-     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-     |
-     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_assert_comparison
-help: replace it with `assert!(..)`
-     |
-1156 -     assert_eq!(cond_prov.reproducible(), true);
-1156 +     assert!(cond_prov.reproducible());
-     |
-System.Management.Automation.RemoteException
-warning: very complex type used. Consider factoring parts into `type` definitions
-    --> crates\detection\tests\phase1_2_regression.rs:1244:28
-     |
-1244 |     let outcome_mutations: Vec<(&str, Box<dyn Fn(&mut Value)>)> = vec![
-     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-     |
-     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
-     = note: `#[warn(clippy::type_complexity)]` on by default
-System.Management.Automation.RemoteException
-warning: `layertrace-detection` (test "phase1_2_regression") generated 4 warnings (run `cargo clippy --fix --test "phase1_2_regression" -p layertrace-detection -- ` to apply 3 suggestions)
+warning: `layertrace-detection` (lib test) generated 6 warnings (6 duplicates)
 warning: this expression creates a reference which is immediately dereferenced by the compiler
    --> crates\detection\tests\initial_rule_registry.rs:311:36
     |
@@ -214,6 +170,51 @@ warning: this function has too many arguments (8/7)
    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#too_many_arguments
    = note: `#[warn(clippy::too_many_arguments)]` on by default
 System.Management.Automation.RemoteException
-warning: `layertrace-detection` (lib test) generated 6 warnings (6 duplicates)
 warning: `layertrace-detection` (test "rule_model_validation") generated 1 warning
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.28s
+warning: equality checks against false can be replaced by a negation
+   --> crates\detection\tests\phase1_2_regression.rs:732:17
+    |
+732 |         assert!(is_valid_sha256_hex(&bad) == false, "bad sha accepted: {bad}");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `!is_valid_sha256_hex(&bad)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_comparison
+    = note: `#[warn(clippy::bool_comparison)]` on by default
+System.Management.Automation.RemoteException
+warning: used `assert_eq!` with a literal bool
+   --> crates\detection\tests\phase1_2_regression.rs:968:5
+    |
+968 |     assert_eq!(valid.reproducible(), true);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_assert_comparison
+    = note: `#[warn(clippy::bool_assert_comparison)]` on by default
+help: replace it with `assert!(..)`
+    |
+968 -     assert_eq!(valid.reproducible(), true);
+968 +     assert!(valid.reproducible());
+    |
+System.Management.Automation.RemoteException
+warning: used `assert_eq!` with a literal bool
+    --> crates\detection\tests\phase1_2_regression.rs:1156:5
+     |
+1156 |     assert_eq!(cond_prov.reproducible(), true);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_assert_comparison
+help: replace it with `assert!(..)`
+     |
+1156 -     assert_eq!(cond_prov.reproducible(), true);
+1156 +     assert!(cond_prov.reproducible());
+     |
+System.Management.Automation.RemoteException
+warning: very complex type used. Consider factoring parts into `type` definitions
+    --> crates\detection\tests\phase1_2_regression.rs:1244:28
+     |
+1244 |     let outcome_mutations: Vec<(&str, Box<dyn Fn(&mut Value)>)> = vec![
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+     = note: `#[warn(clippy::type_complexity)]` on by default
+System.Management.Automation.RemoteException
+warning: `layertrace-detection` (test "phase1_2_regression") generated 4 warnings (run `cargo clippy --fix --test "phase1_2_regression" -p layertrace-detection -- ` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.81s

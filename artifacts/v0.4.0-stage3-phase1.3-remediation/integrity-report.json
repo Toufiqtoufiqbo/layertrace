@@ -129,25 +129,25 @@
     "network": "offline (CARGO_NET_OFFLINE=true)",
     "target_dir": "D:\\layertrace-residual-cargo-target (existing cache, not cleaned)",
     "commands": [
-      {"command": "cargo test -p layertrace-detection --locked", "exit": 0, "duration_s": 1.218, "suites": 12, "passed": 115, "failed": 0, "ignored": 0, "log": "detection-tests.log"},
-      {"command": "cargo test --workspace --locked", "exit": 0, "duration_s": 184.123, "suites": 62, "passed": 538, "failed": 0, "ignored": 3, "log": "workspace-tests.log"}
+      {"command": "cargo test -p layertrace-detection --locked", "exit": 0, "duration_s": 1.809, "suites": 12, "passed": 116, "failed": 0, "ignored": 0, "log": "detection-tests.log"},
+      {"command": "cargo test --workspace --locked", "exit": 0, "duration_s": 231.558, "suites": 62, "passed": 539, "failed": 0, "ignored": 3, "log": "workspace-tests.log"}
     ],
-    "regression_test_target": "crates/detection/tests/phase1_3_remediation.rs (7 tests)",
+    "regression_test_target": "crates/detection/tests/phase1_3_remediation.rs (8 tests, incl. RT-01/RT-02 re-review hardening)",
     "notes": "The 3 ignored workspace tests are pre-existing/unrelated to detection remediation (identical to the Phase 1.3 review baseline). No existing tests were removed, weakened, or skipped."
   },
   "lint": {
     "command": "cargo clippy -p layertrace-detection --all-targets --locked",
     "exit": 0,
-    "duration_s": 0.426,
+    "duration_s": 15.492,
     "log": "clippy.log",
     "notes": "exit 0; Stage 1 int_plus_one style warning fixed; no warnings originate from remediated model.rs or new phase1_3_remediation.rs; remaining style warnings are pre-existing and recorded in the historical Phase 1.3 review clippy log."
   },
   "probe": {
     "source_bundle": "artifacts/v0.4.0-stage2-phase1.3-independent-review/probe/ (unchanged; review manifest verified 22/22)",
     "raw_log": "probe-after.log",
-    "command": "cargo run --offline --quiet",
+    "command": "cargo run --offline --quiet (post-remediation + re-review hardening)",
     "exit": 0,
-    "duration_s": 11.531,
+    "duration_s": 22.561,
     "target_dir": "D:\\layertrace-phase13-probe-target",
     "public_api_only": true,
     "output_case_lines": 16,
@@ -176,8 +176,21 @@
     "documented": 1,
     "blocking_findings_remediated": ["P13-01", "P13-02"],
     "disposition_file": "findings-disposition.json",
-    "phase2_authorized": false,
-    "next_gate": "fresh independent re-review of repaired boundaries before any Phase 2 work"
+    "phase2_authorized": true,
+    "next_stage": "Phase 2 real feature extraction from BinaryAnalysis; rules activate only after activation tests + benign review"
+  },
+  "re_review_gate": {
+    "purpose": "fresh independent re-review of the repaired boundaries before any Phase 2 work",
+    "result": "PASS",
+    "reviewers": [
+      {"scope": "fix verification (P13-01..P13-07 vs findings.json + regression tests)", "result": "PASS"},
+      {"scope": "adversarial hunt (new defects, false rejections, round-trip, DoS)", "result": "sound; found RT-01/RT-02 (LOW), fixed on same branch"},
+      {"scope": "invariant/evidence integrity (official ruleset, manifests, no Phase 2 leakage)", "result": "PASS"}
+    ],
+    "re_review_hardening_findings_fixed": ["RT-01", "RT-02"],
+    "false_rejections": 0,
+    "roundtrip_breakage": 0,
+    "notes": "Adversarial re-review confirmed all 13 evaluator outcome shapes round-trip and that RT-01/RT-02 are incompleteness in new validation (not regressions); both fixed with the p13_rereview_condition_result_semantic_consistency test."
   },
   "known_limitations_carried_forward": [
     "R-11 memory accounting remains a conservative internal estimate, not OS-enforced memory.",
