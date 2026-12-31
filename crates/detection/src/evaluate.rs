@@ -320,6 +320,12 @@ struct EvalState<'a> {
 }
 
 impl EvalState<'_> {
+    /// Record the first stop reason; later stops do not overwrite it, so the
+    /// outcome reports the earliest interruption. A started rule that later
+    /// hits a memory rejection is still disclosed per-rule as `MEMORY_BUDGET`
+    /// in `not_evaluated` even when the outcome-level `stop_reason` keeps the
+    /// earlier reason (e.g. `WORK_BUDGET`/`DEADLINE`). The mixed disclosure
+    /// is intentional and bounded (Phase 1.3 review P13-07).
     fn set_stop(&mut self, reason: StopReason) {
         if self.stop.is_none() {
             self.stop = Some(reason);

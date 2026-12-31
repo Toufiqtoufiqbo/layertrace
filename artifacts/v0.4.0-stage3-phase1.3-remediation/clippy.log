@@ -1,0 +1,220 @@
+COMMAND: cargo clippy -p layertrace-detection --all-targets --locked
+EXIT: 0
+DURATION_S: 15.492
+---
+    Checking layertrace-detection v0.2.0 (D:\layertrace\crates\detection)
+warning: method `not` can be confused for the standard trait method `std::ops::Not::not`
+   --> crates\detection\src\condition.rs:656:5
+    |
+656 | /     pub fn not(child: Condition) -> Self {
+657 | |         Self::Not(Box::new(child))
+658 | |     }
+    | |_____^
+    |
+    = help: consider implementing the trait `std::ops::Not` or choosing a less ambiguous method name
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#should_implement_trait
+    = note: `#[warn(clippy::should_implement_trait)]` on by default
+System.Management.Automation.RemoteException
+warning: method `not` can be confused for the standard trait method `std::ops::Not::not`
+  --> crates\detection\src\logic.rs:32:5
+   |
+32 | /     pub fn not(self) -> Self {
+33 | |         match self {
+34 | |             Self::True => Self::False,
+35 | |             Self::False => Self::True,
+...  |
+38 | |     }
+   | |_____^
+   |
+   = help: consider implementing the trait `std::ops::Not` or choosing a less ambiguous method name
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#should_implement_trait
+System.Management.Automation.RemoteException
+warning: this `if` statement can be collapsed
+    --> crates\detection\src\rule.rs:1121:5
+     |
+1121 | /     if condition_within_limits && !collector.truncated {
+1122 | |         if validate_condition_structure_bounded(rule, catalog, limits, collector) {
+1123 | |             detect_direct_contradictions(rule, collector);
+1124 | |         }
+1125 | |     }
+     | |_____^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+     = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+     |
+1121 ~     if condition_within_limits && !collector.truncated
+1122 ~         && validate_condition_structure_bounded(rule, catalog, limits, collector) {
+1123 |             detect_direct_contradictions(rule, collector);
+1124 ~         }
+     |
+System.Management.Automation.RemoteException
+warning: this `let...else` may be rewritten with the `?` operator
+    --> crates\detection\src\rule.rs:1306:5
+     |
+1306 | /     let Some(category) = parts.next() else {
+1307 | |         return None;
+1308 | |     };
+     | |______^ help: replace it with: `let category = parts.next()?;`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#question_mark
+     = note: `#[warn(clippy::question_mark)]` on by default
+System.Management.Automation.RemoteException
+warning: this `let...else` may be rewritten with the `?` operator
+    --> crates\detection\src\rule.rs:1309:5
+     |
+1309 | /     let Some(digits) = parts.next() else {
+1310 | |         return None;
+1311 | |     };
+     | |______^ help: replace it with: `let digits = parts.next()?;`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#question_mark
+System.Management.Automation.RemoteException
+warning: using `contains()` instead of `iter().any()` is more efficient
+    --> crates\detection\src\rule.rs:1365:21
+     |
+1365 |                 if !required.iter().any(|candidate| *candidate == feature_key) {
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `required.contains(&feature_key)`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#manual_contains
+     = note: `#[warn(clippy::manual_contains)]` on by default
+System.Management.Automation.RemoteException
+warning: `layertrace-detection` (lib) generated 6 warnings (run `cargo clippy --fix --lib -p layertrace-detection -- ` to apply 2 suggestions)
+warning: `layertrace-detection` (lib test) generated 6 warnings (6 duplicates)
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:311:36
+    |
+311 |     let outcome = run_active(rule, &custom_id_for_rule(rule), &unknown);
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+    = note: `#[warn(clippy::needless_borrow)]` on by default
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:319:33
+    |
+319 |     assert_eq!(run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(), FindingStatus::NotApplicable);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:333:40
+    |
+333 |         let outcome = run_active(rule, &custom_id_for_rule(rule), &ctx);
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:343:33
+    |
+343 |     assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:368:37
+    |
+368 |         assert_eq!(run_active(rule, &custom_id_for_rule(rule), &ctx).findings()[0].status(), FindingStatus::NoMatch);
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:378:33
+    |
+378 |     assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:411:33
+    |
+411 |     assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:414:33
+    |
+414 |     assert_eq!(run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(), FindingStatus::NotApplicable);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: this expression creates a reference which is immediately dereferenced by the compiler
+   --> crates\detection\tests\initial_rule_registry.rs:440:33
+    |
+440 |     assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^ help: change this to: `custom_id_for_rule(rule)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_borrow
+System.Management.Automation.RemoteException
+warning: `layertrace-detection` (test "initial_rule_registry") generated 9 warnings (run `cargo clippy --fix --test "initial_rule_registry" -p layertrace-detection -- ` to apply 9 suggestions)
+warning: this function has too many arguments (8/7)
+  --> crates\detection\tests\rule_model_validation.rs:21:1
+   |
+21 | / fn rule(
+22 | |     id: &str,
+23 | |     version: u32,
+24 | |     name: &str,
+...  |
+29 | |     status: RuleStatus,
+30 | | ) -> RuleSpec {
+   | |_____________^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#too_many_arguments
+   = note: `#[warn(clippy::too_many_arguments)]` on by default
+System.Management.Automation.RemoteException
+warning: `layertrace-detection` (test "rule_model_validation") generated 1 warning
+warning: equality checks against false can be replaced by a negation
+   --> crates\detection\tests\phase1_2_regression.rs:732:17
+    |
+732 |         assert!(is_valid_sha256_hex(&bad) == false, "bad sha accepted: {bad}");
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `!is_valid_sha256_hex(&bad)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_comparison
+    = note: `#[warn(clippy::bool_comparison)]` on by default
+System.Management.Automation.RemoteException
+warning: used `assert_eq!` with a literal bool
+   --> crates\detection\tests\phase1_2_regression.rs:968:5
+    |
+968 |     assert_eq!(valid.reproducible(), true);
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_assert_comparison
+    = note: `#[warn(clippy::bool_assert_comparison)]` on by default
+help: replace it with `assert!(..)`
+    |
+968 -     assert_eq!(valid.reproducible(), true);
+968 +     assert!(valid.reproducible());
+    |
+System.Management.Automation.RemoteException
+warning: used `assert_eq!` with a literal bool
+    --> crates\detection\tests\phase1_2_regression.rs:1156:5
+     |
+1156 |     assert_eq!(cond_prov.reproducible(), true);
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#bool_assert_comparison
+help: replace it with `assert!(..)`
+     |
+1156 -     assert_eq!(cond_prov.reproducible(), true);
+1156 +     assert!(cond_prov.reproducible());
+     |
+System.Management.Automation.RemoteException
+warning: very complex type used. Consider factoring parts into `type` definitions
+    --> crates\detection\tests\phase1_2_regression.rs:1244:28
+     |
+1244 |     let outcome_mutations: Vec<(&str, Box<dyn Fn(&mut Value)>)> = vec![
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+     = note: `#[warn(clippy::type_complexity)]` on by default
+System.Management.Automation.RemoteException
+warning: `layertrace-detection` (test "phase1_2_regression") generated 4 warnings (run `cargo clippy --fix --test "phase1_2_regression" -p layertrace-detection -- ` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.81s

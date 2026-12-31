@@ -3,6 +3,8 @@
 //! No evidence IDs, report sealing, signing, graph or CLI integration is
 //! implemented here.
 
+use std::collections::BTreeSet;
+
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_core::{Confidence, sha256_hex};
 use serde::{Deserialize, Deserializer, Serialize};
@@ -218,7 +220,7 @@ impl<'de> Deserialize<'de> for ConditionResult {
         D: Deserializer<'de>,
     {
         let repr = ConditionResultRepr::deserialize(deserializer)?;
-        Ok(Self {
+        let result = Self {
             path: repr.path.0,
             feature: repr.feature,
             operator: repr.operator,
@@ -228,7 +230,84 @@ impl<'de> Deserialize<'de> for ConditionResult {
             availability_reason: repr.availability_reason,
             stop_reason: repr.stop_reason,
             provenance: repr.provenance,
-        })
+        };
+        // Condition result state consistency (Phase 1.3 review P13-03, and
+        // re-review hardening RT-01/RT-02): the evaluator only produces a
+        // definite/unknown/failed result with an observed availability and no
+        // stop reason, and only a not-evaluated condition carries no
+        // availability plus a resource stop reason. The availability/result
+        // alignment below mirrors the evaluator truth table in
+        // `evaluate_predicate`: a Present value resolves to True/False/
+        // EvaluationFailed, only AbsentConfirmed/Unknown availability can
+        // yield Unknown, and EvaluationFailed requires a Present value.
+        match result.result {
+            ConditionResultValue::NotEvaluated => {
+                if result.availability.is_some() {
+                    return Err(serde::de::Error::custom(
+                        "NOT_EVALUATED condition result cannot carry an availability",
+                    ));
+                }
+                match result.stop_reason {
+                    None => {
+                        return Err(serde::de::Error::custom(
+                            "NOT_EVALUATED condition result requires a stop_reason",
+                        ));
+                    }
+                    // Outcome-level stops never reach a condition result;
+                    // `push_not_evaluated_condition` only records resource
+                    // stops (WORK_BUDGET/MEMORY_BUDGET/DEADLINE/MAX_FINDINGS).
+                    Some(StopReason::NoValidRules) | Some(StopReason::EvaluationError) => {
+                        return Err(serde::de::Error::custom(
+                            "NOT_EVALUATED condition result cannot carry an outcome-level stop_reason",
+                        ));
+                    }
+                    Some(_) => {}
+                }
+            }
+            ConditionResultValue::True
+            | ConditionResultValue::False
+            | ConditionResultValue::Unknown
+            | ConditionResultValue::EvaluationFailed => {
+                if result.availability.is_none() {
+                    return Err(serde::de::Error::custom(
+                        "evaluated condition result requires an availability",
+                    ));
+                }
+                if result.stop_reason.is_some() {
+                    return Err(serde::de::Error::custom(
+                        "evaluated condition result cannot carry a stop_reason",
+                    ));
+                }
+                let availability = result.availability.as_ref().expect("checked above");
+                match (result.result, availability) {
+                    (
+                        ConditionResultValue::Unknown,
+                        FeatureAvailability::Present(_),
+                    ) => {
+                        return Err(serde::de::Error::custom(
+                            "UNKNOWN condition result cannot carry a PRESENT availability",
+                        ));
+                    }
+                    (ConditionResultValue::EvaluationFailed, availability)
+                        if !matches!(availability, FeatureAvailability::Present(_)) =>
+                    {
+                        return Err(serde::de::Error::custom(
+                            "EVALUATION_FAILED condition result requires a PRESENT availability",
+                        ));
+                    }
+                    (
+                        ConditionResultValue::True | ConditionResultValue::False,
+                        FeatureAvailability::Unknown(_),
+                    ) => {
+                        return Err(serde::de::Error::custom(
+                            "TRUE/FALSE condition result cannot carry an UNKNOWN availability",
+                        ));
+                    }
+                    _ => {}
+                }
+            }
+        }
+        Ok(result)
     }
 }
 
@@ -570,6 +649,38 @@ impl<'de> Deserialize<'de> for RuleEvaluationResult {
                 "rule evaluation result evaluation_error does not match status",
             ));
         }
+        // Official provenance is impossible while the frozen official ruleset
+        // has zero active rules (Phase 1.3 review P13-02).
+        reject_impossible_official_dto(result.rule_set_provenance, "rule evaluation result")
+            .map_err(serde::de::Error::custom)?;
+        // Status / completeness / stop consistency (Phase 1.3 review P13-03):
+        // the evaluator only produces Partial completeness for
+        // Partial/EvaluationFailed statuses, and terminal statuses never carry
+        // a stop reason.
+        match result.status {
+            FindingStatus::Partial | FindingStatus::EvaluationFailed => {
+                if result.analysis_completeness != AnalysisCompleteness::Partial {
+                    return Err(serde::de::Error::custom(
+                        "PARTIAL/EVALUATION_FAILED result requires PARTIAL analysis_completeness",
+                    ));
+                }
+            }
+            FindingStatus::Match
+            | FindingStatus::NoMatch
+            | FindingStatus::Indeterminate
+            | FindingStatus::NotApplicable => {
+                if result.analysis_completeness != AnalysisCompleteness::Complete {
+                    return Err(serde::de::Error::custom(
+                        "terminal result status requires COMPLETE analysis_completeness",
+                    ));
+                }
+                if result.stop_reason.is_some() {
+                    return Err(serde::de::Error::custom(
+                        "terminal result status cannot carry a stop_reason",
+                    ));
+                }
+            }
+        }
         Ok(result)
     }
 }
@@ -625,15 +736,19 @@ fn evidence_strength_for_conditions(
     conditions: &[ConditionResult],
 ) -> Confidence {
     if status == FindingStatus::Match || status == FindingStatus::NoMatch {
-        let complete_observations = conditions.iter().all(|condition| {
-            matches!(
-                condition.result(),
-                ConditionResultValue::True | ConditionResultValue::False
-            ) && matches!(
-                condition.availability(),
-                Some(FeatureAvailability::Present(_) | FeatureAvailability::AbsentConfirmed)
-            )
-        });
+        // Confirmed requires at least one evaluated condition with a complete
+        // observation. An empty condition list is vacuously "all" complete and
+        // must never be reported as Confirmed (Phase 1.3 review P13-03).
+        let complete_observations = !conditions.is_empty()
+            && conditions.iter().all(|condition| {
+                matches!(
+                    condition.result(),
+                    ConditionResultValue::True | ConditionResultValue::False
+                ) && matches!(
+                    condition.availability(),
+                    Some(FeatureAvailability::Present(_) | FeatureAvailability::AbsentConfirmed)
+                )
+            });
         if complete_observations {
             Confidence::Confirmed
         } else {
@@ -642,6 +757,33 @@ fn evidence_strength_for_conditions(
     } else {
         Confidence::Unverified
     }
+}
+
+/// The frozen official ruleset contains exactly five non-active rules and zero
+/// ACTIVE rules (enforced by `RuleRegistry::approved` plus the frozen ruleset
+/// digest), so the official evaluator can never emit a rule result or finding.
+/// A standalone `OFFICIAL_BUILT_IN` result/finding DTO is therefore
+/// semantically impossible and is rejected (Phase 1.3 review P13-02). This is
+/// revisited only if official activation is approved in a later gated phase.
+fn reject_impossible_official_dto(
+    provenance: RuleSetProvenance,
+    kind: &str,
+) -> Result<(), String> {
+    if provenance == RuleSetProvenance::OfficialBuiltIn {
+        Err(format!(
+            "OFFICIAL_BUILT_IN {kind} is impossible: the frozen official ruleset is pending-only with zero active rules"
+        ))
+    } else {
+        Ok(())
+    }
+}
+
+/// True when `(rule_id, rule_version)` matches one of the trusted built-in
+/// official rules. Used to validate official `not_evaluated` disclosure.
+fn is_official_builtin_rule(rule_id: &str, rule_version: u32) -> bool {
+    crate::rule::approved_rule_specs()
+        .iter()
+        .any(|rule| rule.rule_id().as_str() == rule_id && rule.rule_version() == rule_version)
 }
 
 /// One deterministic detection finding. Serialization is derived; deserialization
@@ -977,24 +1119,12 @@ impl<'de> Deserialize<'de> for DetectionFinding {
                 "finding rule_set_version does not match rule_set_provenance",
             ));
         }
-        if finding.rule_set_provenance == RuleSetProvenance::OfficialBuiltIn {
-            let official_match = crate::rule::approved_rule_specs()
-                .into_iter()
-                .find(|rule| rule.rule_id() == &finding.rule_id);
-            match official_match {
-                Some(official)
-                    if finding.rule_version == official.rule_version()
-                        && finding.rule_name == official.name()
-                        && finding.category == official.category()
-                        && finding.finding_class == official.finding_class()
-                        && finding.severity == official.severity() => {}
-                _ => {
-                    return Err(serde::de::Error::custom(
-                        "official provenance requires an exact built-in rule identity/metadata match",
-                    ));
-                }
-            }
-        }
+        // Official provenance is impossible while the frozen official ruleset
+        // has zero active rules (Phase 1.3 review P13-02): the official
+        // evaluator cannot emit a finding, so a standalone OFFICIAL_BUILT_IN
+        // finding is rejected regardless of its self-consistent finding id.
+        reject_impossible_official_dto(finding.rule_set_provenance, "detection finding")
+            .map_err(serde::de::Error::custom)?;
         if finding.rule_version == 0
             || !rule_id_matches_category(finding.rule_id.as_str(), finding.category)
         {
@@ -1028,6 +1158,39 @@ impl<'de> Deserialize<'de> for DetectionFinding {
             return Err(serde::de::Error::custom(
                 "finding evidence_strength does not match status/observations",
             ));
+        }
+        // Finding evaluation_error must match EVALUATION_FAILED status,
+        // mirroring RuleEvaluationResult (Phase 1.3 review P13-03).
+        let has_error = finding.evaluation_error.is_some();
+        if has_error != (finding.status == FindingStatus::EvaluationFailed) {
+            return Err(serde::de::Error::custom(
+                "finding evaluation_error does not match status",
+            ));
+        }
+        // Status / completeness / stop consistency (Phase 1.3 review P13-03).
+        match finding.status {
+            FindingStatus::Partial | FindingStatus::EvaluationFailed => {
+                if finding.analysis_completeness != AnalysisCompleteness::Partial {
+                    return Err(serde::de::Error::custom(
+                        "PARTIAL/EVALUATION_FAILED finding requires PARTIAL analysis_completeness",
+                    ));
+                }
+            }
+            FindingStatus::Match
+            | FindingStatus::NoMatch
+            | FindingStatus::Indeterminate
+            | FindingStatus::NotApplicable => {
+                if finding.analysis_completeness != AnalysisCompleteness::Complete {
+                    return Err(serde::de::Error::custom(
+                        "terminal finding status requires COMPLETE analysis_completeness",
+                    ));
+                }
+                if finding.stop_reason.is_some() {
+                    return Err(serde::de::Error::custom(
+                        "terminal finding status cannot carry a stop_reason",
+                    ));
+                }
+            }
         }
         validate_condition_provenance_bindings(
             &finding.condition_results,
@@ -1374,6 +1537,88 @@ impl<'de> Deserialize<'de> for EvaluationOutcome {
                 ));
             }
         }
+        // Rule identity uniqueness, canonical order and disclosure consistency
+        // (Phase 1.3 review P13-05): each rule is evaluated at most once and
+        // appears in at most one not_evaluated record; evaluated and
+        // not_evaluated identities are disjoint; results and not_evaluated
+        // samples preserve the canonical ascending (rule_id, rule_version)
+        // registry order; official disclosure binds to the trusted built-in
+        // catalog with RULE_NOT_ACTIVE for a NO_VALID_RULES outcome; and
+        // not_evaluated reasons cannot contradict the outcome state/stop.
+        let mut evaluated_ids: BTreeSet<(&str, u32)> = BTreeSet::new();
+        let mut previous_evaluated: Option<(&str, u32)> = None;
+        for result in &outcome.results {
+            let identity = (result.rule_id.as_str(), result.rule_version);
+            if !evaluated_ids.insert(identity) {
+                return Err(serde::de::Error::custom(
+                    "evaluation outcome contains duplicate evaluated rule identity",
+                ));
+            }
+            if previous_evaluated.is_some_and(|previous| previous >= identity) {
+                return Err(serde::de::Error::custom(
+                    "evaluation outcome results are not in sorted rule identity order",
+                ));
+            }
+            previous_evaluated = Some(identity);
+        }
+        let mut not_evaluated_ids: BTreeSet<(&str, u32)> = BTreeSet::new();
+        let mut previous_not_evaluated: Option<(&str, u32)> = None;
+        for record in &outcome.not_evaluated {
+            let identity = (record.rule_id.as_str(), record.rule_version);
+            if !not_evaluated_ids.insert(identity) {
+                return Err(serde::de::Error::custom(
+                    "evaluation outcome contains duplicate not_evaluated rule identity",
+                ));
+            }
+            if previous_not_evaluated.is_some_and(|previous| previous >= identity) {
+                return Err(serde::de::Error::custom(
+                    "evaluation outcome not_evaluated records are not in sorted rule identity order",
+                ));
+            }
+            previous_not_evaluated = Some(identity);
+            if evaluated_ids.contains(&identity) {
+                return Err(serde::de::Error::custom(
+                    "evaluation outcome rule identity is both evaluated and not evaluated",
+                ));
+            }
+            if outcome.rule_set_provenance == RuleSetProvenance::OfficialBuiltIn
+                && !is_official_builtin_rule(record.rule_id.as_str(), record.rule_version)
+            {
+                return Err(serde::de::Error::custom(
+                    "OFFICIAL_BUILT_IN outcome not_evaluated record is not a built-in rule",
+                ));
+            }
+            if outcome.status == EvaluationStatus::Failed
+                && record.reason != NotEvaluatedReason::RuleNotActive
+            {
+                return Err(serde::de::Error::custom(
+                    "FAILED/NO_VALID_RULES outcome requires RULE_NOT_ACTIVE not_evaluated records",
+                ));
+            }
+            if outcome.status == EvaluationStatus::Completed
+                && record.reason != NotEvaluatedReason::RuleNotActive
+            {
+                return Err(serde::de::Error::custom(
+                    "COMPLETED outcome requires RULE_NOT_ACTIVE not_evaluated records",
+                ));
+            }
+            if outcome.status == EvaluationStatus::Partial {
+                let stop = outcome.stop_reason.unwrap_or(StopReason::NoValidRules);
+                let stop_reason_matches =
+                    NotEvaluatedReason::from_stop(stop) == record.reason;
+                let sequential_memory_after_stop = record.reason
+                    == NotEvaluatedReason::MemoryBudget
+                    && matches!(stop, StopReason::WorkBudget | StopReason::Deadline);
+                if record.reason != NotEvaluatedReason::RuleNotActive
+                    && !stop_reason_matches
+                    && !sequential_memory_after_stop
+                {
+                    return Err(serde::de::Error::custom(
+                        "PARTIAL outcome not_evaluated reason contradicts outcome stop_reason",
+                    ));
+                }
+            }
+        }
         match outcome.status {
             EvaluationStatus::Completed => {
                 if outcome.stop_reason.is_some()
@@ -1387,6 +1632,19 @@ impl<'de> Deserialize<'de> for EvaluationOutcome {
                 {
                     return Err(serde::de::Error::custom(
                         "COMPLETED outcome has invalid stop/rule/failure state",
+                    ));
+                }
+                // A COMPLETED outcome cannot contain unfinished nested work
+                // (Phase 1.3 review P13-01): every evaluated rule must be
+                // complete and unstopped, otherwise an incomplete evaluation
+                // would be reported as a false successful COMPLETED state.
+                if outcome.results.iter().any(|result| {
+                    result.status == FindingStatus::Partial
+                        || result.analysis_completeness != AnalysisCompleteness::Complete
+                        || result.stop_reason.is_some()
+                }) {
+                    return Err(serde::de::Error::custom(
+                        "COMPLETED outcome cannot contain PARTIAL/stopped nested results",
                     ));
                 }
             }
@@ -1431,6 +1689,7 @@ impl<'de> Deserialize<'de> for EvaluationOutcome {
         for (result, finding) in outcome.results.iter().zip(outcome.findings.iter()) {
             if result.rule_id != finding.rule_id
                 || result.rule_version != finding.rule_version
+                || result.artifact_format != finding.artifact_format
                 || result.status != finding.status
                 || result.status_reason != finding.status_reason
                 || result.analysis_completeness != finding.analysis_completeness

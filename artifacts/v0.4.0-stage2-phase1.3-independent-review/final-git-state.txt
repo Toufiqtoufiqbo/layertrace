@@ -1,0 +1,16 @@
+branch: feature/v0.2-evidence-graph
+head: b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7
+main: b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7
+origin_main: b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7
+status_entries: 2
+staged: 0
+tracked_modified: 0
+--- git log -5 ---
+b6e6fc48b Sync full local workspace to GitHub: V0.4.0 Stage 0+1 plus all evidence bundles
+fc97d1e32 Document V0.2 evidence graph intelligence
+44129afe8 Add graph fuzz target, seeds and CI coverage
+8e6c62a9b Add layertrace graph CLI commands
+49aff8acf Integrate evidence graph into analyzer reports and verification
+--- git status --porcelain ---
+?? artifacts/v0.4.0-stage2-phase1.3-independent-review/
+?? docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md

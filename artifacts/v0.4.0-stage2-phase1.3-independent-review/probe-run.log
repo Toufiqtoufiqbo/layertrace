@@ -1,0 +1,20 @@
+COMMAND: cargo run --offline --quiet (independent probe crate under artifacts/v0.4.0-stage2-phase1.3-independent-review/probe)
+EXIT: 0
+DURATION_S: 58.772
+---
+CASE 1 CONTROL (status=COMPLETED, stop_reason kept): REJECTED
+CASE 1 (PARTIAL outcome -> COMPLETED, stop_reason=null): ACCEPTED status=COMPLETED nested_status=PARTIAL nested_stop=Some("WORK_BUDGET") unaccounted=1
+CASE 2 (OFFICIAL_BUILT_IN finding MATCH zero conditions): ACCEPTED id=df-a5ca5737f5a0dec772a0b83e386f51f3f9dccabb53120bd2c0340c8c6effebce status=MATCH strength=Confirmed
+CASE 3a (OFFICIAL_BUILT_IN result MATCH): ACCEPTED
+CASE 3b (OFFICIAL_BUILT_IN result MATCH with stop_reason=WORK_BUDGET): ACCEPTED
+CASE 3d (OFFICIAL_BUILT_IN result non-existent identity LT-INTEGRITY-9999 v42): ACCEPTED rule_id=LT-INTEGRITY-9999 version=42
+CASE 3c (CUSTOM result MATCH with stop_reason=WORK_BUDGET): ACCEPTED
+CASE 4 (result artifact_format=ELF vs finding PE): ACCEPTED result_format=Elf finding_format=Pe
+CASE 5 (duplicate rule identity counted twice): ACCEPTED results=2 findings=2 rules_active=2
+CASE 6a (OFFICIAL_BUILT_IN not_evaluated forged identity): ACCEPTED record=LT-CONTENT-9999 v42
+CASE 6b (FAILED/NO_VALID_RULES outcome with not_evaluated reason WORK_BUDGET): ACCEPTED reason=WORK_BUDGET
+CASE 6c (duplicate not_evaluated records): ACCEPTED first=LT-INTEGRITY-0001 second=LT-INTEGRITY-0001
+CASE 7a (result PARTIAL + COMPLETE + stop_reason=null): ACCEPTED status=PARTIAL completeness=Complete stop=None
+CASE 7b (result MATCH with TRUE condition result but availability=null): ACCEPTED condition_result=TRUE availability=None
+CASE 8 (MonotonicDeadline::from_limits with deadline_ms=u64::MAX): observed_deadline_ms=18446744073709551615 clamped_limits_deadline_ms=600000 hard_max=600000
+CASE 9 (official registry baseline): active_rule_count=0 rule_count=5 provenance=OfficialBuiltIn version=layertrace.ruleset.v040.1 statuses=["APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW", "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW"] outcome_status=FAILED outcome_stop=Some("NO_VALID_RULES")

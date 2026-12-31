@@ -527,7 +527,7 @@ fn memory_accounting_boundaries_overflow_and_partial_stop_are_deterministic() {
         below.not_evaluated()[0].reason(),
         NotEvaluatedReason::MemoryBudget
     );
-    assert!(below.memory_peak_accounted_bytes() <= peak - 1);
+    assert!(below.memory_peak_accounted_bytes() < peak);
 
     // Exact boundary completes; above also completes with the same accounted
     // peak and deterministic output.

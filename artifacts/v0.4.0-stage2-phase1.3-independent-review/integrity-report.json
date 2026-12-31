@@ -1,0 +1,145 @@
+{
+  "schema_version": "layertrace.v040.phase1.3.independent-review.integrity-report.v1",
+  "reviewed_phase": "V0.4.0 Phase 1.3 - Independent Adversarial Review of Detection Core",
+  "review_date": "2026-12-30",
+  "verdict": "REVIEW BLOCKED",
+  "repository": "D:\\layertrace",
+  "review_directory": "artifacts/v0.4.0-stage2-phase1.3-independent-review/",
+  "review_directory_preexisted": false,
+  "reviewer_context": {
+    "orchestrating_agent": "same AI agent as prior implementation stages (not externally independent/human)",
+    "fresh_context_subagents": [
+      {"scope": "rule registry/authorization/DTO identity invariants", "status": "completed"},
+      {"scope": "evaluator semantics/logic/deadline/determinism", "status": "completed"},
+      {"scope": "DTO bounds/destruction/memory accounting", "status": "failed_provider_free_usage_limit; scope completed by orchestrating agent via direct source inspection"}
+    ],
+    "independent_public_api_probe": true,
+    "independent_test_rerun": true,
+    "human_third_party_audit": false
+  },
+  "git": {
+    "branch": "feature/v0.2-evidence-graph",
+    "head": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+    "main": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+    "origin_main": "b6e6fc48ba1fd8470734d7f5dd8ddd4af95f67b7",
+    "baseline_status_entry_count": 0,
+    "baseline_staged_count": 0,
+    "baseline_tracked_modified_count": 0,
+    "final_status_entry_count": 2,
+    "final_staged_count": 0,
+    "final_tracked_modified_count": 0,
+    "final_status_entries": [
+      "?? artifacts/v0.4.0-stage2-phase1.3-independent-review/",
+      "?? docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md"
+    ],
+    "git_mutations_performed": false,
+    "commit_push_merge_rebase_reset_clean_checkout_stash_branch_performed": false
+  },
+  "constraints": {
+    "production_source_modified": false,
+    "test_source_modified": false,
+    "cargo_toml_or_lock_modified_in_repo": false,
+    "fuzz_targets_or_seeds_modified": false,
+    "dependencies_added_to_repo": false,
+    "rule_definitions_or_statuses_changed": false,
+    "similarity_or_evidence_graph_report_schema_changed": false,
+    "phase2_or_integration_started": false,
+    "official_rule_activation_performed": false,
+    "historical_evidence_or_manifests_overwritten": false,
+    "files_or_build_caches_deleted": false,
+    "network_used": false,
+    "cargo_clean_used": false,
+    "review_probe_outside_production_source_tests": true,
+    "probe_build_target_outside_repo": "D:\\layertrace-phase13-probe-target"
+  },
+  "source_preservation": {
+    "baseline_file": "baseline-source-hashes.txt",
+    "final_file": "final-source-hashes.txt",
+    "baseline_entries": 96,
+    "final_entries": 118,
+    "baseline_changed": 0,
+    "baseline_missing": 0,
+    "baseline_equals_final_for_baseline_paths": true,
+    "new_files_hashed_in_final": 22,
+    "new_files_note": "21 new files under review directory (including clippy.log and integrity-report.json, excluding final-source-hashes.txt and manifest.sha256) plus docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md"
+  },
+  "historical_frozen_manifest_verification": [
+    {"manifest": "artifacts/v0.4.0-stage0-baseline-reconciliation/manifest.sha256", "entries": 8, "mismatches": 0, "missing": 0, "sha256": "c31a7459e6817dffa1966b482ff61cbb56aed6314fa2fad777e93a2138056e6f"},
+    {"manifest": "artifacts/v0.4.0-stage1-residual-hardening/manifest.sha256", "entries": 30, "mismatches": 0, "missing": 0, "sha256": "e689cf3d54c522f9b0610c1259efaea649695c7db456e5b4c03a4a8b98f0cb3e"},
+    {"manifest": "artifacts/v0.4.0-phase1/manifest.sha256", "entries": 18, "mismatches": 0, "missing": 0, "sha256": "ebd536d4639a2424fbbc5c5c2149baa74bde666811da99d508ba8abf0b769ccf"},
+    {"manifest": "artifacts/v0.4.0-phase1.2/manifest.sha256", "entries": 19, "mismatches": 0, "missing": 0, "sha256": "0304a06eeeaef75b0da9983570c86e2b635c6a296c02fd98c2356cb0661bf8d2"},
+    {"manifest": "artifacts/v0.4.0-architecture/manifest.sha256", "entries": 28, "mismatches": 0, "missing": 0, "sha256": "89ae168ad20044aa3370e4098ab50927bf746d16ff6bc1dbf64b98ceef5d2ac9"},
+    {"manifest": "artifacts/v0.4.0-architecture/decision-closure-r1/manifest.sha256", "entries": 15, "mismatches": 0, "missing": 0, "sha256": "ce380b6cc1838b2357710098f6332819ea7e0f48b01ceba1c01f323165953c79"},
+    {"manifest": "artifacts/v0.4.0-architecture/decision-closure-r2/manifest.sha256", "entries": 15, "mismatches": 0, "missing": 0, "sha256": "8cf6827c257548c2e473274efd156038887a2d3633c53840db815ee936c3f7c6"},
+    {"manifest": "artifacts/v0.4.0-phase1/independent-review-r1/manifest.sha256", "entries": 27, "mismatches": 0, "missing": 0, "sha256": "20d2b47aa26ad3ab9b17741e55517265ac50d65e73b2626083bb2b800023d5c9"}
+  ],
+  "official_rules_baseline": {
+    "rule_count": 5,
+    "active_rule_count": 0,
+    "statuses": "ALL APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+    "rule_set_version": "layertrace.ruleset.v040.1",
+    "provenance": "OfficialBuiltIn",
+    "outcome_status": "FAILED",
+    "outcome_stop_reason": "NO_VALID_RULES"
+  },
+  "tests": {
+    "toolchain": "rustc 1.100.1; cargo 1.100.1",
+    "platform": "Windows x86-64 GNU",
+    "network": "offline (CARGO_NET_OFFLINE=true)",
+    "target_dir": "D:\\layertrace-residual-cargo-target (existing cache, not cleaned)",
+    "log": "test-results.log",
+    "summary_file": "test-results-summary.txt",
+    "commands": [
+      {"command": "cargo test -p layertrace-detection --locked", "exit": 0, "duration_s": 35.713, "suites": 11, "passed": 108, "failed": 0, "ignored": 0, "log": "detection-tests.log"},
+      {"command": "cargo test -p layertrace-detection --test stage1_residual_hardening --locked", "exit": 0, "duration_s": 7.123, "suites": 1, "passed": 6, "failed": 0, "ignored": 0, "log": "stage1-hardening-tests.log"},
+      {"command": "cargo test -p layertrace-similarity --locked", "exit": 0, "duration_s": 57.741, "suites": 11, "passed": 82, "failed": 0, "ignored": 0, "log": "similarity-tests.log"},
+      {"command": "cargo test --workspace --locked", "exit": 0, "duration_s": 207.505, "suites": 61, "passed": 531, "failed": 0, "ignored": 3, "log": "workspace-tests.log"}
+    ]
+  },
+  "probe": {
+    "source": "probe/src/main.rs",
+    "manifest": "probe/Cargo.toml",
+    "lock": "probe/Cargo.lock",
+    "raw_log": "probe-run.log",
+    "structured_results": "probe-results.json",
+    "command": "cargo run --offline --quiet",
+    "exit": 0,
+    "target_dir": "D:\\layertrace-phase13-probe-target",
+    "public_api_only": true,
+    "cases_total": 15,
+    "confirmed_findings_reproduced": ["P13-01", "P13-02", "P13-03", "P13-04", "P13-05", "P13-06"]
+  },
+  "lint": {
+    "command": "cargo clippy -p layertrace-detection --all-targets --locked",
+    "exit": 0,
+    "duration_s": 25.313,
+    "log": "clippy.log",
+    "notes": "exit 0; one pre-existing style warning (int_plus_one in stage1_residual_hardening test); no new warnings treated as findings"
+  },
+  "findings_summary": {
+    "verdict": "REVIEW BLOCKED",
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 1,
+    "info": 1,
+    "total": 7,
+    "blocking_findings": ["P13-01", "P13-02"],
+    "gate_result": {
+      "no_unresolved_high": false,
+      "no_critical_trust_boundary_bypass": false,
+      "no_false_successful_evaluation_state": false,
+      "remaining_limitations_bounded_documented": true
+    },
+    "findings_file": "findings.json",
+    "claims_audit_file": "claims-audit.csv"
+  },
+  "phase2_authorized": false,
+  "evidence_manifest": {
+    "file": "manifest.sha256",
+    "entries": 22,
+    "note": "Covers all files in this review directory except manifest.sha256 itself, including integrity-report.json and final-source-hashes.txt; generated after final-source-hashes.txt. docs/V0.4.0_PHASE1.3_INDEPENDENT_REVIEW.md is byte-identical to V040_PHASE13_INDEPENDENT_REVIEW.md and covered by final-source-hashes.txt."
+  },
+  "final_git_state_file": "final-git-state.txt",
+  "final_source_hashes_file": "final-source-hashes.txt"
+}

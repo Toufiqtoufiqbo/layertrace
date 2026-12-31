@@ -1,0 +1,4 @@
+detection | exit=0 | dur=35.713s | log=detection-tests.log
+stage1-hardening | exit=0 | dur=7.123s | log=stage1-hardening-tests.log
+similarity | exit=0 | dur=57.741s | log=similarity-tests.log
+workspace | exit=0 | dur=207.505s | log=workspace-tests.log
