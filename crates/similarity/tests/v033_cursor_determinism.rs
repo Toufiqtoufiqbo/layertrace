@@ -294,8 +294,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
         matches!(wrong_score, SimilarityError::InvalidCursor(_)),
         "{wrong_score:?}"
     );
-    let mut different_limits = SimilarityLimits::default();
-    different_limits.max_candidate_pairs = 7;
+    let different_limits = SimilarityLimits {
+        max_candidate_pairs: 7,
+        ..Default::default()
+    };
     let wrong_limits = search_corpus_page(
         &corpus,
         &different_limits,
@@ -308,8 +310,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
         "{wrong_limits:?}"
     );
     // Page size (max_results) is excluded from the query identity.
-    let mut page_only_limits = SimilarityLimits::default();
-    page_only_limits.max_results = 9;
+    let page_only_limits = SimilarityLimits {
+        max_results: 9,
+        ..Default::default()
+    };
     let accepted = run(
         &corpus,
         &page_only_limits,
@@ -589,8 +593,10 @@ fn cursor_resumes_across_candidate_batches_and_replay_roundtrips() {
     let workspace = tempfile::tempdir().expect("tempdir");
     let corpus = workspace.path().join("corpus");
     copy_fixture_subset(&corpus, &SUBSET);
-    let mut batched = SimilarityLimits::default();
-    batched.max_candidate_pairs = 3;
+    let batched = SimilarityLimits {
+        max_candidate_pairs: 3,
+        ..Default::default()
+    };
     let default_limits = SimilarityLimits::default();
 
     // Reference single-batch INDEXED result with default limits.
@@ -600,7 +606,7 @@ fn cursor_resumes_across_candidate_batches_and_replay_roundtrips() {
         &CorpusSearchOptions::new(SearchMode::Indexed, 0.0, Some(1000)),
     );
     let candidate_count = reference.search.as_ref().unwrap().candidate_pairs_available;
-    assert!(candidate_count >= 6 && candidate_count <= 28);
+    assert!((6..=28).contains(&candidate_count));
     assert_eq!(reference.matches.len(), candidate_count);
 
     let mut cursor: Option<String> = None;
@@ -1466,5 +1472,5 @@ fn cursor_and_snapshot_reject_filter_and_fingerprint_version_mismatch() {
     )
     .unwrap_err();
     assert!(matches!(error, SimilarityError::InvalidCursor(_)));
-    let _ = validate_corpus_result(&created).unwrap();
+    validate_corpus_result(&created).unwrap();
 }

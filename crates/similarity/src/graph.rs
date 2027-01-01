@@ -35,9 +35,7 @@ fn bounded(value: &str, max: usize) -> String {
     bound_string(value, max).0
 }
 
-fn canonical_order<'a>(
-    comparison: &'a PairwiseComparison,
-) -> (&'a ArtifactIdentity, &'a ArtifactIdentity) {
+fn canonical_order(comparison: &PairwiseComparison) -> (&ArtifactIdentity, &ArtifactIdentity) {
     let a = &comparison.artifact_a;
     let b = &comparison.artifact_b;
     if (a.sha256.as_str(), a.path.as_str()) <= (b.sha256.as_str(), b.path.as_str()) {

@@ -148,7 +148,7 @@ fn eq_bool_and_not_eq_matrix() {
         "LT-INTEGRITY-0204",
         vec![BinaryFormat::Pe],
         vec!["pe.alignment_relation_inconsistent"],
-        Condition::not(eq_bool("pe.alignment_relation_inconsistent", true)),
+        Condition::negate(eq_bool("pe.alignment_relation_inconsistent", true)),
     );
     let feature = "pe.alignment_relation_inconsistent";
 

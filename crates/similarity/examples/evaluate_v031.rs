@@ -31,7 +31,6 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 const THRESHOLD: f64 = 0.75;
-const V030_FIXTURE_REL: &str = "artifact/v0.3.0-similarity-engine";
 const V030_ARTIFACT_REL: &str = "artifacts/v0.3.0-similarity-engine";
 
 #[derive(Debug, Clone, Deserialize)]
@@ -43,10 +42,14 @@ struct Sample {
     source_kind: String,
     source_version: String,
     format_expected: String,
+    // Manifest schema field, kept for completeness of the dataset record.
+    #[allow(dead_code)]
     architecture_expected: String,
     storage_relative_path: String,
     sha256: String,
     size_bytes: u64,
+    // Manifest schema field, kept for completeness of the dataset record.
+    #[allow(dead_code)]
     license: String,
     compiler_toolchain: String,
 }
@@ -129,13 +132,7 @@ fn toolchain_family(sample: &Sample) -> &'static str {
             }
         }
         "debian_official_package_member" => "debian_gnu_linux_elf",
-        "local_installed_open_source_binary" => {
-            if sample.compiler_toolchain.contains("MSYS2") {
-                "mingw_pe"
-            } else {
-                "mingw_pe"
-            }
-        }
+        "local_installed_open_source_binary" => "mingw_pe",
         "controlled_build" => "mingw_pe",
         _ => "unknown",
     }
@@ -164,7 +161,7 @@ fn round6(value: f64) -> f64 {
     ((value * 1_000_000.0).round() / 1_000_000.0).clamp(0.0, 1.0)
 }
 
-fn weighted_average_precision(pos_scores: &[f64], neg_scores: &mut Vec<f64>) -> Option<f64> {
+fn weighted_average_precision(pos_scores: &[f64], neg_scores: &mut [f64]) -> Option<f64> {
     if pos_scores.is_empty() || neg_scores.is_empty() {
         return None;
     }
@@ -994,8 +991,10 @@ fn run_candidate(manifest: &Path, corpus_root: &Path, artifacts: &Path) {
 
     // Cap behavior test: max_candidate_pairs = 50, displayed limit 5.
     let cap = 50usize;
-    let mut capped_limits = SimilarityLimits::default();
-    capped_limits.max_candidate_pairs = cap;
+    let capped_limits = SimilarityLimits {
+        max_candidate_pairs: cap,
+        ..Default::default()
+    };
     let capped_result =
         search_corpus(&samples_dir, &capped_limits, 0.0, Some(5)).expect("capped search");
     validate_corpus_result(&capped_result).expect("capped result validates");
@@ -1932,8 +1931,10 @@ fn run_content(_manifest: &Path, _corpus_root: &Path, artifacts: &Path) {
     let larger_pe = pe_single_section(larger_data);
     let fp1 = fingerprint_bytes(&larger_pe, "a.exe", &limits).expect("fp1");
     let fp2 = fingerprint_bytes(&larger_pe, "a.exe", &limits).expect("fp2");
-    let mut limit64 = SimilarityLimits::default();
-    limit64.max_content_chunks = 64;
+    let limit64 = SimilarityLimits {
+        max_content_chunks: 64,
+        ..Default::default()
+    };
     let fp64 = fingerprint_bytes(&larger_pe, "a.exe", &limit64).expect("fp64");
     let subset_ok = fp64.normalized.content_chunks.len() == 64
         && fp64.normalized.content_chunks
@@ -2158,9 +2159,6 @@ fn u32_le(bytes: &[u8], offset: usize) -> u32 {
 }
 fn put_u32(bytes: &mut [u8], offset: usize, value: u32) {
     bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
-}
-fn put_u64(bytes: &mut [u8], offset: usize, value: u64) {
-    bytes[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
 }
 
 fn pe_optional_and_table(bytes: &[u8]) -> (usize, usize) {
@@ -3240,11 +3238,12 @@ fn run_graph(manifest: &Path, corpus_root: &Path, artifacts: &Path) {
         .find(|d| d.sample.sample_id == "controlled_os")
         .expect("b");
     let cmp = compare_fingerprints(&a.fingerprint, &b.fingerprint, &limits);
+    let cmp_rebuilt = compare_fingerprints(&a.fingerprint, &b.fingerprint, &limits);
     let g1 = build_comparison_graph(&cmp, &graph_limits).expect("g1");
     let g2 = build_comparison_graph(&cmp, &graph_limits).expect("g2");
     results.push(json!({
         "label": "semantic_duplication_check",
-        "same_comparison_id": cmp.comparison_id == cmp.comparison_id,
+        "same_comparison_id": cmp.comparison_id == cmp_rebuilt.comparison_id,
         "graphs_identical": g1 == g2,
         "graph_id": g1.graph_id,
         "evidence_node_count": g1.nodes.iter().filter(|n| matches!(n.payload, NodePayload::Evidence(_))).count(),
@@ -3350,8 +3349,10 @@ fn run_bench(manifest: &Path, corpus_root: &Path, artifacts: &Path) {
 
     // 4. Full search_corpus timing on real dataset with generous timeout (default timeout tested separately).
     let samples_dir = corpus_root.join("samples");
-    let mut bench_limits = SimilarityLimits::default();
-    bench_limits.timeout_ms = 600_000;
+    let bench_limits = SimilarityLimits {
+        timeout_ms: 600_000,
+        ..Default::default()
+    };
     let search_start = Instant::now();
     let search_result =
         search_corpus(&samples_dir, &bench_limits, 0.5, Some(50)).expect("bench search");
@@ -3459,14 +3460,18 @@ fn run_bench(manifest: &Path, corpus_root: &Path, artifacts: &Path) {
     });
 
     // 8. Resource-limit behavior on real dataset.
-    let mut timeout_limits = SimilarityLimits::default();
-    timeout_limits.timeout_ms = 1;
+    let timeout_limits = SimilarityLimits {
+        timeout_ms: 1,
+        ..Default::default()
+    };
     let timeout_error = match search_corpus(&samples_dir, &timeout_limits, 0.5, Some(5)) {
         Ok(_) => json!({"timed_out": false}),
         Err(error) => json!({"timed_out": true, "code": error.code(), "error": error.to_string()}),
     };
-    let mut small_file_limits = SimilarityLimits::default();
-    small_file_limits.max_file_size = 1024;
+    let small_file_limits = SimilarityLimits {
+        max_file_size: 1024,
+        ..Default::default()
+    };
     let oversized_fp = {
         let sample = fingerprints
             .iter()
@@ -3479,21 +3484,27 @@ fn run_bench(manifest: &Path, corpus_root: &Path, artifacts: &Path) {
             }
         }
     };
-    let mut total_limits = SimilarityLimits::default();
-    total_limits.max_file_size = 1024 * 1024;
-    total_limits.max_total_bytes = 1024 * 1024;
+    let total_limits = SimilarityLimits {
+        max_file_size: 1024 * 1024,
+        max_total_bytes: 1024 * 1024,
+        ..Default::default()
+    };
     let total_error = match search_corpus(&samples_dir, &total_limits, 0.5, Some(5)) {
         Ok(_) => json!({"rejected": false}),
         Err(error) => json!({"rejected": true, "code": error.code(), "error": error.to_string()}),
     };
-    let mut max_files_limits = SimilarityLimits::default();
-    max_files_limits.max_files = 10;
+    let max_files_limits = SimilarityLimits {
+        max_files: 10,
+        ..Default::default()
+    };
     let max_files_error = match search_corpus(&samples_dir, &max_files_limits, 0.5, Some(5)) {
         Ok(_) => json!({"rejected": false}),
         Err(error) => json!({"rejected": true, "code": error.code(), "error": error.to_string()}),
     };
-    let mut skip_large_limits = SimilarityLimits::default();
-    skip_large_limits.max_file_size = 1024;
+    let skip_large_limits = SimilarityLimits {
+        max_file_size: 1024,
+        ..Default::default()
+    };
     let skip_result =
         search_corpus(&samples_dir, &skip_large_limits, 0.5, Some(5)).expect("skip large search");
     let skip_summary = json!({

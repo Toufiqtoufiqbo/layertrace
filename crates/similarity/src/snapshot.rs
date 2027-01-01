@@ -1182,8 +1182,7 @@ impl<W: Write> Write for HashingWriter<W> {
         let projected = self.written.saturating_add(buf.len() as u64);
         if projected > self.payload_limit {
             self.limit_exceeded = true;
-            return Err(io::Error::new(
-                io::ErrorKind::Other,
+            return Err(io::Error::other(
                 "snapshot payload exceeds configured size bound",
             ));
         }
@@ -1381,7 +1380,7 @@ pub(crate) fn write_snapshot_file(
             if error.is_io() {
                 return Err(SimilarityError::Io {
                     path: temp_path.display().to_string(),
-                    source: io::Error::new(io::ErrorKind::Other, error.to_string()),
+                    source: io::Error::other(error.to_string()),
                 });
             }
             return Err(SimilarityError::Json(error));

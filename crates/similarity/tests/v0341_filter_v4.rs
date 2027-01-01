@@ -271,7 +271,7 @@ fn f06_candidate_basis_filter_identity_and_exhaustive_metadata() {
         cenv.candidate_filter_version,
         "layertrace.candidate-filter.complete.v1"
     );
-    assert_eq!(cenv.complete_search, true);
+    assert!(cenv.complete_search);
     assert_eq!(cenv.exhaustive_search, Some(true));
     assert_eq!(cenv.candidate_work_units, 0);
 

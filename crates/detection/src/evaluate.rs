@@ -946,7 +946,7 @@ fn eval_condition_node(
         Condition::Not(child) => {
             let child_path = format!("{path}.not");
             match eval_condition_node(state, child, &child_path, results, errors) {
-                NodeOutcome::Truth(value) => NodeOutcome::Truth(value.not()),
+                NodeOutcome::Truth(value) => NodeOutcome::Truth(value.negate()),
                 NodeOutcome::NotEvaluated => NodeOutcome::NotEvaluated,
                 NodeOutcome::EvaluationFailed => NodeOutcome::EvaluationFailed,
             }

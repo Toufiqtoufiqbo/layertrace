@@ -246,7 +246,7 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         .search
         .as_ref()
         .and_then(|s| s.pagination.next_cursor.clone());
-    let mut create_record = record_run(
+    let create_record = record_run(
         "snapshot_create_page1_limit50",
         "First run with --snapshot: indexes the corpus and atomically writes the integrity-verified snapshot (CREATED).",
         started,

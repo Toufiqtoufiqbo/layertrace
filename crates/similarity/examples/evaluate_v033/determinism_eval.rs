@@ -544,12 +544,12 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
             "foreign snapshot dir handling unexpected: status={foreign_dir_status:?} preserved={original_preserved} files={snap_a_files:?}"
         ));
     }
-    if poisoned_error.as_deref() != Some("INVALID_SNAPSHOT") || !poison_preserved {
+    if poisoned_error != Some("INVALID_SNAPSHOT") || !poison_preserved {
         return Err(format!(
             "expected INVALID_SNAPSHOT for foreign payload at expected filename, got {poisoned_error:?}"
         ));
     }
-    if cross_root_cursor.as_deref() != Some("STALE_CURSOR") {
+    if cross_root_cursor != Some("STALE_CURSOR") {
         return Err(format!(
             "expected STALE_CURSOR for cross-root cursor, got {cross_root_cursor:?}"
         ));
@@ -734,9 +734,9 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
             "identical_entries_matches_snapshot_query_to_reference": restored_ok,
         },
     }));
-    if same_size_edit_snapshot_error.as_deref() != Some("STALE_SNAPSHOT")
-        || delete_snapshot_error.as_deref() != Some("STALE_SNAPSHOT")
-        || add_snapshot_error.as_deref() != Some("STALE_SNAPSHOT")
+    if same_size_edit_snapshot_error != Some("STALE_SNAPSHOT")
+        || delete_snapshot_error != Some("STALE_SNAPSHOT")
+        || add_snapshot_error != Some("STALE_SNAPSHOT")
         || !restored_ok
         || !edit_changed_matches
     {

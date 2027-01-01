@@ -25,7 +25,7 @@ impl TruthValue {
     }
 
     /// Strong Kleene negation.
-    pub fn not(self) -> Self {
+    pub fn negate(self) -> Self {
         match self {
             Self::True => Self::False,
             Self::False => Self::True,
@@ -82,9 +82,9 @@ mod tests {
 
     #[test]
     fn not_truth_table_all_rows() {
-        assert_eq!(True.not(), False);
-        assert_eq!(False.not(), True);
-        assert_eq!(Unknown.not(), Unknown);
+        assert_eq!(True.negate(), False);
+        assert_eq!(False.negate(), True);
+        assert_eq!(Unknown.negate(), Unknown);
     }
 
     #[test]
@@ -137,7 +137,7 @@ mod tests {
 
     #[test]
     fn unknown_never_becomes_false_under_not_or_unknown_combinations() {
-        assert_eq!(Unknown.not(), Unknown);
+        assert_eq!(Unknown.negate(), Unknown);
         assert_eq!(Unknown.and(True), Unknown);
         assert_eq!(Unknown.or(False), Unknown);
         assert_eq!(TruthValue::all([Unknown, True]), Unknown);

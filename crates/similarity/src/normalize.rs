@@ -41,10 +41,7 @@ pub fn normalize_name(value: &str, max_bytes: usize) -> String {
 /// Normalize an import library or dylib path: keep the basename, fold case.
 pub fn normalize_library(value: &str, max_bytes: usize) -> String {
     let trimmed = value.trim_matches(|c: char| c == '\0' || c.is_ascii_whitespace());
-    let base = trimmed
-        .rsplit(|c| c == '/' || c == '\\')
-        .next()
-        .unwrap_or(trimmed);
+    let base = trimmed.rsplit(['/', '\\']).next().unwrap_or(trimmed);
     let folded = base.to_ascii_lowercase();
     bound_string(&folded, max_bytes).0
 }

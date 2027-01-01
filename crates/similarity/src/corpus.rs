@@ -835,10 +835,11 @@ fn select_candidate_pairs_v3_impl<'a>(
                         .len()
                         .saturating_add(candidate_tokens[j].len())
                         .saturating_sub(shared as usize);
-                    if union > 0 && (shared as u64).saturating_mul(denominator) >= union as u64 {
-                        if !add_pair(&mut pairs, &mut truncated, i, j) {
-                            break 'jaccard;
-                        }
+                    if union > 0
+                        && (shared as u64).saturating_mul(denominator) >= union as u64
+                        && !add_pair(&mut pairs, &mut truncated, i, j)
+                    {
+                        break 'jaccard;
                     }
                 }
             }
@@ -1347,11 +1348,10 @@ fn select_candidate_pairs_v4_core(
             if union > 0
                 && (shared as u64).saturating_mul(CANDIDATE_TOKEN_JACCARD_DENOMINATOR)
                     >= union as u64
+                && !add_candidate_pair_v4(&mut pairs, formats, cap, &mut cap_truncated, i, j)
             {
-                if !add_candidate_pair_v4(&mut pairs, formats, cap, &mut cap_truncated, i, j) {
-                    cap_stop = true;
-                    break;
-                }
+                cap_stop = true;
+                break;
             }
         }
         if cap_stop {
@@ -1960,7 +1960,7 @@ struct FreshIndexOutcome {
 
 enum FreshFileOutcome {
     Indexed {
-        item: Indexed,
+        item: Box<Indexed>,
         read_bytes: u64,
     },
     Skipped {
@@ -2094,7 +2094,7 @@ fn index_corpus_fresh(
             let estimated = snapshot::estimate_snapshot_index_entry_bytes(&item);
             budget.charge("indexed_fingerprint_estimate", estimated)?;
             Ok(FreshFileOutcome::Indexed {
-                item,
+                item: Box::new(item),
                 read_bytes: read_len,
             })
         })();
@@ -2116,7 +2116,7 @@ fn index_corpus_fresh(
                         indexed_index: Some(indexed_index),
                     });
                 }
-                indexed.push(item);
+                indexed.push(*item);
             }
             FreshFileOutcome::Skipped {
                 reason,
@@ -2514,10 +2514,9 @@ fn execute_search_page(
         fingerprinted_files = fresh.fingerprinted_files;
         fingerprint_bytes_read = fresh.fingerprint_bytes_read;
         candidate_tokens_computed_files = fresh.candidate_tokens_computed_files;
-        if snapshot_context.is_some() && snapshot_needs_write {
-            let (snapshot_options, corpus_key, target) = snapshot_context
-                .as_ref()
-                .expect("snapshot context exists when write is requested");
+        if let (Some((snapshot_options, corpus_key, target)), true) =
+            (snapshot_context.as_ref(), snapshot_needs_write)
+        {
             let snapshot_id = snapshot_identity(
                 &fresh.observations,
                 &fresh.indexed,
@@ -3536,7 +3535,7 @@ mod v0341_tests {
         let overflow = estimate_candidate_filter_work_parts(u64::MAX, u64::MAX, 4_096, u64::MAX);
         assert_eq!(overflow, u64::MAX);
         let overflow_pairs = estimate_candidate_filter_work_parts(1, 1, 4_096, u64::MAX);
-        assert_eq!(overflow_pairs, 1 * 4 + 1 + 1_024 + 48_000_000 + 4_096 * 16);
+        assert_eq!(overflow_pairs, 4 + 1 + 1_024 + 48_000_000 + 4_096 * 16);
     }
 
     #[test]
@@ -3901,8 +3900,10 @@ mod v0342_tests {
             ..SyntheticPeSpec::minimal(true)
         };
         fs::write(slow_corpus.join("slow.exe"), build_pe(&spec)).expect("write slow PE");
-        let mut tiny_timeout = SimilarityLimits::default();
-        tiny_timeout.timeout_ms = 1;
+        let tiny_timeout = SimilarityLimits {
+            timeout_ms: 1,
+            ..Default::default()
+        };
         let timeout_error = search_corpus_page_with_work_budget(
             &slow_corpus,
             &tiny_timeout,

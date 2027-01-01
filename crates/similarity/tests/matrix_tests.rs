@@ -152,10 +152,7 @@ fn metadata_only_changes_are_explained_and_structural_tokens_match() {
     let left = fp(&left_bytes, "meta-a.bin", &limits);
     let right = fp(&right_bytes, "meta-b.bin", &limits);
     assert_ne!(left.exact_identity.sha256, right.exact_identity.sha256);
-    assert_eq!(
-        left.raw_fingerprint_sha256 == right.raw_fingerprint_sha256,
-        false
-    );
+    assert!(!(left.raw_fingerprint_sha256 == right.raw_fingerprint_sha256));
     assert_eq!(
         left.normalized_fingerprint_sha256,
         right.normalized_fingerprint_sha256
@@ -263,7 +260,7 @@ fn similar_sections_reordered_sections_and_imports_are_explainable() {
     let imports = named_component(&comparison, "imports_exports");
     let imports_score = imports.score.expect("imports_exports available");
     assert!(
-        imports_score >= 0.5 && imports_score < 1.0,
+        (0.5..1.0).contains(&imports_score),
         "imports {imports_score}"
     );
     assert!(
@@ -485,12 +482,14 @@ fn unusual_sizes_and_content_bounds_are_enforced() {
     let default_fp = fp(&large, "large.exe", &limits);
     validate_fingerprint(&default_fp).expect("large fingerprint validates");
     assert!(large.len() > 300_000);
-    assert_eq!(default_fp.normalized.content_bytes_sampled > 200_000, true);
+    assert!(default_fp.normalized.content_bytes_sampled > 200_000);
     assert!(!default_fp.normalized.content_truncated);
 
-    let mut small = SimilarityLimits::default();
-    small.max_content_bytes_per_file = 4096;
-    small.max_content_chunks = 8;
+    let small = SimilarityLimits {
+        max_content_bytes_per_file: 4096,
+        max_content_chunks: 8,
+        ..Default::default()
+    };
     let bounded = fp(&large, "large.exe", &small);
     assert_eq!(bounded.normalized.content_bytes_sampled, 4096);
     assert!(bounded.normalized.content_chunks.len() <= 8);
@@ -499,8 +498,10 @@ fn unusual_sizes_and_content_bounds_are_enforced() {
         bounded.normalized.content_chunks_total >= bounded.normalized.content_chunks.len() as u64
     );
 
-    let mut tiny_chunks = SimilarityLimits::default();
-    tiny_chunks.max_content_chunks = 1;
+    let tiny_chunks = SimilarityLimits {
+        max_content_chunks: 1,
+        ..Default::default()
+    };
     let one = fp(&pe_baseline(1), "pe.exe", &tiny_chunks);
     assert_eq!(one.normalized.content_chunks.len(), 1);
     assert!(one.normalized.content_truncated);
@@ -669,8 +670,10 @@ fn false_positive_probes_expose_shallow_overlap() {
 fn limit_args_reject_file_above_max_file_size() {
     let limits = limits();
     let bytes = pe_baseline(1);
-    let mut small = SimilarityLimits::default();
-    small.max_file_size = 64;
+    let small = SimilarityLimits {
+        max_file_size: 64,
+        ..Default::default()
+    };
     let error = fingerprint_bytes(&bytes, "too-large.exe", &small)
         .expect_err("file over max_file_size must be rejected");
     assert!(matches!(error, SimilarityError::InputTooLarge { .. }));

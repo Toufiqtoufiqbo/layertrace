@@ -207,9 +207,10 @@ impl OsJob {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(windows)]
     use super::*;
-    use std::process::Stdio;
 
+    #[cfg(windows)]
     fn limits(timeout: Duration) -> SupervisorLimits {
         SupervisorLimits {
             timeout,

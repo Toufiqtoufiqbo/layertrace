@@ -1014,16 +1014,14 @@ pub fn validate_comparison(comparison: &PairwiseComparison) -> Result<(), Simila
                     .to_string(),
             ));
         }
-        for entry in [&cov.a, &cov.b] {
-            if let Some(coverage) = entry {
-                if coverage.bytes_examined > coverage.bytes_available
-                    || coverage.unexamined_ranges.len()
-                        > crate::fingerprint::MAX_UNEXAMINED_RANGES_RETAINED
-                {
-                    return Err(SimilarityError::InvalidResult(
-                        "comparison content_coverage entry exceeds bounds".to_string(),
-                    ));
-                }
+        for coverage in [&cov.a, &cov.b].into_iter().flatten() {
+            if coverage.bytes_examined > coverage.bytes_available
+                || coverage.unexamined_ranges.len()
+                    > crate::fingerprint::MAX_UNEXAMINED_RANGES_RETAINED
+            {
+                return Err(SimilarityError::InvalidResult(
+                    "comparison content_coverage entry exceeds bounds".to_string(),
+                ));
             }
         }
     }

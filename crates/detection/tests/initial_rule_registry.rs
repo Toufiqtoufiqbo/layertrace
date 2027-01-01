@@ -330,7 +330,7 @@ fn rule1_condition_semantics_when_active_for_test() {
             AvailabilityReason::HeaderUnparsed,
         )
         .expect("unknown");
-    let outcome = run_active(rule, &custom_id_for_rule(rule), &unknown);
+    let outcome = run_active(rule, custom_id_for_rule(rule), &unknown);
     assert_eq!(outcome.findings()[0].status(), FindingStatus::Indeterminate);
     assert_eq!(
         outcome.findings()[0].availability_reasons(),
@@ -339,7 +339,7 @@ fn rule1_condition_semantics_when_active_for_test() {
 
     let macho = context("MACH_O");
     assert_eq!(
-        run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(),
+        run_active(rule, custom_id_for_rule(rule), &macho).findings()[0].status(),
         FindingStatus::NotApplicable
     );
 }
@@ -358,7 +358,7 @@ fn rule2_condition_semantics_when_active_for_test() {
             FeatureValue::Bool(value),
         )
         .expect("align");
-        let outcome = run_active(rule, &custom_id_for_rule(rule), &ctx);
+        let outcome = run_active(rule, custom_id_for_rule(rule), &ctx);
         assert_eq!(outcome.findings()[0].status(), expected);
     }
     let mut unknown = context("PE");
@@ -369,7 +369,7 @@ fn rule2_condition_semantics_when_active_for_test() {
         )
         .expect("unknown");
     assert_eq!(
-        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        run_active(rule, custom_id_for_rule(rule), &unknown).findings()[0].status(),
         FindingStatus::Indeterminate
     );
     let elf = context("ELF");
@@ -403,7 +403,7 @@ fn rule3_condition_semantics_when_active_for_test() {
         )
         .expect("status");
         assert_eq!(
-            run_active(rule, &custom_id_for_rule(rule), &ctx).findings()[0].status(),
+            run_active(rule, custom_id_for_rule(rule), &ctx).findings()[0].status(),
             FindingStatus::NoMatch
         );
     }
@@ -416,7 +416,7 @@ fn rule3_condition_semantics_when_active_for_test() {
         )
         .expect("unknown");
     assert_eq!(
-        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        run_active(rule, custom_id_for_rule(rule), &unknown).findings()[0].status(),
         FindingStatus::Indeterminate
     );
     let elf = context("ELF");
@@ -461,13 +461,13 @@ fn rule4_condition_semantics_when_active_for_test() {
         )
         .expect("unknown");
     assert_eq!(
-        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        run_active(rule, custom_id_for_rule(rule), &unknown).findings()[0].status(),
         FindingStatus::Indeterminate
     );
 
     let macho = context("MACH_O");
     assert_eq!(
-        run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(),
+        run_active(rule, custom_id_for_rule(rule), &macho).findings()[0].status(),
         FindingStatus::NotApplicable
     );
 }
@@ -499,7 +499,7 @@ fn rule5_condition_semantics_when_active_for_test() {
         .insert_unknown("macho.encrypted", AvailabilityReason::SilentPartialCap)
         .expect("unknown");
     assert_eq!(
-        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        run_active(rule, custom_id_for_rule(rule), &unknown).findings()[0].status(),
         FindingStatus::Indeterminate
     );
 

@@ -10,7 +10,7 @@ use std::time::Instant;
 use layertrace_core::sha256_hex;
 use layertrace_similarity::{
     CorpusSearchOptions, CorpusSearchResult, SearchMode, SimilarityLimits, SnapshotOptions,
-    encode_cursor, search_corpus_page, validate_corpus_result,
+    search_corpus_page, validate_corpus_result,
 };
 use serde::Serialize;
 use serde_json::json;
@@ -123,7 +123,7 @@ pub fn paginate(
     let mut sequence: Vec<MatchSig> = Vec::new();
     let mut statuses: BTreeMap<String, usize> = BTreeMap::new();
     let mut first_result: Option<CorpusSearchResult> = None;
-    let mut final_result: Option<CorpusSearchResult> = None;
+    let mut final_result: Option<CorpusSearchResult>;
     let mut total_wall_ms = 0.0f64;
     let mut snapshot_id = String::new();
     let mut query_id = String::new();
@@ -263,18 +263,32 @@ pub struct ChainChecks {
     pub ranks_correct: bool,
 }
 
-pub fn chain_report(
-    corpus_label: &str,
-    root: &Path,
-    mode: SearchMode,
-    min_score: f64,
-    page_size: usize,
-    outcome: &ChainOutcome,
-    expected_sequence: &[MatchSig],
-    direct_by_key: &BTreeMap<String, (String, i64, bool)>,
-    snapshot_enabled: bool,
-    snapshot_dir: Option<&Path>,
-) -> Result<(serde_json::Value, ChainChecks), String> {
+pub struct ChainReportArgs<'a> {
+    pub corpus_label: &'a str,
+    pub root: &'a Path,
+    pub mode: SearchMode,
+    pub min_score: f64,
+    pub page_size: usize,
+    pub outcome: &'a ChainOutcome,
+    pub expected_sequence: &'a [MatchSig],
+    pub direct_by_key: &'a BTreeMap<String, (String, i64, bool)>,
+    pub snapshot_enabled: bool,
+    pub snapshot_dir: Option<&'a Path>,
+}
+
+pub fn chain_report(args: ChainReportArgs<'_>) -> Result<(serde_json::Value, ChainChecks), String> {
+    let ChainReportArgs {
+        corpus_label,
+        root,
+        mode,
+        min_score,
+        page_size,
+        outcome,
+        expected_sequence,
+        direct_by_key,
+        snapshot_enabled,
+        snapshot_dir,
+    } = args;
     let unique: BTreeSet<String> = outcome.sequence.iter().map(MatchSig::key).collect();
     let duplicates = outcome.sequence.len().saturating_sub(unique.len());
     let expected_set: BTreeSet<String> = expected_sequence.iter().map(MatchSig::key).collect();
@@ -529,18 +543,18 @@ pub fn run(samples: &str, artifacts_dir: &str, snapshot_work: &str) -> Result<()
             } else {
                 &expected_indexed
             };
-            let (mut report, checks) = chain_report(
-                "real_v031_documented_corpus",
+            let (mut report, checks) = chain_report(ChainReportArgs {
+                corpus_label: "real_v031_documented_corpus",
                 root,
                 mode,
-                0.0,
+                min_score: 0.0,
                 page_size,
-                &outcome,
-                expected,
-                &direct_by_key,
-                true,
-                Some(snap_dir),
-            )?;
+                outcome: &outcome,
+                expected_sequence: expected,
+                direct_by_key: &direct_by_key,
+                snapshot_enabled: true,
+                snapshot_dir: Some(snap_dir),
+            })?;
             let checks_ok = checks.all_match_keys_unique
                 && checks.sequence_equals_expected_order
                 && checks.unique_pair_set_equals_expected

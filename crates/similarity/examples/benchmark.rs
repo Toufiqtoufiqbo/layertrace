@@ -7,7 +7,7 @@
 //! is executed and no network is used.
 
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::time::Instant;
 
 use layertrace_similarity::synthetic::{
@@ -200,7 +200,7 @@ fn main() {
         )];
         build_pe(&spec)
     };
-    right_bytes.truncate(0);
+    right_bytes.clear();
     right_bytes.extend_from_slice(&right_bytes_actual);
     let left_fp = fingerprint_bytes(&left_bytes, "left.exe", &limits).expect("left");
     let right_fp = fingerprint_bytes(&right_bytes, "right.exe", &limits).expect("right");

@@ -647,7 +647,7 @@ impl Condition {
         Self::Any(children)
     }
 
-    pub fn not(child: Condition) -> Self {
+    pub fn negate(child: Condition) -> Self {
         Self::Not(Box::new(child))
     }
 

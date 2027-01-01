@@ -10,6 +10,7 @@ use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
+#[cfg(windows)]
 use base64::Engine;
 use layertrace_core::from_hex;
 use layertrace_reporting::signing::{

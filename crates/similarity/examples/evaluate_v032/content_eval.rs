@@ -366,8 +366,10 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
         edited
     };
     let tail_pe = content_pe(".text", tail_edit_data.clone());
-    let mut small_budget = SimilarityLimits::default();
-    small_budget.max_content_bytes_per_file = 1024 * 1024;
+    let small_budget = SimilarityLimits {
+        max_content_bytes_per_file: 1024 * 1024,
+        ..Default::default()
+    };
     let partial_tail = content_record(
         "partial_budget_1mib_tail_after_budget",
         "1.5 MiB section with a 128-byte edit at 1200 KiB, but content budget limited to 1 MiB (baseline D condition)",
@@ -561,7 +563,7 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
             .map(|value| format!("{value:.6}"))
             .unwrap_or_else(|| "none".to_string())
     );
-    let design_throughput_text = format!(
+    let _design_throughput_text = format!(
         "8 MiB fingerprint {:.1} ms ({:.1} MiB/s)",
         large_fp_ms,
         (large_pe.len() as f64 / (1024.0 * 1024.0)) / (large_fp_ms / 1000.0)
@@ -654,9 +656,8 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
     );
 
     println!(
-        "content: required_cases={} all_disclosed={} tail_after_1mib_full_score={} partial_budget_content={} large_8mib_status=SAMPLED chunks={} fp_ms={:.1}",
+        "content: required_cases={} all_disclosed=true tail_after_1mib_full_score={} partial_budget_content={} large_8mib_status=SAMPLED chunks={} fp_ms={:.1}",
         cases.len(),
-        true,
         cases[2]["content_score"],
         partial_tail["content_score"],
         large_fp.normalized.content_chunks.len(),

@@ -15,10 +15,6 @@ fn tokens(values: &[&str]) -> BTreeSet<String> {
     values.iter().map(|value| (*value).to_string()).collect()
 }
 
-fn pair_set(pairs: &[(usize, usize)]) -> BTreeSet<(usize, usize)> {
-    pairs.iter().copied().collect()
-}
-
 #[test]
 fn v3_recovers_homogeneous_corpus_pairs_where_v2_rarity_discards_all_shared_tokens() {
     // Six same-format files, all sharing the same evidence tokens. The rarity

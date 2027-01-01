@@ -18,28 +18,45 @@ fn compatibility() -> RuleCompatibility {
     RuleCompatibility::current()
 }
 
-fn rule(
-    id: &str,
+struct RuleArgs<'a> {
+    id: &'a str,
     version: u32,
-    name: &str,
-    description: &str,
+    name: &'a str,
+    description: &'a str,
     formats: Vec<BinaryFormat>,
-    required: Vec<&str>,
-    condition: Condition,
+    required: Vec<&'a str>,
+    condition: Option<Condition>,
     status: RuleStatus,
-) -> RuleSpec {
+}
+
+impl Default for RuleArgs<'_> {
+    fn default() -> Self {
+        Self {
+            id: "LT-INTEGRITY-9001",
+            version: 1,
+            name: "name",
+            description: "description",
+            formats: vec![BinaryFormat::Pe],
+            required: vec!["artifact.format"],
+            condition: None,
+            status: RuleStatus::Active,
+        }
+    }
+}
+
+fn rule(args: RuleArgs<'_>) -> RuleSpec {
     RuleSpec::new(
-        RuleId::new(id),
-        version,
-        name,
-        description,
+        RuleId::new(args.id),
+        args.version,
+        args.name,
+        args.description,
         RuleCategory::FormatIntegrity,
-        formats,
-        required.into_iter().map(key).collect(),
-        condition,
+        args.formats,
+        args.required.into_iter().map(key).collect(),
+        args.condition.expect("test rule condition"),
         Severity::Info,
         FindingClass::StructuralObservation,
-        status,
+        args.status,
         provenance(),
         compatibility(),
     )
@@ -87,16 +104,13 @@ fn invalid_rule_ids_are_rejected() {
         "lt-TEST-0001",
         "LT-123-0001",
     ] {
-        let spec = rule(
-            bad,
-            1,
-            "name",
-            "description",
-            vec![BinaryFormat::Pe],
-            vec!["artifact.format"],
-            eq_enum("artifact.format", "PE"),
-            RuleStatus::Active,
-        );
+        let spec = rule(RuleArgs {
+            id: bad,
+            formats: vec![BinaryFormat::Pe],
+            required: vec!["artifact.format"],
+            condition: Some(eq_enum("artifact.format", "PE")),
+            ..Default::default()
+        });
         let issues = validate_rule_spec(&spec, &catalog, &limits);
         assert!(
             issues
@@ -138,16 +152,13 @@ fn duplicate_rule_ids_are_rejected() {
 fn invalid_version_missing_name_and_description_are_rejected() {
     let catalog = FeatureCatalog::mvp();
     let limits = DetectionLimits::provisional_default();
-    let base = rule(
-        "LT-INTEGRITY-9002",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format"],
-        eq_enum("artifact.format", "PE"),
-        RuleStatus::Active,
-    );
+    let base = rule(RuleArgs {
+        id: "LT-INTEGRITY-9002",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format"],
+        condition: Some(eq_enum("artifact.format", "PE")),
+        ..Default::default()
+    });
     let zero_version = RuleSpec::new(
         RuleId::new("LT-INTEGRITY-9002"),
         0,
@@ -169,31 +180,27 @@ fn invalid_version_missing_name_and_description_are_rejected() {
             .any(|i| i.code() == RuleValidationCode::InvalidRuleVersion)
     );
 
-    let empty_name = rule(
-        "LT-INTEGRITY-9002",
-        1,
-        "   ",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format"],
-        eq_enum("artifact.format", "PE"),
-        RuleStatus::Active,
-    );
+    let empty_name = rule(RuleArgs {
+        id: "LT-INTEGRITY-9002",
+        name: "   ",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format"],
+        condition: Some(eq_enum("artifact.format", "PE")),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&empty_name, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::EmptyName)
     );
-    let empty_desc = rule(
-        "LT-INTEGRITY-9002",
-        1,
-        "name",
-        "",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format"],
-        eq_enum("artifact.format", "PE"),
-        RuleStatus::Active,
-    );
+    let empty_desc = rule(RuleArgs {
+        id: "LT-INTEGRITY-9002",
+        description: "",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format"],
+        condition: Some(eq_enum("artifact.format", "PE")),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&empty_desc, &catalog, &limits)
             .iter()
@@ -216,16 +223,13 @@ fn empty_conditions_and_empty_all_any_are_rejected() {
     let catalog = FeatureCatalog::mvp();
     let limits = DetectionLimits::provisional_default();
     for condition in [Condition::All(vec![]), Condition::Any(vec![])] {
-        let spec = rule(
-            "LT-INTEGRITY-0003",
-            1,
-            "name",
-            "description",
-            vec![BinaryFormat::Pe],
-            vec!["artifact.format"],
-            condition,
-            RuleStatus::Active,
-        );
+        let spec = rule(RuleArgs {
+            id: "LT-INTEGRITY-0003",
+            formats: vec![BinaryFormat::Pe],
+            required: vec!["artifact.format"],
+            condition: Some(condition),
+            ..Default::default()
+        });
         assert!(
             validate_rule_spec(&spec, &catalog, &limits)
                 .iter()
@@ -238,49 +242,40 @@ fn empty_conditions_and_empty_all_any_are_rejected() {
 fn unsupported_and_missing_formats_are_rejected() {
     let catalog = FeatureCatalog::mvp();
     let limits = DetectionLimits::provisional_default();
-    let empty_formats = rule(
-        "LT-INTEGRITY-0004",
-        1,
-        "name",
-        "description",
-        vec![],
-        vec!["artifact.format"],
-        eq_enum("artifact.format", "PE"),
-        RuleStatus::Active,
-    );
+    let empty_formats = rule(RuleArgs {
+        id: "LT-INTEGRITY-0004",
+        formats: vec![],
+        required: vec!["artifact.format"],
+        condition: Some(eq_enum("artifact.format", "PE")),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&empty_formats, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::EmptySupportedFormats)
     );
-    let none_format = rule(
-        "LT-INTEGRITY-0004",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::None],
-        vec!["artifact.format"],
-        eq_enum("artifact.format", "PE"),
-        RuleStatus::Active,
-    );
+    let none_format = rule(RuleArgs {
+        id: "LT-INTEGRITY-0004",
+        formats: vec![BinaryFormat::None],
+        required: vec!["artifact.format"],
+        condition: Some(eq_enum("artifact.format", "PE")),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&none_format, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::UnsupportedFormat)
     );
-    let format_mismatch = rule(
-        "LT-INTEGRITY-0004",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Elf],
-        vec!["artifact.format", "pe.alignment_relation_inconsistent"],
-        Condition::all(vec![
+    let format_mismatch = rule(RuleArgs {
+        id: "LT-INTEGRITY-0004",
+        formats: vec![BinaryFormat::Elf],
+        required: vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        condition: Some(Condition::all(vec![
             eq_enum("artifact.format", "ELF"),
             eq_bool("pe.alignment_relation_inconsistent", true),
-        ]),
-        RuleStatus::Active,
-    );
+        ])),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&format_mismatch, &catalog, &limits)
             .iter()
@@ -292,16 +287,13 @@ fn unsupported_and_missing_formats_are_rejected() {
 fn unknown_and_empty_required_features_are_rejected() {
     let catalog = FeatureCatalog::mvp();
     let limits = DetectionLimits::provisional_default();
-    let unknown = rule(
-        "LT-INTEGRITY-0005",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "unknown.feature"],
-        eq_enum("artifact.format", "PE"),
-        RuleStatus::Active,
-    );
+    let unknown = rule(RuleArgs {
+        id: "LT-INTEGRITY-0005",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "unknown.feature"],
+        condition: Some(eq_enum("artifact.format", "PE")),
+        ..Default::default()
+    });
     let issues = validate_rule_spec(&unknown, &catalog, &limits);
     assert!(
         issues
@@ -309,16 +301,13 @@ fn unknown_and_empty_required_features_are_rejected() {
             .any(|i| i.code() == RuleValidationCode::UnknownFeature)
     );
 
-    let condition_unknown = rule(
-        "LT-INTEGRITY-0005",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format"],
-        eq_bool("not.in.catalog", true),
-        RuleStatus::Active,
-    );
+    let condition_unknown = rule(RuleArgs {
+        id: "LT-INTEGRITY-0005",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format"],
+        condition: Some(eq_bool("not.in.catalog", true)),
+        ..Default::default()
+    });
     let issues = validate_rule_spec(&condition_unknown, &catalog, &limits);
     assert!(
         issues
@@ -326,16 +315,13 @@ fn unknown_and_empty_required_features_are_rejected() {
             .any(|i| i.code() == RuleValidationCode::UnknownFeature)
     );
 
-    let required_missing = rule(
-        "LT-INTEGRITY-0005",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "pe.alignment_relation_inconsistent"],
-        eq_enum("artifact.format", "PE"),
-        RuleStatus::Active,
-    );
+    let required_missing = rule(RuleArgs {
+        id: "LT-INTEGRITY-0005",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        condition: Some(eq_enum("artifact.format", "PE")),
+        ..Default::default()
+    });
     let issues = validate_rule_spec(&required_missing, &catalog, &limits);
     // pe.alignment_relation_inconsistent is simply unused; only empty/unknown is invalid.
     assert!(
@@ -344,16 +330,13 @@ fn unknown_and_empty_required_features_are_rejected() {
             .any(|i| i.code() == RuleValidationCode::UnknownFeature)
     );
 
-    let empty_features = rule(
-        "LT-INTEGRITY-0005",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec![],
-        Condition::all(vec![]),
-        RuleStatus::Active,
-    );
+    let empty_features = rule(RuleArgs {
+        id: "LT-INTEGRITY-0005",
+        formats: vec![BinaryFormat::Pe],
+        required: vec![],
+        condition: Some(Condition::all(vec![])),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&empty_features, &catalog, &limits)
             .iter()
@@ -428,16 +411,13 @@ fn invalid_operator_types_are_rejected() {
         } else {
             BinaryFormat::Pe
         };
-        let spec = rule(
-            &format!("LT-INTEGRITY-{:04}", 100 + index),
-            1,
-            "name",
-            "description",
-            vec![format],
-            required_by_feature(&feature),
-            condition,
-            RuleStatus::Active,
-        );
+        let spec = rule(RuleArgs {
+            id: &format!("LT-INTEGRITY-{:04}", 100 + index),
+            formats: vec![format],
+            required: required_by_feature(&feature),
+            condition: Some(condition),
+            ..Default::default()
+        });
         let issues = validate_rule_spec(&spec, &catalog, &limits);
         assert!(
             issues.iter().any(|i| matches!(
@@ -460,16 +440,13 @@ fn condition_count_and_depth_limits_are_enforced() {
         eq_bool("pe.alignment_relation_inconsistent", true),
         eq_bool("macho.encrypted", false),
     ]);
-    let spec = rule(
-        "LT-INTEGRITY-0006",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format"],
-        condition.clone(),
-        RuleStatus::Active,
-    );
+    let spec = rule(RuleArgs {
+        id: "LT-INTEGRITY-0006",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format"],
+        condition: Some(condition.clone()),
+        ..Default::default()
+    });
     let issues = validate_rule_spec(
         &spec,
         &catalog,
@@ -482,16 +459,13 @@ fn condition_count_and_depth_limits_are_enforced() {
     );
 
     let nested = Condition::all(vec![Condition::all(vec![eq_enum("artifact.format", "PE")])]);
-    let nested_spec = rule(
-        "LT-INTEGRITY-0006",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format"],
-        nested,
-        RuleStatus::Active,
-    );
+    let nested_spec = rule(RuleArgs {
+        id: "LT-INTEGRITY-0006",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format"],
+        condition: Some(nested),
+        ..Default::default()
+    });
     let issues = validate_rule_spec(
         &nested_spec,
         &catalog,
@@ -504,116 +478,98 @@ fn condition_count_and_depth_limits_are_enforced() {
     );
 
     // InSet on a bool feature with a Bool value is valid; wrong type is not.
-    let bool_in_set = rule(
-        "LT-INTEGRITY-0020",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "pe.alignment_relation_inconsistent"],
-        predicate(
+    let bool_in_set = rule(RuleArgs {
+        id: "LT-INTEGRITY-0020",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        condition: Some(predicate(
             "pe.alignment_relation_inconsistent",
             PredicateOperator::InSet,
             ExpectedValue::values(vec![FeatureValue::Bool(true), FeatureValue::Bool(false)]),
-        ),
-        RuleStatus::Active,
-    );
+        )),
+        ..Default::default()
+    });
     assert!(validate_rule_spec(&bool_in_set, &catalog, &limits).is_empty());
 
-    let duplicate_in_set = rule(
-        "LT-INTEGRITY-0021",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "pe.alignment_relation_inconsistent"],
-        predicate(
+    let duplicate_in_set = rule(RuleArgs {
+        id: "LT-INTEGRITY-0021",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        condition: Some(predicate(
             "pe.alignment_relation_inconsistent",
             PredicateOperator::InSet,
             ExpectedValue::values(vec![FeatureValue::Bool(true), FeatureValue::Bool(true)]),
-        ),
-        RuleStatus::Active,
-    );
+        )),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&duplicate_in_set, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::DuplicateValue)
     );
 
-    let empty_in_set = rule(
-        "LT-INTEGRITY-0022",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "pe.alignment_relation_inconsistent"],
-        predicate(
+    let empty_in_set = rule(RuleArgs {
+        id: "LT-INTEGRITY-0022",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        condition: Some(predicate(
             "pe.alignment_relation_inconsistent",
             PredicateOperator::InSet,
             ExpectedValue::values(vec![]),
-        ),
-        RuleStatus::Active,
-    );
+        )),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&empty_in_set, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::EmptyValueSet)
     );
 
-    let duplicate_string_set = rule(
-        "LT-INTEGRITY-0023",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "binary.parser_diagnostic_codes"],
-        predicate(
+    let duplicate_string_set = rule(RuleArgs {
+        id: "LT-INTEGRITY-0023",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "binary.parser_diagnostic_codes"],
+        condition: Some(predicate(
             "binary.parser_diagnostic_codes",
             PredicateOperator::SetContainsAny,
             ExpectedValue::strings(vec!["A".to_string(), "A".to_string()]),
-        ),
-        RuleStatus::Active,
-    );
+        )),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&duplicate_string_set, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::DuplicateString)
     );
 
-    let empty_string_list = rule(
-        "LT-INTEGRITY-0024",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "binary.parser_diagnostic_codes"],
-        predicate(
+    let empty_string_list = rule(RuleArgs {
+        id: "LT-INTEGRITY-0024",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "binary.parser_diagnostic_codes"],
+        condition: Some(predicate(
             "binary.parser_diagnostic_codes",
             PredicateOperator::SetContainsAny,
             ExpectedValue::strings(vec![]),
-        ),
-        RuleStatus::Active,
-    );
+        )),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&empty_string_list, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::EmptyStringList)
     );
 
-    let present_with_value = rule(
-        "LT-INTEGRITY-0025",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format"],
-        predicate(
+    let present_with_value = rule(RuleArgs {
+        id: "LT-INTEGRITY-0025",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format"],
+        condition: Some(predicate(
             "artifact.format",
             PredicateOperator::FeaturePresent,
             ExpectedValue::scalar(FeatureValue::Enum("PE".to_string())),
-        ),
-        RuleStatus::Active,
-    );
+        )),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&present_with_value, &catalog, &limits)
             .iter()
@@ -630,38 +586,32 @@ fn condition_count_and_depth_limits_are_enforced() {
 fn contradictory_definitions_are_rejected() {
     let catalog = FeatureCatalog::mvp();
     let limits = DetectionLimits::provisional_default();
-    let contradictory = rule(
-        "LT-INTEGRITY-0007",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "pe.alignment_relation_inconsistent"],
-        Condition::all(vec![
+    let contradictory = rule(RuleArgs {
+        id: "LT-INTEGRITY-0007",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        condition: Some(Condition::all(vec![
             eq_bool("pe.alignment_relation_inconsistent", true),
             eq_bool("pe.alignment_relation_inconsistent", false),
-        ]),
-        RuleStatus::Active,
-    );
+        ])),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&contradictory, &catalog, &limits)
             .iter()
             .any(|i| i.code() == RuleValidationCode::ContradictoryDefinition)
     );
 
-    let negated = rule(
-        "LT-INTEGRITY-0008",
-        1,
-        "name",
-        "description",
-        vec![BinaryFormat::Pe],
-        vec!["artifact.format", "pe.alignment_relation_inconsistent"],
-        Condition::all(vec![
+    let negated = rule(RuleArgs {
+        id: "LT-INTEGRITY-0008",
+        formats: vec![BinaryFormat::Pe],
+        required: vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        condition: Some(Condition::all(vec![
             eq_bool("pe.alignment_relation_inconsistent", true),
-            Condition::not(eq_bool("pe.alignment_relation_inconsistent", true)),
-        ]),
-        RuleStatus::Active,
-    );
+            Condition::negate(eq_bool("pe.alignment_relation_inconsistent", true)),
+        ])),
+        ..Default::default()
+    });
     assert!(
         validate_rule_spec(&negated, &catalog, &limits)
             .iter()

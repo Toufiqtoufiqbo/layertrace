@@ -5,16 +5,15 @@ use layertrace_investigation_graph::{
     GraphExport, GraphLimits, GraphSourceRecord, NodePayload, RelationshipType,
 };
 use layertrace_similarity::synthetic::{
-    SyntheticElfSection, SyntheticMachOSection, SyntheticPeSection, SyntheticPeSpec, build_elf64,
-    build_macho64, build_pe, elf_baseline, macho_baseline, patterned_bytes, pe_baseline,
-    pseudo_random_bytes,
+    SyntheticPeSection, SyntheticPeSpec, build_pe, elf_baseline, macho_baseline, patterned_bytes,
+    pe_baseline, pseudo_random_bytes,
 };
 use layertrace_similarity::{
     CorpusSearchOptions, CorpusSearchResult, FINGERPRINT_VERSION, LEGACY_FINGERPRINT_VERSION,
     PairwiseComparison, ResultDocument, SIMILARITY_ALGORITHM_VERSION, SearchMode, SimilarityError,
     availability_signature, build_comparison_graph, build_corpus_graph, compare_fingerprints,
-    fingerprint_bytes, format_score, parse_result_document, search_corpus_page,
-    validate_comparison, validate_corpus_result, validate_fingerprint,
+    fingerprint_bytes, parse_result_document, search_corpus_page, validate_comparison,
+    validate_corpus_result, validate_fingerprint,
 };
 
 fn pe_single(data: Vec<u8>) -> Vec<u8> {
@@ -23,10 +22,6 @@ fn pe_single(data: Vec<u8>) -> Vec<u8> {
     spec.imports = Vec::new();
     spec.exports = Vec::new();
     build_pe(&spec)
-}
-
-fn round6(value: f64) -> f64 {
-    ((value * 1_000_000.0).round() / 1_000_000.0).clamp(0.0, 1.0)
 }
 
 fn roc_auc(pos_scores: &[f64], neg_scores: &[f64]) -> Option<f64> {
@@ -516,8 +511,10 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
     );
 
     // Case 5: truncated/partial content coverage.
-    let mut small_budget = SimilarityLimits::default();
-    small_budget.max_content_bytes_per_file = 1024 * 1024;
+    let small_budget = SimilarityLimits {
+        max_content_bytes_per_file: 1024 * 1024,
+        ..Default::default()
+    };
     let large_data = pseudo_random_bytes(4101, 1536 * 1024);
     let large_a = pe_single(large_data.clone());
     let mut large_tail = large_data.clone();
@@ -879,12 +876,11 @@ fn graph_invariants(
         _ => true,
     });
     let exact_confirmed = graph.nodes.iter().all(|node| match &node.payload {
-        NodePayload::Evidence(evidence) if evidence.evidence_type == "SIMILARITY_COMPARISON" => {
-            if evidence.confidence == Confidence::Confirmed {
-                evidence.description.contains("exact_identity=true")
-            } else {
-                true
-            }
+        NodePayload::Evidence(evidence)
+            if evidence.evidence_type == "SIMILARITY_COMPARISON"
+                && evidence.confidence == Confidence::Confirmed =>
+        {
+            evidence.description.contains("exact_identity=true")
         }
         _ => true,
     });
@@ -1034,8 +1030,10 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     }));
 
     // Partial content coverage comparison graph.
-    let mut small = SimilarityLimits::default();
-    small.max_content_bytes_per_file = 1024 * 1024;
+    let small = SimilarityLimits {
+        max_content_bytes_per_file: 1024 * 1024,
+        ..Default::default()
+    };
     let large_data = pseudo_random_bytes(6101, 1536 * 1024);
     let large_a = pe_single(large_data.clone());
     let mut tail = large_data.clone();
@@ -1258,8 +1256,10 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
         )
         .unwrap();
     }
-    let mut limits = SimilarityLimits::default();
-    limits.max_files = 2;
+    let limits = SimilarityLimits {
+        max_files: 2,
+        ..Default::default()
+    };
     let error = search_corpus_page(
         &dir_files,
         &limits.sanitized(),
@@ -1280,9 +1280,11 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
         &dir_total,
         &["identical-a.exe", "identical-b.exe"],
     );
-    let mut total_limits = SimilarityLimits::default();
-    total_limits.max_file_size = 8192;
-    total_limits.max_total_bytes = 8192;
+    let total_limits = SimilarityLimits {
+        max_file_size: 8192,
+        max_total_bytes: 8192,
+        ..Default::default()
+    };
     let error = search_corpus_page(
         &dir_total,
         &total_limits.sanitized(),
@@ -1312,8 +1314,10 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
             "similar-sections-b.exe",
         ],
     );
-    let mut cap_limits = SimilarityLimits::default();
-    cap_limits.max_candidate_pairs = 2;
+    let cap_limits = SimilarityLimits {
+        max_candidate_pairs: 2,
+        ..Default::default()
+    };
     let capped = search_corpus_page(
         &dir_cap,
         &cap_limits.sanitized(),
@@ -1353,8 +1357,10 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
     // 6. max_content_bytes partial coverage + 7. max_content_chunks sampled coverage.
     let large_data = pseudo_random_bytes(7101, 1536 * 1024);
     let large_pe = pe_single(large_data);
-    let mut byte_limits = SimilarityLimits::default();
-    byte_limits.max_content_bytes_per_file = 1024 * 1024;
+    let byte_limits = SimilarityLimits {
+        max_content_bytes_per_file: 1024 * 1024,
+        ..Default::default()
+    };
     let fp_bytes_limited =
         fingerprint_bytes(&large_pe, "bytes-limited.exe", &byte_limits.sanitized()).expect("fp");
     validate_fingerprint(&fp_bytes_limited).expect("fp valid");
@@ -1374,8 +1380,10 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
         "fully_examined": cov.fully_examined(),
         "explicit_partial": cov.status == "PARTIAL" && cov.bytes_unexamined > 0,
     }));
-    let mut chunk_limits = SimilarityLimits::default();
-    chunk_limits.max_content_chunks = 1;
+    let chunk_limits = SimilarityLimits {
+        max_content_chunks: 1,
+        ..Default::default()
+    };
     let fp_chunk_limited =
         fingerprint_bytes(&large_pe, "chunks-limited.exe", &chunk_limits.sanitized()).expect("fp");
     validate_fingerprint(&fp_chunk_limited).expect("fp valid");
@@ -1395,8 +1403,10 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
     }));
 
     // 8. timeout.
-    let mut timeout_limits = SimilarityLimits::default();
-    timeout_limits.timeout_ms = 1;
+    let timeout_limits = SimilarityLimits {
+        timeout_ms: 1,
+        ..Default::default()
+    };
     let error = search_corpus_page(
         &fixtures,
         &timeout_limits.sanitized(),

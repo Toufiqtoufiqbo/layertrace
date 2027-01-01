@@ -1122,16 +1122,15 @@ pub fn validate_fingerprint(fingerprint: &Fingerprint) -> Result<(), SimilarityE
                         ));
                     }
                 }
-                "NONE" => {
-                    if cov.bytes_available != 0
+                "NONE"
+                    if (cov.bytes_available != 0
                         || cov.bytes_examined != 0
                         || cov.chunk_hashes_retained != 0
-                        || cov.chunk_retention_status != "NONE"
-                    {
-                        return Err(SimilarityError::InvalidResult(
-                            "NONE content coverage has inconsistent fields".to_string(),
-                        ));
-                    }
+                        || cov.chunk_retention_status != "NONE") =>
+                {
+                    return Err(SimilarityError::InvalidResult(
+                        "NONE content coverage has inconsistent fields".to_string(),
+                    ));
                 }
                 _ => {}
             }

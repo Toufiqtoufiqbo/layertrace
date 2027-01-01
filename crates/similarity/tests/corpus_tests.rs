@@ -146,8 +146,10 @@ fn corpus_search_indexes_filters_ranks_and_explains() {
     assert_eq!(limited.matches[1].rank, 2);
 
     // Explanation bounds.
-    let mut bounded_limits = SimilarityLimits::default();
-    bounded_limits.max_explanation_features = 3;
+    let bounded_limits = SimilarityLimits {
+        max_explanation_features: 3,
+        ..Default::default()
+    };
     let bounded = search_corpus(&corpus, &bounded_limits, 0.5, Some(10)).expect("bounded");
     for matched in &bounded.matches {
         assert!(matched.comparison.shared_features.len() <= 3);
@@ -210,22 +212,28 @@ fn corpus_respects_file_total_pair_result_and_timeout_limits() {
         write_file(&corpus, &format!("sample-{index}.exe"), &baseline);
     }
 
-    let mut max_files = SimilarityLimits::default();
-    max_files.max_files = 2;
+    let max_files = SimilarityLimits {
+        max_files: 2,
+        ..Default::default()
+    };
     let error =
         search_corpus(&corpus, &max_files, 0.0, Some(10)).expect_err("max_files must be enforced");
     assert!(matches!(error, SimilarityError::LimitExceeded { .. }));
     assert_eq!(error.code(), "LIMIT_EXCEEDED");
 
-    let mut max_total = SimilarityLimits::default();
-    max_total.max_file_size = 8192;
-    max_total.max_total_bytes = 8192;
+    let max_total = SimilarityLimits {
+        max_file_size: 8192,
+        max_total_bytes: 8192,
+        ..Default::default()
+    };
     let error = search_corpus(&corpus, &max_total, 0.0, Some(10))
         .expect_err("max_total_bytes must be enforced");
     assert!(matches!(error, SimilarityError::LimitExceeded { .. }));
 
-    let mut candidate_cap = SimilarityLimits::default();
-    candidate_cap.max_candidate_pairs = 1;
+    let candidate_cap = SimilarityLimits {
+        max_candidate_pairs: 1,
+        ..Default::default()
+    };
     let result = search_corpus(&corpus, &candidate_cap, 0.0, Some(10)).expect("capped search");
     validate_corpus_result(&result).expect("capped result validates");
     assert_eq!(result.candidate_pairs, 1);
@@ -240,8 +248,10 @@ fn corpus_respects_file_total_pair_result_and_timeout_limits() {
     assert!(result.matches.len() <= result.limits.max_results);
     assert!(result.total_matches >= result.matches.len());
 
-    let mut tiny_timeout = SimilarityLimits::default();
-    tiny_timeout.timeout_ms = 1;
+    let tiny_timeout = SimilarityLimits {
+        timeout_ms: 1,
+        ..Default::default()
+    };
     let error =
         search_corpus(&corpus, &tiny_timeout, 0.0, Some(10)).expect_err("timeout must be enforced");
     assert!(
@@ -283,8 +293,10 @@ fn corpus_skips_oversized_files_and_walk_depth_errors() {
     fs::create_dir_all(&corpus).expect("dir");
     write_file(&corpus, "small.exe", &tiny_valid_pe());
     write_file(&corpus, "large.exe", &pe_baseline(1));
-    let mut limits = SimilarityLimits::default();
-    limits.max_file_size = 1024;
+    let limits = SimilarityLimits {
+        max_file_size: 1024,
+        ..Default::default()
+    };
     let result = search_corpus(&corpus, &limits, 0.0, Some(10)).expect("search with skip");
     assert_eq!(result.entries.len(), 1);
     assert_eq!(result.skipped_count, 1);
@@ -298,8 +310,10 @@ fn corpus_skips_oversized_files_and_walk_depth_errors() {
     let nested = workspace.path().join("nested");
     fs::create_dir_all(nested.join("a/b/c")).expect("nested dirs");
     write_file(&nested.join("a/b/c"), "deep.exe", &tiny_valid_pe());
-    let mut shallow = SimilarityLimits::default();
-    shallow.walk_depth = 1;
+    let shallow = SimilarityLimits {
+        walk_depth: 1,
+        ..Default::default()
+    };
     let error = search_corpus(&nested, &shallow, 0.0, Some(10)).expect_err("depth limit");
     assert!(matches!(error, SimilarityError::LimitExceeded { .. }));
 }

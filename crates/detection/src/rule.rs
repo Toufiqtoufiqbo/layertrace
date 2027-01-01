@@ -1103,10 +1103,11 @@ fn validate_rule_spec_internal(
     }
 
     let condition_within_limits = check_condition_limits(rule.condition(), rule, limits, collector);
-    if condition_within_limits && !collector.truncated {
-        if validate_condition_structure_bounded(rule, catalog, limits, collector) {
-            detect_direct_contradictions(rule, collector);
-        }
+    if condition_within_limits
+        && !collector.truncated
+        && validate_condition_structure_bounded(rule, catalog, limits, collector)
+    {
+        detect_direct_contradictions(rule, collector);
     }
     if collector.truncated {
         return;
@@ -1281,12 +1282,8 @@ fn parse_rule_id(value: &str) -> Option<(&str, &str)> {
     let Some("LT") = parts.next() else {
         return None;
     };
-    let Some(category) = parts.next() else {
-        return None;
-    };
-    let Some(digits) = parts.next() else {
-        return None;
-    };
+    let category = parts.next()?;
+    let digits = parts.next()?;
     if parts.next().is_some() {
         return None;
     }
@@ -1340,7 +1337,7 @@ fn validate_condition_structure_bounded(
             Condition::Predicate(predicate) => {
                 let feature_path = format!("{path}.feature");
                 let feature_key = predicate.feature();
-                if !required.iter().any(|candidate| *candidate == feature_key) {
+                if !required.contains(&feature_key) {
                     collector.add_rule(
                         rule,
                         RuleValidationCode::UnknownFeature,

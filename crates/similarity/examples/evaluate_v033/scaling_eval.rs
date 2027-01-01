@@ -4,12 +4,12 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::time::Instant;
 
 use layertrace_similarity::synthetic::{
     SyntheticElfSection, SyntheticMachOSection, SyntheticPeSection, SyntheticPeSpec, build_elf64,
-    build_macho64, build_pe, macho_baseline, patterned_bytes, pseudo_random_bytes,
+    build_macho64, build_pe, patterned_bytes, pseudo_random_bytes,
 };
 use layertrace_similarity::{
     CorpusSearchOptions, SearchMode, SimilarityLimits, search_corpus_page, validate_corpus_result,
@@ -504,7 +504,8 @@ pub fn run(samples: &str, work_dir: &str, artifacts_dir: &str) -> Result<(), Str
     }
 
     let mut congestion = Vec::new();
-    let corpus_specs: Vec<(&str, &str, Vec<(String, Vec<u8>)>)> = vec![
+    type CorpusSpec = (&'static str, &'static str, Vec<(String, Vec<u8>)>);
+    let corpus_specs: Vec<CorpusSpec> = vec![
         (
             "single_format",
             "One format (48 PE) with structured variant groups.",

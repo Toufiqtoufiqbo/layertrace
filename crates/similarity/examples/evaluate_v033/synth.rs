@@ -21,14 +21,11 @@ pub fn balanced_bytes(format: &str, index: usize) -> Vec<u8> {
             let mut spec = SyntheticPeSpec::baseline(seed);
             spec.timestamp = 0x6600_0000u32.wrapping_add((group as u32) * 97 + variant as u32);
             spec.sections = vec![
-                SyntheticPeSection::code(
-                    ".text",
-                    patterned_bytes(seed, 1024 + (group as usize % 3) * 128),
-                ),
+                SyntheticPeSection::code(".text", patterned_bytes(seed, 1024 + (group % 3) * 128)),
                 SyntheticPeSection::data(".rdata", patterned_bytes(seed ^ 0x55, 640), false),
                 SyntheticPeSection::data(
                     &format!(".grp{}", group % 11),
-                    patterned_bytes(seed ^ 0xAA, 384 + (group as usize % 2) * 64),
+                    patterned_bytes(seed ^ 0xAA, 384 + (group % 2) * 64),
                     true,
                 ),
             ];
@@ -67,7 +64,7 @@ pub fn balanced_bytes(format: &str, index: usize) -> Vec<u8> {
             let mut sections = vec![
                 SyntheticElfSection {
                     name: ".text".to_string(),
-                    data: patterned_bytes(seed, 1024 + (group as usize % 3) * 128),
+                    data: patterned_bytes(seed, 1024 + (group % 3) * 128),
                     executable: true,
                     writable: false,
                     readable: true,
@@ -75,7 +72,7 @@ pub fn balanced_bytes(format: &str, index: usize) -> Vec<u8> {
                 },
                 SyntheticElfSection {
                     name: format!(".grp{}", group % 11),
-                    data: patterned_bytes(seed ^ 0x55, 640 + (group as usize % 2) * 64),
+                    data: patterned_bytes(seed ^ 0x55, 640 + (group % 2) * 64),
                     executable: false,
                     writable: false,
                     readable: true,
@@ -113,14 +110,14 @@ pub fn balanced_bytes(format: &str, index: usize) -> Vec<u8> {
             let mut sections = vec![
                 SyntheticMachOSection {
                     name: "__text".to_string(),
-                    data: patterned_bytes(seed, 1024 + (group as usize % 3) * 128),
+                    data: patterned_bytes(seed, 1024 + (group % 3) * 128),
                     executable: true,
                     writable: false,
                     readable: true,
                 },
                 SyntheticMachOSection {
                     name: format!("__grp{}", group % 11),
-                    data: patterned_bytes(seed ^ 0x55, 640 + (group as usize % 2) * 64),
+                    data: patterned_bytes(seed ^ 0x55, 640 + (group % 2) * 64),
                     executable: false,
                     writable: false,
                     readable: true,

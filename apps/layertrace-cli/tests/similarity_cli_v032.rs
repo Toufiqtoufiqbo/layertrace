@@ -7,11 +7,11 @@ use std::path::Path;
 use std::process::{Command, Output};
 
 use layertrace_similarity::synthetic::{
-    SyntheticPeSection, SyntheticPeSpec, build_pe, pe_baseline, pseudo_random_bytes,
+    SyntheticPeSection, SyntheticPeSpec, build_pe, pseudo_random_bytes,
 };
 use layertrace_similarity::{
-    ComparisonContentCoverage, CorpusSearchResult, PairwiseComparison, parse_result_document,
-    validate_comparison, validate_corpus_result,
+    ComparisonContentCoverage, CorpusSearchResult, PairwiseComparison, validate_comparison,
+    validate_corpus_result,
 };
 
 fn layertrace() -> Command {
@@ -190,7 +190,7 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
         assert_eq!(env.mode.as_str(), "BOUNDED");
         let count = *candidate_count.get_or_insert(env.candidate_pairs_available);
         assert_eq!(env.candidate_pairs_available, count);
-        assert!(count >= 1 && count <= 10);
+        assert!((1..=10).contains(&count));
         assert!(env.candidate_pairs_available <= env.possible_comparable_pairs);
         assert_eq!(
             env.candidate_pairs_available + env.pairs_skipped_by_candidate_filter.unwrap(),

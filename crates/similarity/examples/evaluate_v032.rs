@@ -59,20 +59,6 @@ struct SampleData {
     fingerprint: Fingerprint,
 }
 
-#[derive(Debug, Clone, Serialize)]
-struct PairRow {
-    i: usize,
-    j: usize,
-    path_a: String,
-    path_b: String,
-    sample_a: String,
-    sample_b: String,
-    format: String,
-    relation: String,
-    score: Option<f64>,
-    comparison_id: String,
-}
-
 fn write_json<T: Serialize>(path: &Path, value: &T) {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).expect("create output parent");
@@ -177,33 +163,6 @@ fn pe_single_section(data: Vec<u8>) -> Vec<u8> {
     spec.exports = Vec::new();
     let _ = build_pe;
     build_pe(&spec)
-}
-
-fn comparison_brief(comparison: &PairwiseComparison) -> Value {
-    json!({
-        "overall_score": comparison.overall_score,
-        "comparable": comparison.comparable,
-        "status": comparison.status.as_str(),
-        "exact_identical": comparison.exact_identity.identical,
-        "components": comparison.components.iter().map(|c| json!({
-            "name": c.name,
-            "available": c.available,
-            "score": c.score,
-            "weight": c.weight,
-            "effective_weight": c.effective_weight,
-            "unavailable_reason": c.unavailable_reason,
-            "shared_count": c.shared_count,
-            "different_count": c.different_count,
-        })).collect::<Vec<_>>(),
-        "shared_features": comparison.shared_features,
-        "different_features": comparison.different_features,
-        "unavailable_features": comparison.unavailable_features,
-        "summary": comparison.summary,
-        "limitation_count": comparison.limitations.len(),
-        "comparison_id": comparison.comparison_id,
-        "algorithm_version": comparison.algorithm_version,
-        "fingerprint_version": comparison.fingerprint_version,
-    })
 }
 
 fn baseline_fixture(artifacts_v030: &Path, output: &Path) {
@@ -483,7 +442,7 @@ fn baseline_real(manifest: &Path, corpus_root: &Path, output: &Path) {
     }
     let possible_by_format = {
         let mut map: BTreeMap<String, usize> = BTreeMap::new();
-        for ((i, _), _) in &exhaustive {
+        for (i, _) in exhaustive.keys() {
             *map.entry(formats[*i].clone()).or_insert(0) += 1;
         }
         map
@@ -536,8 +495,10 @@ fn baseline_real(manifest: &Path, corpus_root: &Path, output: &Path) {
 
     // ------------------------------------------------ C: candidate cap = 50
     let cap = 50usize;
-    let mut capped_limits = SimilarityLimits::default();
-    capped_limits.max_candidate_pairs = cap;
+    let capped_limits = SimilarityLimits {
+        max_candidate_pairs: cap,
+        ..Default::default()
+    };
     let capped = search_corpus(&samples_dir, &capped_limits, 0.0, Some(5)).expect("capped search");
     validate_corpus_result(&capped).expect("capped valid");
     let (capped_candidate_pairs, capped_truncated) = select_candidate_pairs(&formats, &tokens, cap);

@@ -5,6 +5,8 @@
 //! Independently re-evaluates the V0.3.4 datasets with legacy v2, legacy v3
 //! and corrected production v4 against exhaustive COMPLETE scores.
 
+// Shared V0.3.3 evaluation harness; this binary uses only a subset of it.
+#[allow(dead_code)]
 #[path = "evaluate_v033/common.rs"]
 mod common;
 #[path = "evaluate_v033/synth.rs"]

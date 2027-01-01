@@ -12,7 +12,7 @@ use common::*;
 fn not_truth_table_every_row() {
     let rows = [(True, False), (False, True), (Unknown, Unknown)];
     for (input, expected) in rows {
-        assert_eq!(input.not(), expected, "NOT {input:?}");
+        assert_eq!(input.negate(), expected, "NOT {input:?}");
     }
 }
 
@@ -106,7 +106,7 @@ fn eval_binary(
     let root = match condition_kind {
         "all" => Condition::all(vec![left_condition, right_condition]),
         "any" => Condition::any(vec![left_condition, right_condition]),
-        "not-left" => Condition::not(left_condition),
+        "not-left" => Condition::negate(left_condition),
         _ => unreachable!(),
     };
     let rule = active_rule(
@@ -214,7 +214,7 @@ fn nested_condition_paths_and_declaration_order_are_deterministic() {
     let root = Condition::any(vec![
         Condition::all(vec![
             eq_bool(FEATURE_A, true),
-            Condition::not(eq_bool(FEATURE_B, false)),
+            Condition::negate(eq_bool(FEATURE_B, false)),
         ]),
         predicate(
             "artifact.format",

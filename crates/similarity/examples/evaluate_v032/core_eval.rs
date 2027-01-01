@@ -383,8 +383,10 @@ fn run_pagination_tests(
     assert_eq!(seen.len(), comparable);
 
     // 2) Cap continuation with page_size < cap: every pair recovered, no dup.
-    let mut capped_limits = SimilarityLimits::default();
-    capped_limits.max_candidate_pairs = 50;
+    let capped_limits = SimilarityLimits {
+        max_candidate_pairs: 50,
+        ..Default::default()
+    };
     let capped_limits = capped_limits.sanitized();
     let mut cursor: Option<String> = None;
     let mut seen_capped: BTreeSet<(String, String)> = BTreeSet::new();
@@ -436,8 +438,10 @@ fn run_pagination_tests(
     assert_eq!(seen_capped, seen);
 
     // 3) Bounded indexed mode continuation on fixture candidates.
-    let mut bounded_limits = SimilarityLimits::default();
-    bounded_limits.max_candidate_pairs = 20;
+    let bounded_limits = SimilarityLimits {
+        max_candidate_pairs: 20,
+        ..Default::default()
+    };
     let bounded_limits = bounded_limits.sanitized();
     let mut cursor: Option<String> = None;
     let mut seen_bounded: BTreeSet<(String, String)> = BTreeSet::new();
@@ -453,7 +457,7 @@ fn run_pagination_tests(
         .expect("bounded fixture page");
         validate_corpus_result(&page).expect("bounded fixture page valid");
         let env = page.search.as_ref().unwrap();
-        let count = *bounded_candidate_count.get_or_insert(env.candidate_pairs_available);
+        let _count = *bounded_candidate_count.get_or_insert(env.candidate_pairs_available);
         for matched in &page.matches {
             assert!(
                 seen_bounded.insert(pair_paths(matched)),
@@ -1295,8 +1299,10 @@ pub fn run_core(
     let pagination = run_pagination_tests(&fixture_dir, scratch, &fixtures, artifacts);
 
     // Real cap=50 page 1 in Complete and Indexed modes (pre/post truncation visibility).
-    let mut cap_limits = SimilarityLimits::default();
-    cap_limits.max_candidate_pairs = 50;
+    let cap_limits = SimilarityLimits {
+        max_candidate_pairs: 50,
+        ..Default::default()
+    };
     let cap_limits = cap_limits.sanitized();
     let complete_cap_page1 = search_corpus_page(
         &samples_dir,

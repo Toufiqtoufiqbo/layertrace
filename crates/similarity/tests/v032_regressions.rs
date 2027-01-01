@@ -266,8 +266,10 @@ fn full_file_content_detects_tail_after_1mib_and_discloses_partial_coverage() {
     // Baseline D regression retained under a 1 MiB content budget: the
     // sampled prefix can still score 1.0, but it must be disclosed as PARTIAL
     // with unexamined ranges, never as full-content verification.
-    let mut small_budget = SimilarityLimits::default();
-    small_budget.max_content_bytes_per_file = 1024 * 1024;
+    let small_budget = SimilarityLimits {
+        max_content_bytes_per_file: 1024 * 1024,
+        ..Default::default()
+    };
     let fp_small_base = fingerprint_bytes(&base, "base.exe", &small_budget).expect("small fp a");
     let fp_small_tail = fingerprint_bytes(&tail, "tail.exe", &small_budget).expect("small fp b");
     validate_fingerprint(&fp_small_base).expect("small valid a");
@@ -575,8 +577,10 @@ fn candidate_cap_is_continuable_and_every_missing_pair_is_visible_by_ordinal() {
         "similar-sections-b.exe",
     ];
     copy_fixture_subset(&corpus, &names);
-    let mut limits = SimilarityLimits::default();
-    limits.max_candidate_pairs = 5;
+    let limits = SimilarityLimits {
+        max_candidate_pairs: 5,
+        ..Default::default()
+    };
     let limits = limits.sanitized();
     let options = CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(1000));
 
@@ -829,8 +833,10 @@ fn score_comparability_cases_distinguish_availability_signatures() {
     );
 
     // Case 5: truncated/partial content coverage is explicit and not full.
-    let mut small = SimilarityLimits::default();
-    small.max_content_bytes_per_file = 4096;
+    let small = SimilarityLimits {
+        max_content_bytes_per_file: 4096,
+        ..Default::default()
+    };
     let large = pe_single_section(pseudo_random_bytes(88, 8192));
     let fp_large = fingerprint_bytes(&large, "large.exe", &small).unwrap();
     let cov = fp_large.normalized.content_coverage.as_ref().unwrap();
@@ -890,8 +896,10 @@ fn graph_preserves_confirmed_vs_unverified_and_records_completeness_and_coverage
         "similar-sections-b.exe",
     ];
     copy_fixture_subset(&corpus, &names);
-    let mut limits = SimilarityLimits::default();
-    limits.max_candidate_pairs = 2;
+    let limits = SimilarityLimits {
+        max_candidate_pairs: 2,
+        ..Default::default()
+    };
     let limits = limits.sanitized();
     let partial = search_corpus_page(
         &corpus,

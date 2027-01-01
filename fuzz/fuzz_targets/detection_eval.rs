@@ -141,7 +141,7 @@ fn generated_condition(data: &[u8], offset: usize) -> Condition {
         ]),
         6 => Condition::all(vec![
             format_condition,
-            Condition::not(predicate(
+            Condition::negate(predicate(
                 "test.bool_a",
                 PredicateOperator::Eq,
                 ExpectedValue::scalar(FeatureValue::Bool(true)),

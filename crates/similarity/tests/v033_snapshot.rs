@@ -417,8 +417,10 @@ fn snapshot_detects_corpus_changes_same_size_content_and_skipped_files() {
     // hashed, while size changes are rejected as stale.
     let oversized = corpus.join("oversized.bin");
     fs::write(&oversized, vec![0x41u8; 8192]).unwrap();
-    let mut small_limits = SimilarityLimits::default();
-    small_limits.max_file_size = 6000;
+    let small_limits = SimilarityLimits {
+        max_file_size: 6000,
+        ..Default::default()
+    };
     let oversized_snapshot_dir = workspace.path().join("oversized-snapshots");
     let mut refresh = SnapshotOptions::new(&oversized_snapshot_dir);
     refresh.refresh = true;
@@ -719,7 +721,8 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
         "REUSED"
     );
 
-    let mutations: Vec<(&str, Box<dyn Fn(&mut Value)>)> = vec![
+    type Mutation = (&'static str, Box<dyn Fn(&mut Value)>);
+    let mutations: Vec<Mutation> = vec![
         (
             "candidate filter version",
             Box::new(|payload| payload["candidate_filter_version"] = Value::from("future.v9")),
@@ -876,8 +879,10 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
 
     // Changed index-affecting limits invalidate the snapshot binding.
     fs::write(&snapshot_path, &valid_bytes).unwrap();
-    let mut different_limits = SimilarityLimits::default();
-    different_limits.max_content_chunks = 2048;
+    let different_limits = SimilarityLimits {
+        max_content_chunks: 2048,
+        ..Default::default()
+    };
     assert_invalid(
         &corpus,
         search_corpus_page(
@@ -894,10 +899,12 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
         "index limits mismatch",
     );
     // Non-index-affecting query/display limits do not invalidate the snapshot.
-    let mut query_only_limits = SimilarityLimits::default();
-    query_only_limits.max_results = 7;
-    query_only_limits.max_candidate_pairs = 11;
-    query_only_limits.timeout_ms = 30_000;
+    let query_only_limits = SimilarityLimits {
+        max_results: 7,
+        max_candidate_pairs: 11,
+        timeout_ms: 30_000,
+        ..Default::default()
+    };
     let reused = search_corpus_page(
         &corpus,
         &query_only_limits,

@@ -3,13 +3,11 @@
 //! labelled synthetic expansions.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fs;
 use std::path::Path;
 use std::time::Instant;
 
 use layertrace_similarity::{
-    Fingerprint, SimilarityLimits, compare_fingerprints, fingerprint_bytes,
-    select_candidate_pairs_v2,
+    SimilarityLimits, compare_fingerprints, fingerprint_bytes, select_candidate_pairs_v2,
 };
 use serde_json::{Value, json};
 

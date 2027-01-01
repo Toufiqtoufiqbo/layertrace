@@ -6,6 +6,8 @@
 //! compares the legacy v2 predicate with the production v3 predicate against
 //! exhaustive same-format scoring. No production state is mutated.
 
+// Shared V0.3.3 evaluation harness; this binary uses only a subset of it.
+#[allow(dead_code)]
 #[path = "evaluate_v033/common.rs"]
 mod common;
 #[path = "evaluate_v033/synth.rs"]

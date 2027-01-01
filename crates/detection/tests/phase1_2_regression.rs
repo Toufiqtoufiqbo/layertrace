@@ -793,10 +793,7 @@ fn artifact_sha_and_feature_model_version_are_strictly_validated() {
         format!(" {valid_sha}"),
         "g".repeat(64),
     ] {
-        assert!(
-            is_valid_sha256_hex(&bad) == false,
-            "bad sha accepted: {bad}"
-        );
+        assert!(!is_valid_sha256_hex(&bad), "bad sha accepted: {bad}");
         assert!(matches!(
             FeatureContext::new(bad),
             Err(DetectionError::InvalidArtifactSha256(_))
@@ -859,7 +856,7 @@ fn direct_presence_contradictions_are_rejected_and_scope_is_explicit() {
                 PredicateOperator::FeaturePresent,
                 ExpectedValue::none(),
             ),
-            Condition::not(predicate(
+            Condition::negate(predicate(
                 "test.bool_a",
                 PredicateOperator::FeaturePresent,
                 ExpectedValue::none(),
@@ -871,7 +868,7 @@ fn direct_presence_contradictions_are_rejected_and_scope_is_explicit() {
                 PredicateOperator::FeatureAbsent,
                 ExpectedValue::none(),
             ),
-            Condition::not(predicate(
+            Condition::negate(predicate(
                 "test.bool_a",
                 PredicateOperator::FeatureAbsent,
                 ExpectedValue::none(),
@@ -879,7 +876,7 @@ fn direct_presence_contradictions_are_rejected_and_scope_is_explicit() {
         ]),
         Condition::all(vec![
             eq_bool("test.bool_a", true),
-            Condition::not(eq_bool("test.bool_a", true)),
+            Condition::negate(eq_bool("test.bool_a", true)),
         ]),
         Condition::all(vec![
             predicate(
@@ -918,12 +915,12 @@ fn direct_presence_contradictions_are_rejected_and_scope_is_explicit() {
         vec![BinaryFormat::Pe],
         vec!["test.bool_a"],
         Condition::all(vec![
-            Condition::not(predicate(
+            Condition::negate(predicate(
                 "test.bool_a",
                 PredicateOperator::FeaturePresent,
                 ExpectedValue::none(),
             )),
-            Condition::not(predicate(
+            Condition::negate(predicate(
                 "test.bool_a",
                 PredicateOperator::FeatureAbsent,
                 ExpectedValue::none(),
@@ -1055,7 +1052,7 @@ fn provenance_invariants_are_enforced_and_parser_version_stays_null() {
     )
     .expect("valid provenance");
     assert_eq!(valid.parser_version(), None);
-    assert_eq!(valid.reproducible(), true);
+    assert!(valid.reproducible());
     let encoded = serde_json::to_value(&valid).expect("serialize provenance");
     assert!(encoded["parser_version"].is_null());
     assert_eq!(encoded["artifact_sha256"], json!(ARTIFACT_SHA));
@@ -1243,7 +1240,7 @@ fn provenance_invariants_are_enforced_and_parser_version_stays_null() {
         .expect("provenance propagated");
     assert_eq!(cond_prov.artifact_sha256(), ARTIFACT_SHA);
     assert_eq!(cond_prov.parser_version(), None);
-    assert_eq!(cond_prov.reproducible(), true);
+    assert!(cond_prov.reproducible());
 
     // Finding deserialization also rejects condition provenance that is bound
     // to a different artifact identity.
@@ -1331,7 +1328,8 @@ fn finding_deserialization_rejects_tampered_or_malformed_identity() {
     // Outcome-level tampering is also rejected: state/stop/count invariants,
     // identity binding and nested result/finding consistency are validated.
     let outcome_value = serde_json::to_value(&outcome).expect("outcome value");
-    let outcome_mutations: Vec<(&str, Box<dyn Fn(&mut Value)>)> = vec![
+    type Mutation = (&'static str, Box<dyn Fn(&mut Value)>);
+    let outcome_mutations: Vec<Mutation> = vec![
         (
             "outcome claiming official provenance",
             Box::new(|value| value["rule_set_provenance"] = json!("OFFICIAL_BUILT_IN")),
@@ -1590,7 +1588,7 @@ fn work_memory_accounting_and_diagnostic_limits_are_complete_and_bounded() {
     // than walking/path-building the entire invalid structure.
     let mut deep = eq_bool("test.bool_a", true);
     for _ in 0..2_000 {
-        deep = Condition::not(deep);
+        deep = Condition::negate(deep);
     }
     let deep_rule = custom_active(
         "LT-INTEGRITY-7820",

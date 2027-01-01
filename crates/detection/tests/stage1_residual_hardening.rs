@@ -27,7 +27,7 @@ fn condition_at_depth(depth: usize) -> Condition {
     assert!(depth >= 1);
     let mut condition = leaf_condition();
     for _ in 1..depth {
-        condition = Condition::not(condition);
+        condition = Condition::negate(condition);
     }
     condition
 }
@@ -163,7 +163,7 @@ fn condition_drop_is_iterative_for_deep_programmatic_trees() {
     // This would overflow a default recursive drop; iterative Drop must handle it.
     let mut deep = leaf_condition();
     for _ in 0..100_000 {
-        deep = Condition::not(deep);
+        deep = Condition::negate(deep);
     }
     assert_eq!(deep.depth(), 100_001);
     drop(deep);

@@ -82,6 +82,9 @@ struct Cli {
     command: Command,
 }
 
+// Clap derive owns the variant shapes; boxing fields would break the CLI
+// surface, and the enum is parsed once per process.
+#[allow(clippy::large_enum_variant)]
 #[derive(Debug, Subcommand)]
 enum Command {
     /// Scan a file or directory and create a verifiable case.
@@ -289,6 +292,8 @@ enum CliError {
     KeyStorage(String),
 
     #[error("key protection error: {0}")]
+    // Constructed only by the Windows DPAPI key-storage path.
+    #[cfg_attr(not(windows), allow(dead_code))]
     KeyProtection(String),
 
     #[error("key file already exists: {0}")]
