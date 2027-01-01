@@ -14,12 +14,11 @@ use serde::de::{self, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::dto::{
-    deserialize_bounded_string, BoundedString, BoundedVec, MAX_DTO_COLLECTION_ITEMS,
-    MAX_DTO_FEATURE_OBSERVATIONS, MAX_DTO_PAYLOAD_BYTES, MAX_DTO_STRING_BYTES,
-    MAX_DTO_TOKEN_BYTES,
+    BoundedString, BoundedVec, MAX_DTO_COLLECTION_ITEMS, MAX_DTO_FEATURE_OBSERVATIONS,
+    MAX_DTO_PAYLOAD_BYTES, MAX_DTO_STRING_BYTES, MAX_DTO_TOKEN_BYTES, deserialize_bounded_string,
 };
-use crate::limits::MAX_FEATURE_CONTEXT_OBSERVATIONS;
 use crate::error::DetectionError;
+use crate::limits::MAX_FEATURE_CONTEXT_OBSERVATIONS;
 
 /// Maximum bytes allowed for a single feature string/enum/descriptor/key.
 pub const MAX_FEATURE_STRING_BYTES: usize = 4_096;
@@ -55,10 +54,9 @@ impl<'de> Deserialize<'de> for FeatureKey {
     where
         D: Deserializer<'de>,
     {
-        Ok(Self(deserialize_bounded_string::<
-            D,
-            MAX_DTO_STRING_BYTES,
-        >(deserializer)?))
+        Ok(Self(deserialize_bounded_string::<D, MAX_DTO_STRING_BYTES>(
+            deserializer,
+        )?))
     }
 }
 
@@ -274,9 +272,7 @@ impl<'de> serde::de::DeserializeSeed<'de> for FeatureStringSetSeed {
                 let mut seen = 0usize;
                 let mut payload = 0usize;
                 let mut values = BTreeSet::new();
-                while let Some(value) =
-                    seq.next_element::<BoundedString<MAX_DTO_STRING_BYTES>>()?
-                {
+                while let Some(value) = seq.next_element::<BoundedString<MAX_DTO_STRING_BYTES>>()? {
                     if seen >= MAX_DTO_COLLECTION_ITEMS {
                         return Err(de::Error::custom(format!(
                             "string set exceeds maximum {MAX_DTO_COLLECTION_ITEMS} items"
@@ -613,8 +609,7 @@ impl FeatureProvenance {
                 Some(transformation) if !transformation.trim().is_empty() => {}
                 _ => {
                     return Err(DetectionError::InvalidProvenance(
-                        "DERIVED observations require a non-empty transformation label"
-                            .to_string(),
+                        "DERIVED observations require a non-empty transformation label".to_string(),
                     ));
                 }
             },
@@ -628,7 +623,10 @@ impl FeatureProvenance {
             ("source_component", Some(self.source_component.as_str())),
             ("parser", self.parser.as_deref()),
             ("tool_version", Some(self.tool_version.as_str())),
-            ("feature_model_version", Some(self.feature_model_version.as_str())),
+            (
+                "feature_model_version",
+                Some(self.feature_model_version.as_str()),
+            ),
             ("transformation", self.transformation.as_deref()),
         ] {
             if let Some(value) = value {
@@ -1317,9 +1315,7 @@ impl<'de> Deserialize<'de> for FeatureContextFeatures {
                             "feature map key does not match observation.feature_key",
                         ));
                     }
-                    observation
-                        .validate_basic()
-                        .map_err(de::Error::custom)?;
+                    observation.validate_basic().map_err(de::Error::custom)?;
                     total_payload = total_payload.saturating_add(observation.payload_bytes());
                     if total_payload > MAX_DTO_PAYLOAD_BYTES {
                         return Err(de::Error::custom(format!(
@@ -1406,16 +1402,37 @@ mod tests {
         let role = |key: &str| catalog.spec_by_key(key).expect("spec").role();
         assert_eq!(role("artifact.format"), FeatureRole::PredicateEligible);
         assert_eq!(role("artifact.sha256"), FeatureRole::IdentityOnly);
-        assert_eq!(role("binary.parser_diagnostic_codes"), FeatureRole::PredicateEligible);
+        assert_eq!(
+            role("binary.parser_diagnostic_codes"),
+            FeatureRole::PredicateEligible
+        );
         assert_eq!(role("pe.section_alignment"), FeatureRole::MetadataOnly);
         assert_eq!(role("pe.file_alignment"), FeatureRole::MetadataOnly);
-        assert_eq!(role("pe.alignment_relation_inconsistent"), FeatureRole::PredicateEligible);
+        assert_eq!(
+            role("pe.alignment_relation_inconsistent"),
+            FeatureRole::PredicateEligible
+        );
         assert_eq!(role("pe.entry_point_rva"), FeatureRole::MetadataOnly);
-        assert_eq!(role("pe.sections.parsed_complete"), FeatureRole::MetadataOnly);
-        assert_eq!(role("pe.entry_point_in_parsed_sections"), FeatureRole::PredicateEligible);
-        assert_eq!(role("binary.sections.parse_complete"), FeatureRole::MetadataOnly);
-        assert_eq!(role("binary.sections.rwx_descriptors"), FeatureRole::PredicateEligible);
-        assert_eq!(role("macho.load_commands_complete"), FeatureRole::MetadataOnly);
+        assert_eq!(
+            role("pe.sections.parsed_complete"),
+            FeatureRole::MetadataOnly
+        );
+        assert_eq!(
+            role("pe.entry_point_in_parsed_sections"),
+            FeatureRole::PredicateEligible
+        );
+        assert_eq!(
+            role("binary.sections.parse_complete"),
+            FeatureRole::MetadataOnly
+        );
+        assert_eq!(
+            role("binary.sections.rwx_descriptors"),
+            FeatureRole::PredicateEligible
+        );
+        assert_eq!(
+            role("macho.load_commands_complete"),
+            FeatureRole::MetadataOnly
+        );
         assert_eq!(role("macho.encrypted"), FeatureRole::PredicateEligible);
 
         let format = catalog.spec_by_key("artifact.format").expect("format");
@@ -1474,22 +1491,34 @@ mod tests {
     fn feature_value_and_context_payload_bounds_are_enforced() {
         let max_string = "x".repeat(MAX_FEATURE_STRING_BYTES);
         let too_long = "x".repeat(MAX_FEATURE_STRING_BYTES + 1);
-        assert!(FeatureValue::String(max_string.clone()).validate_bounds().is_ok());
+        assert!(
+            FeatureValue::String(max_string.clone())
+                .validate_bounds()
+                .is_ok()
+        );
         assert!(FeatureValue::String(too_long).validate_bounds().is_err());
         let max_set: BTreeSet<String> = (0..MAX_FEATURE_COLLECTION_ITEMS)
             .map(|i| format!("s{i}"))
             .collect();
-        assert!(FeatureValue::StringSet(max_set.clone()).validate_bounds().is_ok());
+        assert!(
+            FeatureValue::StringSet(max_set.clone())
+                .validate_bounds()
+                .is_ok()
+        );
         let mut too_many = max_set;
         too_many.insert("extra".to_string());
         assert!(FeatureValue::StringSet(too_many).validate_bounds().is_err());
 
         let mut ctx = FeatureContext::new(SHA).expect("valid sha");
-        assert!(ctx
-            .insert_present("artifact.sha256", FeatureValue::String("x".repeat(MAX_FEATURE_STRING_BYTES + 1)))
-            .is_err());
-        assert!(ctx
-            .insert_present(
+        assert!(
+            ctx.insert_present(
+                "artifact.sha256",
+                FeatureValue::String("x".repeat(MAX_FEATURE_STRING_BYTES + 1))
+            )
+            .is_err()
+        );
+        assert!(
+            ctx.insert_present(
                 "binary.sections.rwx_descriptors",
                 FeatureValue::StringSet(
                     (0..=MAX_FEATURE_COLLECTION_ITEMS)
@@ -1497,7 +1526,8 @@ mod tests {
                         .collect()
                 )
             )
-            .is_err());
+            .is_err()
+        );
     }
 
     #[test]
@@ -1526,48 +1556,54 @@ mod tests {
         let decoded: FeatureProvenance = serde_json::from_value(encoded).expect("deserialize");
         assert_eq!(decoded, valid);
 
-        assert!(FeatureProvenance::new(
-            SHA,
-            MVP_SOURCE_COMPONENT,
-            Some(BinaryFormat::Pe),
-            Some("elf".to_string()),
-            "0.2.0",
-            ParserProvenanceStatus::NotIndependentlyVersioned,
-            crate::DETECTION_FEATURE_MODEL_VERSION,
-            FeatureSourceLayer::RootBinaryAnalysis,
-            ObservationKind::Parsed,
-            None,
-            true,
-        )
-        .is_err());
-        assert!(FeatureProvenance::new(
-            SHA,
-            MVP_SOURCE_COMPONENT,
-            Some(BinaryFormat::Pe),
-            Some("pe".to_string()),
-            "0.2.0",
-            ParserProvenanceStatus::NotIndependentlyVersioned,
-            crate::DETECTION_FEATURE_MODEL_VERSION,
-            FeatureSourceLayer::RootBinaryAnalysis,
-            ObservationKind::Parsed,
-            None,
-            false,
-        )
-        .is_err());
-        assert!(FeatureProvenance::new(
-            SHA,
-            MVP_SOURCE_COMPONENT,
-            Some(BinaryFormat::Pe),
-            Some("pe".to_string()),
-            "0.2.0",
-            ParserProvenanceStatus::NotIndependentlyVersioned,
-            "unsupported.version",
-            FeatureSourceLayer::RootBinaryAnalysis,
-            ObservationKind::Parsed,
-            None,
-            true,
-        )
-        .is_err());
+        assert!(
+            FeatureProvenance::new(
+                SHA,
+                MVP_SOURCE_COMPONENT,
+                Some(BinaryFormat::Pe),
+                Some("elf".to_string()),
+                "0.2.0",
+                ParserProvenanceStatus::NotIndependentlyVersioned,
+                crate::DETECTION_FEATURE_MODEL_VERSION,
+                FeatureSourceLayer::RootBinaryAnalysis,
+                ObservationKind::Parsed,
+                None,
+                true,
+            )
+            .is_err()
+        );
+        assert!(
+            FeatureProvenance::new(
+                SHA,
+                MVP_SOURCE_COMPONENT,
+                Some(BinaryFormat::Pe),
+                Some("pe".to_string()),
+                "0.2.0",
+                ParserProvenanceStatus::NotIndependentlyVersioned,
+                crate::DETECTION_FEATURE_MODEL_VERSION,
+                FeatureSourceLayer::RootBinaryAnalysis,
+                ObservationKind::Parsed,
+                None,
+                false,
+            )
+            .is_err()
+        );
+        assert!(
+            FeatureProvenance::new(
+                SHA,
+                MVP_SOURCE_COMPONENT,
+                Some(BinaryFormat::Pe),
+                Some("pe".to_string()),
+                "0.2.0",
+                ParserProvenanceStatus::NotIndependentlyVersioned,
+                "unsupported.version",
+                FeatureSourceLayer::RootBinaryAnalysis,
+                ObservationKind::Parsed,
+                None,
+                true,
+            )
+            .is_err()
+        );
         let mut fake_parser_version = serde_json::to_value(&valid).expect("serialize");
         fake_parser_version["parser_version"] = json!("fabricated-parser-9.9");
         assert!(serde_json::from_value::<FeatureProvenance>(fake_parser_version).is_err());

@@ -26,15 +26,16 @@ fn v3_recovers_homogeneous_corpus_pairs_where_v2_rarity_discards_all_shared_toke
     // is discarded by v2. Profiles are distinct to isolate the Jaccard channel.
     let formats = vec!["PE".to_string(); 6];
     let common = ["lib:kernel32.dll", "api:malloc", "chunk:aaaa", "desc:d"];
-    let token_sets: Vec<BTreeSet<String>> = (0..6)
-        .map(|_| tokens(&common))
-        .collect();
+    let token_sets: Vec<BTreeSet<String>> = (0..6).map(|_| tokens(&common)).collect();
     let profiles: Vec<String> = (0..6).map(|index| format!("profile-{index}")).collect();
     let incomplete = vec![false; 6];
 
     let (legacy, legacy_truncated) =
         select_candidate_pairs_v2(&formats, &token_sets, &profiles, &incomplete, 100);
-    assert!(legacy.is_empty(), "v2 rarity channel must not select these pairs");
+    assert!(
+        legacy.is_empty(),
+        "v2 rarity channel must not select these pairs"
+    );
     assert!(!legacy_truncated);
 
     let (current, truncated) =
@@ -67,7 +68,10 @@ fn v3_jaccard_threshold_is_exact_integer_boundary() {
     ];
     let (legacy, _) =
         select_candidate_pairs_v2(&formats, &at_boundary, &profiles, &incomplete, 100);
-    assert!(legacy.is_empty(), "no pair should qualify through v2 channels");
+    assert!(
+        legacy.is_empty(),
+        "no pair should qualify through v2 channels"
+    );
     // pair (0,1): shared=2, union=8 => Jaccard exactly 1/4 => included.
     let (pairs, truncated) =
         select_candidate_pairs_v3(&formats, &at_boundary, &profiles, &incomplete, 100);
@@ -123,7 +127,10 @@ fn v3_is_a_deterministic_superset_of_v2_and_respects_format_isolation() {
     assert_eq!(v3, v3_repeat);
     for (i, j) in &v3 {
         assert!(i < j);
-        assert_eq!(formats[*i], formats[*j], "v3 must never pair cross-format files");
+        assert_eq!(
+            formats[*i], formats[*j],
+            "v3 must never pair cross-format files"
+        );
     }
     assert!(v3.contains(&(0, 1)));
     assert!(v3.contains(&(4, 7)));
@@ -133,7 +140,12 @@ fn v3_is_a_deterministic_superset_of_v2_and_respects_format_isolation() {
 #[test]
 fn v3_empty_token_sets_are_not_jaccard_candidates_and_cap_is_reported() {
     let formats = vec!["PE".to_string(); 4];
-    let empty = vec![BTreeSet::new(), BTreeSet::new(), BTreeSet::new(), BTreeSet::new()];
+    let empty = vec![
+        BTreeSet::new(),
+        BTreeSet::new(),
+        BTreeSet::new(),
+        BTreeSet::new(),
+    ];
     let profiles = vec![
         "p0".to_string(),
         "p1".to_string(),
@@ -153,8 +165,7 @@ fn v3_empty_token_sets_are_not_jaccard_candidates_and_cap_is_reported() {
         select_candidate_pairs_v3(&formats, &shared, &profiles, &incomplete, 2);
     assert!(capped_truncated);
     assert!(capped.len() <= 2);
-    let (capped_again, _) =
-        select_candidate_pairs_v3(&formats, &shared, &profiles, &incomplete, 2);
+    let (capped_again, _) = select_candidate_pairs_v3(&formats, &shared, &profiles, &incomplete, 2);
     assert_eq!(capped, capped_again);
 
     let (unbounded, unbounded_truncated) =
@@ -166,8 +177,14 @@ fn v3_empty_token_sets_are_not_jaccard_candidates_and_cap_is_reported() {
 #[test]
 fn candidate_filter_versions_are_distinct_and_documented() {
     assert_eq!(CANDIDATE_FILTER_VERSION, "layertrace.candidate-filter.v4");
-    assert_eq!(CANDIDATE_FILTER_VERSION_V3, "layertrace.candidate-filter.v3");
-    assert_eq!(CANDIDATE_FILTER_VERSION_V2, "layertrace.candidate-filter.v2");
+    assert_eq!(
+        CANDIDATE_FILTER_VERSION_V3,
+        "layertrace.candidate-filter.v3"
+    );
+    assert_eq!(
+        CANDIDATE_FILTER_VERSION_V2,
+        "layertrace.candidate-filter.v2"
+    );
     assert_ne!(CANDIDATE_FILTER_VERSION, CANDIDATE_FILTER_VERSION_V3);
     assert_ne!(CANDIDATE_FILTER_VERSION, CANDIDATE_FILTER_VERSION_V2);
 }

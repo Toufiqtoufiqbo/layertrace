@@ -3,11 +3,10 @@ mod common;
 use common::*;
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
-    AvailabilityReason, Condition, DetectionLimits, DETECTION_RULE_SET_VERSION, ExpectedValue,
-    FeatureCatalog, FeatureContext, FeatureValue, FindingClass, FindingStatus, NeverDeadline,
-    PredicateOperator, RuleCategory, RuleId, RuleRegistry, RuleSetProvenance, RuleSpec, RuleStatus,
-    Severity, StopReason, EvaluationStatus, approved_rule_specs,
-    evaluate, validate_rule_spec,
+    AvailabilityReason, Condition, DETECTION_RULE_SET_VERSION, DetectionLimits, EvaluationStatus,
+    ExpectedValue, FeatureCatalog, FeatureContext, FeatureValue, FindingClass, FindingStatus,
+    NeverDeadline, PredicateOperator, RuleCategory, RuleId, RuleRegistry, RuleSetProvenance,
+    RuleSpec, RuleStatus, Severity, StopReason, approved_rule_specs, evaluate, validate_rule_spec,
 };
 
 fn custom_active_copy(
@@ -41,12 +40,9 @@ fn run_active(
 ) -> layertrace_detection::EvaluationOutcome {
     let catalog = FeatureCatalog::mvp();
     let limits = DetectionLimits::provisional_default();
-    let registry = RuleRegistry::custom(
-        vec![custom_active_copy(rule, custom_id)],
-        &catalog,
-        &limits,
-    )
-    .expect("custom registry");
+    let registry =
+        RuleRegistry::custom(vec![custom_active_copy(rule, custom_id)], &catalog, &limits)
+            .expect("custom registry");
     let mut deadline = NeverDeadline;
     evaluate(&registry, ctx, &limits, &mut deadline)
 }
@@ -145,7 +141,10 @@ fn approved_rule_set_metadata_is_frozen_and_valid() {
         assert_eq!(rule.rule_id().as_str(), expected_ids[index]);
         assert_eq!(rule.rule_version(), 1);
         assert_eq!(rule.name(), expected_names[index]);
-        assert_eq!(rule.status(), RuleStatus::ApprovedPendingTestsAndBenignReview);
+        assert_eq!(
+            rule.status(),
+            RuleStatus::ApprovedPendingTestsAndBenignReview
+        );
         assert_eq!(rule.supported_formats(), expected_formats[index].as_slice());
         assert_eq!(rule.finding_class(), expected_classes[index]);
         assert_eq!(rule.severity(), expected_severity[index]);
@@ -159,10 +158,16 @@ fn approved_rule_set_metadata_is_frozen_and_valid() {
         );
         assert!(!rule.status().is_active());
         assert!(!rule.description().trim().is_empty());
-        assert_eq!(rule.provenance().origin(), "LayerTrace V0.4.0 MVP frozen specification (decision-closure-r2)");
+        assert_eq!(
+            rule.provenance().origin(),
+            "LayerTrace V0.4.0 MVP frozen specification (decision-closure-r2)"
+        );
         assert!(!rule.provenance().rationale().trim().is_empty());
         assert!(!rule.provenance().review_basis().trim().is_empty());
-        assert_eq!(rule.compatibility(), &layertrace_detection::RuleCompatibility::current());
+        assert_eq!(
+            rule.compatibility(),
+            &layertrace_detection::RuleCompatibility::current()
+        );
         let issues = validate_rule_spec(rule, &catalog, &limits);
         assert!(issues.is_valid(), "{} issues: {issues:?}", rule.rule_id());
     }
@@ -184,11 +189,13 @@ fn approved_rule_set_metadata_is_frozen_and_valid() {
     assert_eq!(rule1_leaves.len(), 4);
     assert!(rule1_leaves.iter().any(|(_, p)| {
         p.operator() == PredicateOperator::SetContains
-            && p.expected() == &ExpectedValue::scalar(FeatureValue::String("PE_SECTION_OUT_OF_BOUNDS".into()))
+            && p.expected()
+                == &ExpectedValue::scalar(FeatureValue::String("PE_SECTION_OUT_OF_BOUNDS".into()))
     }));
     assert!(rule1_leaves.iter().any(|(_, p)| {
         p.operator() == PredicateOperator::SetContains
-            && p.expected() == &ExpectedValue::scalar(FeatureValue::String("ELF_SECTION_OUT_OF_BOUNDS".into()))
+            && p.expected()
+                == &ExpectedValue::scalar(FeatureValue::String("ELF_SECTION_OUT_OF_BOUNDS".into()))
     }));
     let rule4_leaves = rule4.condition().leaf_predicates();
     assert!(rule4_leaves.iter().any(|(_, p)| {
@@ -200,8 +207,7 @@ fn approved_rule_set_metadata_is_frozen_and_valid() {
                 ])
     }));
     assert!(rule4_leaves.iter().any(|(_, p)| {
-        p.operator() == PredicateOperator::CountAtLeast
-            && p.expected() == &ExpectedValue::count(1)
+        p.operator() == PredicateOperator::CountAtLeast && p.expected() == &ExpectedValue::count(1)
     }));
 }
 
@@ -212,7 +218,10 @@ fn approved_registry_has_zero_active_rules_and_emits_no_findings() {
     assert!(registry.is_official());
     assert_eq!(registry.provenance(), RuleSetProvenance::OfficialBuiltIn);
     assert_eq!(registry.rule_set_version(), DETECTION_RULE_SET_VERSION);
-    assert_eq!(registry.ruleset_digest(), layertrace_detection::OFFICIAL_RULESET_SHA256);
+    assert_eq!(
+        registry.ruleset_digest(),
+        layertrace_detection::OFFICIAL_RULESET_SHA256
+    );
     assert_eq!(registry.active_rule_count(), 0);
     assert_eq!(registry.len(), 5);
     assert_eq!(registry.active_rule_count(), 0);
@@ -240,8 +249,11 @@ fn approved_registry_has_zero_active_rules_and_emits_no_findings() {
         FeatureValue::StringSet(string_set(&["PE_SECTION_OUT_OF_BOUNDS"])),
     )
     .expect("diag");
-    ctx.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
-        .expect("align");
+    ctx.insert_present(
+        "pe.alignment_relation_inconsistent",
+        FeatureValue::Bool(true),
+    )
+    .expect("align");
     ctx.insert_present(
         "pe.entry_point_in_parsed_sections",
         FeatureValue::Enum("OUTSIDE".into()),
@@ -262,10 +274,11 @@ fn approved_registry_has_zero_active_rules_and_emits_no_findings() {
     assert_eq!(outcome.rules_active(), 0);
     assert_eq!(outcome.rules_evaluated(), 0);
     assert_eq!(outcome.not_evaluated_total(), 5);
-    assert!(outcome
-        .not_evaluated()
-        .iter()
-        .all(|record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive));
+    assert!(
+        outcome.not_evaluated().iter().all(
+            |record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive
+        )
+    );
     assert_eq!(outcome.work_units_used(), 0);
 }
 
@@ -281,7 +294,10 @@ fn rule1_condition_semantics_when_active_for_test() {
             FeatureValue::StringSet(string_set(&["PE_SECTION_OUT_OF_BOUNDS", "OTHER"])),
         )
         .expect("diag");
-    assert_eq!(run_active(rule, "LT-INTEGRITY-9001", &pe_match).findings()[0].status(), FindingStatus::Match);
+    assert_eq!(
+        run_active(rule, "LT-INTEGRITY-9001", &pe_match).findings()[0].status(),
+        FindingStatus::Match
+    );
 
     let mut elf_match = context("ELF");
     elf_match
@@ -290,7 +306,10 @@ fn rule1_condition_semantics_when_active_for_test() {
             FeatureValue::StringSet(string_set(&["ELF_SECTION_OUT_OF_BOUNDS"])),
         )
         .expect("diag");
-    assert_eq!(run_active(rule, "LT-INTEGRITY-9001", &elf_match).findings()[0].status(), FindingStatus::Match);
+    assert_eq!(
+        run_active(rule, "LT-INTEGRITY-9001", &elf_match).findings()[0].status(),
+        FindingStatus::Match
+    );
 
     let mut negative = context("PE");
     negative
@@ -299,7 +318,10 @@ fn rule1_condition_semantics_when_active_for_test() {
             FeatureValue::StringSet(string_set(&["PE_TRUNCATED"])),
         )
         .expect("diag");
-    assert_eq!(run_active(rule, "LT-INTEGRITY-9001", &negative).findings()[0].status(), FindingStatus::NoMatch);
+    assert_eq!(
+        run_active(rule, "LT-INTEGRITY-9001", &negative).findings()[0].status(),
+        FindingStatus::NoMatch
+    );
 
     let mut unknown = context("PE");
     unknown
@@ -316,7 +338,10 @@ fn rule1_condition_semantics_when_active_for_test() {
     );
 
     let macho = context("MACH_O");
-    assert_eq!(run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(), FindingStatus::NotApplicable);
+    assert_eq!(
+        run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(),
+        FindingStatus::NotApplicable
+    );
 }
 
 #[test]
@@ -328,8 +353,11 @@ fn rule2_condition_semantics_when_active_for_test() {
         (false, FindingStatus::NoMatch),
     ] {
         let mut ctx = context("PE");
-        ctx.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(value))
-            .expect("align");
+        ctx.insert_present(
+            "pe.alignment_relation_inconsistent",
+            FeatureValue::Bool(value),
+        )
+        .expect("align");
         let outcome = run_active(rule, &custom_id_for_rule(rule), &ctx);
         assert_eq!(outcome.findings()[0].status(), expected);
     }
@@ -340,9 +368,15 @@ fn rule2_condition_semantics_when_active_for_test() {
             AvailabilityReason::ParserTruncated,
         )
         .expect("unknown");
-    assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    assert_eq!(
+        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        FindingStatus::Indeterminate
+    );
     let elf = context("ELF");
-    assert_eq!(run_active(rule, custom_id_for_rule(rule), &elf).findings()[0].status(), FindingStatus::NotApplicable);
+    assert_eq!(
+        run_active(rule, custom_id_for_rule(rule), &elf).findings()[0].status(),
+        FindingStatus::NotApplicable
+    );
 }
 
 #[test]
@@ -356,7 +390,10 @@ fn rule3_condition_semantics_when_active_for_test() {
             FeatureValue::Enum("OUTSIDE".into()),
         )
         .expect("status");
-    assert_eq!(run_active(rule, "LT-STRUCT-9001", &outside).findings()[0].status(), FindingStatus::Match);
+    assert_eq!(
+        run_active(rule, "LT-STRUCT-9001", &outside).findings()[0].status(),
+        FindingStatus::Match
+    );
 
     for enum_value in ["INSIDE", "NO_ENTRY_POINT"] {
         let mut ctx = context("PE");
@@ -365,7 +402,10 @@ fn rule3_condition_semantics_when_active_for_test() {
             FeatureValue::Enum(enum_value.into()),
         )
         .expect("status");
-        assert_eq!(run_active(rule, &custom_id_for_rule(rule), &ctx).findings()[0].status(), FindingStatus::NoMatch);
+        assert_eq!(
+            run_active(rule, &custom_id_for_rule(rule), &ctx).findings()[0].status(),
+            FindingStatus::NoMatch
+        );
     }
 
     let mut unknown = context("PE");
@@ -375,9 +415,15 @@ fn rule3_condition_semantics_when_active_for_test() {
             AvailabilityReason::ParserTruncated,
         )
         .expect("unknown");
-    assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    assert_eq!(
+        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        FindingStatus::Indeterminate
+    );
     let elf = context("ELF");
-    assert_eq!(run_active(rule, custom_id_for_rule(rule), &elf).findings()[0].status(), FindingStatus::NotApplicable);
+    assert_eq!(
+        run_active(rule, custom_id_for_rule(rule), &elf).findings()[0].status(),
+        FindingStatus::NotApplicable
+    );
 }
 
 #[test]
@@ -390,7 +436,10 @@ fn rule4_condition_semantics_when_active_for_test() {
         FeatureValue::StringSet(string_set(&["descriptor-1"])),
     )
     .expect("rwx");
-    assert_eq!(run_active(rule, "LT-STRUCT-9002", &rwx).findings()[0].status(), FindingStatus::Match);
+    assert_eq!(
+        run_active(rule, "LT-STRUCT-9002", &rwx).findings()[0].status(),
+        FindingStatus::Match
+    );
 
     let mut empty_complete = context("ELF");
     empty_complete
@@ -399,7 +448,10 @@ fn rule4_condition_semantics_when_active_for_test() {
             FeatureValue::StringSet(string_set(&[])),
         )
         .expect("empty");
-    assert_eq!(run_active(rule, "LT-STRUCT-9002", &empty_complete).findings()[0].status(), FindingStatus::NoMatch);
+    assert_eq!(
+        run_active(rule, "LT-STRUCT-9002", &empty_complete).findings()[0].status(),
+        FindingStatus::NoMatch
+    );
 
     let mut unknown = context("PE");
     unknown
@@ -408,10 +460,16 @@ fn rule4_condition_semantics_when_active_for_test() {
             AvailabilityReason::SilentPartialCap,
         )
         .expect("unknown");
-    assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    assert_eq!(
+        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        FindingStatus::Indeterminate
+    );
 
     let macho = context("MACH_O");
-    assert_eq!(run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(), FindingStatus::NotApplicable);
+    assert_eq!(
+        run_active(rule, &custom_id_for_rule(rule), &macho).findings()[0].status(),
+        FindingStatus::NotApplicable
+    );
 }
 
 #[test]
@@ -422,23 +480,32 @@ fn rule5_condition_semantics_when_active_for_test() {
     encrypted
         .insert_present("macho.encrypted", FeatureValue::Bool(true))
         .expect("encrypted");
-    assert_eq!(run_active(rule, "LT-STRUCT-9003", &encrypted).findings()[0].status(), FindingStatus::Match);
+    assert_eq!(
+        run_active(rule, "LT-STRUCT-9003", &encrypted).findings()[0].status(),
+        FindingStatus::Match
+    );
 
     let mut clear = context("MACH_O");
     clear
         .insert_present("macho.encrypted", FeatureValue::Bool(false))
         .expect("clear");
-    assert_eq!(run_active(rule, "LT-STRUCT-9003", &clear).findings()[0].status(), FindingStatus::NoMatch);
+    assert_eq!(
+        run_active(rule, "LT-STRUCT-9003", &clear).findings()[0].status(),
+        FindingStatus::NoMatch
+    );
 
     let mut unknown = context("MACH_O");
     unknown
-        .insert_unknown(
-            "macho.encrypted",
-            AvailabilityReason::SilentPartialCap,
-        )
+        .insert_unknown("macho.encrypted", AvailabilityReason::SilentPartialCap)
         .expect("unknown");
-    assert_eq!(run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(), FindingStatus::Indeterminate);
+    assert_eq!(
+        run_active(rule, &custom_id_for_rule(rule), &unknown).findings()[0].status(),
+        FindingStatus::Indeterminate
+    );
 
     let pe = context("PE");
-    assert_eq!(run_active(rule, "LT-STRUCT-9003", &pe).findings()[0].status(), FindingStatus::NotApplicable);
+    assert_eq!(
+        run_active(rule, "LT-STRUCT-9003", &pe).findings()[0].status(),
+        FindingStatus::NotApplicable
+    );
 }

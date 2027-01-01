@@ -3,11 +3,12 @@
 use std::collections::BTreeSet;
 
 use layertrace_similarity::{
-    CORPUS_SCHEMA_VERSION, CANDIDATE_FILTER_VERSION, CorpusSearchOptions, CorpusSearchResult,
-    DEFAULT_CANDIDATE_WORK_BUDGET, SearchMode, SimilarityError, SimilarityLimits,
-    SnapshotOptions, search_corpus_page, select_candidate_pairs_v2, select_candidate_pairs_v3,
+    CANDIDATE_FILTER_VERSION, CORPUS_SCHEMA_VERSION, CorpusSearchOptions, CorpusSearchResult,
+    DEFAULT_CANDIDATE_WORK_BUDGET, SearchMode, SimilarityError, SimilarityLimits, SnapshotOptions,
+    search_corpus_page, select_candidate_pairs_v2, select_candidate_pairs_v3,
     select_candidate_pairs_v4, select_candidate_pairs_v4_with_work_budget,
-    synthetic::{SyntheticPeSpec, build_pe}, validate_corpus_result,
+    synthetic::{SyntheticPeSpec, build_pe},
+    validate_corpus_result,
 };
 
 fn tokens(values: &[&str]) -> BTreeSet<String> {
@@ -45,7 +46,10 @@ fn f02_case_a_1001_files_low_jaccard_is_not_falsely_truncated() {
     assert!(!outcome.work_budget_exhausted);
     assert!(!outcome.deadline_exceeded);
     assert!(outcome.work_units <= DEFAULT_CANDIDATE_WORK_BUDGET);
-    assert!(outcome.work_units >= 500_000, "overlap increments were actually counted");
+    assert!(
+        outcome.work_units >= 500_000,
+        "overlap increments were actually counted"
+    );
 
     let repeat = select_candidate_pairs_v4(&formats, &token_sets, &profiles, &incomplete, 500_000);
     assert_eq!(outcome, repeat);
@@ -62,7 +66,11 @@ fn f02_case_b_32_identical_cap_495_returns_495_and_reports_cap_truncation() {
     let token_sets = vec![tokens(&common_refs); n];
 
     let capped = select_candidate_pairs_v4(&formats, &token_sets, &profiles, &incomplete, 495);
-    assert_eq!(capped.pairs.len(), 495, "must return the 495 storable eligible pairs");
+    assert_eq!(
+        capped.pairs.len(),
+        495,
+        "must return the 495 storable eligible pairs"
+    );
     assert!(capped.candidate_cap_truncated);
     assert!(!capped.work_budget_exhausted);
     assert!(!capped.deadline_exceeded);
@@ -131,18 +139,34 @@ fn f02_case_d_exact_cap_and_deterministic_overflow_selection() {
     // All C(6,2)=15 pairs qualify by Jaccard.
     let exact = select_candidate_pairs_v4(&formats, &token_sets, &profiles, &incomplete, 15);
     assert_eq!(exact.pairs.len(), 15);
-    assert!(!exact.candidate_cap_truncated, "exact cap is not truncation");
+    assert!(
+        !exact.candidate_cap_truncated,
+        "exact cap is not truncation"
+    );
 
     let capped = select_candidate_pairs_v4(&formats, &token_sets, &profiles, &incomplete, 14);
     assert_eq!(capped.pairs.len(), 14);
     assert!(capped.candidate_cap_truncated);
     let expected: Vec<(usize, usize)> = vec![
-        (0, 1), (0, 2), (0, 3), (0, 4), (0, 5),
-        (1, 2), (1, 3), (1, 4), (1, 5),
-        (2, 3), (2, 4), (2, 5),
-        (3, 4), (3, 5),
+        (0, 1),
+        (0, 2),
+        (0, 3),
+        (0, 4),
+        (0, 5),
+        (1, 2),
+        (1, 3),
+        (1, 4),
+        (1, 5),
+        (2, 3),
+        (2, 4),
+        (2, 5),
+        (3, 4),
+        (3, 5),
     ];
-    assert_eq!(capped.pairs, expected, "lexicographically first deterministic cap slice");
+    assert_eq!(
+        capped.pairs, expected,
+        "lexicographically first deterministic cap slice"
+    );
     let repeat = select_candidate_pairs_v4(&formats, &token_sets, &profiles, &incomplete, 14);
     assert_eq!(capped, repeat);
 }
@@ -164,14 +188,20 @@ fn v4_union_deduplicates_cross_channel_pairs_and_restricts_format() {
 }
 
 #[test]
-fn f01_work_budget_exhaustion_is_explicit_and_never_candidate_truncation() {    let formats = vec!["PE".to_string(); 4];
+fn f01_work_budget_exhaustion_is_explicit_and_never_candidate_truncation() {
+    let formats = vec!["PE".to_string(); 4];
     let profiles: Vec<String> = (0..4).map(|index| format!("p{index}")).collect();
     let incomplete = vec![false; 4];
     let common = tokens(&["a", "b", "c", "d"]);
     let token_sets = vec![common; 4];
 
     let tiny = select_candidate_pairs_v4_with_work_budget(
-        &formats, &token_sets, &profiles, &incomplete, 100, 1,
+        &formats,
+        &token_sets,
+        &profiles,
+        &incomplete,
+        100,
+        1,
     );
     assert!(tiny.work_budget_exhausted);
     assert!(!tiny.candidate_cap_truncated);
@@ -180,14 +210,24 @@ fn f01_work_budget_exhaustion_is_explicit_and_never_candidate_truncation() {    
     assert!(tiny.pairs.is_empty());
 
     let partial = select_candidate_pairs_v4_with_work_budget(
-        &formats, &token_sets, &profiles, &incomplete, 100, 20,
+        &formats,
+        &token_sets,
+        &profiles,
+        &incomplete,
+        100,
+        20,
     );
     assert!(partial.work_budget_exhausted);
     assert!(!partial.candidate_cap_truncated);
     assert!(!partial.deadline_exceeded);
     assert!(partial.work_units <= 20);
     let repeat = select_candidate_pairs_v4_with_work_budget(
-        &formats, &token_sets, &profiles, &incomplete, 100, 20,
+        &formats,
+        &token_sets,
+        &profiles,
+        &incomplete,
+        100,
+        20,
     );
     assert_eq!(partial, repeat);
 }
@@ -227,7 +267,10 @@ fn f06_candidate_basis_filter_identity_and_exhaustive_metadata() {
     validate_corpus_result(&complete).expect("complete valid");
     let cenv = complete.search.as_ref().expect("envelope");
     assert_eq!(cenv.candidate_basis, "ALL_SAME_FORMAT_PAIRS");
-    assert_eq!(cenv.candidate_filter_version, "layertrace.candidate-filter.complete.v1");
+    assert_eq!(
+        cenv.candidate_filter_version,
+        "layertrace.candidate-filter.complete.v1"
+    );
     assert_eq!(cenv.complete_search, true);
     assert_eq!(cenv.exhaustive_search, Some(true));
     assert_eq!(cenv.candidate_work_units, 0);
@@ -237,8 +280,7 @@ fn f06_candidate_basis_filter_identity_and_exhaustive_metadata() {
     let mut historical = serde_json::to_value(&indexed).expect("serialize indexed");
     historical["search"]["candidate_filter_version"] =
         serde_json::Value::from("layertrace.candidate-filter.v3");
-    historical["search"]["candidate_basis"] =
-        serde_json::Value::from("INDEXED_V2_EVIDENCE_BLOCKS");
+    historical["search"]["candidate_basis"] = serde_json::Value::from("INDEXED_V2_EVIDENCE_BLOCKS");
     historical["search"]["exhaustive_search"] = serde_json::Value::Null;
     historical["search"]["candidate_work_budget"] = serde_json::Value::from(0);
     historical["search"]["candidate_work_units"] = serde_json::Value::from(0);
@@ -249,11 +291,13 @@ fn f06_candidate_basis_filter_identity_and_exhaustive_metadata() {
     let mut invalid = serde_json::to_value(&indexed).expect("serialize indexed");
     invalid["search"]["candidate_filter_version"] =
         serde_json::Value::from("layertrace.candidate-filter.v3");
-    invalid["search"]["candidate_basis"] =
-        serde_json::Value::from("INDEXED_V4_EVIDENCE_BLOCKS");
+    invalid["search"]["candidate_basis"] = serde_json::Value::from("INDEXED_V4_EVIDENCE_BLOCKS");
     let invalid_doc: CorpusSearchResult =
         serde_json::from_value(invalid).expect("shape deserializes");
-    assert!(validate_corpus_result(&invalid_doc).is_err(), "v3 with v4 basis must reject");
+    assert!(
+        validate_corpus_result(&invalid_doc).is_err(),
+        "v3 with v4 basis must reject"
+    );
     assert_eq!(CORPUS_SCHEMA_VERSION, "layertrace.similarity.corpus.v1");
 }
 
@@ -288,7 +332,10 @@ fn f03_memory_budget_reserves_candidate_bound_upfront_and_releases_cleanly() {
     let leftover: Vec<_> = std::fs::read_dir(&snapshot_dir)
         .map(|entries| entries.filter_map(|entry| entry.ok()).collect())
         .unwrap_or_default();
-    assert!(leftover.is_empty(), "failed budget run must leave no snapshot/temp file");
+    assert!(
+        leftover.is_empty(),
+        "failed budget run must leave no snapshot/temp file"
+    );
 
     // A generous budget succeeds and reports accounted peak <= budget, then a
     // reused run succeeds with the same snapshot.
@@ -335,4 +382,3 @@ fn f03_memory_budget_reserves_candidate_bound_upfront_and_releases_cleanly() {
     .expect("budget equal to accounted peak succeeds");
     assert_eq!(exact.execution.expect("exec").snapshot_status, "REUSED");
 }
-

@@ -274,11 +274,7 @@ fn elapsed_ms(started: Instant) -> u64 {
     started.elapsed().as_millis().min(u64::MAX as u128) as u64
 }
 
-fn check_deadline(
-    started: Instant,
-    timeout_ms: u64,
-    stage: &str,
-) -> Result<(), SimilarityError> {
+fn check_deadline(started: Instant, timeout_ms: u64, stage: &str) -> Result<(), SimilarityError> {
     let elapsed = elapsed_ms(started);
     if elapsed >= timeout_ms {
         return Err(SimilarityError::Timeout {
@@ -377,10 +373,7 @@ fn validate_relative_path(path: &str, what: &str) -> Result<(), SimilarityError>
     Ok(())
 }
 
-fn validate_skipped_entry(
-    entry: &CorpusSkippedEntry,
-    what: &str,
-) -> Result<(), SimilarityError> {
+fn validate_skipped_entry(entry: &CorpusSkippedEntry, what: &str) -> Result<(), SimilarityError> {
     validate_relative_path(&entry.path, what)?;
     if entry.reason.is_empty()
         || entry.reason.len() > 64
@@ -442,7 +435,10 @@ fn validate_cached_index_entry(
     }
     let label_is_consistent = if let Some(limits) = limits {
         let effective = limits.clone().sanitized();
-        let label_budget = effective.max_string_bytes.saturating_mul(4).clamp(256, 2048);
+        let label_budget = effective
+            .max_string_bytes
+            .saturating_mul(4)
+            .clamp(256, 2048);
         let (expected_label, _) = crate::normalize::bound_string(&record.path, label_budget);
         fingerprint.input.path == expected_label
     } else {
@@ -544,10 +540,7 @@ fn validate_snapshot_payload_internal(
         if payload.files.len() > effective.max_files
             || payload.indexed.len() > effective.max_files
             || payload.walk_skipped_count
-                > effective
-                    .max_files
-                    .saturating_mul(16)
-                    .saturating_add(256)
+                > effective.max_files.saturating_mul(16).saturating_add(256)
         {
             return Err(invalid(
                 "snapshot file counts exceed the sanitized operation limits",
@@ -558,7 +551,9 @@ fn validate_snapshot_payload_internal(
         || payload.skipped_sample.len() > MAX_SKIPPED_SAMPLE
         || payload.walk_skipped_count < payload.walk_skipped_sample.len()
     {
-        return Err(invalid("snapshot skipped sample exceeds its bound or accounting"));
+        return Err(invalid(
+            "snapshot skipped sample exceeds its bound or accounting",
+        ));
     }
     for skipped in payload
         .walk_skipped_sample
@@ -571,8 +566,7 @@ fn validate_snapshot_payload_internal(
     let mut previous_path: Option<&str> = None;
     let mut expected_index = 0usize;
     let mut added_skipped = 0usize;
-    let mut rebuilt_skipped_sample: Vec<CorpusSkippedEntry> =
-        payload.walk_skipped_sample.clone();
+    let mut rebuilt_skipped_sample: Vec<CorpusSkippedEntry> = payload.walk_skipped_sample.clone();
     for record in &payload.files {
         validate_relative_path(&record.path, "snapshot file record")?;
         if let Some(previous) = previous_path {
@@ -734,18 +728,15 @@ pub fn validate_snapshot_payload_bytes(
             limit: bound,
         });
     }
-    let payload: SnapshotPayload = serde_json::from_slice(bytes)
-        .map_err(|_| invalid("snapshot payload JSON is malformed"))?;
+    let payload: SnapshotPayload =
+        serde_json::from_slice(bytes).map_err(|_| invalid("snapshot payload JSON is malformed"))?;
     validate_snapshot_payload_internal(&payload, None, None)
 }
 
 /// Validate a complete in-memory snapshot file (fixed header + JSON payload).
 /// This exercises the same header/size/hash/semantic checks as the file
 /// loader without filesystem access (used by fuzz targets).
-pub fn validate_snapshot_file_bytes(
-    bytes: &[u8],
-    max_bytes: u64,
-) -> Result<(), SimilarityError> {
+pub fn validate_snapshot_file_bytes(bytes: &[u8], max_bytes: u64) -> Result<(), SimilarityError> {
     let bound = max_bytes.min(HARD_MAX_SNAPSHOT_BYTES);
     if bytes.len() as u64 > bound {
         return Err(SimilarityError::LimitExceeded {
@@ -855,9 +846,7 @@ pub(crate) fn prepare_snapshot_location(
     let created_directory = metadata.is_none();
     if let Some(metadata) = metadata {
         if metadata.file_type().is_symlink() {
-            return Err(invalid(
-                "snapshot directory must not be a symlink",
-            ));
+            return Err(invalid("snapshot directory must not be a symlink"));
         }
         if !metadata.is_dir() {
             return Err(invalid("snapshot path exists and is not a directory"));
@@ -876,10 +865,11 @@ pub(crate) fn prepare_snapshot_location(
         }
         return Err(error);
     }
-    let canonical_directory = fs::canonicalize(&directory).map_err(|source| SimilarityError::Io {
-        path: directory.display().to_string(),
-        source,
-    })?;
+    let canonical_directory =
+        fs::canonicalize(&directory).map_err(|source| SimilarityError::Io {
+            path: directory.display().to_string(),
+            source,
+        })?;
     cleanup_orphaned_temp_files(&canonical_directory, options.max_age_ms);
     let target = canonical_directory.join(snapshot_file_name(&key));
     Ok((canonical_directory, key, target))
@@ -952,10 +942,12 @@ pub(crate) fn stream_file_sha256(
     let mut bytes_read = 0u64;
     loop {
         check_deadline(started, timeout_ms, "snapshot_verify")?;
-        let read = file.read(&mut buffer).map_err(|source| SimilarityError::Io {
-            path: path.display().to_string(),
-            source,
-        })?;
+        let read = file
+            .read(&mut buffer)
+            .map_err(|source| SimilarityError::Io {
+                path: path.display().to_string(),
+                source,
+            })?;
         if read == 0 {
             break;
         }
@@ -1052,7 +1044,9 @@ pub(crate) fn read_snapshot_file(
     }
     let payload_len = header.payload_len;
     if payload_len > usize::MAX as u64 {
-        return Err(invalid("snapshot payload length exceeds addressable memory"));
+        return Err(invalid(
+            "snapshot payload length exceeds addressable memory",
+        ));
     }
     // Account the raw payload buffer before allocation and reserve a
     // conservative parsed-representation estimate before deserialization. The
@@ -1065,9 +1059,9 @@ pub(crate) fn read_snapshot_file(
     }
     let parse_result: Result<SnapshotPayload, SimilarityError> = (|| {
         let mut payload = Vec::new();
-        payload.try_reserve_exact(payload_len as usize).map_err(|_| {
-            invalid("snapshot payload allocation failed under available memory")
-        })?;
+        payload
+            .try_reserve_exact(payload_len as usize)
+            .map_err(|_| invalid("snapshot payload allocation failed under available memory"))?;
         payload.resize(payload_len as usize, 0u8);
         let mut offset = 0usize;
         while offset < payload.len() {
@@ -1081,7 +1075,11 @@ pub(crate) fn read_snapshot_file(
         let mut trailing = [0u8; 1];
         match file.read(&mut trailing) {
             Ok(0) => {}
-            Ok(_) => return Err(invalid("snapshot file has trailing bytes after its payload")),
+            Ok(_) => {
+                return Err(invalid(
+                    "snapshot file has trailing bytes after its payload",
+                ));
+            }
             Err(_) => return Err(invalid("snapshot payload trailing-byte check failed")),
         }
         let actual_digest = sha256_hex(&payload);
@@ -1232,7 +1230,9 @@ fn build_header_bytes(
         SNAPSHOT_FILE_SCHEMA_VERSION, created_unix_ms, payload_len, payload_sha256
     );
     if line.len() > SNAPSHOT_HEADER_BYTES - 1 {
-        return Err(invalid("snapshot header line exceeds fixed header capacity"));
+        return Err(invalid(
+            "snapshot header line exceeds fixed header capacity",
+        ));
     }
     let mut header = [b' '; SNAPSHOT_HEADER_BYTES];
     header[..line.len()].copy_from_slice(line.as_bytes());
@@ -1395,12 +1395,10 @@ pub(crate) fn write_snapshot_file(
                 limit: options.max_bytes,
             });
         }
-        hashing
-            .flush()
-            .map_err(|source| SimilarityError::Io {
-                path: temp_path.display().to_string(),
-                source,
-            })?;
+        hashing.flush().map_err(|source| SimilarityError::Io {
+            path: temp_path.display().to_string(),
+            source,
+        })?;
         let payload_len = hashing.written;
         let digest = hex_bytes(&hashing.hasher.finalize());
         let buffered = hashing.inner;

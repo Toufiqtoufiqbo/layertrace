@@ -18,8 +18,8 @@ use crate::error::SimilarityError;
 use crate::limits::SimilarityLimits;
 use crate::normalize::{
     bit_length_bucket, bound_string, domain_digest, entropy_band, entropy_scaled,
-    normalize_library, normalize_name, normalized_digest, normalization_records, permission_triplet,
-    relative_fraction_bucket, virtual_to_raw_relation,
+    normalization_records, normalize_library, normalize_name, normalized_digest,
+    permission_triplet, relative_fraction_bucket, virtual_to_raw_relation,
 };
 
 pub const FINGERPRINT_SCHEMA_VERSION: &str = "layertrace.similarity.fingerprint.v1";
@@ -405,10 +405,11 @@ fn build_fingerprint(
     analysis: &BinaryAnalysis,
     limits: &SimilarityLimits,
 ) -> Result<Fingerprint, SimilarityError> {
-    let format = format_label(analysis.format).ok_or_else(|| SimilarityError::UnsupportedFormat {
-        path: label.to_string(),
-        reason: "no PE/ELF/Mach-O header recognized".to_string(),
-    })?;
+    let format =
+        format_label(analysis.format).ok_or_else(|| SimilarityError::UnsupportedFormat {
+            path: label.to_string(),
+            reason: "no PE/ELF/Mach-O header recognized".to_string(),
+        })?;
 
     let codes = diagnostic_codes(analysis);
     let malformed = |details: String| SimilarityError::MalformedBinary {
@@ -482,7 +483,10 @@ fn build_fingerprint(
             )
         }
         BinaryFormat::MachO => {
-            let macho = analysis.macho.as_ref().ok_or_else(|| malformed(details()))?;
+            let macho = analysis
+                .macho
+                .as_ref()
+                .ok_or_else(|| malformed(details()))?;
             (
                 macho.cpu_name.clone(),
                 macho.cpu_type as u64,
@@ -791,8 +795,8 @@ impl BottomKChunkStream {
             self.current.push(byte);
             self.gear = (self.gear << 1).wrapping_add(GEAR[byte as usize]);
             let length = self.current.len();
-            let boundary = (length >= CDC_MIN_CHUNK && (self.gear & CDC_MASK) == 0)
-                || length >= CDC_MAX_CHUNK;
+            let boundary =
+                (length >= CDC_MIN_CHUNK && (self.gear & CDC_MASK) == 0) || length >= CDC_MAX_CHUNK;
             if boundary {
                 self.flush_chunk();
             }
@@ -1052,14 +1056,14 @@ pub fn validate_fingerprint(fingerprint: &Fingerprint) -> Result<(), SimilarityE
                 || cov.chunk_hashes_retained != fingerprint.raw.content_chunks.len()
             {
                 return Err(SimilarityError::InvalidResult(
-                    "content_coverage counters disagree with fingerprint content fields".to_string(),
+                    "content_coverage counters disagree with fingerprint content fields"
+                        .to_string(),
                 ));
             }
             let expected_micros = if cov.bytes_available == 0 {
                 0
             } else {
-                (((cov.bytes_examined as u128) * 1_000_000u128)
-                    / (cov.bytes_available as u128))
+                (((cov.bytes_examined as u128) * 1_000_000u128) / (cov.bytes_available as u128))
                     .min(1_000_000) as u32
             };
             if cov.byte_coverage_micros != expected_micros {
@@ -1133,7 +1137,8 @@ pub fn validate_fingerprint(fingerprint: &Fingerprint) -> Result<(), SimilarityE
             }
             if !layertrace_core::is_sha256_hex(&cov.examined_sections_sha256) {
                 return Err(SimilarityError::InvalidResult(
-                    "content_coverage examined_sections_sha256 is not canonical SHA-256".to_string(),
+                    "content_coverage examined_sections_sha256 is not canonical SHA-256"
+                        .to_string(),
                 ));
             }
         }

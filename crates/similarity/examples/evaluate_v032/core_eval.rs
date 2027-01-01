@@ -1,9 +1,9 @@
 use super::*;
 use layertrace_core::sha256_hex;
 use layertrace_similarity::{
-    FINGERPRINT_VERSION, LEGACY_FINGERPRINT_VERSION, SimilarityError,
-    CorpusSearchOptions, SearchMode, decode_cursor_token, search_corpus_page,
-    select_candidate_pairs_v2, validate_corpus_result,
+    CorpusSearchOptions, FINGERPRINT_VERSION, LEGACY_FINGERPRINT_VERSION, SearchMode,
+    SimilarityError, decode_cursor_token, search_corpus_page, select_candidate_pairs_v2,
+    validate_corpus_result,
 };
 
 pub fn incomplete_from_fingerprint(fp: &Fingerprint) -> bool {
@@ -71,7 +71,10 @@ fn run_fixture(
         }
     }
     supported.sort_by(|a, b| a.0.cmp(&b.0));
-    let formats: Vec<String> = supported.iter().map(|(_, fp)| fp.parser.format.clone()).collect();
+    let formats: Vec<String> = supported
+        .iter()
+        .map(|(_, fp)| fp.parser.format.clone())
+        .collect();
     let mut tokens_v2: Vec<BTreeSet<String>> = Vec::new();
     let mut profiles: Vec<String> = Vec::new();
     let mut incomplete: Vec<bool> = Vec::new();
@@ -82,7 +85,11 @@ fn run_fixture(
         incomplete.push(incomplete_from_fingerprint(fp));
     }
     let comparable: usize = (0..supported.len())
-        .map(|i| (i + 1..supported.len()).filter(|j| formats[i] == formats[*j]).count())
+        .map(|i| {
+            (i + 1..supported.len())
+                .filter(|j| formats[i] == formats[*j])
+                .count()
+        })
         .sum();
     let mut reference: BTreeMap<(usize, usize), PairwiseComparison> = BTreeMap::new();
     for i in 0..supported.len() {
@@ -158,11 +165,8 @@ fn run_fixture(
     let indexed_env = indexed.search.as_ref().expect("indexed envelope");
     assert_eq!(indexed_env.candidate_pairs_available, candidate_pairs.len());
     assert!(indexed_env.complete_search);
-    let indexed_pairs_from_result: BTreeSet<(String, String)> = indexed
-        .matches
-        .iter()
-        .map(pair_paths)
-        .collect();
+    let indexed_pairs_from_result: BTreeSet<(String, String)> =
+        indexed.matches.iter().map(pair_paths).collect();
     let candidate_path_set: BTreeSet<(String, String)> = candidate_pairs
         .iter()
         .map(|(i, j)| (supported[*i].0.clone(), supported[*j].0.clone()))
@@ -362,7 +366,10 @@ fn run_pagination_tests(
             }));
         }
         for matched in &page.matches {
-            assert!(seen.insert(pair_paths(matched)), "duplicate fixture page pair");
+            assert!(
+                seen.insert(pair_paths(matched)),
+                "duplicate fixture page pair"
+            );
         }
         let env = page.search.as_ref().unwrap();
         assert_eq!(env.pagination.page_number, page_number);
@@ -393,7 +400,10 @@ fn run_pagination_tests(
         validate_corpus_result(&page).expect("capped fixture page valid");
         let env = page.search.as_ref().unwrap();
         for matched in &page.matches {
-            assert!(seen_capped.insert(pair_paths(matched)), "duplicate capped page pair");
+            assert!(
+                seen_capped.insert(pair_paths(matched)),
+                "duplicate capped page pair"
+            );
         }
         capped_pages.push(json!({
             "page_number": env.pagination.page_number,
@@ -445,7 +455,10 @@ fn run_pagination_tests(
         let env = page.search.as_ref().unwrap();
         let count = *bounded_candidate_count.get_or_insert(env.candidate_pairs_available);
         for matched in &page.matches {
-            assert!(seen_bounded.insert(pair_paths(matched)), "duplicate bounded pair");
+            assert!(
+                seen_bounded.insert(pair_paths(matched)),
+                "duplicate bounded pair"
+            );
         }
         bounded_pages.push(json!({
             "page_number": env.pagination.page_number,
@@ -480,7 +493,11 @@ fn run_pagination_tests(
             let j = pair[1].as_u64().unwrap() as usize;
             let name_a = fixtures["supported"][i][0].as_str().unwrap().to_string();
             let name_b = fixtures["supported"][j][0].as_str().unwrap().to_string();
-            if name_a <= name_b { (name_a, name_b) } else { (name_b, name_a) }
+            if name_a <= name_b {
+                (name_a, name_b)
+            } else {
+                (name_b, name_a)
+            }
         })
         .collect();
     assert_eq!(seen_bounded, indexed_candidate_paths);
@@ -505,7 +522,11 @@ fn run_pagination_tests(
     )
     .expect("cursor test page1");
     let first_env = first.search.as_ref().unwrap();
-    let cursor = first_env.pagination.next_cursor.clone().expect("cursor emitted");
+    let cursor = first_env
+        .pagination
+        .next_cursor
+        .clone()
+        .expect("cursor emitted");
     let repeated = search_corpus_page(
         &cursor_corpus,
         &limits,
@@ -542,8 +563,7 @@ fn run_pagination_tests(
     let error = search_corpus_page(
         &cursor_corpus,
         &limits,
-        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(4))
-            .with_cursor(Some(tampered)),
+        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(4)).with_cursor(Some(tampered)),
     )
     .expect_err("tampered cursor");
     validation.push(json!({
@@ -795,7 +815,9 @@ pub fn run_core(
     let mut gt_pair_count = 0usize;
     for (i, a) in data.iter().enumerate() {
         for b in data.iter().skip(i + 1) {
-            if a.sample.split != b.sample.split || a.sample.format_expected != b.sample.format_expected {
+            if a.sample.split != b.sample.split
+                || a.sample.format_expected != b.sample.format_expected
+            {
                 continue;
             }
             gt_pair_count += 1;
@@ -832,13 +854,25 @@ pub fn run_core(
         a.sample
             .storage_relative_path
             .trim_start_matches("samples/")
-            .cmp(b.sample.storage_relative_path.trim_start_matches("samples/"))
+            .cmp(
+                b.sample
+                    .storage_relative_path
+                    .trim_start_matches("samples/"),
+            )
     });
     let rel_paths: Vec<String> = ordered
         .iter()
-        .map(|d| d.sample.storage_relative_path.trim_start_matches("samples/").to_string())
+        .map(|d| {
+            d.sample
+                .storage_relative_path
+                .trim_start_matches("samples/")
+                .to_string()
+        })
         .collect();
-    let formats: Vec<String> = ordered.iter().map(|d| d.fingerprint.parser.format.clone()).collect();
+    let formats: Vec<String> = ordered
+        .iter()
+        .map(|d| d.fingerprint.parser.format.clone())
+        .collect();
     let mut tokens_v2: Vec<BTreeSet<String>> = Vec::new();
     let mut profiles: Vec<String> = Vec::new();
     let mut incomplete: Vec<bool> = Vec::new();
@@ -849,7 +883,11 @@ pub fn run_core(
         incomplete.push(incomplete_from_fingerprint(&item.fingerprint));
     }
     let comparable: usize = (0..ordered.len())
-        .map(|i| (i + 1..ordered.len()).filter(|j| formats[i] == formats[*j]).count())
+        .map(|i| {
+            (i + 1..ordered.len())
+                .filter(|j| formats[i] == formats[*j])
+                .count()
+        })
         .sum();
 
     // Direct exhaustive reference over all 1291 same-format real pairs.
@@ -860,7 +898,8 @@ pub fn run_core(
             if formats[i] != formats[j] {
                 continue;
             }
-            let cmp = compare_fingerprints(&ordered[i].fingerprint, &ordered[j].fingerprint, &limits);
+            let cmp =
+                compare_fingerprints(&ordered[i].fingerprint, &ordered[j].fingerprint, &limits);
             validate_comparison(&cmp).expect("real comparison valid");
             reference.insert((i, j), cmp);
         }
@@ -903,17 +942,24 @@ pub fn run_core(
     assert_eq!(indexed_result.entries.len(), ordered.len());
     assert_eq!(indexed_env.mode, SearchMode::Indexed);
     assert_eq!(indexed_env.candidate_basis, "INDEXED_V2_EVIDENCE_BLOCKS");
-    assert_eq!(indexed_env.candidate_filter_version, layertrace_similarity::CANDIDATE_FILTER_VERSION);
+    assert_eq!(
+        indexed_env.candidate_filter_version,
+        layertrace_similarity::CANDIDATE_FILTER_VERSION
+    );
     assert_eq!(indexed_env.possible_comparable_pairs, comparable);
     assert_eq!(indexed_env.candidate_pairs_available, pure_candidates.len());
     assert_eq!(indexed_env.pairs_evaluated_in_batch, pure_candidates.len());
     assert!(indexed_env.complete_search);
-    assert_eq!(indexed_result.entries.iter().map(|e| e.path.clone()).collect::<Vec<_>>(), rel_paths);
-    let indexed_display_pairs: BTreeSet<(String, String)> = indexed_result
-        .matches
-        .iter()
-        .map(pair_paths)
-        .collect();
+    assert_eq!(
+        indexed_result
+            .entries
+            .iter()
+            .map(|e| e.path.clone())
+            .collect::<Vec<_>>(),
+        rel_paths
+    );
+    let indexed_display_pairs: BTreeSet<(String, String)> =
+        indexed_result.matches.iter().map(pair_paths).collect();
     let indexed_engine_matches_pure = if pure_candidates.len() <= 1000 {
         indexed_display_pairs == candidate_path_set
     } else {
@@ -955,7 +1001,9 @@ pub fn run_core(
             .count();
         let high_f: usize = reference
             .iter()
-            .filter(|((i, _), cmp)| formats[*i] == format && cmp.overall_score.unwrap_or(0.0) >= 0.75)
+            .filter(|((i, _), cmp)| {
+                formats[*i] == format && cmp.overall_score.unwrap_or(0.0) >= 0.75
+            })
             .count();
         let high_c: usize = reference
             .iter()
@@ -1078,10 +1126,13 @@ pub fn run_core(
         }
     }
     // Pre-fix baseline numbers for pre/post context.
-    let baseline_candidate = fs::read_to_string(artifacts.join("baseline/B-real-candidate-filtering.json"))
-        .ok()
-        .and_then(|text| serde_json::from_str::<Value>(text.trim_start_matches('\u{feff}')).ok())
-        .unwrap_or(Value::Null);
+    let baseline_candidate =
+        fs::read_to_string(artifacts.join("baseline/B-real-candidate-filtering.json"))
+            .ok()
+            .and_then(|text| {
+                serde_json::from_str::<Value>(text.trim_start_matches('\u{feff}')).ok()
+            })
+            .unwrap_or(Value::Null);
     let missed_top = high_missed.iter().take(20).cloned().collect::<Vec<_>>();
     write_json(
         &artifacts.join("corpus-search/candidate-results/candidate-filtering-real-v032.json"),
@@ -1178,7 +1229,8 @@ pub fn run_core(
                             }));
                         }
                     } else {
-                        complete_diffs.push(json!({"reason": "pair_not_comparable", "a": a, "b": b}));
+                        complete_diffs
+                            .push(json!({"reason": "pair_not_comparable", "a": a, "b": b}));
                     }
                 }
                 _ => complete_diffs.push(json!({"reason": "unknown_entry", "a": a, "b": b})),
@@ -1204,8 +1256,15 @@ pub fn run_core(
         }
     }
     let complete_ms = complete_started.elapsed().as_secs_f64() * 1000.0;
-    assert_eq!(complete_seen.len(), comparable, "complete search must cover every comparable pair");
-    assert!(complete_diffs.is_empty(), "complete search differs from reference: {complete_diffs:?}");
+    assert_eq!(
+        complete_seen.len(),
+        comparable,
+        "complete search must cover every comparable pair"
+    );
+    assert!(
+        complete_diffs.is_empty(),
+        "complete search differs from reference: {complete_diffs:?}"
+    );
     write_json(
         &artifacts.join("corpus-search/exhaustive-results/complete-vs-reference.json"),
         &json!({

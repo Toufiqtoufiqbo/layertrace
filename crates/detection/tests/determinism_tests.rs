@@ -3,11 +3,11 @@ mod common;
 use common::*;
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
-    AvailabilityReason, Condition, ConditionResultValue, DetectionLimits, DETECTION_ENGINE_VERSION,
-    DETECTION_FEATURE_MODEL_VERSION, DETECTION_RESULT_SCHEMA_VERSION,
-    EvaluationOutcome, FeatureAvailability, FeatureContext, FeatureObservation,
-    FeatureProvenance, FeatureSourceLayer, FeatureValue, FindingStatus, NeverDeadline,
-    ObservationKind, ParserProvenanceStatus, RuleRegistry, RuleStatus, evaluate,
+    AvailabilityReason, Condition, ConditionResultValue, DETECTION_ENGINE_VERSION,
+    DETECTION_FEATURE_MODEL_VERSION, DETECTION_RESULT_SCHEMA_VERSION, DetectionLimits,
+    EvaluationOutcome, FeatureAvailability, FeatureContext, FeatureObservation, FeatureProvenance,
+    FeatureSourceLayer, FeatureValue, FindingStatus, NeverDeadline, ObservationKind,
+    ParserProvenanceStatus, RuleRegistry, RuleStatus, evaluate,
 };
 use serde_json::Value;
 
@@ -79,8 +79,11 @@ fn repeated_runs_are_structurally_and_byte_identical() {
     );
     let registry = make_registry(vec![rule]);
     let mut ctx = context("PE");
-    ctx.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
-        .expect("bool");
+    ctx.insert_present(
+        "pe.alignment_relation_inconsistent",
+        FeatureValue::Bool(true),
+    )
+    .expect("bool");
     ctx.insert_present(
         "binary.parser_diagnostic_codes",
         FeatureValue::StringSet(
@@ -94,7 +97,10 @@ fn repeated_runs_are_structurally_and_byte_identical() {
     let first = run(&registry, &ctx);
     let second = run(&registry, &ctx);
     assert_eq!(first, second);
-    assert_eq!(first.status(), layertrace_detection::EvaluationStatus::Completed);
+    assert_eq!(
+        first.status(),
+        layertrace_detection::EvaluationStatus::Completed
+    );
     assert_eq!(first.findings()[0].status(), FindingStatus::Match);
     assert_eq!(first.work_units_used(), second.work_units_used());
     let first_json = serde_json::to_string(&first).expect("serialize first");
@@ -130,7 +136,10 @@ fn context_insertion_order_does_not_change_result() {
     let registry = make_registry(vec![rule]);
     let mut forward = context("PE");
     forward
-        .insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
+        .insert_present(
+            "pe.alignment_relation_inconsistent",
+            FeatureValue::Bool(true),
+        )
         .expect("a");
     forward
         .insert_present("test.bool_b", FeatureValue::Bool(true))
@@ -153,7 +162,10 @@ fn context_insertion_order_does_not_change_result() {
         .insert_present("test.bool_b", FeatureValue::Bool(true))
         .expect("b");
     backward
-        .insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
+        .insert_present(
+            "pe.alignment_relation_inconsistent",
+            FeatureValue::Bool(true),
+        )
         .expect("a");
     backward
         .insert_present("artifact.format", FeatureValue::Enum("PE".to_string()))
@@ -209,8 +221,11 @@ fn registry_sorts_rules_and_outputs_deterministically_regardless_of_input_order(
     let mut ctx = context("PE");
     ctx.insert_present("test.bool_b", FeatureValue::Bool(true))
         .expect("b");
-    ctx.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
-        .expect("a");
+    ctx.insert_present(
+        "pe.alignment_relation_inconsistent",
+        FeatureValue::Bool(true),
+    )
+    .expect("a");
     let first = run(&forward_registry, &ctx);
     let second = run(&reverse_registry, &ctx);
     assert_eq!(first, second);
@@ -242,21 +257,39 @@ fn finding_id_is_deterministic_sha256_and_changes_with_version_or_artifact() {
     );
     let registry = make_registry(vec![rule.clone()]);
     let mut ctx = context("PE");
-    ctx.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
-        .expect("insert");
+    ctx.insert_present(
+        "pe.alignment_relation_inconsistent",
+        FeatureValue::Bool(true),
+    )
+    .expect("insert");
     let outcome = run(&registry, &ctx);
     let finding = &outcome.findings()[0];
     assert_eq!(finding.finding_id(), finding.computed_id());
     assert!(finding.finding_id().starts_with("df-"));
     assert_eq!(finding.finding_id().len(), 3 + 64);
-    assert!(finding.finding_id()[3..]
-        .bytes()
-        .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte)));
-    assert_eq!(finding.result_schema_version(), DETECTION_RESULT_SCHEMA_VERSION);
+    assert!(
+        finding.finding_id()[3..]
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+    );
+    assert_eq!(
+        finding.result_schema_version(),
+        DETECTION_RESULT_SCHEMA_VERSION
+    );
     assert_eq!(finding.engine_version(), DETECTION_ENGINE_VERSION);
-    assert!(finding.rule_set_version().starts_with(layertrace_detection::CUSTOM_RULESET_VERSION_PREFIX));
-    assert_eq!(finding.rule_set_provenance(), layertrace_detection::RuleSetProvenance::Custom);
-    assert_eq!(finding.feature_model_version(), DETECTION_FEATURE_MODEL_VERSION);
+    assert!(
+        finding
+            .rule_set_version()
+            .starts_with(layertrace_detection::CUSTOM_RULESET_VERSION_PREFIX)
+    );
+    assert_eq!(
+        finding.rule_set_provenance(),
+        layertrace_detection::RuleSetProvenance::Custom
+    );
+    assert_eq!(
+        finding.feature_model_version(),
+        DETECTION_FEATURE_MODEL_VERSION
+    );
     assert_eq!(finding.artifact_format(), BinaryFormat::Pe);
 
     let second = run(&registry, &ctx);
@@ -272,14 +305,23 @@ fn finding_id_is_deterministic_sha256_and_changes_with_version_or_artifact() {
         .insert_present("artifact.format", FeatureValue::Enum("PE".to_string()))
         .expect("format");
     other_ctx
-        .insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
+        .insert_present(
+            "pe.alignment_relation_inconsistent",
+            FeatureValue::Bool(true),
+        )
         .expect("feature");
     let other_artifact = run(&registry, &other_ctx);
-    assert_ne!(finding.finding_id(), other_artifact.findings()[0].finding_id());
+    assert_ne!(
+        finding.finding_id(),
+        other_artifact.findings()[0].finding_id()
+    );
 
     let mut value_ctx = context("PE");
     value_ctx
-        .insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(false))
+        .insert_present(
+            "pe.alignment_relation_inconsistent",
+            FeatureValue::Bool(false),
+        )
         .expect("feature");
     let no_match = run(&registry, &value_ctx);
     assert_eq!(no_match.findings()[0].status(), FindingStatus::NoMatch);
@@ -303,14 +345,12 @@ fn outcome_and_findings_roundtrip_and_contain_no_floats_or_forbidden_fields() {
     )
     .expect("valid provenance");
     let mut ctx = context("PE");
-    ctx.insert_observation(
-        FeatureObservation::new(
-            key("pe.alignment_relation_inconsistent"),
-            FeatureAvailability::Present(FeatureValue::Bool(true)),
-            layertrace_detection::ObservationCompleteness::Complete,
-            Some(provenance),
-        ),
-    )
+    ctx.insert_observation(FeatureObservation::new(
+        key("pe.alignment_relation_inconsistent"),
+        FeatureAvailability::Present(FeatureValue::Bool(true)),
+        layertrace_detection::ObservationCompleteness::Complete,
+        Some(provenance),
+    ))
     .expect("insert provenance");
     let rule = active_rule(
         "LT-INTEGRITY-0930",
@@ -412,10 +452,11 @@ fn not_evaluated_sample_is_bounded_sorted_and_deterministic() {
             .collect::<Vec<_>>(),
         vec!["LT-INTEGRITY-0001", "LT-INTEGRITY-0002"]
     );
-    assert!(first
-        .not_evaluated()
-        .iter()
-        .all(|record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive));
+    assert!(
+        first.not_evaluated().iter().all(
+            |record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive
+        )
+    );
 
     let no_sample_limits = limits.with_max_not_evaluated_records(0);
     let mut deadline = NeverDeadline;
@@ -423,8 +464,14 @@ fn not_evaluated_sample_is_bounded_sorted_and_deterministic() {
     assert_eq!(no_sample.not_evaluated_total(), 5);
     assert!(no_sample.not_evaluated().is_empty());
     assert!(no_sample.not_evaluated_truncated());
-    assert_eq!(no_sample.status(), layertrace_detection::EvaluationStatus::Failed);
-    assert_eq!(no_sample.stop_reason(), Some(layertrace_detection::StopReason::NoValidRules));
+    assert_eq!(
+        no_sample.status(),
+        layertrace_detection::EvaluationStatus::Failed
+    );
+    assert_eq!(
+        no_sample.stop_reason(),
+        Some(layertrace_detection::StopReason::NoValidRules)
+    );
 }
 
 #[test]
@@ -453,5 +500,8 @@ fn status_ranks_are_stable_when_serialized() {
             "PARTIAL"
         ]
     );
-    assert_eq!(RuleStatus::ApprovedPendingTestsAndBenignReview.as_str(), "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW");
+    assert_eq!(
+        RuleStatus::ApprovedPendingTestsAndBenignReview.as_str(),
+        "APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW"
+    );
 }

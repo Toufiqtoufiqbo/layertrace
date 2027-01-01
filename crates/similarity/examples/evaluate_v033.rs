@@ -22,7 +22,9 @@ mod evaluate_v033 {
 }
 
 fn usage() -> ! {
-    eprintln!("usage: evaluate_v033 <baseline|real|snapshots|scaling|filter|determinism|perf> [args...]");
+    eprintln!(
+        "usage: evaluate_v033 <baseline|real|snapshots|scaling|filter|determinism|perf> [args...]"
+    );
     std::process::exit(2);
 }
 

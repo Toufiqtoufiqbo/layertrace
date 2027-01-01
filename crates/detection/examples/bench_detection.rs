@@ -10,25 +10,20 @@ use std::time::Instant;
 
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
-    evaluate, validate_rule_spec, Condition, DetectionLimits, ExpectedValue, FeatureCatalog,
+    Condition, DETECTION_FEATURE_MODEL_VERSION, DetectionLimits, ExpectedValue, FeatureCatalog,
     FeatureContext, FeatureKey, FeatureObservation, FeatureProvenance, FeatureSourceLayer,
-    FeatureValue, FindingClass, NeverDeadline, ObservationKind, ParserProvenanceStatus,
-    Predicate, PredicateOperator, RuleCategory, RuleCompatibility, RuleId, RuleProvenance,
-    RuleRegistry, RuleSpec, RuleStatus, Severity, DETECTION_FEATURE_MODEL_VERSION,
+    FeatureValue, FindingClass, NeverDeadline, ObservationKind, ParserProvenanceStatus, Predicate,
+    PredicateOperator, RuleCategory, RuleCompatibility, RuleId, RuleProvenance, RuleRegistry,
+    RuleSpec, RuleStatus, Severity, evaluate, validate_rule_spec,
 };
 
-const ARTIFACT_SHA: &str =
-    "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+const ARTIFACT_SHA: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 fn key(value: &str) -> FeatureKey {
     FeatureKey::new(value)
 }
 
-fn predicate(
-    feature: &str,
-    operator: PredicateOperator,
-    expected: ExpectedValue,
-) -> Condition {
+fn predicate(feature: &str, operator: PredicateOperator, expected: ExpectedValue) -> Condition {
     Condition::predicate(Predicate::new(key(feature), operator, expected))
 }
 
@@ -45,7 +40,11 @@ fn make_rule(id: &str, required: Vec<&str>, condition: Condition) -> RuleSpec {
         Severity::Info,
         FindingClass::StructuralObservation,
         RuleStatus::Active,
-        RuleProvenance::new("benchmark", "deterministic synthetic fixture", "Stage 1 R-15"),
+        RuleProvenance::new(
+            "benchmark",
+            "deterministic synthetic fixture",
+            "Stage 1 R-15",
+        ),
         RuleCompatibility::current(),
     )
 }
@@ -73,9 +72,7 @@ fn five_node_rule() -> RuleSpec {
             predicate(
                 "binary.parser_diagnostic_codes",
                 PredicateOperator::SetContains,
-                ExpectedValue::scalar(FeatureValue::String(
-                    "PE_SECTION_OUT_OF_BOUNDS".to_string(),
-                )),
+                ExpectedValue::scalar(FeatureValue::String("PE_SECTION_OUT_OF_BOUNDS".to_string())),
             ),
             predicate(
                 "binary.sections.rwx_descriptors",
@@ -173,10 +170,10 @@ fn build_fixtures() -> Fixtures {
     let context = fixture_context();
     let rule5 = five_node_rule();
     let rule64 = sixty_four_node_rule();
-    let registry5 = RuleRegistry::custom(vec![rule5.clone()], &catalog, &limits)
-        .expect("valid five-node rule");
-    let registry64 = RuleRegistry::custom(vec![rule64.clone()], &catalog, &limits)
-        .expect("valid 64-node rule");
+    let registry5 =
+        RuleRegistry::custom(vec![rule5.clone()], &catalog, &limits).expect("valid five-node rule");
+    let registry64 =
+        RuleRegistry::custom(vec![rule64.clone()], &catalog, &limits).expect("valid 64-node rule");
     let mut deadline = NeverDeadline;
     let outcome5 = evaluate(&registry5, &context, &limits, &mut deadline);
     let mut deadline = NeverDeadline;
@@ -203,33 +200,58 @@ fn emit_seeds(parse_dir: &str, eval_dir: &str) {
         PredicateOperator::Eq,
         ExpectedValue::scalar(FeatureValue::Enum("PE".to_string())),
     );
-    let observation = FeatureObservation::present(
-        key("artifact.format"),
-        FeatureValue::Enum("PE".to_string()),
-    );
+    let observation =
+        FeatureObservation::present(key("artifact.format"), FeatureValue::Enum("PE".to_string()));
     let provenance = fixture_provenance();
     let report = validate_rule_spec(&fixtures.rule5, &fixtures.catalog, &fixtures.limits);
 
     let files = [
-        ("condition-predicate.json", serde_json::to_string(&condition_leaf)),
-        ("condition-all.json", serde_json::to_string(fixtures.rule5.condition())),
+        (
+            "condition-predicate.json",
+            serde_json::to_string(&condition_leaf),
+        ),
+        (
+            "condition-all.json",
+            serde_json::to_string(fixtures.rule5.condition()),
+        ),
         ("rule-spec.json", serde_json::to_string(&fixtures.rule5)),
-        ("feature-context.json", serde_json::to_string(&fixtures.context)),
-        ("feature-observation.json", serde_json::to_string(&observation)),
-        ("feature-provenance.json", serde_json::to_string(&provenance)),
-        ("condition-result.json", serde_json::to_string(&fixtures.outcome5.findings()[0].condition_results()[0])),
-        ("evaluation-result.json", serde_json::to_string(&fixtures.outcome5.results()[0])),
-        ("finding.json", serde_json::to_string(&fixtures.outcome5.findings()[0])),
-        ("evaluation-outcome.json", serde_json::to_string(&fixtures.outcome5)),
+        (
+            "feature-context.json",
+            serde_json::to_string(&fixtures.context),
+        ),
+        (
+            "feature-observation.json",
+            serde_json::to_string(&observation),
+        ),
+        (
+            "feature-provenance.json",
+            serde_json::to_string(&provenance),
+        ),
+        (
+            "condition-result.json",
+            serde_json::to_string(&fixtures.outcome5.findings()[0].condition_results()[0]),
+        ),
+        (
+            "evaluation-result.json",
+            serde_json::to_string(&fixtures.outcome5.results()[0]),
+        ),
+        (
+            "finding.json",
+            serde_json::to_string(&fixtures.outcome5.findings()[0]),
+        ),
+        (
+            "evaluation-outcome.json",
+            serde_json::to_string(&fixtures.outcome5),
+        ),
         ("validation-report.json", serde_json::to_string(&report)),
-        ("feature-value-uint.json", serde_json::to_string(&FeatureValue::UInt(42))),
+        (
+            "feature-value-uint.json",
+            serde_json::to_string(&FeatureValue::UInt(42)),
+        ),
         (
             "feature-value-string-set.json",
             serde_json::to_string(&FeatureValue::StringSet(
-                ["alpha", "beta"]
-                    .into_iter()
-                    .map(str::to_string)
-                    .collect(),
+                ["alpha", "beta"].into_iter().map(str::to_string).collect(),
             )),
         ),
     ];
@@ -242,8 +264,7 @@ fn emit_seeds(parse_dir: &str, eval_dir: &str) {
 
     std::fs::create_dir_all(eval_dir).expect("create eval seed dir");
     let varying: Vec<u8> = (0u16..=63).map(|value| (value % 251) as u8).collect();
-    std::fs::write(format!("{eval_dir}/synthetic-pattern.bin"), varying)
-        .expect("write eval seed");
+    std::fs::write(format!("{eval_dir}/synthetic-pattern.bin"), varying).expect("write eval seed");
     std::fs::write(
         format!("{eval_dir}/synthetic-pe-context.json"),
         serde_json::to_string(&fixtures.context).expect("serialize eval seed"),

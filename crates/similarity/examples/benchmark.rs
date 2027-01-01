@@ -14,7 +14,7 @@ use layertrace_similarity::synthetic::{
     SyntheticPeSection, SyntheticPeSpec, build_pe, pseudo_random_bytes,
 };
 use layertrace_similarity::{
-    SimilarityLimits, compare_fingerprints, fingerprint_file, fingerprint_bytes, search_corpus,
+    SimilarityLimits, compare_fingerprints, fingerprint_bytes, fingerprint_file, search_corpus,
     to_json_pretty, validate_corpus_result,
 };
 use serde::Serialize;
@@ -139,9 +139,16 @@ fn main() {
     let mut fingerprinting = Vec::new();
 
     // 1. Fingerprinting at graded sizes.
-    for (index, size) in [4 * 1024usize, 16 * 1024, 64 * 1024, 256 * 1024, 1024 * 1024, 4 * 1024 * 1024]
-        .into_iter()
-        .enumerate()
+    for (index, size) in [
+        4 * 1024usize,
+        16 * 1024,
+        64 * 1024,
+        256 * 1024,
+        1024 * 1024,
+        4 * 1024 * 1024,
+    ]
+    .into_iter()
+    .enumerate()
     {
         let bytes = large_pe(size, 100 + index as u64);
         let iterations = match size {
@@ -327,8 +334,7 @@ fn main() {
                 total_ms,
                 avg_ms,
                 throughput_mib_s: if total_ms > 0.0 {
-                    (bytes as f64 / (1024.0 * 1024.0) * iterations as f64)
-                        / (total_ms / 1000.0)
+                    (bytes as f64 / (1024.0 * 1024.0) * iterations as f64) / (total_ms / 1000.0)
                 } else {
                     0.0
                 },

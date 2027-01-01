@@ -69,10 +69,19 @@ impl FeatureTokens {
         tokens.extend(
             self.imports_exports
                 .iter()
-                .filter(|token| token.starts_with("lib:") || token.starts_with("api:") || token.starts_with("exp:"))
+                .filter(|token| {
+                    token.starts_with("lib:")
+                        || token.starts_with("api:")
+                        || token.starts_with("exp:")
+                })
                 .cloned(),
         );
-        tokens.extend(self.content.iter().filter(|token| token.starts_with("chunk:")).cloned());
+        tokens.extend(
+            self.content
+                .iter()
+                .filter(|token| token.starts_with("chunk:"))
+                .cloned(),
+        );
         if tokens.is_empty() {
             tokens.extend(Self::empty_surface_fallback_tokens(&self.metadata));
         }
@@ -137,7 +146,10 @@ impl FeatureTokens {
     pub fn candidate_profile_key(&self) -> String {
         let mut material = String::new();
         for token in &self.metadata {
-            if token.starts_with("arch=") || token.starts_with("bits=") || token.starts_with("endian=") {
+            if token.starts_with("arch=")
+                || token.starts_with("bits=")
+                || token.starts_with("endian=")
+            {
                 material.push_str(token);
                 material.push('\u{1e}');
             }
@@ -162,7 +174,10 @@ impl FeatureTokens {
                 material.push('\u{1e}');
             }
         }
-        domain_digest("layertrace.similarity.candidate_profile.v2", material.as_bytes())
+        domain_digest(
+            "layertrace.similarity.candidate_profile.v2",
+            material.as_bytes(),
+        )
     }
 }
 
@@ -174,17 +189,17 @@ pub fn feature_tokens(normalized: &NormalizedFingerprint) -> FeatureTokens {
     metadata.insert(format!("arch={}", normalize_name(&meta.architecture, 64)));
     metadata.insert(format!("machine={}", meta.machine_type));
     metadata.insert(format!("bits={}", meta.bits));
-    metadata.insert(format!(
-        "endian={}",
-        normalize_name(&meta.endianness, 16)
-    ));
+    metadata.insert(format!("endian={}", normalize_name(&meta.endianness, 16)));
     metadata.insert(format!("entry_present={}", meta.entry_point_present));
     metadata.insert(format!(
         "entry_section={}",
         meta.entry_point_section.as_deref().unwrap_or("none")
     ));
     metadata.insert(format!("size_bucket={}", meta.size_bucket));
-    metadata.insert(format!("section_count_bucket={}", meta.section_count_bucket));
+    metadata.insert(format!(
+        "section_count_bucket={}",
+        meta.section_count_bucket
+    ));
     metadata.insert(format!(
         "section_align={}",
         meta.section_alignment
@@ -212,12 +227,12 @@ pub fn feature_tokens(normalized: &NormalizedFingerprint) -> FeatureTokens {
             section.entropy_band
         ));
     }
-    sections.insert(format!(
-        "count_bucket={}",
-        meta.section_count_bucket
-    ));
+    sections.insert(format!("count_bucket={}", meta.section_count_bucket));
     let order_bytes = normalized.section_order.join("\u{1f}");
-    let order_digest = domain_digest("layertrace.similarity.section_order.v1", order_bytes.as_bytes());
+    let order_digest = domain_digest(
+        "layertrace.similarity.section_order.v1",
+        order_bytes.as_bytes(),
+    );
     sections.insert(format!("order={}", &order_digest[..32]));
 
     let mut imports_exports = BTreeSet::new();
@@ -277,11 +292,7 @@ fn score_available(
     }
 }
 
-fn score_unavailable(
-    name: &str,
-    weight_micros: u32,
-    reason: String,
-) -> ComponentScore {
+fn score_unavailable(name: &str, weight_micros: u32, reason: String) -> ComponentScore {
     ComponentScore {
         name: name.to_string(),
         available: false,
@@ -307,7 +318,9 @@ pub fn round6(value: f64) -> f64 {
 
 /// Convert a score to fixed-point millionths for integer graph metadata.
 pub fn score_micros(value: f64) -> u32 {
-    (round6(value) * 1_000_000.0).round().clamp(0.0, 1_000_000.0) as u32
+    (round6(value) * 1_000_000.0)
+        .round()
+        .clamp(0.0, 1_000_000.0) as u32
 }
 
 /// Aggregate explanation over all components.
@@ -325,7 +338,11 @@ pub struct SimilarityEvaluation {
 ///
 /// Precondition: both fingerprints have the same supported format. Use the
 /// comparison API for non-comparable inputs.
-pub fn evaluate(a: &Fingerprint, b: &Fingerprint, limits: &SimilarityLimits) -> SimilarityEvaluation {
+pub fn evaluate(
+    a: &Fingerprint,
+    b: &Fingerprint,
+    limits: &SimilarityLimits,
+) -> SimilarityEvaluation {
     let limits = limits.clone().sanitized();
     let max_features = limits.max_explanation_features;
     let tokens_a = feature_tokens(&a.normalized);
@@ -397,8 +414,7 @@ pub fn evaluate(a: &Fingerprint, b: &Fingerprint, limits: &SimilarityLimits) -> 
     for component in &mut components {
         if component.available {
             if available_weight > 0.0 {
-                component.effective_weight =
-                    round6(component.weight / available_weight);
+                component.effective_weight = round6(component.weight / available_weight);
             }
             weighted_sum += component.weight * component.score.unwrap_or(0.0);
         } else {

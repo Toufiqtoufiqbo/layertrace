@@ -182,8 +182,7 @@ impl Builder {
             if let Some(existing) = metadata.get("finding_subtype") {
                 if existing != &fact.subtype {
                     return Err(GraphError::InvalidSource(
-                        "similarity finding metadata contains a conflicting finding_subtype"
-                            .into(),
+                        "similarity finding metadata contains a conflicting finding_subtype".into(),
                     ));
                 }
             }

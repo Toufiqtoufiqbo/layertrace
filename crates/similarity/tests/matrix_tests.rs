@@ -53,12 +53,25 @@ fn synthetic_baselines_parse_and_fingerprint() {
     assert_eq!(pe.normalized.metadata.endianness, "little");
     assert!(pe.raw.file_metadata.pe_timestamp.is_some());
     assert!(pe.raw.file_metadata.entry_point.is_some());
-    assert_eq!(pe.normalized.metadata.entry_point_section.as_deref(), Some(".text"));
+    assert_eq!(
+        pe.normalized.metadata.entry_point_section.as_deref(),
+        Some(".text")
+    );
     assert!(pe.raw.sections.len() >= 5);
     assert_eq!(pe.raw.import_libraries.len(), 2);
     assert_eq!(pe.raw.imported_functions.len(), 4);
-    assert!(pe.raw.import_libraries.iter().any(|name| name == "KERNEL32.dll"));
-    assert!(pe.raw.imported_functions.iter().any(|name| name.contains("CreateFileA")));
+    assert!(
+        pe.raw
+            .import_libraries
+            .iter()
+            .any(|name| name == "KERNEL32.dll")
+    );
+    assert!(
+        pe.raw
+            .imported_functions
+            .iter()
+            .any(|name| name.contains("CreateFileA"))
+    );
     assert_eq!(pe.raw.exports.len(), 2);
     assert!(!pe.normalized.content_chunks.is_empty());
     assert!(pe.normalized.content_bytes_sampled > 0);
@@ -69,8 +82,18 @@ fn synthetic_baselines_parse_and_fingerprint() {
     assert_eq!(elf.parser.format, "ELF");
     assert_eq!(elf.normalized.metadata.architecture, "x86-64");
     assert_eq!(elf.normalized.metadata.bits, 64);
-    assert!(elf.normalized.sections.iter().any(|section| section.name == ".text"));
-    assert!(elf.normalized.sections.iter().any(|section| section.name == ".data"));
+    assert!(
+        elf.normalized
+            .sections
+            .iter()
+            .any(|section| section.name == ".text")
+    );
+    assert!(
+        elf.normalized
+            .sections
+            .iter()
+            .any(|section| section.name == ".data")
+    );
     assert!(!elf.normalized.content_chunks.is_empty());
 
     let macho = fp(&macho_baseline(3), "baseline-macho", &limits);
@@ -79,17 +102,27 @@ fn synthetic_baselines_parse_and_fingerprint() {
     assert_eq!(macho.normalized.metadata.architecture, "x86-64");
     assert_eq!(macho.normalized.metadata.bits, 64);
     assert_eq!(macho.normalized.metadata.endianness, "little");
-    assert!(macho.normalized.sections.iter().any(|section| section.name == "__text"));
-    assert!(macho
-        .normalized
-        .import_libraries
-        .iter()
-        .any(|library| library == "libsystem.b.dylib"));
-    assert!(macho
-        .parser
-        .notes
-        .iter()
-        .any(|note| note == "mach_o_exports_not_parsed"));
+    assert!(
+        macho
+            .normalized
+            .sections
+            .iter()
+            .any(|section| section.name == "__text")
+    );
+    assert!(
+        macho
+            .normalized
+            .import_libraries
+            .iter()
+            .any(|library| library == "libsystem.b.dylib")
+    );
+    assert!(
+        macho
+            .parser
+            .notes
+            .iter()
+            .any(|note| note == "mach_o_exports_not_parsed")
+    );
     assert!(!macho.normalized.content_chunks.is_empty());
 
     let pe32 = fp(&tiny_valid_pe(), "tiny-pe32plus", &limits);
@@ -108,10 +141,7 @@ fn exact_identity_is_separate_from_structural_similarity() {
     assert_eq!(identical.status, ComparisonStatus::IdenticalBytes);
     assert_eq!(identical.overall_score, Some(1.0));
     assert!(identical.raw_field_differences.is_empty());
-    assert_eq!(
-        identical.artifact_a.sha256,
-        left.exact_identity.sha256
-    );
+    assert_eq!(identical.artifact_a.sha256, left.exact_identity.sha256);
     assert!(identical.summary.contains("exact byte identity confirmed"));
 }
 
@@ -122,14 +152,20 @@ fn metadata_only_changes_are_explained_and_structural_tokens_match() {
     let left = fp(&left_bytes, "meta-a.bin", &limits);
     let right = fp(&right_bytes, "meta-b.bin", &limits);
     assert_ne!(left.exact_identity.sha256, right.exact_identity.sha256);
-    assert_eq!(left.raw_fingerprint_sha256 == right.raw_fingerprint_sha256, false);
+    assert_eq!(
+        left.raw_fingerprint_sha256 == right.raw_fingerprint_sha256,
+        false
+    );
     assert_eq!(
         left.normalized_fingerprint_sha256,
         right.normalized_fingerprint_sha256
     );
     assert_eq!(left.raw.file_metadata.pe_timestamp, Some(0x6500_0000));
     assert_eq!(right.raw.file_metadata.pe_timestamp, Some(0x6600_0001));
-    assert_ne!(left.raw.file_metadata.image_base, right.raw.file_metadata.image_base);
+    assert_ne!(
+        left.raw.file_metadata.image_base,
+        right.raw.file_metadata.image_base
+    );
     let rules: Vec<&str> = left
         .normalizations
         .iter()
@@ -182,12 +218,17 @@ fn similar_sections_reordered_sections_and_imports_are_explainable() {
     assert!(overall < 1.0, "content patches should lower similarity");
     let content = named_component(&comparison, "content");
     let content_score = content.score.expect("content available");
-    assert!(content_score > 0.4 && content_score < 1.0, "content {content_score}");
+    assert!(
+        content_score > 0.4 && content_score < 1.0,
+        "content {content_score}"
+    );
     assert_eq!(named_component(&comparison, "sections").score, Some(1.0));
-    assert!(comparison
-        .different_features
-        .iter()
-        .any(|feature| feature.starts_with("content:chunk:")));
+    assert!(
+        comparison
+            .different_features
+            .iter()
+            .any(|feature| feature.starts_with("content:chunk:"))
+    );
 
     let (left, right) = reordered_sections_pe();
     let comparison = compare(&left, &right, &limits);
@@ -198,11 +239,16 @@ fn similar_sections_reordered_sections_and_imports_are_explainable() {
     assert!(overall < 1.0);
     let sections = named_component(&comparison, "sections");
     let sections_score = sections.score.expect("sections available");
-    assert!(sections_score < 1.0 && sections_score > 0.6, "sections {sections_score}");
-    assert!(comparison
-        .different_features
-        .iter()
-        .any(|feature| feature.starts_with("sections:order=")));
+    assert!(
+        sections_score < 1.0 && sections_score > 0.6,
+        "sections {sections_score}"
+    );
+    assert!(
+        comparison
+            .different_features
+            .iter()
+            .any(|feature| feature.starts_with("sections:order="))
+    );
     assert!(
         comparison
             .raw_field_differences
@@ -216,19 +262,28 @@ fn similar_sections_reordered_sections_and_imports_are_explainable() {
     assert!(!comparison.exact_identity.identical);
     let imports = named_component(&comparison, "imports_exports");
     let imports_score = imports.score.expect("imports_exports available");
-    assert!(imports_score >= 0.5 && imports_score < 1.0, "imports {imports_score}");
-    assert!(comparison
-        .different_features
-        .iter()
-        .any(|feature| feature.starts_with("imports_exports:exp:")));
-    assert!(comparison
-        .shared_features
-        .iter()
-        .any(|feature| feature == "imports_exports:lib:kernel32.dll"));
-    assert!(comparison
-        .shared_features
-        .iter()
-        .any(|feature| feature.contains("api:kernel32.dll!createfilea")));
+    assert!(
+        imports_score >= 0.5 && imports_score < 1.0,
+        "imports {imports_score}"
+    );
+    assert!(
+        comparison
+            .different_features
+            .iter()
+            .any(|feature| feature.starts_with("imports_exports:exp:"))
+    );
+    assert!(
+        comparison
+            .shared_features
+            .iter()
+            .any(|feature| feature == "imports_exports:lib:kernel32.dll")
+    );
+    assert!(
+        comparison
+            .shared_features
+            .iter()
+            .any(|feature| feature.contains("api:kernel32.dll!createfilea"))
+    );
     let overall = comparison.overall_score.expect("comparable");
     assert!(overall > 0.15 && overall < 0.95, "overall {overall}");
     let content = named_component(&comparison, "content");
@@ -254,15 +309,17 @@ fn unrelated_same_format_binaries_stay_low() {
 #[test]
 fn cross_format_pairs_are_explicitly_not_comparable() {
     let limits = limits();
-    for (label, (left_bytes, right_bytes)) in [
-        ("pe-elf", pe_vs_elf()),
-        ("pe-macho", pe_vs_macho()),
-    ] {
+    for (label, (left_bytes, right_bytes)) in [("pe-elf", pe_vs_elf()), ("pe-macho", pe_vs_macho())]
+    {
         let left = fp(&left_bytes, "left.bin", &limits);
         let right = fp(&right_bytes, "right.bin", &limits);
         let comparison = compare_fingerprints(&left, &right, &limits);
         assert_valid_comparison(&comparison);
-        assert_eq!(comparison.status, ComparisonStatus::FormatMismatch, "{label}");
+        assert_eq!(
+            comparison.status,
+            ComparisonStatus::FormatMismatch,
+            "{label}"
+        );
         assert!(!comparison.comparable, "{label}");
         assert!(!comparison.exact_identity.identical, "{label}");
         assert_eq!(comparison.overall_score, None, "{label}");
@@ -301,7 +358,13 @@ fn tiny_empty_and_random_inputs_are_handled_controlled() {
     validate_fingerprint(&tiny_fp).expect("tiny PE validates");
 
     // Tiny non-executable or unknown inputs are rejected with a stable code.
-    for bytes in [Vec::new(), vec![0u8], b"MZ".to_vec(), random_tiny(), random_bytes()] {
+    for bytes in [
+        Vec::new(),
+        vec![0u8],
+        b"MZ".to_vec(),
+        random_tiny(),
+        random_bytes(),
+    ] {
         let error = fingerprint_bytes(&bytes, "unsupported.bin", &limits)
             .expect_err("unsupported bytes must be rejected");
         assert!(
@@ -314,11 +377,13 @@ fn tiny_empty_and_random_inputs_are_handled_controlled() {
     // Tiny valid ELF/Mach-O with only an empty section still parse.
     let empty_elf = fp(&tiny_elf_with_empty_section(), "tiny.elf", &limits);
     assert_eq!(empty_elf.parser.format, "ELF");
-    assert!(empty_elf
-        .normalized
-        .sections
-        .iter()
-        .any(|section| section.name == ".empty"));
+    assert!(
+        empty_elf
+            .normalized
+            .sections
+            .iter()
+            .any(|section| section.name == ".empty")
+    );
     let empty_macho = fp(&macho_with_empty_section(), "tiny.macho", &limits);
     assert_eq!(empty_macho.parser.format, "MACH_O");
     assert!(empty_macho.normalized.content_chunks.is_empty());
@@ -361,11 +426,13 @@ fn invalid_import_directory_and_empty_sections_are_bounded() {
         &limits,
     );
     validate_fingerprint(&invalid).expect("fingerprint still valid");
-    assert!(invalid
-        .parser
-        .diagnostic_codes
-        .iter()
-        .any(|code| code == "PE_IMPORT_UNMAPPED"));
+    assert!(
+        invalid
+            .parser
+            .diagnostic_codes
+            .iter()
+            .any(|code| code == "PE_IMPORT_UNMAPPED")
+    );
     assert!(invalid.raw.import_libraries.is_empty());
     assert!(invalid.raw.imported_functions.is_empty());
     assert_eq!(invalid.raw.exports.len(), 2);
@@ -380,24 +447,30 @@ fn invalid_import_directory_and_empty_sections_are_bounded() {
     let content = named_component(&comparison, "content");
     assert!(!content.available);
     assert_eq!(content.score, None);
-    assert!(content
-        .unavailable_reason
-        .as_deref()
-        .is_some_and(|reason| reason.contains("content chunks")));
-    assert!(comparison
-        .unavailable_features
-        .iter()
-        .any(|feature| feature.starts_with("content:")));
+    assert!(
+        content
+            .unavailable_reason
+            .as_deref()
+            .is_some_and(|reason| reason.contains("content chunks"))
+    );
+    assert!(
+        comparison
+            .unavailable_features
+            .iter()
+            .any(|feature| feature.starts_with("content:"))
+    );
     assert!(comparison.overall_score.is_some());
 
     let zero_a = fp(&zero_section_pe(1), "zero-a.exe", &limits);
     let zero_b = fp(&zero_section_pe(2), "zero-b.exe", &limits);
     assert!(zero_a.raw.sections.is_empty());
-    assert!(zero_a
-        .parser
-        .diagnostic_codes
-        .iter()
-        .any(|code| code == "PE_NO_SECTIONS"));
+    assert!(
+        zero_a
+            .parser
+            .diagnostic_codes
+            .iter()
+            .any(|code| code == "PE_NO_SECTIONS")
+    );
     let zero_comparison = compare_fingerprints(&zero_a, &zero_b, &limits);
     assert_valid_comparison(&zero_comparison);
     assert!(!zero_comparison.exact_identity.identical);
@@ -422,7 +495,9 @@ fn unusual_sizes_and_content_bounds_are_enforced() {
     assert_eq!(bounded.normalized.content_bytes_sampled, 4096);
     assert!(bounded.normalized.content_chunks.len() <= 8);
     assert!(bounded.normalized.content_truncated);
-    assert!(bounded.normalized.content_chunks_total >= bounded.normalized.content_chunks.len() as u64);
+    assert!(
+        bounded.normalized.content_chunks_total >= bounded.normalized.content_chunks.len() as u64
+    );
 
     let mut tiny_chunks = SimilarityLimits::default();
     tiny_chunks.max_content_chunks = 1;
@@ -493,7 +568,10 @@ fn determinism_symmetry_weights_and_bounds_hold_for_matrix_pairs() {
         assert_eq!(first.unavailable_features, swapped.unavailable_features);
         assert_eq!(first.raw_field_differences, swapped.raw_field_differences);
         assert_eq!(first.comparison_id, swapped.comparison_id);
-        assert_eq!(first.exact_identity.identical, swapped.exact_identity.identical);
+        assert_eq!(
+            first.exact_identity.identical,
+            swapped.exact_identity.identical
+        );
         assert_eq!(first.summary, swapped.summary);
         assert_eq!(first.artifact_a.sha256, swapped.artifact_b.sha256);
         assert_eq!(first.artifact_b.sha256, swapped.artifact_a.sha256);
@@ -521,7 +599,8 @@ fn determinism_symmetry_weights_and_bounds_hold_for_matrix_pairs() {
                 .filter(|component| component.available)
                 .map(|component| component.weight)
                 .sum();
-            let expected = ((expected / total_available_weight) * 1_000_000.0).round() / 1_000_000.0;
+            let expected =
+                ((expected / total_available_weight) * 1_000_000.0).round() / 1_000_000.0;
             let actual = first.overall_score.expect("comparable has score");
             assert!((expected - actual).abs() < 0.00001, "pair {index}");
         }
@@ -541,8 +620,10 @@ fn false_positive_probes_expose_shallow_overlap() {
     right_spec.machine = 0x014C;
     right_spec.image_base = Some(0x0040_0000);
     for (index, section) in right_spec.sections.iter_mut().enumerate() {
-        section.data =
-            layertrace_similarity::synthetic::pseudo_random_bytes(900 + index as u64, section.data.len());
+        section.data = layertrace_similarity::synthetic::pseudo_random_bytes(
+            900 + index as u64,
+            section.data.len(),
+        );
     }
     let left_bytes = layertrace_similarity::synthetic::build_pe(&left_spec);
     let right_bytes = layertrace_similarity::synthetic::build_pe(&right_spec);
@@ -561,15 +642,25 @@ fn false_positive_probes_expose_shallow_overlap() {
     assert!(content.different_count >= 4);
     let metadata = named_component(&comparison, "metadata");
     assert!(metadata.score.expect("metadata") < 1.0);
-    assert!(comparison
-        .different_features
-        .iter()
-        .any(|feature| feature.starts_with("metadata:bits=") || feature.starts_with("metadata:machine=")));
-    assert!(comparison
-        .different_features
-        .iter()
-        .any(|feature| feature.starts_with("content:chunk:")));
-    assert!(comparison.shared_features.iter().any(|feature| feature.contains("lib:kernel32.dll")));
+    assert!(
+        comparison
+            .different_features
+            .iter()
+            .any(|feature| feature.starts_with("metadata:bits=")
+                || feature.starts_with("metadata:machine="))
+    );
+    assert!(
+        comparison
+            .different_features
+            .iter()
+            .any(|feature| feature.starts_with("content:chunk:"))
+    );
+    assert!(
+        comparison
+            .shared_features
+            .iter()
+            .any(|feature| feature.contains("lib:kernel32.dll"))
+    );
     assert!(comparison.summary.contains("structural similarity"));
     assert!(!comparison.summary.contains("proof"));
 }

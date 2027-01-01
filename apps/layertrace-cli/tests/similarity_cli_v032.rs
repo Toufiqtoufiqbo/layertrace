@@ -54,7 +54,11 @@ fn pair_key(result: &CorpusSearchResult) -> Vec<String> {
         .map(|matched| {
             let a = matched.comparison.artifact_a.path.clone();
             let b = matched.comparison.artifact_b.path.clone();
-            if a <= b { format!("{a}|{b}") } else { format!("{b}|{a}") }
+            if a <= b {
+                format!("{a}|{b}")
+            } else {
+                format!("{b}|{a}")
+            }
         })
         .collect()
 }
@@ -66,19 +70,17 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
     write_variant_corpus(&corpus);
 
     // Complete-mode page pagination: display truncation is explicit, search complete.
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("corpus")
-            .arg(&corpus)
-            .arg("--json")
-            .arg("--mode")
-            .arg("complete")
-            .arg("--min-score")
-            .arg("0.0")
-            .arg("--limit")
-            .arg("2"),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("corpus")
+        .arg(&corpus)
+        .arg("--json")
+        .arg("--mode")
+        .arg("complete")
+        .arg("--min-score")
+        .arg("0.0")
+        .arg("--limit")
+        .arg("2"));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let first: CorpusSearchResult = serde_json::from_str(&stdout(&output)).expect("page json");
     validate_corpus_result(&first).expect("valid page");
@@ -91,28 +93,29 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
     assert_eq!(first.matches.len(), 2);
     assert!(first.matches_truncated);
     assert!(env.display_truncated);
-    assert_eq!(env.display_truncation_reason.as_deref(), Some("DISPLAY_PAGE_LIMIT"));
+    assert_eq!(
+        env.display_truncation_reason.as_deref(),
+        Some("DISPLAY_PAGE_LIMIT")
+    );
     let mut cursor = env.pagination.next_cursor.clone().expect("next cursor");
     assert_eq!(env.continuation_action, "NEXT_PAGE");
 
     let mut keys: BTreeSet<String> = pair_key(&first).into_iter().collect();
     let mut pages = 1usize;
     loop {
-        let output = run(
-            layertrace()
-                .arg("similarity")
-                .arg("corpus")
-                .arg(&corpus)
-                .arg("--json")
-                .arg("--mode")
-                .arg("complete")
-                .arg("--min-score")
-                .arg("0.0")
-                .arg("--limit")
-                .arg("2")
-                .arg("--cursor")
-                .arg(&cursor),
-        );
+        let output = run(layertrace()
+            .arg("similarity")
+            .arg("corpus")
+            .arg(&corpus)
+            .arg("--json")
+            .arg("--mode")
+            .arg("complete")
+            .arg("--min-score")
+            .arg("0.0")
+            .arg("--limit")
+            .arg("2")
+            .arg("--cursor")
+            .arg(&cursor));
         assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
         let page: CorpusSearchResult = serde_json::from_str(&stdout(&output)).expect("page json");
         validate_corpus_result(&page).expect("valid page");
@@ -134,16 +137,14 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
     assert_eq!(pages, 5);
 
     // Invalid cursor -> verification failure exit code 4.
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("corpus")
-            .arg(&corpus)
-            .arg("--mode")
-            .arg("complete")
-            .arg("--cursor")
-            .arg("not-a-valid-cursor"),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("corpus")
+        .arg(&corpus)
+        .arg("--mode")
+        .arg("complete")
+        .arg("--cursor")
+        .arg("not-a-valid-cursor"));
     assert_eq!(output.status.code(), Some(4));
     assert!(stderr(&output).contains("invalid similarity cursor"));
 
@@ -175,11 +176,15 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
             command.arg("--cursor").arg(cursor);
         }
         let output = run(&mut command);
-        let page: CorpusSearchResult = serde_json::from_str(&stdout(&output)).expect("bounded page json");
+        let page: CorpusSearchResult =
+            serde_json::from_str(&stdout(&output)).expect("bounded page json");
         validate_corpus_result(&page).expect("valid bounded page");
         capped_pages += 1;
         for key in pair_key(&page) {
-            assert!(capped_keys.insert(key), "duplicate pair across bounded batches");
+            assert!(
+                capped_keys.insert(key),
+                "duplicate pair across bounded batches"
+            );
         }
         let env = page.search.as_ref().unwrap();
         assert_eq!(env.mode.as_str(), "BOUNDED");
@@ -207,7 +212,11 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
             capped_cursor = env.pagination.next_cursor.clone();
             assert!(capped_cursor.is_some());
         } else {
-            assert_eq!(output.status.code(), Some(0), "final page completes the search");
+            assert_eq!(
+                output.status.code(),
+                Some(0),
+                "final page completes the search"
+            );
             assert!(env.complete_search);
             assert_eq!(env.search_status, "COMPLETE");
             assert_eq!(env.first_unexamined_pair, None);
@@ -221,31 +230,27 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
 
     // Save a partial result and report it: report must keep exit code 2.
     let partial_output = workspace.path().join("partial-result.json");
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("corpus")
-            .arg(&corpus)
-            .arg("--json")
-            .arg("--mode")
-            .arg("bounded")
-            .arg("--min-score")
-            .arg("0.0")
-            .arg("--limit")
-            .arg("1000")
-            .arg("--max-candidate-pairs")
-            .arg("2")
-            .arg("--out")
-            .arg(&partial_output),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("corpus")
+        .arg(&corpus)
+        .arg("--json")
+        .arg("--mode")
+        .arg("bounded")
+        .arg("--min-score")
+        .arg("0.0")
+        .arg("--limit")
+        .arg("1000")
+        .arg("--max-candidate-pairs")
+        .arg("2")
+        .arg("--out")
+        .arg(&partial_output));
     assert_eq!(output.status.code(), Some(2), "stderr: {}", stderr(&output));
     assert!(partial_output.is_file());
-    let report = run(
-        layertrace()
-            .arg("similarity")
-            .arg("report")
-            .arg(&partial_output),
-    );
+    let report = run(layertrace()
+        .arg("similarity")
+        .arg("report")
+        .arg(&partial_output));
     assert_eq!(report.status.code(), Some(2));
     let human = stdout(&report);
     assert!(human.contains("search status: PARTIAL"));
@@ -254,39 +259,35 @@ fn corpus_cli_paginates_with_cursor_and_reports_complete_vs_partial() {
     assert!(human.contains("pair_accounting:"));
 
     // Cursor from this corpus is stale when a file changes between pages.
-    let page_one = run(
-        layertrace()
-            .arg("similarity")
-            .arg("corpus")
-            .arg(&corpus)
-            .arg("--json")
-            .arg("--mode")
-            .arg("complete")
-            .arg("--min-score")
-            .arg("0.0")
-            .arg("--limit")
-            .arg("2"),
-    );
+    let page_one = run(layertrace()
+        .arg("similarity")
+        .arg("corpus")
+        .arg(&corpus)
+        .arg("--json")
+        .arg("--mode")
+        .arg("complete")
+        .arg("--min-score")
+        .arg("0.0")
+        .arg("--limit")
+        .arg("2"));
     let page_one: CorpusSearchResult = serde_json::from_str(&stdout(&page_one)).unwrap();
     let stale_cursor = page_one.search.unwrap().pagination.next_cursor.unwrap();
     let mut bytes = fs::read(corpus.join("sample-0.exe")).expect("read file");
     bytes.push(0x00);
     fs::write(corpus.join("sample-0.exe"), bytes).expect("modify corpus");
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("corpus")
-            .arg(&corpus)
-            .arg("--json")
-            .arg("--mode")
-            .arg("complete")
-            .arg("--min-score")
-            .arg("0.0")
-            .arg("--limit")
-            .arg("2")
-            .arg("--cursor")
-            .arg(&stale_cursor),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("corpus")
+        .arg(&corpus)
+        .arg("--json")
+        .arg("--mode")
+        .arg("complete")
+        .arg("--min-score")
+        .arg("0.0")
+        .arg("--limit")
+        .arg("2")
+        .arg("--cursor")
+        .arg(&stale_cursor));
     assert_eq!(output.status.code(), Some(4));
     assert!(stderr(&output).contains("stale similarity cursor"));
 }
@@ -296,13 +297,11 @@ fn corpus_cli_empty_indexed_human_and_legacy_report_visibility() {
     let workspace = tempfile::tempdir().expect("tempdir");
     let empty = workspace.path().join("empty corpus");
     fs::create_dir_all(&empty).expect("dir");
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("corpus")
-            .arg(&empty)
-            .arg("--json"),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("corpus")
+        .arg(&empty)
+        .arg("--json"));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let result: CorpusSearchResult = serde_json::from_str(&stdout(&output)).unwrap();
     validate_corpus_result(&result).unwrap();
@@ -312,12 +311,7 @@ fn corpus_cli_empty_indexed_human_and_legacy_report_visibility() {
     assert_eq!(env.input_files, 0);
     assert!(result.matches.is_empty());
 
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("corpus")
-            .arg(&empty),
-    );
+    let output = run(layertrace().arg("similarity").arg("corpus").arg(&empty));
     assert_eq!(output.status.code(), Some(0));
     let human = stdout(&output);
     assert!(human.contains("search: mode=INDEXED"));
@@ -325,31 +319,29 @@ fn corpus_cli_empty_indexed_human_and_legacy_report_visibility() {
 
     // Legacy V0.3.0 corpus result remains reportable and verifiable, with an
     // explicit note that completeness is not asserted for legacy documents.
-    let legacy = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../artifacts/v0.3.0-similarity-engine/corpus-manifests/corpus-search-result.json");
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("report")
-            .arg(&legacy),
+    let legacy = Path::new(env!("CARGO_MANIFEST_DIR")).join(
+        "../../artifacts/v0.3.0-similarity-engine/corpus-manifests/corpus-search-result.json",
     );
+    let output = run(layertrace().arg("similarity").arg("report").arg(&legacy));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let human = stdout(&output);
     assert!(human.contains("LayerTrace corpus similarity search"));
     assert!(human.contains("legacy result: no V0.3.2 search accounting envelope"));
     let graph_out = workspace.path().join("legacy-graph.json");
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("report")
-            .arg(&legacy)
-            .arg("--graph-out")
-            .arg(&graph_out),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("report")
+        .arg(&legacy)
+        .arg("--graph-out")
+        .arg(&graph_out));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let graph: layertrace_investigation_graph::InvestigationGraph =
         serde_json::from_slice(&fs::read(&graph_out).unwrap()).unwrap();
-    assert!(graph.validate(&layertrace_investigation_graph::GraphLimits::default()).valid);
+    assert!(
+        graph
+            .validate(&layertrace_investigation_graph::GraphLimits::default())
+            .valid
+    );
 }
 
 #[test]
@@ -376,26 +368,22 @@ fn fingerprint_and_compare_cli_disclose_content_coverage_beyond_1mib() {
     fs::write(&base_path, &base).unwrap();
     fs::write(&tail_path, &tail).unwrap();
 
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("fingerprint")
-            .arg(&base_path),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("fingerprint")
+        .arg(&base_path));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let human = stdout(&output);
     assert!(human.contains("fingerprint version: layertrace.fingerprint.v2"));
     assert!(human.contains("content coverage: status=FULL fully_examined=true"));
     assert!(human.contains("unexamined_ranges=0"));
 
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("compare")
-            .arg(&base_path)
-            .arg(&tail_path)
-            .arg("--json"),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("compare")
+        .arg(&base_path)
+        .arg(&tail_path)
+        .arg("--json"));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let comparison: PairwiseComparison = serde_json::from_str(&stdout(&output)).unwrap();
     validate_comparison(&comparison).unwrap();
@@ -407,16 +395,17 @@ fn fingerprint_and_compare_cli_disclose_content_coverage_beyond_1mib() {
         .iter()
         .find(|component| component.name == "content")
         .unwrap();
-    assert!(content.score.unwrap() < 1.0, "tail edit after 1 MiB must be detected");
+    assert!(
+        content.score.unwrap() < 1.0,
+        "tail edit after 1 MiB must be detected"
+    );
 
     // Human output exposes availability weights and content coverage scope.
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("compare")
-            .arg(&base_path)
-            .arg(&tail_path),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("compare")
+        .arg(&base_path)
+        .arg(&tail_path));
     assert_eq!(output.status.code(), Some(0));
     let human = stdout(&output);
     assert!(human.contains("availability signature:"));
@@ -425,15 +414,13 @@ fn fingerprint_and_compare_cli_disclose_content_coverage_beyond_1mib() {
 
     // Explicitly limited content budget: partial coverage is disclosed and the
     // 1.0 prefix score is never presented as full-content verification.
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("compare")
-            .arg(&base_path)
-            .arg(&tail_path)
-            .arg("--max-content-bytes")
-            .arg("1048576"),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("compare")
+        .arg(&base_path)
+        .arg(&tail_path)
+        .arg("--max-content-bytes")
+        .arg("1048576"));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let human = stdout(&output);
     assert!(human.contains("content coverage: status=PARTIAL fully_examined_content=false"));

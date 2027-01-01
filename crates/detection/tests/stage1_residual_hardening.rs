@@ -3,18 +3,17 @@ mod common;
 use common::*;
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
-    evaluate, Condition, ConditionResult, DetectionFinding, DetectionLimits, EvaluationOutcome,
-    EvaluationStatus, ExpectedValue, FeatureAvailability, FeatureContext, FeatureKey,
-    FeatureObservation, FeatureProvenance, FeatureSourceLayer, FeatureValue, FindingClass,
-    FindingStatus, MemoryAccount, NeverDeadline, NotEvaluatedReason, ObservationKind,
-    ParserProvenanceStatus, Predicate, PredicateOperator, RuleCategory, RuleCompatibility,
-    RuleEvaluationResult, RuleId, RuleProvenance, RuleRegistry, RuleSpec, RuleStatus, Severity,
-    StopReason,
-    DETECTION_FEATURE_MODEL_VERSION, MAX_DTO_COLLECTION_ITEMS, MAX_DTO_CONDITION_DEPTH,
+    Condition, ConditionResult, DETECTION_FEATURE_MODEL_VERSION, DetectionFinding, DetectionLimits,
+    EvaluationOutcome, EvaluationStatus, ExpectedValue, FeatureAvailability, FeatureContext,
+    FeatureKey, FeatureObservation, FeatureProvenance, FeatureSourceLayer, FeatureValue,
+    FindingClass, FindingStatus, MAX_DTO_COLLECTION_ITEMS, MAX_DTO_CONDITION_DEPTH,
     MAX_DTO_CONDITION_NODES, MAX_DTO_PAYLOAD_BYTES, MAX_DTO_STRING_BYTES,
-    MAX_FEATURE_CONTEXT_OBSERVATIONS,
+    MAX_FEATURE_CONTEXT_OBSERVATIONS, MemoryAccount, NeverDeadline, NotEvaluatedReason,
+    ObservationKind, ParserProvenanceStatus, Predicate, PredicateOperator, RuleCategory,
+    RuleCompatibility, RuleEvaluationResult, RuleId, RuleProvenance, RuleRegistry, RuleSpec,
+    RuleStatus, Severity, StopReason, evaluate,
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 fn leaf_condition() -> Condition {
     predicate(
@@ -174,11 +173,11 @@ fn condition_drop_is_iterative_for_deep_programmatic_trees() {
 fn feature_value_expected_operand_key_and_provenance_bounds_during_parse() {
     // FeatureKey bounded string.
     let max_key = "k".repeat(MAX_DTO_STRING_BYTES);
-    let parsed_key: FeatureKey =
-        serde_json::from_value(json!(max_key)).expect("max feature key");
+    let parsed_key: FeatureKey = serde_json::from_value(json!(max_key)).expect("max feature key");
     assert_eq!(parsed_key.as_str().len(), MAX_DTO_STRING_BYTES);
-    assert!(serde_json::from_value::<FeatureKey>(json!("k".repeat(MAX_DTO_STRING_BYTES + 1)))
-        .is_err());
+    assert!(
+        serde_json::from_value::<FeatureKey>(json!("k".repeat(MAX_DTO_STRING_BYTES + 1))).is_err()
+    );
 
     // Every FeatureValue variant must round-trip using the exact derived
     // SCREAMING_SNAKE_CASE wire tags (including `U_INT` for UInt).
@@ -191,8 +190,7 @@ fn feature_value_expected_operand_key_and_provenance_bounds_during_parse() {
         FeatureValue::StringSet(["a".to_string()].into_iter().collect()),
     ] {
         let encoded = serde_json::to_value(&value).expect("serialize value");
-        let decoded: FeatureValue =
-            serde_json::from_value(encoded).expect("decode feature value");
+        let decoded: FeatureValue = serde_json::from_value(encoded).expect("decode feature value");
         assert_eq!(decoded, value);
     }
 
@@ -215,8 +213,9 @@ fn feature_value_expected_operand_key_and_provenance_bounds_during_parse() {
         max_string
     );
     let too_long = FeatureValue::String("x".repeat(MAX_DTO_STRING_BYTES + 1));
-    assert!(serde_json::from_value::<FeatureValue>(serde_json::to_value(&too_long).unwrap())
-        .is_err());
+    assert!(
+        serde_json::from_value::<FeatureValue>(serde_json::to_value(&too_long).unwrap()).is_err()
+    );
 
     let max_set = FeatureValue::StringSet(
         (0..MAX_DTO_COLLECTION_ITEMS)
@@ -232,15 +231,17 @@ fn feature_value_expected_operand_key_and_provenance_bounds_during_parse() {
             .map(|index| format!("item-{index:03}"))
             .collect(),
     );
-    assert!(serde_json::from_value::<FeatureValue>(serde_json::to_value(&too_many).unwrap())
-        .is_err());
+    assert!(
+        serde_json::from_value::<FeatureValue>(serde_json::to_value(&too_many).unwrap()).is_err()
+    );
     let bad_item = FeatureValue::StringSet(
         ["ok".to_string(), "x".repeat(MAX_DTO_STRING_BYTES + 1)]
             .into_iter()
             .collect(),
     );
-    assert!(serde_json::from_value::<FeatureValue>(serde_json::to_value(&bad_item).unwrap())
-        .is_err());
+    assert!(
+        serde_json::from_value::<FeatureValue>(serde_json::to_value(&bad_item).unwrap()).is_err()
+    );
 
     // ExpectedValue collection and accumulated payload boundaries.
     let max_items = ExpectedValue::strings(vec!["a".to_string(); MAX_DTO_COLLECTION_ITEMS]);
@@ -250,16 +251,14 @@ fn feature_value_expected_operand_key_and_provenance_bounds_during_parse() {
     );
     let too_many_items =
         ExpectedValue::strings(vec!["a".to_string(); MAX_DTO_COLLECTION_ITEMS + 1]);
-    assert!(serde_json::from_value::<ExpectedValue>(
-        serde_json::to_value(&too_many_items).unwrap()
-    )
-    .is_err());
+    assert!(
+        serde_json::from_value::<ExpectedValue>(serde_json::to_value(&too_many_items).unwrap())
+            .is_err()
+    );
 
     let exact_payload_items = MAX_DTO_PAYLOAD_BYTES / MAX_DTO_STRING_BYTES;
-    let exact_payload = ExpectedValue::strings(vec![
-        "p".repeat(MAX_DTO_STRING_BYTES);
-        exact_payload_items
-    ]);
+    let exact_payload =
+        ExpectedValue::strings(vec!["p".repeat(MAX_DTO_STRING_BYTES); exact_payload_items]);
     assert_eq!(
         serde_json::from_value::<ExpectedValue>(serde_json::to_value(&exact_payload).unwrap())
             .unwrap(),
@@ -269,8 +268,10 @@ fn feature_value_expected_operand_key_and_provenance_bounds_during_parse() {
         "p".repeat(MAX_DTO_STRING_BYTES);
         exact_payload_items + 1
     ]);
-    assert!(serde_json::from_value::<ExpectedValue>(serde_json::to_value(&over_payload).unwrap())
-        .is_err());
+    assert!(
+        serde_json::from_value::<ExpectedValue>(serde_json::to_value(&over_payload).unwrap())
+            .is_err()
+    );
 
     // A condition containing over-limit operand values is rejected by the
     // operand parser before a trusted Condition object is constructed.
@@ -350,9 +351,7 @@ fn rule_spec_and_feature_context_parsing_are_bounded_and_valid_roundtrips_hold()
     let mut provenance_context = context("PE");
     let observation = FeatureObservation::present(key("test.bool_a"), FeatureValue::Bool(true))
         .with_provenance(valid_provenance());
-    provenance_context
-        .insert_observation(observation)
-        .unwrap();
+    provenance_context.insert_observation(observation).unwrap();
     let mut value = serde_json::to_value(&provenance_context).unwrap();
     value["features"]["test.bool_a"]["provenance"]["source_component"] =
         json!("s".repeat(MAX_DTO_STRING_BYTES + 1));
@@ -371,7 +370,9 @@ fn rule_spec_and_feature_context_parsing_are_bounded_and_valid_roundtrips_hold()
     assert_eq!(parsed_max.len(), MAX_FEATURE_CONTEXT_OBSERVATIONS);
     assert!(matches!(
         max_context.insert_absent_confirmed("one-too-many"),
-        Err(layertrace_detection::DetectionError::PayloadLimitExceeded(_))
+        Err(layertrace_detection::DetectionError::PayloadLimitExceeded(
+            _
+        ))
     ));
     let observation_value = max_context_value["features"]["k0000"].clone();
     let mut too_many_observations = max_context_value;
@@ -379,10 +380,13 @@ fn rule_spec_and_feature_context_parsing_are_bounded_and_valid_roundtrips_hold()
     assert!(serde_json::from_value::<FeatureContext>(too_many_observations).is_err());
 
     // Duplicate feature-map keys are rejected during bounded map parsing.
-    let duplicate_observation = serde_json::to_string(&serde_json::to_value(
-        FeatureObservation::present(key("test.bool_a"), FeatureValue::Bool(true)),
+    let duplicate_observation = serde_json::to_string(
+        &serde_json::to_value(FeatureObservation::present(
+            key("test.bool_a"),
+            FeatureValue::Bool(true),
+        ))
+        .unwrap(),
     )
-    .unwrap())
     .unwrap();
     let duplicate_json = format!(
         "{{\"artifact_sha256\":\"{ARTIFACT_SHA}\",\"feature_model_version\":\"{DETECTION_FEATURE_MODEL_VERSION}\",\"features\":{{\"test.bool_a\":{duplicate_observation},\"test.bool_a\":{duplicate_observation}}}}}"
@@ -434,17 +438,13 @@ fn finding_result_and_outcome_deserialization_bounds_are_enforced_during_parse()
     assert!(serde_json::from_value::<DetectionFinding>(long_path).is_err());
 
     let mut too_many_finding_conditions = finding_value.clone();
-    too_many_finding_conditions["condition_results"] = Value::Array(vec![
-        condition_result.clone();
-        257
-    ]);
+    too_many_finding_conditions["condition_results"] =
+        Value::Array(vec![condition_result.clone(); 257]);
     assert!(serde_json::from_value::<DetectionFinding>(too_many_finding_conditions).is_err());
 
     let mut too_many_result_conditions = result_value.clone();
-    too_many_result_conditions["condition_results"] = Value::Array(vec![
-        condition_result.clone();
-        257
-    ]);
+    too_many_result_conditions["condition_results"] =
+        Value::Array(vec![condition_result.clone(); 257]);
     assert!(serde_json::from_value::<RuleEvaluationResult>(too_many_result_conditions).is_err());
 
     let mut long_result_reason = result_value.clone();
@@ -494,9 +494,12 @@ fn finding_result_and_outcome_deserialization_bounds_are_enforced_during_parse()
 fn memory_accounting_boundaries_overflow_and_partial_stop_are_deterministic() {
     let catalog = test_catalog();
     let limits = DetectionLimits::provisional_default();
-    let registry =
-        RuleRegistry::custom(vec![active_format_rule("LT-INTEGRITY-9100")], &catalog, &limits)
-            .expect("registry");
+    let registry = RuleRegistry::custom(
+        vec![active_format_rule("LT-INTEGRITY-9100")],
+        &catalog,
+        &limits,
+    )
+    .expect("registry");
     let ctx = context("PE");
 
     let run = |budget: u64| {

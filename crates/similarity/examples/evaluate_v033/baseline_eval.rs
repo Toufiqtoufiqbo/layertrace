@@ -8,7 +8,7 @@ use std::time::Instant;
 
 use layertrace_similarity::similarity::feature_tokens;
 use layertrace_similarity::{
-    Fingerprint, SearchMode, CorpusSearchOptions, SimilarityLimits, compare_fingerprints,
+    CorpusSearchOptions, Fingerprint, SearchMode, SimilarityLimits, compare_fingerprints,
     fingerprint_bytes, search_corpus_page, select_candidate_pairs_v2,
 };
 use serde_json::json;
@@ -76,7 +76,8 @@ pub fn run(samples: &str, out_file: &str) -> Result<(), String> {
         let file_sha_ms = ms(t.elapsed());
         sha_ms += file_sha_ms;
         let t = Instant::now();
-        let fingerprint = fingerprint_bytes(&bytes, rel, &limits).map_err(|e| format!("fp {rel}: {e}"))?;
+        let fingerprint =
+            fingerprint_bytes(&bytes, rel, &limits).map_err(|e| format!("fp {rel}: {e}"))?;
         let file_fp_ms = ms(t.elapsed());
         fp_ms += file_fp_ms;
         assert_eq!(fingerprint.exact_identity.sha256, sha);
@@ -177,7 +178,8 @@ pub fn run(samples: &str, out_file: &str) -> Result<(), String> {
     let run_page = |mode: SearchMode, limit: usize| -> Result<f64, String> {
         let started = Instant::now();
         let options = CorpusSearchOptions::new(mode, 0.0, Some(limit));
-        let result = search_corpus_page(root, &limits, &options).map_err(|e| format!("search page: {e}"))?;
+        let result =
+            search_corpus_page(root, &limits, &options).map_err(|e| format!("search page: {e}"))?;
         assert_eq!(result.entries.len(), n);
         Ok(ms(started.elapsed()))
     };

@@ -15,13 +15,12 @@ use layertrace_similarity::synthetic::{
 };
 use layertrace_similarity::{
     CANDIDATE_FILTER_VERSION, CANDIDATE_FILTER_VERSION_V2, CANDIDATE_FILTER_VERSION_V3,
-    ComparisonStatus,
-    CorpusSearchOptions, FINGERPRINT_VERSION,
-    Fingerprint, LEGACY_FINGERPRINT_VERSION, ResultDocument, SearchMode, SimilarityError,
-    SimilarityLimits, availability_signature, build_comparison_graph, build_corpus_graph,
-    compare_fingerprints, decode_cursor_token, fingerprint_bytes, parse_result_document,
-    search_corpus, search_corpus_page, select_candidate_pairs_v2, validate_comparison,
-    validate_corpus_result, validate_fingerprint,
+    ComparisonStatus, CorpusSearchOptions, FINGERPRINT_VERSION, Fingerprint,
+    LEGACY_FINGERPRINT_VERSION, ResultDocument, SearchMode, SimilarityError, SimilarityLimits,
+    availability_signature, build_comparison_graph, build_corpus_graph, compare_fingerprints,
+    decode_cursor_token, fingerprint_bytes, parse_result_document, search_corpus,
+    search_corpus_page, select_candidate_pairs_v2, validate_comparison, validate_corpus_result,
+    validate_fingerprint,
 };
 use support::*;
 
@@ -59,8 +58,10 @@ fn pair_key(left: &str, right: &str) -> (String, String) {
 #[test]
 fn legacy_v1_documents_remain_readable_verifiable_and_graphable() {
     // Legacy fingerprint seed (v1, no content_coverage fields).
-    let fp_text = fs::read_to_string(workspace_path("fuzz/seeds/similarity/fingerprint-tiny.json"))
-        .expect("read legacy fingerprint seed");
+    let fp_text = fs::read_to_string(workspace_path(
+        "fuzz/seeds/similarity/fingerprint-tiny.json",
+    ))
+    .expect("read legacy fingerprint seed");
     let legacy_fp: Fingerprint = serde_json::from_str(fp_text.trim_start_matches('\u{feff}'))
         .expect("legacy fingerprint parses");
     assert_eq!(legacy_fp.fingerprint_version, LEGACY_FINGERPRINT_VERSION);
@@ -122,24 +123,29 @@ fn candidate_v2_is_rare_profile_and_incomplete_safe_never_name_only() {
     tokens[2].insert("desc:unique-2".to_string());
     tokens[3].insert("desc:unique-3".to_string());
     let profiles: Vec<String> = vec![
-        "p0".into(), "p1".into(), "p2".into(), "p2".into(), "p4".into(),
+        "p0".into(),
+        "p1".into(),
+        "p2".into(),
+        "p2".into(),
+        "p4".into(),
     ];
     let incomplete = vec![false, false, false, false, true];
 
-    let (pairs, truncated) = select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, 100);
+    let (pairs, truncated) =
+        select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, 100);
     assert!(!truncated);
     // Expected: (0,1) rare api, (2,3) same profile, (0..4,4) incomplete bucket,
     // plus nothing based on name/common library alone.
-    let expected: BTreeSet<(usize, usize)> = BTreeSet::from([
-        (0, 1), (0, 4), (1, 4), (2, 3), (2, 4), (3, 4),
-    ]);
+    let expected: BTreeSet<(usize, usize)> =
+        BTreeSet::from([(0, 1), (0, 4), (1, 4), (2, 3), (2, 4), (3, 4)]);
     assert_eq!(pairs.iter().copied().collect::<BTreeSet<_>>(), expected);
     assert!(!pairs.contains(&(0, 2)));
     assert!(!pairs.contains(&(1, 3)));
     let repeat = select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, 100);
     assert_eq!((pairs.clone(), truncated), repeat);
 
-    let (capped, capped_truncated) = select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, 2);
+    let (capped, capped_truncated) =
+        select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, 2);
     assert!(capped_truncated);
     assert_eq!(capped.len(), 2);
     assert!(capped.iter().all(|pair| pairs.contains(pair)));
@@ -158,8 +164,13 @@ fn candidate_v2_is_rare_profile_and_incomplete_safe_never_name_only() {
         &[false, false, false],
         100,
     );
-    assert!(same_format.iter().all(|(i, j)| mixed[*i] == mixed[*j] && i < j));
-    let (empty, flag) = select_candidate_pairs_v2(&formats[..2], &tokens, &profiles, &incomplete, 10);
+    assert!(
+        same_format
+            .iter()
+            .all(|(i, j)| mixed[*i] == mixed[*j] && i < j)
+    );
+    let (empty, flag) =
+        select_candidate_pairs_v2(&formats[..2], &tokens, &profiles, &incomplete, 10);
     assert!(empty.is_empty() && !flag);
 
     // Zero-section empty-surface fallback still yields a v2 candidate pair.
@@ -171,16 +182,33 @@ fn candidate_v2_is_rare_profile_and_incomplete_safe_never_name_only() {
     let right_tokens = layertrace_similarity::similarity::feature_tokens(&right.normalized);
     let (zero_pairs, zero_trunc) = select_candidate_pairs_v2(
         &["PE".into(), "PE".into()],
-        &[left_tokens.candidate_tokens_v2(), right_tokens.candidate_tokens_v2()],
-        &[left_tokens.candidate_profile_key(), right_tokens.candidate_profile_key()],
+        &[
+            left_tokens.candidate_tokens_v2(),
+            right_tokens.candidate_tokens_v2(),
+        ],
+        &[
+            left_tokens.candidate_profile_key(),
+            right_tokens.candidate_profile_key(),
+        ],
         &[false, false],
         10,
     );
     assert!(!zero_trunc);
     assert_eq!(zero_pairs, vec![(0, 1)]);
-    assert!(left_tokens.candidate_tokens_v2().iter().all(|t| t.starts_with("empty_surface")));
-    assert_eq!(CANDIDATE_FILTER_VERSION_V2, "layertrace.candidate-filter.v2");
-    assert_eq!(CANDIDATE_FILTER_VERSION_V3, "layertrace.candidate-filter.v3");
+    assert!(
+        left_tokens
+            .candidate_tokens_v2()
+            .iter()
+            .all(|t| t.starts_with("empty_surface"))
+    );
+    assert_eq!(
+        CANDIDATE_FILTER_VERSION_V2,
+        "layertrace.candidate-filter.v2"
+    );
+    assert_eq!(
+        CANDIDATE_FILTER_VERSION_V3,
+        "layertrace.candidate-filter.v3"
+    );
     assert_eq!(CANDIDATE_FILTER_VERSION, "layertrace.candidate-filter.v4");
 }
 
@@ -200,8 +228,16 @@ fn full_file_content_detects_tail_after_1mib_and_discloses_partial_coverage() {
     validate_fingerprint(&fp_base).expect("base valid");
     validate_fingerprint(&fp_tail).expect("tail valid");
     assert_eq!(fp_base.fingerprint_version, FINGERPRINT_VERSION);
-    let cov_base = fp_base.normalized.content_coverage.as_ref().expect("v2 coverage");
-    let cov_tail = fp_tail.normalized.content_coverage.as_ref().expect("v2 coverage");
+    let cov_base = fp_base
+        .normalized
+        .content_coverage
+        .as_ref()
+        .expect("v2 coverage");
+    let cov_tail = fp_tail
+        .normalized
+        .content_coverage
+        .as_ref()
+        .expect("v2 coverage");
     assert_eq!(cov_base.status, "FULL");
     assert_eq!(cov_base.bytes_examined, cov_base.bytes_available);
     assert!(cov_base.bytes_available >= 1536 * 1024);
@@ -219,7 +255,10 @@ fn full_file_content_detects_tail_after_1mib_and_discloses_partial_coverage() {
         content_fixed.score.expect("content score") < 1.0,
         "tail edit after 1 MiB must change content similarity: {content_fixed:?}"
     );
-    let coverage_fixed = fixed.content_coverage.as_ref().expect("comparison coverage");
+    let coverage_fixed = fixed
+        .content_coverage
+        .as_ref()
+        .expect("comparison coverage");
     assert_eq!(coverage_fixed.status, "FULL");
     assert!(coverage_fixed.fully_examined_content);
     assert!(!coverage_fixed.sampled_score_hides_byte_difference);
@@ -251,13 +290,19 @@ fn full_file_content_detects_tail_after_1mib_and_discloses_partial_coverage() {
     assert_eq!(side.unexamined_ranges_count, 1);
     assert_eq!(side.unexamined_ranges[0].length, 512 * 1024);
     assert!(coverage_partial.disclosure.contains("only part"));
-    assert!(coverage_partial.disclosure.contains("not a full-content identity claim"));
+    assert!(
+        coverage_partial
+            .disclosure
+            .contains("not a full-content identity claim")
+    );
     assert!(partial.summary.contains("content_coverage=PARTIAL"));
     assert!(partial.summary.contains("fully_examined_content=false"));
-    assert!(partial
-        .limitations
-        .iter()
-        .any(|item| item.contains("content coverage is PARTIAL")));
+    assert!(
+        partial
+            .limitations
+            .iter()
+            .any(|item| item.contains("content coverage is PARTIAL"))
+    );
 }
 
 #[test]
@@ -296,7 +341,14 @@ fn content_null_is_distinct_from_zero_and_short_sections_are_explicit() {
     let short_cov = short_cmp.content_coverage.as_ref().expect("coverage");
     assert_eq!(short_cov.status, "FULL");
     assert!(short_cov.fully_examined_content);
-    assert_eq!(fp_a.normalized.content_coverage.as_ref().unwrap().chunk_hashes_retained, 1);
+    assert_eq!(
+        fp_a.normalized
+            .content_coverage
+            .as_ref()
+            .unwrap()
+            .chunk_hashes_retained,
+        1
+    );
     // JSON null and 0.0 remain distinct for both component and coverage.
     let empty_json = serde_json::to_value(&empty_cmp).unwrap();
     let short_json = serde_json::to_value(&short_cmp).unwrap();
@@ -328,11 +380,18 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
     let first_env = first.search.as_ref().expect("envelope");
     assert_eq!(first_env.mode, SearchMode::Complete);
     assert_eq!(first_env.possible_comparable_pairs, 28);
-    assert!(first_env.complete_search, "all 28 pairs fit in the default budget");
+    assert!(
+        first_env.complete_search,
+        "all 28 pairs fit in the default budget"
+    );
     assert_eq!(first.matches.len(), 4);
     assert_eq!(first_env.pagination.page_number, 1);
     assert_eq!(first_env.pagination.remaining_matches_in_batch, 24);
-    let cursor1 = first_env.pagination.next_cursor.clone().expect("next cursor");
+    let cursor1 = first_env
+        .pagination
+        .next_cursor
+        .clone()
+        .expect("next cursor");
     assert_eq!(first_env.pagination.continuation_action, "NEXT_PAGE");
 
     // Repeated identical request is byte-for-byte deterministic in value.
@@ -363,7 +422,11 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
         )
         .expect("next page");
     }
-    assert_eq!(seen.len(), 28, "all 28 comparable pairs delivered across pages");
+    assert_eq!(
+        seen.len(),
+        28,
+        "all 28 comparable pairs delivered across pages"
+    );
     assert_eq!(page_requests, 7);
     assert!(current.search.as_ref().unwrap().complete_search);
     assert_eq!(current.search.as_ref().unwrap().pagination.page_number, 7);
@@ -405,7 +468,10 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
             .with_cursor(Some("not-a-cursor".to_string())),
     )
     .expect_err("invalid cursor");
-    assert!(matches!(error, SimilarityError::InvalidCursor(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::InvalidCursor(_)),
+        "{error:?}"
+    );
     assert_eq!(error.code(), "INVALID_CURSOR");
     let mut tampered = cursor1.clone();
     let last = tampered.pop().unwrap();
@@ -413,11 +479,13 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
     let error = search_corpus_page(
         &corpus,
         &limits,
-        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(4))
-            .with_cursor(Some(tampered)),
+        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(4)).with_cursor(Some(tampered)),
     )
     .expect_err("tampered cursor");
-    assert!(matches!(error, SimilarityError::InvalidCursor(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::InvalidCursor(_)),
+        "{error:?}"
+    );
 
     // Cursor from a different corpus (different snapshot).
     let other = workspace.path().join("other");
@@ -432,7 +500,10 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
             .with_cursor(Some(cursor1.clone())),
     )
     .expect_err("wrong corpus cursor");
-    assert!(matches!(error, SimilarityError::StaleCursor(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::StaleCursor(_)),
+        "{error:?}"
+    );
     assert_eq!(error.code(), "STALE_CURSOR");
 
     // Query mismatch (different threshold / mode) with same snapshot.
@@ -443,7 +514,10 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
             .with_cursor(Some(cursor1.clone())),
     )
     .expect_err("query mismatch cursor");
-    assert!(matches!(error, SimilarityError::InvalidCursor(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::InvalidCursor(_)),
+        "{error:?}"
+    );
     let error = search_corpus_page(
         &corpus,
         &limits,
@@ -451,7 +525,10 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
             .with_cursor(Some(cursor1.clone())),
     )
     .expect_err("mode mismatch cursor");
-    assert!(matches!(error, SimilarityError::InvalidCursor(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::InvalidCursor(_)),
+        "{error:?}"
+    );
 
     // Content change between pages -> stale snapshot.
     let mut changed_bytes = fs::read(corpus.join("metadata-only-a.exe")).expect("read");
@@ -464,18 +541,23 @@ fn pagination_is_snapshot_bound_deterministic_and_rejects_bad_or_stale_cursors()
             .with_cursor(Some(cursor1.clone())),
     )
     .expect_err("changed corpus cursor");
-    assert!(matches!(error, SimilarityError::StaleCursor(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::StaleCursor(_)),
+        "{error:?}"
+    );
 
     // Deletion between pages -> stale snapshot.
     fs::remove_file(corpus.join("metadata-only-a.exe")).expect("delete file");
     let error = search_corpus_page(
         &corpus,
         &limits,
-        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(4))
-            .with_cursor(Some(cursor1)),
+        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(4)).with_cursor(Some(cursor1)),
     )
     .expect_err("deleted corpus cursor");
-    assert!(matches!(error, SimilarityError::StaleCursor(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::StaleCursor(_)),
+        "{error:?}"
+    );
 }
 
 #[test]
@@ -506,22 +588,34 @@ fn candidate_cap_is_continuable_and_every_missing_pair_is_visible_by_ordinal() {
     assert_eq!(env.candidate_pairs_available, 28);
     assert_eq!(env.pairs_evaluated_in_session, 5);
     assert_eq!(env.pairs_unexamined, 23);
-    assert_eq!(env.pairs_unexamined_reason.as_deref(), Some("CANDIDATE_PAIR_BUDGET"));
-    assert_eq!(env.last_evaluated_pair.as_ref().unwrap().candidate_ordinal, 4);
-    assert_eq!(env.first_unexamined_pair.as_ref().unwrap().candidate_ordinal, 5);
+    assert_eq!(
+        env.pairs_unexamined_reason.as_deref(),
+        Some("CANDIDATE_PAIR_BUDGET")
+    );
+    assert_eq!(
+        env.last_evaluated_pair.as_ref().unwrap().candidate_ordinal,
+        4
+    );
+    assert_eq!(
+        env.first_unexamined_pair
+            .as_ref()
+            .unwrap()
+            .candidate_ordinal,
+        5
+    );
     assert_eq!(env.unexamined_pair_sample.len(), 16);
     assert!(env.unexamined_pair_sample_truncated);
     assert_eq!(env.continuation_action, "NEXT_CANDIDATE_BATCH");
     assert!(env.continuation_available);
     assert_eq!(current.pairs_evaluated, 5);
     assert!(current.pairs_truncated);
-    let cursor = env.pagination.next_cursor.clone().expect("continuation cursor");
-    let decoded = decode_cursor_token(
-        &cursor,
-        &env.snapshot_id,
-        &env.query_id,
-    )
-    .expect("cursor decodes");
+    let cursor = env
+        .pagination
+        .next_cursor
+        .clone()
+        .expect("continuation cursor");
+    let decoded =
+        decode_cursor_token(&cursor, &env.snapshot_id, &env.query_id).expect("cursor decodes");
     assert_eq!(decoded.batch_start, 5);
     assert_eq!(decoded.batch_end, 5);
     assert_eq!(decoded.candidate_count, 28);
@@ -599,7 +693,10 @@ fn indexed_and_bounded_modes_report_candidate_accounting_and_continuation() {
         env.possible_comparable_pairs
     );
     assert!(env.candidate_filter_reduction.unwrap() >= 0.0);
-    assert!(env.complete_search, "indexed mode must evaluate its entire candidate basis");
+    assert!(
+        env.complete_search,
+        "indexed mode must evaluate its entire candidate basis"
+    );
 
     // Bounded mode with a tiny cap returns partial pages and a cursor that
     // eventually evaluates the exact same candidate basis with no duplicates.
@@ -614,7 +711,10 @@ fn indexed_and_bounded_modes_report_candidate_accounting_and_continuation() {
     .expect("bounded page 1");
     let first_env = first.search.as_ref().unwrap();
     assert_eq!(first_env.mode, SearchMode::Bounded);
-    assert_eq!(first_env.candidate_pairs_available, env.candidate_pairs_available);
+    assert_eq!(
+        first_env.candidate_pairs_available,
+        env.candidate_pairs_available
+    );
     let candidate_count = first_env.candidate_pairs_available;
     if candidate_count > 3 {
         assert!(!first_env.complete_search);
@@ -653,7 +753,10 @@ fn score_comparability_cases_distinguish_availability_signatures() {
     let fp_b = fingerprint_bytes(&baseline_b, "b.exe", &limits).unwrap();
     let all_four = compare_fingerprints(&fp_a, &fp_b, &limits);
     assert_eq!(all_four.overall_score, Some(1.0));
-    assert_eq!(all_four.components.iter().filter(|c| c.available).count(), 4);
+    assert_eq!(
+        all_four.components.iter().filter(|c| c.available).count(),
+        4
+    );
 
     // Case 1: same numeric score (1.0) with a different availability signature.
     let zero_a = zero_section_pe(1);
@@ -662,7 +765,10 @@ fn score_comparability_cases_distinguish_availability_signatures() {
     let zero_fp_b = fingerprint_bytes(&zero_b, "z-b.exe", &limits).unwrap();
     let zero_unavailable = compare_fingerprints(&zero_fp_a, &zero_fp_b, &limits);
     assert_eq!(zero_unavailable.overall_score, Some(1.0));
-    assert_ne!(availability_signature(&all_four), availability_signature(&zero_unavailable));
+    assert_ne!(
+        availability_signature(&all_four),
+        availability_signature(&zero_unavailable)
+    );
     let zero_content = zero_unavailable
         .components
         .iter()
@@ -690,7 +796,12 @@ fn score_comparability_cases_distinguish_availability_signatures() {
     let mismatch = compare_fingerprints(&fp_a, &elf, &limits);
     assert_eq!(mismatch.status, ComparisonStatus::FormatMismatch);
     assert_eq!(mismatch.overall_score, None);
-    assert!(mismatch.components.iter().all(|c| !c.available && c.score.is_none()));
+    assert!(
+        mismatch
+            .components
+            .iter()
+            .all(|c| !c.available && c.score.is_none())
+    );
     let mismatch_cov = mismatch.content_coverage.as_ref().unwrap();
     assert_eq!(mismatch_cov.status, "NOT_EVALUATED");
 
@@ -698,18 +809,24 @@ fn score_comparability_cases_distinguish_availability_signatures() {
     let macho_a = fingerprint_bytes(&macho_baseline(3), "m-a.macho", &limits).unwrap();
     let macho_b = fingerprint_bytes(&macho_baseline(4), "m-b.macho", &limits).unwrap();
     let macho_cmp = compare_fingerprints(&macho_a, &macho_b, &limits);
-    assert!(macho_cmp
-        .unavailable_features
-        .iter()
-        .any(|item| item.contains("mach_o_import_functions_not_parsed")));
-    assert!(macho_cmp
-        .unavailable_features
-        .iter()
-        .any(|item| item.contains("mach_o_exports_not_parsed")));
-    assert!(macho_cmp
-        .limitations
-        .iter()
-        .all(|item| !item.to_ascii_lowercase().contains("family detection is")));
+    assert!(
+        macho_cmp
+            .unavailable_features
+            .iter()
+            .any(|item| item.contains("mach_o_import_functions_not_parsed"))
+    );
+    assert!(
+        macho_cmp
+            .unavailable_features
+            .iter()
+            .any(|item| item.contains("mach_o_exports_not_parsed"))
+    );
+    assert!(
+        macho_cmp
+            .limitations
+            .iter()
+            .all(|item| !item.to_ascii_lowercase().contains("family detection is"))
+    );
 
     // Case 5: truncated/partial content coverage is explicit and not full.
     let mut small = SimilarityLimits::default();
@@ -745,13 +862,17 @@ fn score_comparability_cases_distinguish_availability_signatures() {
     let ts_cmp = compare_fingerprints(&ts_fp_a, &ts_fp_b, &limits);
     assert_eq!(ts_cmp.overall_score, Some(1.0));
     assert!(!ts_cmp.exact_identity.identical);
-    assert!(ts_cmp
-        .raw_field_differences
-        .contains(&"raw.file_metadata.pe_timestamp".to_string()));
-    assert!(ts_fp_a
-        .normalizations
-        .iter()
-        .any(|record| record.field.contains("pe_timestamp")));
+    assert!(
+        ts_cmp
+            .raw_field_differences
+            .contains(&"raw.file_metadata.pe_timestamp".to_string())
+    );
+    assert!(
+        ts_fp_a
+            .normalizations
+            .iter()
+            .any(|record| record.field.contains("pe_timestamp"))
+    );
 }
 
 #[test]
@@ -781,15 +902,12 @@ fn graph_preserves_confirmed_vs_unverified_and_records_completeness_and_coverage
     let env = partial.search.as_ref().unwrap();
     assert!(!env.complete_search);
     assert!(env.pairs_unexamined > 0);
-    let graph = build_corpus_graph(&partial, &GraphLimits::default()).expect("partial graph builds");
+    let graph =
+        build_corpus_graph(&partial, &GraphLimits::default()).expect("partial graph builds");
     assert!(graph.validate(&GraphLimits::default()).valid);
     assert!(partial.matches.iter().all(|matched| {
         matched.comparison.exact_identity.identical
-            || matched
-                .comparison
-                .content_coverage
-                .as_ref()
-                .is_some()
+            || matched.comparison.content_coverage.as_ref().is_some()
     }));
     let mut saw_search_metadata = false;
     let mut saw_confirmed_evidence = false;
@@ -802,38 +920,65 @@ fn graph_preserves_confirmed_vs_unverified_and_records_completeness_and_coverage
                 } else if evidence.confidence == Confidence::Unverified {
                     saw_unverified_evidence = true;
                 }
-                assert!(!evidence.description.to_ascii_lowercase().contains("malware family"));
-                assert!(!evidence.description.to_ascii_lowercase().contains("attribution="));
+                assert!(
+                    !evidence
+                        .description
+                        .to_ascii_lowercase()
+                        .contains("malware family")
+                );
+                assert!(
+                    !evidence
+                        .description
+                        .to_ascii_lowercase()
+                        .contains("attribution=")
+                );
             }
             NodePayload::BinaryFinding(finding) => {
-                assert!(!finding
-                    .metadata
-                    .keys()
-                    .any(|key| key.to_ascii_lowercase().contains("attribution")
-                        || key.to_ascii_lowercase().contains("family")));
+                assert!(
+                    !finding
+                        .metadata
+                        .keys()
+                        .any(|key| key.to_ascii_lowercase().contains("attribution")
+                            || key.to_ascii_lowercase().contains("family"))
+                );
                 if finding.metadata.get("finding_subtype").map(String::as_str)
                     == Some("similarity_comparison")
                 {
                     assert_eq!(
-                        finding.metadata.get("corpus_search_status").map(String::as_str),
+                        finding
+                            .metadata
+                            .get("corpus_search_status")
+                            .map(String::as_str),
                         Some("PARTIAL")
                     );
                     assert_eq!(
-                        finding.metadata.get("corpus_snapshot_id").map(String::as_str),
+                        finding
+                            .metadata
+                            .get("corpus_snapshot_id")
+                            .map(String::as_str),
                         Some(env.snapshot_id.as_str())
                     );
                     let expected_unexamined = env.pairs_unexamined.to_string();
                     assert_eq!(
-                        finding.metadata.get("corpus_pairs_unexamined").map(String::as_str),
+                        finding
+                            .metadata
+                            .get("corpus_pairs_unexamined")
+                            .map(String::as_str),
                         Some(expected_unexamined.as_str())
                     );
                     assert_eq!(
-                        finding.metadata.get("corpus_continuation_available").map(String::as_str),
+                        finding
+                            .metadata
+                            .get("corpus_continuation_available")
+                            .map(String::as_str),
                         Some("true")
                     );
                     assert!(finding.metadata.contains_key("content_coverage_status"));
                     assert_eq!(
-                        finding.metadata.get("fingerprint_version").map(String::as_str),
+                        finding
+                            .metadata
+                            .get("fingerprint_version")
+                            .map(String::as_str),
                         Some(FINGERPRINT_VERSION)
                     );
                     saw_search_metadata = true;
@@ -842,23 +987,43 @@ fn graph_preserves_confirmed_vs_unverified_and_records_completeness_and_coverage
             _ => {}
         }
     }
-    assert!(saw_search_metadata, "comparison findings must carry corpus completeness metadata");
+    assert!(
+        saw_search_metadata,
+        "comparison findings must carry corpus completeness metadata"
+    );
     let _ = (saw_confirmed_evidence, saw_unverified_evidence);
 
     // Standalone exact copy -> CONFIRMED; structural non-identical -> UNVERIFIED.
     let exact_bytes = pe_baseline(5);
-    let exact_fp_a = fingerprint_bytes(&exact_bytes, "copy-a.exe", &SimilarityLimits::default()).unwrap();
-    let exact_fp_b = fingerprint_bytes(&exact_bytes, "copy-b.exe", &SimilarityLimits::default()).unwrap();
+    let exact_fp_a =
+        fingerprint_bytes(&exact_bytes, "copy-a.exe", &SimilarityLimits::default()).unwrap();
+    let exact_fp_b =
+        fingerprint_bytes(&exact_bytes, "copy-b.exe", &SimilarityLimits::default()).unwrap();
     let exact_cmp = compare_fingerprints(&exact_fp_a, &exact_fp_b, &SimilarityLimits::default());
     let exact_graph = build_comparison_graph(&exact_cmp, &GraphLimits::default()).unwrap();
     assert!(exact_graph.nodes.iter().any(|node| matches!(
         &node.payload,
         NodePayload::Evidence(evidence) if evidence.confidence == Confidence::Confirmed
     )));
-    let structural_fp_a = fingerprint_bytes(&metadata_only_pe().0, "s-a.exe", &SimilarityLimits::default()).unwrap();
-    let structural_fp_b = fingerprint_bytes(&metadata_only_pe().1, "s-b.exe", &SimilarityLimits::default()).unwrap();
-    let structural_cmp = compare_fingerprints(&structural_fp_a, &structural_fp_b, &SimilarityLimits::default());
-    let structural_graph = build_comparison_graph(&structural_cmp, &GraphLimits::default()).unwrap();
+    let structural_fp_a = fingerprint_bytes(
+        &metadata_only_pe().0,
+        "s-a.exe",
+        &SimilarityLimits::default(),
+    )
+    .unwrap();
+    let structural_fp_b = fingerprint_bytes(
+        &metadata_only_pe().1,
+        "s-b.exe",
+        &SimilarityLimits::default(),
+    )
+    .unwrap();
+    let structural_cmp = compare_fingerprints(
+        &structural_fp_a,
+        &structural_fp_b,
+        &SimilarityLimits::default(),
+    );
+    let structural_graph =
+        build_comparison_graph(&structural_cmp, &GraphLimits::default()).unwrap();
     assert!(structural_graph.nodes.iter().any(|node| matches!(
         &node.payload,
         NodePayload::Evidence(evidence) if evidence.confidence == Confidence::Unverified

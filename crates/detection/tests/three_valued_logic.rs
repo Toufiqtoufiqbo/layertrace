@@ -1,8 +1,8 @@
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::TruthValue::{self, False, True, Unknown};
 use layertrace_detection::{
-    AvailabilityReason, Condition, DetectionLimits, ExpectedValue, FeatureContext,
-    FeatureValue, FindingStatus, NeverDeadline, PredicateOperator, RuleRegistry, evaluate,
+    AvailabilityReason, Condition, DetectionLimits, ExpectedValue, FeatureContext, FeatureValue,
+    FindingStatus, NeverDeadline, PredicateOperator, RuleRegistry, evaluate,
 };
 
 mod common;
@@ -160,9 +160,12 @@ fn evaluator_all_matches_all_nine_strong_kleene_rows_and_never_short_circuits() 
             .map(|result| result.path())
             .collect();
         assert_eq!(paths, vec!["root.0", "root.1"]);
-        assert_eq!(outcome.findings()[0].matched_condition_count()
-            + outcome.findings()[0].unmatched_condition_count()
-            + outcome.findings()[0].unknown_condition_count(), 2);
+        assert_eq!(
+            outcome.findings()[0].matched_condition_count()
+                + outcome.findings()[0].unmatched_condition_count()
+                + outcome.findings()[0].unknown_condition_count(),
+            2
+        );
     }
 }
 
@@ -190,7 +193,10 @@ fn evaluator_any_matches_all_nine_strong_kleene_rows_and_never_short_circuits() 
 #[test]
 fn evaluator_not_preserves_unknown_and_uses_root_not_path() {
     let outcome = eval_binary("not-left", Input::True, Input::True, TruthValue::False);
-    assert_eq!(outcome.findings()[0].condition_results()[0].path(), "root.not");
+    assert_eq!(
+        outcome.findings()[0].condition_results()[0].path(),
+        "root.not"
+    );
     eval_binary("not-left", Input::False, Input::True, TruthValue::True);
     let unknown = eval_binary("not-left", Input::Unknown, Input::True, TruthValue::Unknown);
     assert_eq!(
@@ -235,9 +241,6 @@ fn nested_condition_paths_and_declaration_order_are_deterministic() {
         .iter()
         .map(|result| result.path())
         .collect();
-    assert_eq!(
-        paths,
-        vec!["root.0.0", "root.0.1.not", "root.1"]
-    );
+    assert_eq!(paths, vec!["root.0.0", "root.0.1.not", "root.1"]);
     assert_eq!(outcome.findings()[0].status(), FindingStatus::Match);
 }

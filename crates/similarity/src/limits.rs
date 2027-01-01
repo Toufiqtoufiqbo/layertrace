@@ -158,7 +158,10 @@ mod tests {
         }
         .sanitized();
         assert_eq!(limits.max_file_size, SimilarityLimits::HARD_MAX_FILE_SIZE);
-        assert_eq!(limits.max_total_bytes, SimilarityLimits::HARD_MAX_TOTAL_BYTES);
+        assert_eq!(
+            limits.max_total_bytes,
+            SimilarityLimits::HARD_MAX_TOTAL_BYTES
+        );
         assert_eq!(limits.max_files, SimilarityLimits::HARD_MAX_FILES);
         assert_eq!(
             limits.max_content_bytes_per_file,
@@ -170,7 +173,10 @@ mod tests {
         );
         assert_eq!(limits.max_sections, SimilarityLimits::HARD_MAX_SECTIONS);
         assert_eq!(limits.max_symbols, SimilarityLimits::HARD_MAX_SYMBOLS);
-        assert_eq!(limits.max_string_bytes, SimilarityLimits::HARD_MAX_STRING_BYTES);
+        assert_eq!(
+            limits.max_string_bytes,
+            SimilarityLimits::HARD_MAX_STRING_BYTES
+        );
         assert_eq!(
             limits.max_explanation_features,
             SimilarityLimits::HARD_MAX_EXPLANATION_FEATURES
@@ -199,6 +205,9 @@ mod tests {
     fn deserializes_with_missing_fields() {
         let limits: SimilarityLimits = serde_json::from_str(r#"{"max_files": 4}"#).unwrap();
         assert_eq!(limits.max_files, 4);
-        assert_eq!(limits.max_file_size, SimilarityLimits::default().max_file_size);
+        assert_eq!(
+            limits.max_file_size,
+            SimilarityLimits::default().max_file_size
+        );
     }
 }

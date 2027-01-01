@@ -20,7 +20,8 @@ pub(crate) const MAX_DTO_CONDITION_PATH_BYTES: usize = 256;
 /// Maximum condition result leaves accepted in one result/finding DTO.
 pub(crate) const MAX_DTO_CONDITION_RESULTS: usize = 256;
 /// Maximum feature observations accepted in a context DTO.
-pub(crate) const MAX_DTO_FEATURE_OBSERVATIONS: usize = crate::limits::MAX_FEATURE_CONTEXT_OBSERVATIONS;
+pub(crate) const MAX_DTO_FEATURE_OBSERVATIONS: usize =
+    crate::limits::MAX_FEATURE_CONTEXT_OBSERVATIONS;
 /// Maximum availability reasons accepted in a finding DTO (closed enum has 9).
 pub(crate) const MAX_DTO_AVAILABILITY_REASONS: usize = 32;
 /// Maximum findings/results accepted in one outcome DTO.

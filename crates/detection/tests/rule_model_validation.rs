@@ -79,7 +79,14 @@ fn valid_rule_passes_validation_and_registry() {
 fn invalid_rule_ids_are_rejected() {
     let catalog = FeatureCatalog::mvp();
     let limits = DetectionLimits::provisional_default();
-    for bad in ["", "LT-INTEGRITY-1", "LT-INTEGRITY-00001", "BAD-TEST-0001", "lt-TEST-0001", "LT-123-0001"] {
+    for bad in [
+        "",
+        "LT-INTEGRITY-1",
+        "LT-INTEGRITY-00001",
+        "BAD-TEST-0001",
+        "lt-TEST-0001",
+        "LT-123-0001",
+    ] {
         let spec = rule(
             bad,
             1,
@@ -116,10 +123,12 @@ fn duplicate_rule_ids_are_rejected() {
         .expect_err("duplicate id must fail");
     match error {
         DetectionError::RuleValidation(report) => {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|issue| issue.code() == RuleValidationCode::DuplicateRuleId));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|issue| issue.code() == RuleValidationCode::DuplicateRuleId)
+            );
         }
         other => panic!("unexpected error: {other:?}"),
     }
@@ -154,9 +163,11 @@ fn invalid_version_missing_name_and_description_are_rejected() {
         provenance(),
         compatibility(),
     );
-    assert!(validate_rule_spec(&zero_version, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::InvalidRuleVersion));
+    assert!(
+        validate_rule_spec(&zero_version, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::InvalidRuleVersion)
+    );
 
     let empty_name = rule(
         "LT-INTEGRITY-9002",
@@ -168,9 +179,11 @@ fn invalid_version_missing_name_and_description_are_rejected() {
         eq_enum("artifact.format", "PE"),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&empty_name, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EmptyName));
+    assert!(
+        validate_rule_spec(&empty_name, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EmptyName)
+    );
     let empty_desc = rule(
         "LT-INTEGRITY-9002",
         1,
@@ -181,12 +194,21 @@ fn invalid_version_missing_name_and_description_are_rejected() {
         eq_enum("artifact.format", "PE"),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&empty_desc, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EmptyDescription));
-    assert!(!validate_rule_spec(&base, &catalog, &limits)
-        .iter()
-        .any(|i| matches!(i.code(), RuleValidationCode::InvalidRuleVersion | RuleValidationCode::EmptyName | RuleValidationCode::EmptyDescription)));
+    assert!(
+        validate_rule_spec(&empty_desc, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EmptyDescription)
+    );
+    assert!(
+        !validate_rule_spec(&base, &catalog, &limits)
+            .iter()
+            .any(|i| matches!(
+                i.code(),
+                RuleValidationCode::InvalidRuleVersion
+                    | RuleValidationCode::EmptyName
+                    | RuleValidationCode::EmptyDescription
+            ))
+    );
 }
 
 #[test]
@@ -204,9 +226,11 @@ fn empty_conditions_and_empty_all_any_are_rejected() {
             condition,
             RuleStatus::Active,
         );
-        assert!(validate_rule_spec(&spec, &catalog, &limits)
-            .iter()
-            .any(|i| i.code() == RuleValidationCode::EmptyCondition));
+        assert!(
+            validate_rule_spec(&spec, &catalog, &limits)
+                .iter()
+                .any(|i| i.code() == RuleValidationCode::EmptyCondition)
+        );
     }
 }
 
@@ -224,9 +248,11 @@ fn unsupported_and_missing_formats_are_rejected() {
         eq_enum("artifact.format", "PE"),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&empty_formats, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EmptySupportedFormats));
+    assert!(
+        validate_rule_spec(&empty_formats, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EmptySupportedFormats)
+    );
     let none_format = rule(
         "LT-INTEGRITY-0004",
         1,
@@ -237,9 +263,11 @@ fn unsupported_and_missing_formats_are_rejected() {
         eq_enum("artifact.format", "PE"),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&none_format, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::UnsupportedFormat));
+    assert!(
+        validate_rule_spec(&none_format, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::UnsupportedFormat)
+    );
     let format_mismatch = rule(
         "LT-INTEGRITY-0004",
         1,
@@ -253,9 +281,11 @@ fn unsupported_and_missing_formats_are_rejected() {
         ]),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&format_mismatch, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::FormatFeatureMismatch));
+    assert!(
+        validate_rule_spec(&format_mismatch, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::FormatFeatureMismatch)
+    );
 }
 
 #[test]
@@ -273,9 +303,11 @@ fn unknown_and_empty_required_features_are_rejected() {
         RuleStatus::Active,
     );
     let issues = validate_rule_spec(&unknown, &catalog, &limits);
-    assert!(issues
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::UnknownFeature));
+    assert!(
+        issues
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::UnknownFeature)
+    );
 
     let condition_unknown = rule(
         "LT-INTEGRITY-0005",
@@ -288,9 +320,11 @@ fn unknown_and_empty_required_features_are_rejected() {
         RuleStatus::Active,
     );
     let issues = validate_rule_spec(&condition_unknown, &catalog, &limits);
-    assert!(issues
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::UnknownFeature));
+    assert!(
+        issues
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::UnknownFeature)
+    );
 
     let required_missing = rule(
         "LT-INTEGRITY-0005",
@@ -304,7 +338,11 @@ fn unknown_and_empty_required_features_are_rejected() {
     );
     let issues = validate_rule_spec(&required_missing, &catalog, &limits);
     // pe.alignment_relation_inconsistent is simply unused; only empty/unknown is invalid.
-    assert!(!issues.iter().any(|i| i.code() == RuleValidationCode::UnknownFeature));
+    assert!(
+        !issues
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::UnknownFeature)
+    );
 
     let empty_features = rule(
         "LT-INTEGRITY-0005",
@@ -316,9 +354,11 @@ fn unknown_and_empty_required_features_are_rejected() {
         Condition::all(vec![]),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&empty_features, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EmptyRequiredFeatures));
+    assert!(
+        validate_rule_spec(&empty_features, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EmptyRequiredFeatures)
+    );
 }
 
 #[test]
@@ -364,10 +404,16 @@ fn invalid_operator_types_are_rejected() {
     ];
     let required_by_feature = |feature: &str| match feature {
         "artifact.format" => vec!["artifact.format"],
-        "pe.alignment_relation_inconsistent" => vec!["artifact.format", "pe.alignment_relation_inconsistent"],
+        "pe.alignment_relation_inconsistent" => {
+            vec!["artifact.format", "pe.alignment_relation_inconsistent"]
+        }
         "pe.entry_point_rva" => vec!["artifact.format", "pe.entry_point_rva"],
-        "pe.entry_point_in_parsed_sections" => vec!["artifact.format", "pe.entry_point_in_parsed_sections"],
-        "binary.sections.rwx_descriptors" => vec!["artifact.format", "binary.sections.rwx_descriptors"],
+        "pe.entry_point_in_parsed_sections" => {
+            vec!["artifact.format", "pe.entry_point_in_parsed_sections"]
+        }
+        "binary.sections.rwx_descriptors" => {
+            vec!["artifact.format", "binary.sections.rwx_descriptors"]
+        }
         _ => vec!["artifact.format"],
     };
     for (index, condition) in cases.into_iter().enumerate() {
@@ -429,9 +475,11 @@ fn condition_count_and_depth_limits_are_enforced() {
         &catalog,
         &DetectionLimits::provisional_default().with_max_conditions_per_rule(2),
     );
-    assert!(issues
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::ConditionCountLimitExceeded));
+    assert!(
+        issues
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::ConditionCountLimitExceeded)
+    );
 
     let nested = Condition::all(vec![Condition::all(vec![eq_enum("artifact.format", "PE")])]);
     let nested_spec = rule(
@@ -449,9 +497,11 @@ fn condition_count_and_depth_limits_are_enforced() {
         &catalog,
         &DetectionLimits::provisional_default().with_max_evaluation_depth(1),
     );
-    assert!(issues
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EvaluationDepthLimitExceeded));
+    assert!(
+        issues
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EvaluationDepthLimitExceeded)
+    );
 
     // InSet on a bool feature with a Bool value is valid; wrong type is not.
     let bool_in_set = rule(
@@ -484,9 +534,11 @@ fn condition_count_and_depth_limits_are_enforced() {
         ),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&duplicate_in_set, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::DuplicateValue));
+    assert!(
+        validate_rule_spec(&duplicate_in_set, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::DuplicateValue)
+    );
 
     let empty_in_set = rule(
         "LT-INTEGRITY-0022",
@@ -502,9 +554,11 @@ fn condition_count_and_depth_limits_are_enforced() {
         ),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&empty_in_set, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EmptyValueSet));
+    assert!(
+        validate_rule_spec(&empty_in_set, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EmptyValueSet)
+    );
 
     let duplicate_string_set = rule(
         "LT-INTEGRITY-0023",
@@ -520,9 +574,11 @@ fn condition_count_and_depth_limits_are_enforced() {
         ),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&duplicate_string_set, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::DuplicateString));
+    assert!(
+        validate_rule_spec(&duplicate_string_set, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::DuplicateString)
+    );
 
     let empty_string_list = rule(
         "LT-INTEGRITY-0024",
@@ -538,9 +594,11 @@ fn condition_count_and_depth_limits_are_enforced() {
         ),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&empty_string_list, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EmptyStringList));
+    assert!(
+        validate_rule_spec(&empty_string_list, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EmptyStringList)
+    );
 
     let present_with_value = rule(
         "LT-INTEGRITY-0025",
@@ -556,9 +614,11 @@ fn condition_count_and_depth_limits_are_enforced() {
         ),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&present_with_value, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::InvalidExpectedValue));
+    assert!(
+        validate_rule_spec(&present_with_value, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::InvalidExpectedValue)
+    );
 
     // Approved rule 1 has 7 AST nodes and depth 3; default limits 64/8 pass.
     let approved = approved_rule_specs();
@@ -583,9 +643,11 @@ fn contradictory_definitions_are_rejected() {
         ]),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&contradictory, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::ContradictoryDefinition));
+    assert!(
+        validate_rule_spec(&contradictory, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::ContradictoryDefinition)
+    );
 
     let negated = rule(
         "LT-INTEGRITY-0008",
@@ -600,9 +662,11 @@ fn contradictory_definitions_are_rejected() {
         ]),
         RuleStatus::Active,
     );
-    assert!(validate_rule_spec(&negated, &catalog, &limits)
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::ContradictoryDefinition));
+    assert!(
+        validate_rule_spec(&negated, &catalog, &limits)
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::ContradictoryDefinition)
+    );
 }
 
 #[test]
@@ -625,9 +689,11 @@ fn provenance_compatibility_and_rule_count_limits_are_validated() {
         RuleCompatibility::current(),
     );
     let issues = validate_rule_spec(&bad_provenance, &catalog, &limits);
-    assert!(issues
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::EmptyProvenance));
+    assert!(
+        issues
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::EmptyProvenance)
+    );
 
     let bad_compat = RuleSpec::new(
         RuleId::new("LT-INTEGRITY-0010"),
@@ -645,9 +711,11 @@ fn provenance_compatibility_and_rule_count_limits_are_validated() {
         RuleCompatibility::new("wrong-engine", "wrong-feature-model"),
     );
     let issues = validate_rule_spec(&bad_compat, &catalog, &limits);
-    assert!(issues
-        .iter()
-        .any(|i| i.code() == RuleValidationCode::InvalidCompatibility));
+    assert!(
+        issues
+            .iter()
+            .any(|i| i.code() == RuleValidationCode::InvalidCompatibility)
+    );
 
     let spec = active_rule(
         "LT-INTEGRITY-0011",
@@ -659,10 +727,12 @@ fn provenance_compatibility_and_rule_count_limits_are_validated() {
         .expect_err("rule count limit must fail");
     match error {
         DetectionError::RuleValidation(report) => {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|i| i.code() == RuleValidationCode::RuleCountLimitExceeded));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|i| i.code() == RuleValidationCode::RuleCountLimitExceeded)
+            );
         }
         other => panic!("unexpected error: {other:?}"),
     }
@@ -673,7 +743,10 @@ fn approved_five_rules_are_defined_validated_and_not_active() {
     let rules = approved_rule_specs();
     assert_eq!(rules.len(), 5);
     assert_eq!(
-        rules.iter().map(|r| r.rule_id().as_str()).collect::<Vec<_>>(),
+        rules
+            .iter()
+            .map(|r| r.rule_id().as_str())
+            .collect::<Vec<_>>(),
         vec![
             "LT-INTEGRITY-0001",
             "LT-INTEGRITY-0002",
@@ -684,12 +757,17 @@ fn approved_five_rules_are_defined_validated_and_not_active() {
     );
     for rule in &rules {
         assert_eq!(rule.rule_version(), 1);
-        assert_eq!(rule.status(), RuleStatus::ApprovedPendingTestsAndBenignReview);
-        assert!(rule.name().contains("Diagnostic")
-            || rule.name().contains("Alignment")
-            || rule.name().contains("Entry")
-            || rule.name().contains("Writable")
-            || rule.name().contains("Encryption"));
+        assert_eq!(
+            rule.status(),
+            RuleStatus::ApprovedPendingTestsAndBenignReview
+        );
+        assert!(
+            rule.name().contains("Diagnostic")
+                || rule.name().contains("Alignment")
+                || rule.name().contains("Entry")
+                || rule.name().contains("Writable")
+                || rule.name().contains("Encryption")
+        );
     }
     let class_severity = [
         (FindingClass::StructuralObservation, Severity::Info),
@@ -714,9 +792,14 @@ fn approved_five_rules_are_defined_validated_and_not_active() {
 
     // Evaluating the approved registry must not run any pending rule.
     let mut ctx = context("PE");
-    ctx.insert_present("binary.parser_diagnostic_codes", FeatureValue::StringSet(
-        ["PE_SECTION_OUT_OF_BOUNDS".to_string()].into_iter().collect(),
-    ))
+    ctx.insert_present(
+        "binary.parser_diagnostic_codes",
+        FeatureValue::StringSet(
+            ["PE_SECTION_OUT_OF_BOUNDS".to_string()]
+                .into_iter()
+                .collect(),
+        ),
+    )
     .expect("diagnostics");
     let mut deadline = NeverDeadline;
     let outcome = evaluate(&registry, &ctx, &limits, &mut deadline);
@@ -724,10 +807,12 @@ fn approved_five_rules_are_defined_validated_and_not_active() {
     assert!(outcome.findings().is_empty());
     assert_eq!(outcome.not_evaluated_total(), 5);
     assert_eq!(outcome.not_evaluated().len(), 5);
-    assert!(outcome
-        .not_evaluated()
-        .iter()
-        .all(|entry| entry.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive));
+    assert!(
+        outcome
+            .not_evaluated()
+            .iter()
+            .all(|entry| entry.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive)
+    );
 }
 
 #[test]
@@ -747,14 +832,21 @@ fn inactive_rules_are_skipped_while_active_synthetic_rule_runs() {
         vec!["artifact.format"],
         eq_enum("artifact.format", "PE"),
     );
-    let registry = RuleRegistry::custom(vec![pending, active], &catalog, &limits).expect("registry");
+    let registry =
+        RuleRegistry::custom(vec![pending, active], &catalog, &limits).expect("registry");
     let ctx = context("PE");
     let mut deadline = NeverDeadline;
     let outcome = evaluate(&registry, &ctx, &limits, &mut deadline);
     assert_eq!(outcome.results().len(), 1);
     assert_eq!(outcome.findings().len(), 1);
-    assert_eq!(outcome.findings()[0].rule_id().as_str(), "LT-INTEGRITY-0013");
-    assert_eq!(outcome.findings()[0].status(), layertrace_detection::FindingStatus::Match);
+    assert_eq!(
+        outcome.findings()[0].rule_id().as_str(),
+        "LT-INTEGRITY-0013"
+    );
+    assert_eq!(
+        outcome.findings()[0].status(),
+        layertrace_detection::FindingStatus::Match
+    );
     assert_eq!(outcome.not_evaluated_total(), 1);
     assert_eq!(
         outcome.not_evaluated()[0].reason(),
@@ -783,8 +875,12 @@ fn historical_rule_versions_are_allowed_but_only_one_active_per_rule_id() {
         ),
         2,
     );
-    let registry = RuleRegistry::custom(vec![v2_active.clone(), v1_disabled.clone()], &catalog, &limits)
-        .expect("historical disabled + active version allowed");
+    let registry = RuleRegistry::custom(
+        vec![v2_active.clone(), v1_disabled.clone()],
+        &catalog,
+        &limits,
+    )
+    .expect("historical disabled + active version allowed");
     assert_eq!(registry.len(), 2);
     assert_eq!(registry.active_rule_count(), 1);
     assert_eq!(
@@ -804,10 +900,12 @@ fn historical_rule_versions_are_allowed_but_only_one_active_per_rule_id() {
         .expect_err("multiple active versions must fail");
     match error {
         DetectionError::RuleValidation(report) => {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|issue| issue.code() == RuleValidationCode::MultipleActiveRuleVersions));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|issue| issue.code() == RuleValidationCode::MultipleActiveRuleVersions)
+            );
         }
         other => panic!("unexpected error: {other:?}"),
     }
@@ -901,7 +999,10 @@ fn validation_diagnostics_are_sorted_unique_and_reproducible() {
     assert_eq!(report.issues(), sorted.as_slice());
     let rendered = report.to_string();
     assert!(rendered.contains("INVALID_RULE_ID"));
-    assert_eq!(rendered, RuleValidationReport::new(second.issues().to_vec()).to_string());
+    assert_eq!(
+        rendered,
+        RuleValidationReport::new(second.issues().to_vec()).to_string()
+    );
 }
 
 #[test]
@@ -944,8 +1045,7 @@ fn rule_status_serialization_and_inactive_statuses_are_explicit() {
             eq_enum("artifact.format", "PE"),
         ));
     }
-    let registry =
-        RuleRegistry::custom(rules, &catalog, &limits).expect("inactive registry");
+    let registry = RuleRegistry::custom(rules, &catalog, &limits).expect("inactive registry");
     assert_eq!(registry.len(), 4);
     assert_eq!(registry.active_rule_count(), 0);
     let ctx = context("PE");
@@ -953,14 +1053,21 @@ fn rule_status_serialization_and_inactive_statuses_are_explicit() {
     let outcome = evaluate(&registry, &ctx, &limits, &mut deadline);
     assert!(outcome.results().is_empty());
     assert!(outcome.findings().is_empty());
-    assert_eq!(outcome.status(), layertrace_detection::EvaluationStatus::Failed);
-    assert_eq!(outcome.stop_reason(), Some(layertrace_detection::StopReason::NoValidRules));
+    assert_eq!(
+        outcome.status(),
+        layertrace_detection::EvaluationStatus::Failed
+    );
+    assert_eq!(
+        outcome.stop_reason(),
+        Some(layertrace_detection::StopReason::NoValidRules)
+    );
     assert_eq!(outcome.rules_active(), 0);
     assert_eq!(outcome.not_evaluated_total(), 4);
-    assert!(outcome
-        .not_evaluated()
-        .iter()
-        .all(|record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive));
+    assert!(
+        outcome.not_evaluated().iter().all(
+            |record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive
+        )
+    );
 }
 
 #[test]
@@ -968,8 +1075,11 @@ fn unknown_feature_value_does_not_crash_and_catalog_unknown_is_explicit() {
     let catalog = FeatureCatalog::mvp();
     assert!(catalog.spec_by_key("not.in.catalog").is_none());
     let mut ctx = FeatureContext::new(ARTIFACT_SHA).expect("valid test sha");
-    ctx.insert_unknown("pe.alignment_relation_inconsistent", AvailabilityReason::ParserTruncated)
-        .expect("insert");
+    ctx.insert_unknown(
+        "pe.alignment_relation_inconsistent",
+        AvailabilityReason::ParserTruncated,
+    )
+    .expect("insert");
     let spec = active_rule(
         "LT-INTEGRITY-0014",
         vec![BinaryFormat::Pe],

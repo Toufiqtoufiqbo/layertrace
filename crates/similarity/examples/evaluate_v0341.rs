@@ -15,8 +15,8 @@ use std::path::Path;
 use std::time::Instant;
 
 use layertrace_similarity::{
-    SimilarityLimits, compare_fingerprints, select_candidate_pairs_v2,
-    select_candidate_pairs_v3, select_candidate_pairs_v4,
+    SimilarityLimits, compare_fingerprints, select_candidate_pairs_v2, select_candidate_pairs_v3,
+    select_candidate_pairs_v4,
 };
 use serde_json::{Value, json};
 
@@ -58,7 +58,8 @@ fn filter_pairs(files: &[LoadedFile], kind: FilterKind, cap: usize) -> FilterRun
         let started = Instant::now();
         match kind {
             FilterKind::V2 => {
-                let (p, t) = select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, cap);
+                let (p, t) =
+                    select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, cap);
                 pairs = p;
                 cap_truncated = t;
                 work_exhausted = false;
@@ -66,7 +67,8 @@ fn filter_pairs(files: &[LoadedFile], kind: FilterKind, cap: usize) -> FilterRun
                 work_units = 0;
             }
             FilterKind::V3 => {
-                let (p, t) = select_candidate_pairs_v3(&formats, &tokens, &profiles, &incomplete, cap);
+                let (p, t) =
+                    select_candidate_pairs_v3(&formats, &tokens, &profiles, &incomplete, cap);
                 pairs = p;
                 cap_truncated = t;
                 work_exhausted = false;
@@ -74,7 +76,8 @@ fn filter_pairs(files: &[LoadedFile], kind: FilterKind, cap: usize) -> FilterRun
                 work_units = 0;
             }
             FilterKind::V4 => {
-                let outcome = select_candidate_pairs_v4(&formats, &tokens, &profiles, &incomplete, cap);
+                let outcome =
+                    select_candidate_pairs_v4(&formats, &tokens, &profiles, &incomplete, cap);
                 pairs = outcome.pairs;
                 cap_truncated = outcome.candidate_cap_truncated;
                 work_exhausted = outcome.work_budget_exhausted;
@@ -111,7 +114,8 @@ fn observe(
     let limits = SimilarityLimits::default().sanitized();
     let started = Instant::now();
     for &(i, j) in &candidate_pairs {
-        let comparison = compare_fingerprints(&files[i].fingerprint, &files[j].fingerprint, &limits);
+        let comparison =
+            compare_fingerprints(&files[i].fingerprint, &files[j].fingerprint, &limits);
         let _ = comparison.overall_score;
     }
     let indexed_compare_ms = ms(started.elapsed());
@@ -172,7 +176,11 @@ fn observe(
         }
     }
     let ratio = |num: usize, den: usize| -> Option<f64> {
-        if den == 0 { None } else { Some(num as f64 / den as f64) }
+        if den == 0 {
+            None
+        } else {
+            Some(num as f64 / den as f64)
+        }
     };
     let reduction = 1.0 - candidate_pairs.len() as f64 / possible.len().max(1) as f64;
     json!({
@@ -227,9 +235,27 @@ fn evaluate_dataset(
         exhaustive_scores.push(comparison.overall_score);
     }
     let exhaustive_ms = ms(started.elapsed());
-    let v2 = observe(files, &possible, &exhaustive_scores, relations, FilterKind::V2);
-    let v3 = observe(files, &possible, &exhaustive_scores, relations, FilterKind::V3);
-    let v4 = observe(files, &possible, &exhaustive_scores, relations, FilterKind::V4);
+    let v2 = observe(
+        files,
+        &possible,
+        &exhaustive_scores,
+        relations,
+        FilterKind::V2,
+    );
+    let v3 = observe(
+        files,
+        &possible,
+        &exhaustive_scores,
+        relations,
+        FilterKind::V3,
+    );
+    let v4 = observe(
+        files,
+        &possible,
+        &exhaustive_scores,
+        relations,
+        FilterKind::V4,
+    );
     json!({
         "label": label,
         "corpus_kind": corpus_kind,
@@ -241,10 +267,17 @@ fn evaluate_dataset(
 }
 
 fn subset(files: &[LoadedFile], format: &str) -> Vec<LoadedFile> {
-    files.iter().filter(|file| file.format == format).cloned().collect()
+    files
+        .iter()
+        .filter(|file| file.format == format)
+        .cloned()
+        .collect()
 }
 
-fn fingerprint_items(items: &[(String, Vec<u8>)], limits: &SimilarityLimits) -> Result<Vec<LoadedFile>, String> {
+fn fingerprint_items(
+    items: &[(String, Vec<u8>)],
+    limits: &SimilarityLimits,
+) -> Result<Vec<LoadedFile>, String> {
     let mut out = Vec::with_capacity(items.len());
     for (rel, bytes) in items {
         let fingerprint = layertrace_similarity::fingerprint_bytes(bytes, rel, limits)
@@ -370,7 +403,10 @@ fn run(samples: &str, compiler_binaries: &str, out_file: &str) -> Result<(), Str
     write_json(Path::new(out_file), &report)?;
     println!(
         "v0.3.4.1 filter evaluation complete: datasets={}",
-        report["datasets"].as_array().map(|rows| rows.len()).unwrap_or(0)
+        report["datasets"]
+            .as_array()
+            .map(|rows| rows.len())
+            .unwrap_or(0)
     );
     Ok(())
 }

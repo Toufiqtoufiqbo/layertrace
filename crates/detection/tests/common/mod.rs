@@ -2,8 +2,8 @@
 
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
-    Condition, ExpectedValue, FeatureCatalog, FeatureContext, FeatureKey, FeatureRole,
-    FeatureSpec, FeatureValue, FeatureValueType, FindingClass, PredicateOperator, RuleCategory,
+    Condition, ExpectedValue, FeatureCatalog, FeatureContext, FeatureKey, FeatureRole, FeatureSpec,
+    FeatureValue, FeatureValueType, FindingClass, PredicateOperator, RuleCategory,
     RuleCompatibility, RuleId, RuleProvenance, RuleSpec, RuleStatus, Severity,
 };
 
@@ -39,18 +39,13 @@ pub fn test_catalog() -> FeatureCatalog {
     FeatureCatalog::new(specs)
 }
 
-pub const ARTIFACT_SHA: &str =
-    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+pub const ARTIFACT_SHA: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 
 pub fn key(value: &str) -> FeatureKey {
     FeatureKey::new(value)
 }
 
-pub fn predicate(
-    feature: &str,
-    operator: PredicateOperator,
-    expected: ExpectedValue,
-) -> Condition {
+pub fn predicate(feature: &str, operator: PredicateOperator, expected: ExpectedValue) -> Condition {
     Condition::predicate(layertrace_detection::Predicate::new(
         key(feature),
         operator,
@@ -104,13 +99,7 @@ pub fn active_rule(
     required: Vec<&str>,
     condition: Condition,
 ) -> RuleSpec {
-    condition_rule(
-        id,
-        RuleStatus::Active,
-        formats,
-        required,
-        condition,
-    )
+    condition_rule(id, RuleStatus::Active, formats, required, condition)
 }
 
 pub fn context(format: &str) -> FeatureContext {

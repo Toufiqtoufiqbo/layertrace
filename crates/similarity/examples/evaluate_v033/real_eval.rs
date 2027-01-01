@@ -217,7 +217,9 @@ pub fn paginate(
             rank_sequence_correct,
             emitted_offset_continuous,
             pagination_continuation_consistent,
-            next_cursor_sha256: next_token.as_ref().map(|token| sha256_hex(token.as_bytes())),
+            next_cursor_sha256: next_token
+                .as_ref()
+                .map(|token| sha256_hex(token.as_bytes())),
             first_match,
             last_match,
             execution: exec,
@@ -327,9 +329,7 @@ pub fn chain_report(
     };
 
     let times: Vec<f64> = outcome.pages.iter().map(|page| page.wall_ms).collect();
-    let sum = |f: &dyn Fn(&PageRecord) -> u64| -> u64 {
-        outcome.pages.iter().map(f).sum()
-    };
+    let sum = |f: &dyn Fn(&PageRecord) -> u64| -> u64 { outcome.pages.iter().map(f).sum() };
     let aggregate_exec = json!({
         "verified_files_sum": sum(&|p| p.execution.verified_files as u64),
         "verification_sha256_files_sum": sum(&|p| p.execution.verification_sha256_files as u64),
@@ -498,15 +498,22 @@ pub fn run(samples: &str, artifacts_dir: &str, snapshot_work: &str) -> Result<()
         "pairs": direct_records,
         "method": "Direct compare_fingerprints over every same-format pair of the read-only real corpus; independent of search corpus page assembly. Relations are mapped from the preserved V0.3.1 ground truth (425 labeled within-split pairs).",
     });
-    write_json(&artifacts.join("ground-truth/direct-comparisons-real.json"), &ground_truth)?;
+    write_json(
+        &artifacts.join("ground-truth/direct-comparisons-real.json"),
+        &ground_truth,
+    )?;
 
     let mut chain_summaries = Vec::new();
     let mut all_checks_ok = true;
-    let mut chains_by_mode: BTreeMap<String, Vec<(serde_json::Value, ChainChecks)>> = BTreeMap::new();
+    let mut chains_by_mode: BTreeMap<String, Vec<(serde_json::Value, ChainChecks)>> =
+        BTreeMap::new();
 
     for mode in [SearchMode::Complete, SearchMode::Indexed] {
         for page_size in PAGE_SIZES {
-            eprintln!("real pagination: mode={} page_size={page_size}", mode_str(mode));
+            eprintln!(
+                "real pagination: mode={} page_size={page_size}",
+                mode_str(mode)
+            );
             let snapshot_options = SnapshotOptions::new(snap_dir);
             let outcome = paginate(
                 root,
@@ -563,11 +570,17 @@ pub fn run(samples: &str, artifacts_dir: &str, snapshot_work: &str) -> Result<()
                     artifacts.join("indexed-search")
                 };
                 write_json(
-                    &dir.join(format!("real-{}-sample-first-page-limit50.json", mode_str(mode))),
+                    &dir.join(format!(
+                        "real-{}-sample-first-page-limit50.json",
+                        mode_str(mode)
+                    )),
                     &outcome.first_result,
                 )?;
                 write_json(
-                    &dir.join(format!("real-{}-sample-final-page-limit50.json", mode_str(mode))),
+                    &dir.join(format!(
+                        "real-{}-sample-final-page-limit50.json",
+                        mode_str(mode)
+                    )),
                     &outcome.final_result,
                 )?;
             }
@@ -629,7 +642,10 @@ pub fn run(samples: &str, artifacts_dir: &str, snapshot_work: &str) -> Result<()
         "mode_determinism": mode_determinism,
         "all_checks_ok": all_checks_ok,
     });
-    write_json(&artifacts.join("pagination/summary.json"), &pagination_summary)?;
+    write_json(
+        &artifacts.join("pagination/summary.json"),
+        &pagination_summary,
+    )?;
 
     // Mode-specific evidence files.
     let complete_chains: Vec<&serde_json::Value> = chain_summaries
@@ -714,7 +730,10 @@ pub fn run(samples: &str, artifacts_dir: &str, snapshot_work: &str) -> Result<()
         ],
         "note": "INDEXED evaluates only candidate-filter v2 pairs and returns all matching candidate pairs across pages; every chain collected the same 820 pair set at min_score=0 and reproduced the candidate-ranked sequence.",
     });
-    write_json(&artifacts.join("indexed-search/real-indexed-evidence.json"), &indexed_evidence)?;
+    write_json(
+        &artifacts.join("indexed-search/real-indexed-evidence.json"),
+        &indexed_evidence,
+    )?;
 
     let agreement = json!({
         "schema_version": "layertrace.v033.ground-truth-agreement.v1",
@@ -728,7 +747,10 @@ pub fn run(samples: &str, artifacts_dir: &str, snapshot_work: &str) -> Result<()
         "all_checks_ok": all_checks_ok,
         "direct_comparisons_file": "ground-truth/direct-comparisons-real.json",
     });
-    write_json(&artifacts.join("ground-truth/agreement-summary.json"), &agreement)?;
+    write_json(
+        &artifacts.join("ground-truth/agreement-summary.json"),
+        &agreement,
+    )?;
 
     println!(
         "real evaluation complete: files={} possible_pairs={} candidates={} all_checks_ok={}",

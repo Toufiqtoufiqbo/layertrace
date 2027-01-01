@@ -16,13 +16,13 @@ use crate::dto::{
     MAX_DTO_STRING_BYTES,
 };
 use crate::feature::{
-    is_supported_feature_model_version, is_valid_sha256_hex, AvailabilityReason,
-    FeatureAvailability, FeatureKey, FeatureProvenance, FeatureValue, ObservationKind,
-    ParserProvenanceStatus,
+    AvailabilityReason, FeatureAvailability, FeatureKey, FeatureProvenance, FeatureValue,
+    ObservationKind, ParserProvenanceStatus, is_supported_feature_model_version,
+    is_valid_sha256_hex,
 };
 use crate::rule::{
-    is_valid_ruleset_identity, rule_id_has_valid_syntax, rule_id_matches_category,
     FindingClass, RuleCategory, RuleId, RuleSetProvenance, RuleSpec, Severity,
+    is_valid_ruleset_identity, rule_id_has_valid_syntax, rule_id_matches_category,
 };
 use crate::{DETECTION_ENGINE_VERSION, DETECTION_RESULT_SCHEMA_VERSION};
 
@@ -280,10 +280,7 @@ impl<'de> Deserialize<'de> for ConditionResult {
                 }
                 let availability = result.availability.as_ref().expect("checked above");
                 match (result.result, availability) {
-                    (
-                        ConditionResultValue::Unknown,
-                        FeatureAvailability::Present(_),
-                    ) => {
+                    (ConditionResultValue::Unknown, FeatureAvailability::Present(_)) => {
                         return Err(serde::de::Error::custom(
                             "UNKNOWN condition result cannot carry a PRESENT availability",
                         ));
@@ -360,7 +357,9 @@ impl ConditionResult {
     /// Canonical typed actual value, present only when availability is
     /// `Present(value)`; `None` for absent-confirmed, unknown, or not evaluated.
     pub fn actual_value(&self) -> Option<&FeatureValue> {
-        self.availability.as_ref().and_then(FeatureAvailability::value)
+        self.availability
+            .as_ref()
+            .and_then(FeatureAvailability::value)
     }
 
     pub fn result(&self) -> ConditionResultValue {
@@ -638,11 +637,8 @@ impl<'de> Deserialize<'de> for RuleEvaluationResult {
                 "rule evaluation result condition counts do not match condition_results",
             ));
         }
-        validate_condition_provenance_bindings(
-            &result.condition_results,
-            &result.artifact_sha256,
-        )
-        .map_err(serde::de::Error::custom)?;
+        validate_condition_provenance_bindings(&result.condition_results, &result.artifact_sha256)
+            .map_err(serde::de::Error::custom)?;
         let has_error = result.evaluation_error.is_some();
         if has_error != (result.status == FindingStatus::EvaluationFailed) {
             return Err(serde::de::Error::custom(
@@ -722,9 +718,7 @@ fn validate_condition_provenance_bindings(
             provenance
                 .validate_for_artifact(artifact_sha256)
                 .map_err(|error| {
-                    format!(
-                        "condition result provenance is invalid for artifact identity: {error}"
-                    )
+                    format!("condition result provenance is invalid for artifact identity: {error}")
                 })?;
         }
     }
@@ -765,10 +759,7 @@ fn evidence_strength_for_conditions(
 /// A standalone `OFFICIAL_BUILT_IN` result/finding DTO is therefore
 /// semantically impossible and is rejected (Phase 1.3 review P13-02). This is
 /// revisited only if official activation is approved in a later gated phase.
-fn reject_impossible_official_dto(
-    provenance: RuleSetProvenance,
-    kind: &str,
-) -> Result<(), String> {
+fn reject_impossible_official_dto(provenance: RuleSetProvenance, kind: &str) -> Result<(), String> {
     if provenance == RuleSetProvenance::OfficialBuiltIn {
         Err(format!(
             "OFFICIAL_BUILT_IN {kind} is impossible: the frozen official ruleset is pending-only with zero active rules"
@@ -1111,10 +1102,7 @@ impl<'de> Deserialize<'de> for DetectionFinding {
                 "unsupported feature_model_version in finding",
             ));
         }
-        if !is_valid_ruleset_identity(
-            finding.rule_set_provenance,
-            &finding.rule_set_version,
-        ) {
+        if !is_valid_ruleset_identity(finding.rule_set_provenance, &finding.rule_set_version) {
             return Err(serde::de::Error::custom(
                 "finding rule_set_version does not match rule_set_provenance",
             ));
@@ -1145,8 +1133,7 @@ impl<'de> Deserialize<'de> for DetectionFinding {
                 "finding condition counts do not match condition_results",
             ));
         }
-        if derived_availability_reasons(&finding.condition_results)
-            != finding.availability_reasons
+        if derived_availability_reasons(&finding.condition_results) != finding.availability_reasons
         {
             return Err(serde::de::Error::custom(
                 "finding availability_reasons do not match condition_results",
@@ -1604,8 +1591,7 @@ impl<'de> Deserialize<'de> for EvaluationOutcome {
             }
             if outcome.status == EvaluationStatus::Partial {
                 let stop = outcome.stop_reason.unwrap_or(StopReason::NoValidRules);
-                let stop_reason_matches =
-                    NotEvaluatedReason::from_stop(stop) == record.reason;
+                let stop_reason_matches = NotEvaluatedReason::from_stop(stop) == record.reason;
                 let sequential_memory_after_stop = record.reason
                     == NotEvaluatedReason::MemoryBudget
                     && matches!(stop, StopReason::WorkBudget | StopReason::Deadline);
@@ -1697,8 +1683,7 @@ impl<'de> Deserialize<'de> for EvaluationOutcome {
                 || result.matched_condition_count != finding.matched_condition_count
                 || result.unmatched_condition_count != finding.unmatched_condition_count
                 || result.unknown_condition_count != finding.unknown_condition_count
-                || result.not_evaluated_condition_count
-                    != finding.not_evaluated_condition_count
+                || result.not_evaluated_condition_count != finding.not_evaluated_condition_count
                 || result.stop_reason != finding.stop_reason
                 || result.evaluation_error != finding.evaluation_error
             {
@@ -1911,9 +1896,14 @@ impl CanonicalEncoder {
         self.field_str("result", condition.result().as_str());
         self.field_opt_str(
             "availability_reason",
-            condition.availability_reason().map(AvailabilityReason::as_str),
+            condition
+                .availability_reason()
+                .map(AvailabilityReason::as_str),
         );
-        self.field_opt_str("stop_reason", condition.stop_reason().map(StopReason::as_str));
+        self.field_opt_str(
+            "stop_reason",
+            condition.stop_reason().map(StopReason::as_str),
+        );
         match condition.provenance() {
             Some(provenance) => {
                 self.write_str("provenance");

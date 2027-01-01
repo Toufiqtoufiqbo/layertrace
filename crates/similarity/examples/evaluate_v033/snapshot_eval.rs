@@ -9,10 +9,10 @@ use std::time::{Duration, Instant};
 
 use layertrace_core::sha256_hex;
 use layertrace_similarity::{
-    CorpusSearchOptions, CorpusSearchResult, SearchMode, SimilarityError, SimilarityLimits,
-    SnapshotOptions, SNAPSHOT_HEADER_BYTES, SNAPSHOT_PAYLOAD_SCHEMA_VERSION,
-    SNAPSHOT_FILE_SCHEMA_VERSION, search_corpus_page, validate_corpus_result,
-    validate_snapshot_file_bytes, validate_snapshot_payload_bytes,
+    CorpusSearchOptions, CorpusSearchResult, SNAPSHOT_FILE_SCHEMA_VERSION, SNAPSHOT_HEADER_BYTES,
+    SNAPSHOT_PAYLOAD_SCHEMA_VERSION, SearchMode, SimilarityError, SimilarityLimits,
+    SnapshotOptions, search_corpus_page, validate_corpus_result, validate_snapshot_file_bytes,
+    validate_snapshot_payload_bytes,
 };
 use serde_json::json;
 
@@ -253,12 +253,17 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         Ok(created_result),
     );
     if create_record["result"]["execution"]["snapshot_status"] != "CREATED" {
-        return Err(format!("expected CREATED, got {}", create_record["result"]["execution"]));
+        return Err(format!(
+            "expected CREATED, got {}",
+            create_record["result"]["execution"]
+        ));
     }
     runs.push(create_record);
     let files_after_create = snapshot_files(&snap_dir);
     if files_after_create.len() != 1 {
-        return Err(format!("expected exactly one snapshot file, got {files_after_create:?}"));
+        return Err(format!(
+            "expected exactly one snapshot file, got {files_after_create:?}"
+        ));
     }
     let snapshot_path = files_after_create[0].clone();
     let snapshot_details_before = snapshot_file_details(&snapshot_path)?;
@@ -285,7 +290,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         );
         record["elapsed_ms"] = json!(elapsed);
         if record["result"]["execution"]["snapshot_status"] != "REUSED" {
-            return Err(format!("expected REUSED, got {}", record["result"]["execution"]));
+            return Err(format!(
+                "expected REUSED, got {}",
+                record["result"]["execution"]
+            ));
         }
         runs.push(record);
     }
@@ -310,7 +318,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         record["elapsed_ms"] = json!(elapsed);
         resume_cursor = None;
         if record["result"]["execution"]["snapshot_status"] != "REUSED" {
-            return Err(format!("expected REUSED, got {}", record["result"]["execution"]));
+            return Err(format!(
+                "expected REUSED, got {}",
+                record["result"]["execution"]
+            ));
         }
         runs.push(record);
     }
@@ -349,7 +360,14 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     let started = Instant::now();
     let mut refresh_options = SnapshotOptions::new(&snap_dir);
     refresh_options.refresh = true;
-    let refreshed = run_page(root, &limits, SearchMode::Indexed, 50, None, Some(refresh_options));
+    let refreshed = run_page(
+        root,
+        &limits,
+        SearchMode::Indexed,
+        50,
+        None,
+        Some(refresh_options),
+    );
     let refresh_elapsed = refreshed.1;
     let mut refresh_record = record_run(
         "snapshot_refresh_page1_limit50",
@@ -359,7 +377,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     );
     refresh_record["elapsed_ms"] = json!(refresh_elapsed);
     if refresh_record["result"]["execution"]["snapshot_status"] != "REFRESHED" {
-        return Err(format!("expected REFRESHED, got {}", refresh_record["result"]["execution"]));
+        return Err(format!(
+            "expected REFRESHED, got {}",
+            refresh_record["result"]["execution"]
+        ));
     }
     runs.push(refresh_record);
     let snapshot_details_after = snapshot_file_details(&snapshot_path)?;
@@ -387,7 +408,14 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         refresh: false,
     };
     let started = Instant::now();
-    let expired_outcome = run_page(root, &limits, SearchMode::Indexed, 50, None, Some(expiry_options));
+    let expired_outcome = run_page(
+        root,
+        &limits,
+        SearchMode::Indexed,
+        50,
+        None,
+        Some(expiry_options),
+    );
     let expiry_record = record_run(
         "snapshot_expired_after_max_age",
         "Snapshot older than max_age_ms (15 ms) is rejected as SnapshotExpired and the validated expired file is removed.",
@@ -421,7 +449,8 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         "similar-sections-b.exe",
     ];
     for name in subset {
-        fs::copy(fixtures.join(name), small_corpus.join(name)).map_err(|e| format!("copy {name}: {e}"))?;
+        fs::copy(fixtures.join(name), small_corpus.join(name))
+            .map_err(|e| format!("copy {name}: {e}"))?;
     }
     let small_limits = SimilarityLimits::default().sanitized();
     let (small_created, small_created_ms) = run_page(
@@ -481,7 +510,9 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         stale_cursor_token,
         Some(SnapshotOptions::new(&small_snap)),
     );
-    let stale_cursor_code = stale_cursor_outcome.err().map(|e| error_code(&e).to_string());
+    let stale_cursor_code = stale_cursor_outcome
+        .err()
+        .map(|e| error_code(&e).to_string());
     let mut small_refresh = SnapshotOptions::new(&small_snap);
     small_refresh.refresh = true;
     let (refreshed_outcome, refresh_ms) = run_page(
@@ -509,7 +540,8 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
 
     // Copy the derived snapshot (no executable bytes) as artifact evidence.
     let artifacts_snapshot = artifacts.join("snapshots/real-derived-snapshot.ltsnap");
-    fs::copy(&snapshot_path, &artifacts_snapshot).map_err(|e| format!("copy snapshot artifact: {e}"))?;
+    fs::copy(&snapshot_path, &artifacts_snapshot)
+        .map_err(|e| format!("copy snapshot artifact: {e}"))?;
     let artifacts_snapshot_sha = sha256_file(&artifacts_snapshot)?;
 
     let report = json!({
@@ -547,7 +579,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         "runs": runs,
         "method": "Wall-clock timings around search_corpus_page in the release evaluation binary on one Windows host; file-system cache is warm after the first fresh run. Reuse still re-walks, re-reads and SHA-256-hashes all 83 files on every page; timing comparisons are descriptive, not a hard guarantee.",
     });
-    write_json(&artifacts.join("snapshots/real-snapshot-costs.json"), &report)?;
+    write_json(
+        &artifacts.join("snapshots/real-snapshot-costs.json"),
+        &report,
+    )?;
     println!("snapshot evaluation complete");
     Ok(())
 }

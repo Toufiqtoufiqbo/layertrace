@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use layertrace_core::{Confidence, ToolInfo};
 use layertrace_investigation_graph::{
     EvidenceFact, FileFact, GraphBuilder, GraphError, GraphLimits, InvestigationSource,
-    NodePayload, SimilarityFindingFact, RelationshipType,
+    NodePayload, RelationshipType, SimilarityFindingFact,
 };
 
 fn base_source() -> InvestigationSource {
@@ -77,18 +77,24 @@ fn valid_similarity_finding_builds_existing_types_and_edges() {
         finding.metadata.get("finding_subtype").map(String::as_str),
         Some("similarity_comparison")
     );
-    assert!(graph
-        .edges
-        .iter()
-        .any(|edge| edge.relationship == RelationshipType::AnalyzedBy));
-    assert!(graph
-        .edges
-        .iter()
-        .any(|edge| edge.relationship == RelationshipType::SupportedBy));
-    assert!(graph
-        .edges
-        .iter()
-        .any(|edge| edge.relationship == RelationshipType::LocatedIn));
+    assert!(
+        graph
+            .edges
+            .iter()
+            .any(|edge| edge.relationship == RelationshipType::AnalyzedBy)
+    );
+    assert!(
+        graph
+            .edges
+            .iter()
+            .any(|edge| edge.relationship == RelationshipType::SupportedBy)
+    );
+    assert!(
+        graph
+            .edges
+            .iter()
+            .any(|edge| edge.relationship == RelationshipType::LocatedIn)
+    );
 }
 
 #[test]

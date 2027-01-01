@@ -140,7 +140,9 @@ fn run_thresholds(artifacts: &Path, data: &[SampleData]) {
     let mut variant_count = 0usize;
     for (i, a) in data.iter().enumerate() {
         for b in data.iter().skip(i + 1) {
-            if a.sample.split != b.sample.split || a.sample.format_expected != b.sample.format_expected {
+            if a.sample.split != b.sample.split
+                || a.sample.format_expected != b.sample.format_expected
+            {
                 continue;
             }
             let cmp = compare_fingerprints(&a.fingerprint, &b.fingerprint, &limits);
@@ -162,7 +164,10 @@ fn run_thresholds(artifacts: &Path, data: &[SampleData]) {
     assert_eq!(rows.len(), 425);
     assert_eq!(variant_count, 36);
     let thresholds = [0.50f64, 0.60, 0.65, 0.70, 0.75, 0.80, 0.90];
-    let schemes = ["variant_vs_all_other_origin", "variant_vs_different_toolchain"];
+    let schemes = [
+        "variant_vs_all_other_origin",
+        "variant_vs_different_toolchain",
+    ];
     let mut threshold_results = serde_json::Map::new();
     for scheme in schemes {
         let mut rows_out = Vec::new();
@@ -173,7 +178,10 @@ fn run_thresholds(artifacts: &Path, data: &[SampleData]) {
                 for format in ["PE", "ELF", "MACH_O"] {
                     let mut pos = Vec::new();
                     let mut neg = Vec::new();
-                    for item in rows.iter().filter(|r| r.split == split && r.format == format) {
+                    for item in rows
+                        .iter()
+                        .filter(|r| r.split == split && r.format == format)
+                    {
                         if item.relation == "same_origin_variant" {
                             pos.push(item.score);
                         } else {
@@ -192,8 +200,16 @@ fn run_thresholds(artifacts: &Path, data: &[SampleData]) {
                     let fn_count = pos.len() - tp;
                     let fp = neg.iter().filter(|s| **s >= threshold).count();
                     let tn = neg.len() - fp;
-                    let precision = if tp + fp > 0 { Some(tp as f64 / (tp + fp) as f64) } else { None };
-                    let recall = if tp + fn_count > 0 { Some(tp as f64 / (tp + fn_count) as f64) } else { None };
+                    let precision = if tp + fp > 0 {
+                        Some(tp as f64 / (tp + fp) as f64)
+                    } else {
+                        None
+                    };
+                    let recall = if tp + fn_count > 0 {
+                        Some(tp as f64 / (tp + fn_count) as f64)
+                    } else {
+                        None
+                    };
                     let f1 = match (precision, recall) {
                         (Some(p), Some(r)) if p + r > 0.0 => Some(2.0 * p * r / (p + r)),
                         _ => None,
@@ -279,14 +295,22 @@ fn run_thresholds(artifacts: &Path, data: &[SampleData]) {
     let mut ranking = serde_json::Map::new();
     for scheme in schemes {
         let mut scheme_map = serde_json::Map::new();
-        for split_group in ["development", "calibration", "test", "development+calibration", "all_splits"] {
+        for split_group in [
+            "development",
+            "calibration",
+            "test",
+            "development+calibration",
+            "all_splits",
+        ] {
             let mut group_map = serde_json::Map::new();
             for format in ["PE", "ELF", "MACH_O"] {
                 let mut pos_scores = Vec::new();
                 let mut neg_scores = Vec::new();
                 for item in rows.iter().filter(|r| r.format == format) {
                     let in_group = match split_group {
-                        "development+calibration" => item.split == "development" || item.split == "calibration",
+                        "development+calibration" => {
+                            item.split == "development" || item.split == "calibration"
+                        }
                         "all_splits" => true,
                         other => item.split == other,
                     };
@@ -345,12 +369,26 @@ fn run_thresholds(artifacts: &Path, data: &[SampleData]) {
                     for format in ["PE", "ELF", "MACH_O"] {
                         let key = format!("{split}:{format}");
                         let cell = &row[key];
-                        let recall = cell["recall"].as_f64().map(|v| format!("{v:.3}")).unwrap_or_else(|| "n/a".into());
-                        let precision = cell["precision"].as_f64().map(|v| format!("{v:.3}")).unwrap_or_else(|| "n/a".into());
+                        let recall = cell["recall"]
+                            .as_f64()
+                            .map(|v| format!("{v:.3}"))
+                            .unwrap_or_else(|| "n/a".into());
+                        let precision = cell["precision"]
+                            .as_f64()
+                            .map(|v| format!("{v:.3}"))
+                            .unwrap_or_else(|| "n/a".into());
                         md.push_str(&format!(
                             "| {} | {} | {:.2} | {} | {} | {} | {} | {} | {} | {} |\n",
-                            format, split, threshold,
-                            cell["positives"], cell["tp"], cell["fn"], cell["fp"], cell["tn"], recall, precision
+                            format,
+                            split,
+                            threshold,
+                            cell["positives"],
+                            cell["tp"],
+                            cell["fn"],
+                            cell["fp"],
+                            cell["tn"],
+                            recall,
+                            precision
                         ));
                     }
                 }
@@ -360,7 +398,12 @@ fn run_thresholds(artifacts: &Path, data: &[SampleData]) {
     fs::write(artifacts.join("thresholds/README.md"), md).expect("write threshold readme");
 }
 
-fn describe_case(name: &str, a_bytes: &[u8], b_bytes: &[u8], limits: &SimilarityLimits) -> (Value, PairwiseComparison) {
+fn describe_case(
+    name: &str,
+    a_bytes: &[u8],
+    b_bytes: &[u8],
+    limits: &SimilarityLimits,
+) -> (Value, PairwiseComparison) {
     let fp_a = fingerprint_bytes(a_bytes, "a", limits).expect("comparability fp a");
     let fp_b = fingerprint_bytes(b_bytes, "b", limits).expect("comparability fp b");
     validate_fingerprint(&fp_a).expect("fp a valid");
@@ -408,7 +451,8 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
     // Case 1: equal score, different availability signature.
     let base_spec = SyntheticPeSpec::baseline(401);
     let base = build_pe(&base_spec);
-    let (all_four, all_four_cmp) = describe_case("same_score_all_four_components", &base, &base, &limits);
+    let (all_four, all_four_cmp) =
+        describe_case("same_score_all_four_components", &base, &base, &limits);
     let mut zero_spec = SyntheticPeSpec::minimal(true);
     zero_spec.sections = Vec::new();
     zero_spec.imports = Vec::new();
@@ -448,8 +492,12 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
     );
 
     // Case 3: format mismatch.
-    let (format_mismatch, mismatch_cmp) =
-        describe_case("format_mismatch_pe_vs_elf", &base, &elf_baseline(403), &limits);
+    let (format_mismatch, mismatch_cmp) = describe_case(
+        "format_mismatch_pe_vs_elf",
+        &base,
+        &elf_baseline(403),
+        &limits,
+    );
     assert_eq!(mismatch_cmp.overall_score, None);
     assert!(!mismatch_cmp.comparable);
 
@@ -460,10 +508,12 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
         &macho_baseline(405),
         &limits,
     );
-    assert!(macho_cmp
-        .unavailable_features
-        .iter()
-        .any(|item| item.contains("mach_o_import_functions_not_parsed")));
+    assert!(
+        macho_cmp
+            .unavailable_features
+            .iter()
+            .any(|item| item.contains("mach_o_import_functions_not_parsed"))
+    );
 
     // Case 5: truncated/partial content coverage.
     let mut small_budget = SimilarityLimits::default();
@@ -499,13 +549,21 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
     let mut empty_spec_b = empty_spec.clone();
     empty_spec_b.timestamp = 0x6600_0003;
     let empty_b = build_pe(&empty_spec_b);
-    let (empty_sections, empty_cmp) =
-        describe_case("empty_sections_content_null_not_zero", &empty_a, &empty_b, &limits);
+    let (empty_sections, empty_cmp) = describe_case(
+        "empty_sections_content_null_not_zero",
+        &empty_a,
+        &empty_b,
+        &limits,
+    );
     assert_eq!(empty_cmp.components[3].score, None);
     let short_a = pe_single(patterned_bytes(4102, 100));
     let short_b = pe_single(patterned_bytes(4103, 100));
-    let (short_zero, short_cmp) =
-        describe_case("short_section_content_zero_available", &short_a, &short_b, &limits);
+    let (short_zero, short_cmp) = describe_case(
+        "short_section_content_zero_available",
+        &short_a,
+        &short_b,
+        &limits,
+    );
     assert_eq!(short_cmp.components[3].score, Some(0.0));
 
     // Case 7: missing metadata fields (ELF has no PE alignment/timestamp).
@@ -530,24 +588,40 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
     );
     assert_eq!(normalized_cmp.overall_score, Some(1.0));
     assert!(!normalized_cmp.exact_identity.identical);
-    assert!(normalized_cmp
-        .raw_field_differences
-        .contains(&"raw.file_metadata.pe_timestamp".to_string()));
-    assert!(normalized_cmp
-        .raw_field_differences
-        .contains(&"raw.file_metadata.image_base".to_string()));
+    assert!(
+        normalized_cmp
+            .raw_field_differences
+            .contains(&"raw.file_metadata.pe_timestamp".to_string())
+    );
+    assert!(
+        normalized_cmp
+            .raw_field_differences
+            .contains(&"raw.file_metadata.image_base".to_string())
+    );
 
-    let fields_present = [&all_four, &content_unavailable, &same_sig_high, &same_sig_lower, &format_mismatch, &macho_missing, &partial_coverage, &empty_sections, &short_zero, &missing_metadata, &normalization_excluded]
-        .iter()
-        .all(|case| {
-            case["components"].as_array().is_some_and(|arr| {
-                arr.iter().all(|c| {
-                    c.get("available").is_some()
-                        && c.get("effective_weight").is_some()
-                        && c.get("unavailable_reason").is_some()
-                })
+    let fields_present = [
+        &all_four,
+        &content_unavailable,
+        &same_sig_high,
+        &same_sig_lower,
+        &format_mismatch,
+        &macho_missing,
+        &partial_coverage,
+        &empty_sections,
+        &short_zero,
+        &missing_metadata,
+        &normalization_excluded,
+    ]
+    .iter()
+    .all(|case| {
+        case["components"].as_array().is_some_and(|arr| {
+            arr.iter().all(|c| {
+                c.get("available").is_some()
+                    && c.get("effective_weight").is_some()
+                    && c.get("unavailable_reason").is_some()
             })
-        });
+        })
+    });
     let checks = json!({
         "existing_component_fields_present_in_all_cases": fields_present,
         "same_score_different_availability_signature_detected": availability_signature(&all_four_cmp) != availability_signature(&unavailable_cmp),
@@ -561,8 +635,14 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
         "no_new_score_comparability_schema_field_added": true,
         "additive_content_coverage_field_explains_scope": partial_coverage["content_coverage"].is_object() && format_mismatch["content_coverage"]["status"] == "NOT_EVALUATED",
     });
-    assert_eq!(checks["same_score_different_availability_signature_detected"], true);
-    assert_eq!(checks["same_availability_signature_different_scores_detected"], true);
+    assert_eq!(
+        checks["same_score_different_availability_signature_detected"],
+        true
+    );
+    assert_eq!(
+        checks["same_availability_signature_different_scores_detected"],
+        true
+    );
     assert_eq!(checks["normalization_raw_differences_visible"], true);
     write_json(
         &artifacts.join("score-comparability/score-comparability-v032.json"),
@@ -578,13 +658,33 @@ fn run_score_comparability(artifacts: &Path, scratch: &Path) {
 
 fn run_targeted_dataset(artifacts: &Path, data: &[SampleData]) {
     let limits = SimilarityLimits::default();
-    let find = |id: &str| data.iter().find(|d| d.sample.sample_id == id).expect("controlled sample");
+    let find = |id: &str| {
+        data.iter()
+            .find(|d| d.sample.sample_id == id)
+            .expect("controlled sample")
+    };
     let mut real_pairs = Vec::new();
     for (label, target, note) in [
-        ("same_source_different_optimization_o0_vs_o2", "controlled_o0", "same source, build flag -O0 vs -O2"),
-        ("same_source_different_optimization_o2_vs_os", "controlled_os", "same source, build flag -O2 vs -Os"),
-        ("same_source_same_flags_extra_gc_sections", "controlled_o2_gc", "same source, -O2 vs -O2 -fno-ident -Wl,--gc-sections"),
-        ("stripped_vs_unstripped", "controlled_o2_stripped", "same source, -O2 unstripped vs -O2 stripped"),
+        (
+            "same_source_different_optimization_o0_vs_o2",
+            "controlled_o0",
+            "same source, build flag -O0 vs -O2",
+        ),
+        (
+            "same_source_different_optimization_o2_vs_os",
+            "controlled_os",
+            "same source, build flag -O2 vs -Os",
+        ),
+        (
+            "same_source_same_flags_extra_gc_sections",
+            "controlled_o2_gc",
+            "same source, -O2 vs -O2 -fno-ident -Wl,--gc-sections",
+        ),
+        (
+            "stripped_vs_unstripped",
+            "controlled_o2_stripped",
+            "same source, -O2 unstripped vs -O2 stripped",
+        ),
     ] {
         let a = find("controlled_o2");
         let b = find(target);
@@ -635,11 +735,20 @@ fn run_targeted_dataset(artifacts: &Path, data: &[SampleData]) {
 
     let shared_imports_independent = {
         let mut a = SyntheticPeSpec::minimal(true);
-        a.imports = vec![("KERNEL32.dll".into(), vec!["GetProcAddress".into(), "LoadLibraryA".into()])];
+        a.imports = vec![(
+            "KERNEL32.dll".into(),
+            vec!["GetProcAddress".into(), "LoadLibraryA".into()],
+        )];
         a.exports = Vec::new();
-        a.sections = vec![SyntheticPeSection::code(".text", pseudo_random_bytes(5502, 4096))];
+        a.sections = vec![SyntheticPeSection::code(
+            ".text",
+            pseudo_random_bytes(5502, 4096),
+        )];
         let mut b = a.clone();
-        b.sections = vec![SyntheticPeSection::code(".text", pseudo_random_bytes(5503, 4096))];
+        b.sections = vec![SyntheticPeSection::code(
+            ".text",
+            pseudo_random_bytes(5503, 4096),
+        )];
         (build_pe(&a), build_pe(&b))
     };
     let fp_a = fingerprint_bytes(&shared_imports_independent.0, "a.exe", &limits).unwrap();
@@ -703,7 +812,9 @@ fn run_targeted_dataset(artifacts: &Path, data: &[SampleData]) {
         .parent()
         .unwrap_or(Path::new("artifacts"))
         .join("v0.3.1-similarity-evaluation/dataset/split-leakage-audit.json");
-    let split_audit_sha = fs::read(&split_audit_path).ok().map(|bytes| sha256_hex(&bytes));
+    let split_audit_sha = fs::read(&split_audit_path)
+        .ok()
+        .map(|bytes| sha256_hex(&bytes));
     let report = json!({
         "schema_version": "layertrace.v032.targeted-dataset-cases.v1",
         "v031_ground_truth_reused_unchanged": true,
@@ -757,7 +868,9 @@ fn graph_invariants(
     let no_attribution_keys = graph.nodes.iter().all(|node| match &node.payload {
         NodePayload::BinaryFinding(finding) => !finding.metadata.keys().any(|key| {
             let lower = key.to_ascii_lowercase();
-            lower.contains("attribution") || lower.contains("malware_family") || lower.contains("family_name")
+            lower.contains("attribution")
+                || lower.contains("malware_family")
+                || lower.contains("family_name")
         }),
         NodePayload::Evidence(evidence) => {
             let lower = evidence.description.to_ascii_lowercase();
@@ -880,7 +993,10 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     let structural_graph = build_comparison_graph(&structural, &graph_limits).expect("graph");
     let structural_inv = graph_invariants(&structural_graph, &graph_limits);
     assert_eq!(structural_inv["validation_valid"], true);
-    assert_eq!(structural_inv["structural_similarity_unverified_rule"], true);
+    assert_eq!(
+        structural_inv["structural_similarity_unverified_rule"],
+        true
+    );
     assert_eq!(structural_inv["no_attribution_or_family_keys"], true);
     let structural_meta = finding_metadata_summary(&structural_graph);
     let repeated_graph = build_comparison_graph(&structural, &graph_limits).unwrap();
@@ -934,11 +1050,14 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     let partial_inv = graph_invariants(&partial_graph, &graph_limits);
     let partial_meta = finding_metadata_summary(&partial_graph);
     assert_eq!(partial_inv["validation_valid"], true);
-    assert!(partial_meta["comparison_findings"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .all(|f| f["content_coverage_status"] == "PARTIAL" && f["content_fully_examined"] == "false"));
+    assert!(
+        partial_meta["comparison_findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|f| f["content_coverage_status"] == "PARTIAL"
+                && f["content_fully_examined"] == "false")
+    );
     results.push(json!({
         "case": "comparison_partial_content_coverage",
         "invariants": partial_inv,
@@ -952,11 +1071,14 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     let mismatch_inv = graph_invariants(&mismatch_graph, &graph_limits);
     let mismatch_meta = finding_metadata_summary(&mismatch_graph);
     assert_eq!(mismatch_inv["validation_valid"], true);
-    assert!(mismatch_meta["comparison_findings"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .all(|f| f["content_coverage_status"] == "NOT_EVALUATED" && f["overall_score"] == "not_comparable"));
+    assert!(
+        mismatch_meta["comparison_findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|f| f["content_coverage_status"] == "NOT_EVALUATED"
+                && f["overall_score"] == "not_comparable")
+    );
     results.push(json!({
         "case": "format_mismatch_explicit_non_comparison",
         "invariants": mismatch_inv,
@@ -964,7 +1086,8 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     }));
 
     // New corpus graph: complete fixture result and partial real cap=50 page1.
-    let complete_fixture_path = artifacts.join("corpus-search/exhaustive-results/complete-search-fixture.json");
+    let complete_fixture_path =
+        artifacts.join("corpus-search/exhaustive-results/complete-search-fixture.json");
     let complete_fixture: CorpusSearchResult = serde_json::from_str(
         fs::read_to_string(&complete_fixture_path)
             .expect("read fixture complete result")
@@ -972,15 +1095,20 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     )
     .expect("parse fixture complete result");
     validate_corpus_result(&complete_fixture).expect("fixture complete valid");
-    let complete_graph = build_corpus_graph(&complete_fixture, &graph_limits).expect("fixture corpus graph");
+    let complete_graph =
+        build_corpus_graph(&complete_fixture, &graph_limits).expect("fixture corpus graph");
     let complete_inv = graph_invariants(&complete_graph, &graph_limits);
     assert_eq!(complete_inv["validation_valid"], true);
     let complete_meta = finding_metadata_summary(&complete_graph);
-    assert!(complete_meta["comparison_findings"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .all(|f| f["corpus_search_status"] == "COMPLETE" && f["corpus_complete_search"] == "true" && f["corpus_pairs_unexamined"] == "0"));
+    assert!(
+        complete_meta["comparison_findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|f| f["corpus_search_status"] == "COMPLETE"
+                && f["corpus_complete_search"] == "true"
+                && f["corpus_pairs_unexamined"] == "0")
+    );
     let complete_repeat = build_corpus_graph(&complete_fixture, &graph_limits).unwrap();
     assert_eq!(complete_graph, complete_repeat);
     results.push(json!({
@@ -992,7 +1120,8 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
         "comparison_finding_count": complete_meta["comparison_findings"].as_array().map(|a| a.len()).unwrap_or(0),
     }));
 
-    let partial_real_path = artifacts.join("corpus-search/pagination/real-cap50-complete-page1.json");
+    let partial_real_path =
+        artifacts.join("corpus-search/pagination/real-cap50-complete-page1.json");
     let partial_real: CorpusSearchResult = serde_json::from_str(
         fs::read_to_string(&partial_real_path)
             .expect("read real partial result")
@@ -1006,15 +1135,17 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     assert_eq!(real_inv["validation_valid"], true);
     let real_meta = finding_metadata_summary(&real_graph);
     let expected_unexamined = real_env.pairs_unexamined.to_string();
-    assert!(real_meta["comparison_findings"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .all(|f| f["corpus_search_status"] == "PARTIAL"
-            && f["corpus_complete_search"] == "false"
-            && f["corpus_snapshot_id"] == real_env.snapshot_id
-            && f["corpus_pairs_unexamined"] == expected_unexamined
-            && f["corpus_continuation_available"] == "true"));
+    assert!(
+        real_meta["comparison_findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|f| f["corpus_search_status"] == "PARTIAL"
+                && f["corpus_complete_search"] == "false"
+                && f["corpus_snapshot_id"] == real_env.snapshot_id
+                && f["corpus_pairs_unexamined"] == expected_unexamined
+                && f["corpus_continuation_available"] == "true")
+    );
     results.push(json!({
         "case": "corpus_partial_real_cap50_page1",
         "invariants": real_inv,
@@ -1046,10 +1177,12 @@ fn run_graph_integration(artifacts: &Path, scratch: &Path) {
     let legacy_inv = graph_invariants(&legacy_graph, &graph_limits);
     let legacy_meta = finding_metadata_summary(&legacy_graph);
     assert_eq!(legacy_inv["validation_valid"], true);
-    let legacy_corpus_text = fs::read_to_string(v030.join("corpus-manifests/corpus-search-result.json"))
-        .expect("read legacy corpus");
-    let legacy_corpus_doc = parse_result_document(legacy_corpus_text.trim_start_matches('\u{feff}'))
-        .expect("legacy corpus parses");
+    let legacy_corpus_text =
+        fs::read_to_string(v030.join("corpus-manifests/corpus-search-result.json"))
+            .expect("read legacy corpus");
+    let legacy_corpus_doc =
+        parse_result_document(legacy_corpus_text.trim_start_matches('\u{feff}'))
+            .expect("legacy corpus parses");
     let legacy_corpus_graph = match legacy_corpus_doc {
         ResultDocument::Corpus(corpus) => {
             assert_eq!(corpus.fingerprint_version, LEGACY_FINGERPRINT_VERSION);
@@ -1119,7 +1252,11 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
     let _ = fs::remove_dir_all(&dir_files);
     fs::create_dir_all(&dir_files).unwrap();
     for index in 0..3 {
-        fs::write(dir_files.join(format!("f{index}.exe")), pe_baseline(index + 20)).unwrap();
+        fs::write(
+            dir_files.join(format!("f{index}.exe")),
+            pe_baseline(index + 20),
+        )
+        .unwrap();
     }
     let mut limits = SimilarityLimits::default();
     limits.max_files = 2;
@@ -1138,7 +1275,11 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
 
     // 3. max_total_bytes.
     let dir_total = scratch.join("resource-max-total");
-    copy_files(&fixtures, &dir_total, &["identical-a.exe", "identical-b.exe"]);
+    copy_files(
+        &fixtures,
+        &dir_total,
+        &["identical-a.exe", "identical-b.exe"],
+    );
     let mut total_limits = SimilarityLimits::default();
     total_limits.max_file_size = 8192;
     total_limits.max_total_bytes = 8192;
@@ -1157,10 +1298,20 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
 
     // 4. max_candidate_pairs (bounded partial with explicit continuation).
     let dir_cap = scratch.join("resource-cap");
-    copy_files(&fixtures, &dir_cap, &[
-        "different-sha-a.exe", "different-sha-b.exe", "identical-a.exe", "identical-b.exe",
-        "metadata-only-a.exe", "metadata-only-b.exe", "similar-sections-a.exe", "similar-sections-b.exe",
-    ]);
+    copy_files(
+        &fixtures,
+        &dir_cap,
+        &[
+            "different-sha-a.exe",
+            "different-sha-b.exe",
+            "identical-a.exe",
+            "identical-b.exe",
+            "metadata-only-a.exe",
+            "metadata-only-b.exe",
+            "similar-sections-a.exe",
+            "similar-sections-b.exe",
+        ],
+    );
     let mut cap_limits = SimilarityLimits::default();
     cap_limits.max_candidate_pairs = 2;
     let capped = search_corpus_page(
@@ -1207,7 +1358,11 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
     let fp_bytes_limited =
         fingerprint_bytes(&large_pe, "bytes-limited.exe", &byte_limits.sanitized()).expect("fp");
     validate_fingerprint(&fp_bytes_limited).expect("fp valid");
-    let cov = fp_bytes_limited.normalized.content_coverage.as_ref().unwrap();
+    let cov = fp_bytes_limited
+        .normalized
+        .content_coverage
+        .as_ref()
+        .unwrap();
     checks.push(json!({
         "limit": "max_content_bytes_per_file",
         "configured": 1024 * 1024,
@@ -1224,7 +1379,11 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
     let fp_chunk_limited =
         fingerprint_bytes(&large_pe, "chunks-limited.exe", &chunk_limits.sanitized()).expect("fp");
     validate_fingerprint(&fp_chunk_limited).expect("fp valid");
-    let cov = fp_chunk_limited.normalized.content_coverage.as_ref().unwrap();
+    let cov = fp_chunk_limited
+        .normalized
+        .content_coverage
+        .as_ref()
+        .unwrap();
     checks.push(json!({
         "limit": "max_content_chunks",
         "configured": 1,
@@ -1259,12 +1418,14 @@ fn run_resource_tests(artifacts: &Path, scratch: &Path, data: &[SampleData]) {
     ))
     .map(|text| text.len())
     .unwrap_or(0);
-    let complete_fixture = fs::read(artifacts.join("corpus-search/exhaustive-results/complete-search-fixture.json"))
-        .map(|bytes| bytes.len())
-        .unwrap_or(0);
-    let indexed_real = fs::read(artifacts.join("corpus-search/candidate-results/indexed-search-real.json"))
-        .map(|bytes| bytes.len())
-        .unwrap_or(0);
+    let complete_fixture =
+        fs::read(artifacts.join("corpus-search/exhaustive-results/complete-search-fixture.json"))
+            .map(|bytes| bytes.len())
+            .unwrap_or(0);
+    let indexed_real =
+        fs::read(artifacts.join("corpus-search/candidate-results/indexed-search-real.json"))
+            .map(|bytes| bytes.len())
+            .unwrap_or(0);
     let largest_serialized = complete_fixture.max(indexed_real).max(comparison_json);
     checks.push(json!({
         "limit": "serialization_size",

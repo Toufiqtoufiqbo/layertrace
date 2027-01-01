@@ -40,13 +40,13 @@ use std::collections::BTreeSet;
 
 use layertrace_binary_analysis::{BinaryAnalysis, BinaryFormat};
 
+use crate::DETECTION_FEATURE_MODEL_VERSION;
 use crate::error::DetectionError;
 use crate::feature::{
     AvailabilityReason, FeatureAvailability, FeatureContext, FeatureKey, FeatureObservation,
     FeatureProvenance, FeatureSourceLayer, FeatureValue, MVP_SOURCE_COMPONENT,
     ObservationCompleteness, ObservationKind, ParserProvenanceStatus,
 };
-use crate::DETECTION_FEATURE_MODEL_VERSION;
 
 /// Tool version recorded in feature provenance (the analysis toolchain).
 const TOOL_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -241,12 +241,7 @@ fn extract_pe(
     extract_entry_point_rva(context, analysis, entry_point_rva)?;
     let sections_complete = pe_sections_completeness(analysis);
     extract_pe_sections_complete(context, analysis, sections_complete)?;
-    extract_entry_point_status(
-        context,
-        analysis,
-        entry_point_rva,
-        sections_complete,
-    )?;
+    extract_entry_point_status(context, analysis, entry_point_rva, sections_complete)?;
 
     // PE/ELF section completeness + RWX descriptors.
     extract_binary_sections_complete(context, analysis, sections_complete)?;

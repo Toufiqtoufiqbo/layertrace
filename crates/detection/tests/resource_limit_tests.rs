@@ -7,9 +7,9 @@ use common::*;
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
     AnalysisCompleteness, Condition, ConditionResultValue, DeadlineCheck, DetectionError,
-    DetectionLimits, EvaluationOutcome, EvaluationStatus, FeatureContext,
-    FeatureValue, FindingStatus, NeverDeadline, NotEvaluatedReason, RuleRegistry, RuleStatus,
-    RuleValidationCode, StopReason, evaluate,
+    DetectionLimits, EvaluationOutcome, EvaluationStatus, FeatureContext, FeatureValue,
+    FindingStatus, NeverDeadline, NotEvaluatedReason, RuleRegistry, RuleStatus, RuleValidationCode,
+    StopReason, evaluate,
 };
 
 fn registry_rules(rules: Vec<layertrace_detection::RuleSpec>) -> RuleRegistry {
@@ -52,10 +52,7 @@ fn two_bool_rule(id: &str) -> layertrace_detection::RuleSpec {
     active_rule(
         id,
         vec![BinaryFormat::Pe],
-        vec![
-            "pe.alignment_relation_inconsistent",
-            "test.bool_b",
-        ],
+        vec!["pe.alignment_relation_inconsistent", "test.bool_b"],
         Condition::all(vec![
             eq_bool("pe.alignment_relation_inconsistent", true),
             eq_bool("test.bool_b", true),
@@ -68,14 +65,21 @@ fn work_units_exact_charges_for_applicability_materialization_leaf_and_finalizat
     let ctx = context("PE");
     let limits = DetectionLimits::provisional_default();
 
-    let format_outcome = eval_with_limits(&registry_rules(vec![format_only_rule("LT-INTEGRITY-1001")]), &ctx, &limits);
+    let format_outcome = eval_with_limits(
+        &registry_rules(vec![format_only_rule("LT-INTEGRITY-1001")]),
+        &ctx,
+        &limits,
+    );
     assert_eq!(format_outcome.findings()[0].status(), FindingStatus::Match);
     // 1 applicability + 1 artifact.format materialization + 1 leaf + 1 finalization.
     assert_eq!(format_outcome.work_units_used(), 4);
 
     let mut bool_ctx = context("PE");
     bool_ctx
-        .insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
+        .insert_present(
+            "pe.alignment_relation_inconsistent",
+            FeatureValue::Bool(true),
+        )
         .expect("bool");
     let bool_outcome = eval_with_limits(
         &registry_rules(vec![bool_only_rule(
@@ -91,7 +95,10 @@ fn work_units_exact_charges_for_applicability_materialization_leaf_and_finalizat
 
     let mut two_ctx = context("PE");
     two_ctx
-        .insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
+        .insert_present(
+            "pe.alignment_relation_inconsistent",
+            FeatureValue::Bool(true),
+        )
         .expect("a");
     two_ctx
         .insert_present("test.bool_b", FeatureValue::Bool(true))
@@ -111,7 +118,10 @@ fn work_units_exact_charges_for_applicability_materialization_leaf_and_finalizat
         &elf_ctx,
         &limits,
     );
-    assert_eq!(not_applicable.findings()[0].status(), FindingStatus::NotApplicable);
+    assert_eq!(
+        not_applicable.findings()[0].status(),
+        FindingStatus::NotApplicable
+    );
     // 1 applicability + 1 format materialization + 1 finalization; no leaf work.
     assert_eq!(not_applicable.work_units_used(), 3);
 
@@ -156,7 +166,10 @@ fn work_budget_exhausted_at_materialization_produces_partial_never_match() {
     let finding = &outcome.findings()[0];
     assert_eq!(finding.status(), FindingStatus::Partial);
     assert_eq!(finding.status_reason(), Some("WORK_BUDGET"));
-    assert_eq!(finding.analysis_completeness(), AnalysisCompleteness::Partial);
+    assert_eq!(
+        finding.analysis_completeness(),
+        AnalysisCompleteness::Partial
+    );
     assert_eq!(finding.stop_reason(), Some(StopReason::WorkBudget));
     assert_eq!(finding.condition_results().len(), 1);
     assert_eq!(
@@ -189,7 +202,10 @@ fn work_budget_exhausted_at_finalization_turns_would_be_match_into_partial() {
         ConditionResultValue::True
     );
     assert_eq!(finding.matched_condition_count(), 1);
-    assert_eq!(finding.analysis_completeness(), AnalysisCompleteness::Partial);
+    assert_eq!(
+        finding.analysis_completeness(),
+        AnalysisCompleteness::Partial
+    );
     assert_ne!(finding.status(), FindingStatus::Match);
 }
 
@@ -206,10 +222,16 @@ fn work_budget_exact_is_enough_and_second_rule_is_not_evaluated() {
     assert_eq!(outcome.stop_reason(), Some(StopReason::WorkBudget));
     assert_eq!(outcome.work_units_used(), 4);
     assert_eq!(outcome.findings().len(), 1);
-    assert_eq!(outcome.findings()[0].rule_id().as_str(), "LT-INTEGRITY-1013");
+    assert_eq!(
+        outcome.findings()[0].rule_id().as_str(),
+        "LT-INTEGRITY-1013"
+    );
     assert_eq!(outcome.findings()[0].status(), FindingStatus::Match);
     assert_eq!(outcome.not_evaluated_total(), 1);
-    assert_eq!(outcome.not_evaluated()[0].rule_id().as_str(), "LT-INTEGRITY-1014");
+    assert_eq!(
+        outcome.not_evaluated()[0].rule_id().as_str(),
+        "LT-INTEGRITY-1014"
+    );
     assert_eq!(
         outcome.not_evaluated()[0].reason(),
         NotEvaluatedReason::WorkBudget
@@ -228,8 +250,11 @@ fn work_budget_exact_is_enough_and_second_rule_is_not_evaluated() {
 #[test]
 fn work_units_never_exceed_budget_for_every_budget() {
     let mut ctx = context("PE");
-    ctx.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
-        .expect("bool");
+    ctx.insert_present(
+        "pe.alignment_relation_inconsistent",
+        FeatureValue::Bool(true),
+    )
+    .expect("bool");
     ctx.insert_present("test.bool_b", FeatureValue::Bool(true))
         .expect("bool2");
     let registry = registry_rules(vec![
@@ -247,12 +272,18 @@ fn work_units_never_exceed_budget_for_every_budget() {
             }
         }
         if budget >= 10 {
-            assert_eq!(outcome.status(), EvaluationStatus::Completed, "budget {budget}");
+            assert_eq!(
+                outcome.status(),
+                EvaluationStatus::Completed,
+                "budget {budget}"
+            );
             assert_eq!(outcome.work_units_used(), 10, "budget {budget}");
-            assert!(outcome
-                .findings()
-                .iter()
-                .all(|finding| finding.status() == FindingStatus::Match));
+            assert!(
+                outcome
+                    .findings()
+                    .iter()
+                    .all(|finding| finding.status() == FindingStatus::Match)
+            );
         }
     }
 }
@@ -311,10 +342,11 @@ fn max_findings_zero_and_one_stop_with_explicit_disclosure() {
     assert!(zero.findings().is_empty());
     assert_eq!(zero.not_evaluated_total(), 2);
     assert_eq!(zero.work_units_used(), 0);
-    assert!(zero
-        .not_evaluated()
-        .iter()
-        .all(|record| record.reason() == NotEvaluatedReason::MaxFindings));
+    assert!(
+        zero.not_evaluated()
+            .iter()
+            .all(|record| record.reason() == NotEvaluatedReason::MaxFindings)
+    );
 
     let one_limits = DetectionLimits::provisional_default().with_max_findings(1);
     let one = eval_with_limits(&registry, &ctx, &one_limits);
@@ -324,7 +356,10 @@ fn max_findings_zero_and_one_stop_with_explicit_disclosure() {
     assert_eq!(one.findings()[0].rule_id().as_str(), "LT-INTEGRITY-1030");
     assert_eq!(one.findings()[0].status(), FindingStatus::Match);
     assert_eq!(one.not_evaluated_total(), 1);
-    assert_eq!(one.not_evaluated()[0].rule_id().as_str(), "LT-INTEGRITY-1031");
+    assert_eq!(
+        one.not_evaluated()[0].rule_id().as_str(),
+        "LT-INTEGRITY-1031"
+    );
     assert_eq!(
         one.not_evaluated()[0].reason(),
         NotEvaluatedReason::MaxFindings
@@ -406,7 +441,10 @@ fn deadline_expired_after_applicability_produces_partial_with_not_evaluated_cond
     let finding = &outcome.findings()[0];
     assert_eq!(finding.status(), FindingStatus::Partial);
     assert_eq!(finding.status_reason(), Some("DEADLINE"));
-    assert_eq!(finding.analysis_completeness(), AnalysisCompleteness::Partial);
+    assert_eq!(
+        finding.analysis_completeness(),
+        AnalysisCompleteness::Partial
+    );
     assert_eq!(finding.condition_results().len(), 1);
     assert_eq!(
         finding.condition_results()[0].result(),
@@ -454,10 +492,16 @@ fn deadline_between_rules_preserves_completed_prefix_and_stops_next_rule() {
     assert_eq!(outcome.status(), EvaluationStatus::Partial);
     assert_eq!(outcome.stop_reason(), Some(StopReason::Deadline));
     assert_eq!(outcome.findings().len(), 1);
-    assert_eq!(outcome.findings()[0].rule_id().as_str(), "LT-INTEGRITY-1044");
+    assert_eq!(
+        outcome.findings()[0].rule_id().as_str(),
+        "LT-INTEGRITY-1044"
+    );
     assert_eq!(outcome.findings()[0].status(), FindingStatus::Match);
     assert_eq!(outcome.not_evaluated_total(), 1);
-    assert_eq!(outcome.not_evaluated()[0].rule_id().as_str(), "LT-INTEGRITY-1045");
+    assert_eq!(
+        outcome.not_evaluated()[0].rule_id().as_str(),
+        "LT-INTEGRITY-1045"
+    );
     assert_eq!(
         outcome.not_evaluated()[0].reason(),
         NotEvaluatedReason::Deadline
@@ -468,8 +512,11 @@ fn deadline_between_rules_preserves_completed_prefix_and_stops_next_rule() {
 fn check_interval_forces_cooperative_deadline_checks_and_zero_interval_is_bounded() {
     let ctx = context("PE");
     let mut ctx2 = ctx.clone();
-    ctx2.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
-        .expect("bool");
+    ctx2.insert_present(
+        "pe.alignment_relation_inconsistent",
+        FeatureValue::Bool(true),
+    )
+    .expect("bool");
     ctx2.insert_present("test.bool_b", FeatureValue::Bool(true))
         .expect("bool2");
     let registry = registry_rules(vec![two_bool_rule("LT-INTEGRITY-1046")]);
@@ -540,10 +587,12 @@ fn registry_rule_count_limit_is_enforced() {
     .expect_err("rule count must be rejected");
     match error {
         DetectionError::RuleValidation(report) => {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|issue| issue.code() == RuleValidationCode::RuleCountLimitExceeded));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|issue| issue.code() == RuleValidationCode::RuleCountLimitExceeded)
+            );
         }
         other => panic!("unexpected error: {other:?}"),
     }

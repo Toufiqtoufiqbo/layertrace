@@ -10,11 +10,11 @@ use std::time::{Duration, Instant};
 use layertrace_core::sha256_hex;
 use layertrace_similarity::similarity::feature_tokens;
 use layertrace_similarity::{
-    compare_fingerprints, fingerprint_bytes, search_corpus_page, select_candidate_pairs_v2,
-    validate_snapshot_file_bytes, CorpusSearchOptions, Fingerprint, SearchMode, SimilarityLimits,
-    SnapshotOptions, HARD_MAX_SNAPSHOT_BYTES,
+    CorpusSearchOptions, Fingerprint, HARD_MAX_SNAPSHOT_BYTES, SearchMode, SimilarityLimits,
+    SnapshotOptions, compare_fingerprints, fingerprint_bytes, search_corpus_page,
+    select_candidate_pairs_v2, validate_snapshot_file_bytes,
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 fn ms(duration: Duration) -> f64 {
     (duration.as_secs_f64() * 1000.0 * 1000.0).round() / 1000.0
@@ -409,12 +409,13 @@ pub fn run(samples: &str, artifacts: &str, work: &str) -> Result<(), String> {
     let mut pretty_bytes = 0usize;
     for _ in 0..3 {
         let started = Instant::now();
-        let bytes = serde_json::to_vec(&full_result).map_err(|e| format!("serialize compact: {e}"))?;
+        let bytes =
+            serde_json::to_vec(&full_result).map_err(|e| format!("serialize compact: {e}"))?;
         compact_serialization_samples.push(ms(started.elapsed()));
         compact_bytes = bytes.len();
         let started = Instant::now();
-        let text =
-            serde_json::to_string_pretty(&full_result).map_err(|e| format!("serialize pretty: {e}"))?;
+        let text = serde_json::to_string_pretty(&full_result)
+            .map_err(|e| format!("serialize pretty: {e}"))?;
         pretty_serialization_samples.push(ms(started.elapsed()));
         pretty_bytes = text.len();
     }

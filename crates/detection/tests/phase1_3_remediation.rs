@@ -11,12 +11,12 @@ mod common;
 use common::*;
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
-    evaluate, ConditionResult, DetectionFinding, DetectionLimits, EvaluationOutcome,
-    FeatureCatalog, FindingStatus, MonotonicDeadline, NeverDeadline, NotEvaluatedReason,
-    RuleEvaluationResult, RuleRegistry, RuleSpec, DETECTION_ENGINE_VERSION,
-    DETECTION_FEATURE_MODEL_VERSION, DETECTION_RESULT_SCHEMA_VERSION, DETECTION_RULE_SET_VERSION,
+    ConditionResult, DETECTION_ENGINE_VERSION, DETECTION_FEATURE_MODEL_VERSION,
+    DETECTION_RESULT_SCHEMA_VERSION, DETECTION_RULE_SET_VERSION, DetectionFinding, DetectionLimits,
+    EvaluationOutcome, FeatureCatalog, FindingStatus, MonotonicDeadline, NeverDeadline,
+    NotEvaluatedReason, RuleEvaluationResult, RuleRegistry, RuleSpec, evaluate,
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 const SHA: &str = ARTIFACT_SHA;
 
@@ -497,8 +497,10 @@ fn valid_outcomes_findings_and_official_registry_are_intact() {
     let outcome = evaluate(&registry, &context("PE"), &limits, &mut NeverDeadline);
     assert_eq!(outcome.status().as_str(), "FAILED");
     assert_eq!(outcome.not_evaluated().len(), 5);
-    assert!(outcome
-        .not_evaluated()
-        .iter()
-        .all(|record| record.reason() == NotEvaluatedReason::RuleNotActive));
+    assert!(
+        outcome
+            .not_evaluated()
+            .iter()
+            .all(|record| record.reason() == NotEvaluatedReason::RuleNotActive)
+    );
 }

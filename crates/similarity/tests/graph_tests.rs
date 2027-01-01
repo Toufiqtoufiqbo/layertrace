@@ -59,10 +59,17 @@ fn comparison_graph_uses_existing_types_relationships_and_validates() {
                     Some("similarity_fingerprint") => {
                         fingerprint_findings += 1;
                         assert_eq!(
-                            finding.metadata.get("fingerprint_version").map(String::as_str),
+                            finding
+                                .metadata
+                                .get("fingerprint_version")
+                                .map(String::as_str),
                             Some(layertrace_similarity::FINGERPRINT_VERSION)
                         );
-                        assert!(finding.metadata.contains_key("normalized_fingerprint_sha256"));
+                        assert!(
+                            finding
+                                .metadata
+                                .contains_key("normalized_fingerprint_sha256")
+                        );
                         assert!(finding.metadata.contains_key("exact_sha256"));
                     }
                     Some("similarity_comparison") => {
@@ -72,7 +79,10 @@ fn comparison_graph_uses_existing_types_relationships_and_validates() {
                             Some(&comparison.comparison_id)
                         );
                         assert_eq!(
-                            finding.metadata.get("algorithm_version").map(String::as_str),
+                            finding
+                                .metadata
+                                .get("algorithm_version")
+                                .map(String::as_str),
                             Some(layertrace_similarity::SIMILARITY_ALGORITHM_VERSION)
                         );
                         assert_eq!(
@@ -80,7 +90,10 @@ fn comparison_graph_uses_existing_types_relationships_and_validates() {
                             Some("1.000000")
                         );
                         assert_eq!(
-                            finding.metadata.get("fingerprint_version").map(String::as_str),
+                            finding
+                                .metadata
+                                .get("fingerprint_version")
+                                .map(String::as_str),
                             Some(layertrace_similarity::FINGERPRINT_VERSION)
                         );
                         assert!(finding.evidence_id.is_some());
@@ -96,8 +109,16 @@ fn comparison_graph_uses_existing_types_relationships_and_validates() {
                 assert_eq!(evidence.evidence_type, "SIMILARITY_COMPARISON");
                 assert_eq!(evidence.confidence, Confidence::Unverified);
                 assert!(evidence.description.contains(&comparison.comparison_id));
-                assert!(evidence.description.contains("algorithm=layertrace.similarity"));
-                assert!(evidence.description.contains("fingerprint=layertrace.fingerprint.v1"));
+                assert!(
+                    evidence
+                        .description
+                        .contains("algorithm=layertrace.similarity")
+                );
+                assert!(
+                    evidence
+                        .description
+                        .contains("fingerprint=layertrace.fingerprint.v1")
+                );
                 assert!(evidence.detection_method.contains("weighted-jaccard"));
                 assert!(evidence.evidence_id.starts_with("sim-evidence-"));
             }
@@ -111,16 +132,25 @@ fn comparison_graph_uses_existing_types_relationships_and_validates() {
 
     // Existing relationships only, with the required support/provenance edges.
     let relationships = graph.relationship_counts();
-    assert_eq!(relationships.get(&RelationshipType::AnalyzedBy).copied(), Some(4));
-    assert_eq!(relationships.get(&RelationshipType::LocatedIn).copied(), Some(4));
-    assert_eq!(relationships.get(&RelationshipType::SupportedBy).copied(), Some(2));
-    assert_eq!(relationships.get(&RelationshipType::References).copied(), Some(1));
+    assert_eq!(
+        relationships.get(&RelationshipType::AnalyzedBy).copied(),
+        Some(4)
+    );
+    assert_eq!(
+        relationships.get(&RelationshipType::LocatedIn).copied(),
+        Some(4)
+    );
+    assert_eq!(
+        relationships.get(&RelationshipType::SupportedBy).copied(),
+        Some(2)
+    );
+    assert_eq!(
+        relationships.get(&RelationshipType::References).copied(),
+        Some(1)
+    );
 
     let query = graph.query(&limits);
-    for sha in [
-        &comparison.artifact_a.sha256,
-        &comparison.artifact_b.sha256,
-    ] {
+    for sha in [&comparison.artifact_a.sha256, &comparison.artifact_b.sha256] {
         let findings = query.binary_findings_for_artifact(sha);
         assert!(!findings.truncated);
         let subtypes: Vec<&str> = findings
@@ -202,11 +232,9 @@ fn comparison_graph_is_deterministic_and_argument_order_invariant() {
         let forward = comparison_for(&left, &right);
         let backward = comparison_for(&right, &left);
         assert_eq!(forward.comparison_id, backward.comparison_id, "{label}");
-        let forward_graph =
-            build_comparison_graph(&forward, &limits).expect("forward graph");
+        let forward_graph = build_comparison_graph(&forward, &limits).expect("forward graph");
         let repeat_graph = build_comparison_graph(&forward, &limits).expect("repeat graph");
-        let backward_graph =
-            build_comparison_graph(&backward, &limits).expect("backward graph");
+        let backward_graph = build_comparison_graph(&backward, &limits).expect("backward graph");
         assert_eq!(forward_graph, repeat_graph, "{label}");
         assert_eq!(forward_graph.graph_id, repeat_graph.graph_id, "{label}");
         assert_eq!(forward_graph, backward_graph, "{label}");
@@ -236,15 +264,24 @@ fn format_mismatch_graph_still_documents_explicit_non_comparison() {
         })
         .expect("comparison finding");
     assert_eq!(
-        comparison_finding.metadata.get("comparable").map(String::as_str),
+        comparison_finding
+            .metadata
+            .get("comparable")
+            .map(String::as_str),
         Some("false")
     );
     assert_eq!(
-        comparison_finding.metadata.get("overall_score").map(String::as_str),
+        comparison_finding
+            .metadata
+            .get("overall_score")
+            .map(String::as_str),
         Some("not_comparable")
     );
     assert_eq!(
-        comparison_finding.metadata.get("status").map(String::as_str),
+        comparison_finding
+            .metadata
+            .get("status")
+            .map(String::as_str),
         Some("FORMAT_MISMATCH")
     );
     assert_eq!(comparison_finding.confidence, Confidence::Unverified);
@@ -265,10 +302,20 @@ fn corpus_graph_documents_artifacts_matches_and_validates() {
 
     let result = search_corpus(&corpus, &support::limits(), 0.5, Some(10)).expect("search");
     let graph = build_corpus_graph(&result, &graph_limits).expect("corpus graph");
-    assert!(graph.validate(&graph_limits).valid, "{:?}", graph.validate(&graph_limits).errors);
-    assert_eq!(graph.report_schema_version, "layertrace.similarity.corpus.v1");
+    assert!(
+        graph.validate(&graph_limits).valid,
+        "{:?}",
+        graph.validate(&graph_limits).errors
+    );
+    assert_eq!(
+        graph.report_schema_version,
+        "layertrace.similarity.corpus.v1"
+    );
     let counts = graph.node_counts();
-    assert_eq!(counts.get(&NodeType::Artifact).copied(), Some(result.entries.len()));
+    assert_eq!(
+        counts.get(&NodeType::Artifact).copied(),
+        Some(result.entries.len())
+    );
     assert_eq!(counts.get(&NodeType::Layer).copied(), None);
     assert_eq!(counts.get(&NodeType::Operation).copied(), None);
     let comparison_findings = graph

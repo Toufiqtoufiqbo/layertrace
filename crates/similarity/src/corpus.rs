@@ -37,16 +37,13 @@ use crate::fingerprint::{
 };
 use crate::limits::SimilarityLimits;
 use crate::memory::{
-    MEMORY_ACCOUNTING_MODEL_VERSION, MemoryBudget, serialized_size_bytes,
-    token_set_estimate_bytes,
+    MEMORY_ACCOUNTING_MODEL_VERSION, MemoryBudget, serialized_size_bytes, token_set_estimate_bytes,
 };
 use crate::normalize::{bound_string, domain_digest};
-use crate::similarity::{
-    SIMILARITY_ALGORITHM_VERSION, feature_tokens, round6, score_micros,
-};
+use crate::similarity::{SIMILARITY_ALGORITHM_VERSION, feature_tokens, round6, score_micros};
 use crate::snapshot::{
-    self, LoadedSnapshot, SnapshotFileRecord, SnapshotIndexEntry, SnapshotOptions,
-    SnapshotPayload, SnapshotWriteData,
+    self, LoadedSnapshot, SnapshotFileRecord, SnapshotIndexEntry, SnapshotOptions, SnapshotPayload,
+    SnapshotWriteData,
 };
 
 pub const CORPUS_SCHEMA_VERSION: &str = "layertrace.similarity.corpus.v1";
@@ -721,36 +718,41 @@ fn select_candidate_pairs_v3_impl<'a>(
         let format = formats[position].as_str();
         format_positions.entry(format).or_default().push(position);
         if incomplete_surface[position] {
-            incomplete_by_format.entry(format).or_default().push(position);
+            incomplete_by_format
+                .entry(format)
+                .or_default()
+                .push(position);
         }
     }
 
     let mut pairs: BTreeSet<(usize, usize)> = BTreeSet::new();
     let mut truncated = false;
-    let add_pair = |pairs: &mut BTreeSet<(usize, usize)>,
-                    truncated: &mut bool,
-                    i: usize,
-                    j: usize|
-     -> bool {
-        if i == j || formats[i] != formats[j] {
-            return true;
-        }
-        let pair = if i < j { (i, j) } else { (j, i) };
-        if pairs.contains(&pair) {
-            return true;
-        }
-        if pairs.len() >= cap {
-            *truncated = true;
-            return false;
-        }
-        pairs.insert(pair);
-        true
-    };
+    let add_pair =
+        |pairs: &mut BTreeSet<(usize, usize)>, truncated: &mut bool, i: usize, j: usize| -> bool {
+            if i == j || formats[i] != formats[j] {
+                return true;
+            }
+            let pair = if i < j { (i, j) } else { (j, i) };
+            if pairs.contains(&pair) {
+                return true;
+            }
+            if pairs.len() >= cap {
+                *truncated = true;
+                return false;
+            }
+            pairs.insert(pair);
+            true
+        };
 
     'tokens: for positions in token_index.values() {
         for left in 0..positions.len() {
             for right in (left + 1)..positions.len() {
-                if !add_pair(&mut pairs, &mut truncated, positions[left], positions[right]) {
+                if !add_pair(
+                    &mut pairs,
+                    &mut truncated,
+                    positions[left],
+                    positions[right],
+                ) {
                     break 'tokens;
                 }
             }
@@ -760,7 +762,12 @@ fn select_candidate_pairs_v3_impl<'a>(
         'profiles: for positions in profile_buckets.values() {
             for left in 0..positions.len() {
                 for right in (left + 1)..positions.len() {
-                    if !add_pair(&mut pairs, &mut truncated, positions[left], positions[right]) {
+                    if !add_pair(
+                        &mut pairs,
+                        &mut truncated,
+                        positions[left],
+                        positions[right],
+                    ) {
                         break 'profiles;
                     }
                 }
@@ -828,9 +835,7 @@ fn select_candidate_pairs_v3_impl<'a>(
                         .len()
                         .saturating_add(candidate_tokens[j].len())
                         .saturating_sub(shared as usize);
-                    if union > 0
-                        && (shared as u64).saturating_mul(denominator) >= union as u64
-                    {
+                    if union > 0 && (shared as u64).saturating_mul(denominator) >= union as u64 {
                         if !add_pair(&mut pairs, &mut truncated, i, j) {
                             break 'jaccard;
                         }
@@ -1144,7 +1149,10 @@ fn select_candidate_pairs_v4_core(
         let format = formats[position].as_str();
         format_positions.entry(format).or_default().push(position);
         if incomplete_surface[position] {
-            incomplete_by_format.entry(format).or_default().push(position);
+            incomplete_by_format
+                .entry(format)
+                .or_default()
+                .push(position);
         }
     }
 
@@ -1263,8 +1271,8 @@ fn select_candidate_pairs_v4_core(
         for (token_index, token) in candidate_tokens[i].iter().enumerate() {
             if let Some(positions) = full_index.get(&(format, token.as_str())) {
                 let after = positions.partition_point(|&position| position <= i);
-                row_increments = row_increments
-                    .saturating_add((positions.len().saturating_sub(after)) as u64);
+                row_increments =
+                    row_increments.saturating_add((positions.len().saturating_sub(after)) as u64);
             }
             if (token_index + 1) % CANDIDATE_DEADLINE_CHECK_INTERVAL as usize == 0
                 && !work.check_deadline()
@@ -1340,14 +1348,7 @@ fn select_candidate_pairs_v4_core(
                 && (shared as u64).saturating_mul(CANDIDATE_TOKEN_JACCARD_DENOMINATOR)
                     >= union as u64
             {
-                if !add_candidate_pair_v4(
-                    &mut pairs,
-                    formats,
-                    cap,
-                    &mut cap_truncated,
-                    i,
-                    j,
-                ) {
+                if !add_candidate_pair_v4(&mut pairs, formats, cap, &mut cap_truncated, i, j) {
                     cap_stop = true;
                     break;
                 }
@@ -1420,7 +1421,11 @@ fn deadline_reached(started: Instant, timeout_ms: u64) -> bool {
 
 fn compare_match_order(left: &CorpusMatch, right: &CorpusMatch) -> Ordering {
     let left_score = left.comparison.overall_score.map(score_micros).unwrap_or(0);
-    let right_score = right.comparison.overall_score.map(score_micros).unwrap_or(0);
+    let right_score = right
+        .comparison
+        .overall_score
+        .map(score_micros)
+        .unwrap_or(0);
     right_score
         .cmp(&left_score)
         .then_with(|| {
@@ -1492,7 +1497,6 @@ impl CandidateBasis {
             Self::Indexed(pairs) => pairs.get(ordinal).copied(),
         }
     }
-
 }
 
 fn hex_encode(bytes: &[u8]) -> String {
@@ -1572,8 +1576,9 @@ pub fn decode_cursor_token(
             "cursor checksum does not match its payload".to_string(),
         ));
     }
-    let cursor: CorpusCursor = serde_json::from_slice(&payload)
-        .map_err(|_| SimilarityError::InvalidCursor("cursor payload JSON is invalid".to_string()))?;
+    let cursor: CorpusCursor = serde_json::from_slice(&payload).map_err(|_| {
+        SimilarityError::InvalidCursor("cursor payload JSON is invalid".to_string())
+    })?;
     if cursor.cursor_version != CURSOR_VERSION {
         return Err(SimilarityError::InvalidCursor(format!(
             "unsupported cursor version '{}'",
@@ -1773,7 +1778,8 @@ fn estimate_candidate_filter_work(
             .saturating_add(item.profile_key.len() as u64)
             .saturating_add(128);
     }
-    let format_total = checked_format_total_entries(formats.iter().map(|format| format.len() as u64))?;
+    let format_total =
+        checked_format_total_entries(formats.iter().map(|format| format.len() as u64))?;
     let mut same_format_counts: BTreeMap<&str, u64> = BTreeMap::new();
     for format in formats {
         *same_format_counts.entry(format.as_str()).or_insert(0) += 1;
@@ -1802,18 +1808,20 @@ where
 {
     let mut total = 0u64;
     for length in lengths {
-        let entry = length.checked_add(48).ok_or_else(|| {
-            SimilarityError::LimitExceeded {
+        let entry = length
+            .checked_add(48)
+            .ok_or_else(|| SimilarityError::LimitExceeded {
                 what: "candidate_filter_format_estimate".to_string(),
                 actual: u64::MAX,
                 limit: u64::MAX,
-            }
-        })?;
-        total = total.checked_add(entry).ok_or_else(|| SimilarityError::LimitExceeded {
-            what: "candidate_filter_format_estimate".to_string(),
-            actual: u64::MAX,
-            limit: u64::MAX,
-        })?;
+            })?;
+        total = total
+            .checked_add(entry)
+            .ok_or_else(|| SimilarityError::LimitExceeded {
+                what: "candidate_filter_format_estimate".to_string(),
+                actual: u64::MAX,
+                limit: u64::MAX,
+            })?;
     }
     Ok(total)
 }
@@ -1854,9 +1862,7 @@ struct BuiltCandidateBasis {
 }
 
 fn estimate_candidate_basis_bytes(pair_count: usize) -> u64 {
-    (pair_count as u64)
-        .saturating_mul(16)
-        .saturating_add(64)
+    (pair_count as u64).saturating_mul(16).saturating_add(64)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1887,10 +1893,8 @@ fn build_candidate_basis(
                 .iter()
                 .map(|item| item.profile_key.as_str())
                 .collect();
-            let incomplete_surface: Vec<bool> = indexed
-                .iter()
-                .map(|item| item.incomplete_surface)
-                .collect();
+            let incomplete_surface: Vec<bool> =
+                indexed.iter().map(|item| item.incomplete_surface).collect();
             let mut deadline_check = || deadline_reached(started, timeout_ms);
             let outcome = select_candidate_pairs_v4_core(
                 formats,
@@ -2268,8 +2272,12 @@ fn reuse_loaded_snapshot(
                 "corpus skipped-file accounting changed since snapshot creation".to_string(),
             ));
         }
-        let actual_snapshot_id =
-            snapshot_identity(&observations, &payload.indexed, skipped_count, &skipped_sample);
+        let actual_snapshot_id = snapshot_identity(
+            &observations,
+            &payload.indexed,
+            skipped_count,
+            &skipped_sample,
+        );
         if actual_snapshot_id != payload.snapshot_id {
             return Err(SimilarityError::InvalidSnapshot(
                 "snapshot_id does not match the verified corpus/index state".to_string(),
@@ -2335,11 +2343,8 @@ fn evaluate_batch_range(
                     "candidate ordinal {ordinal} is outside the candidate basis"
                 ))
             })?;
-        let comparison = compare_fingerprints(
-            &indexed[i].fingerprint,
-            &indexed[j].fingerprint,
-            limits,
-        );
+        let comparison =
+            compare_fingerprints(&indexed[i].fingerprint, &indexed[j].fingerprint, limits);
         validate_comparison(&comparison)?;
         let include = comparison.exact_identity.identical
             || comparison.overall_score.unwrap_or(0.0) >= min_score;
@@ -2441,13 +2446,7 @@ fn execute_search_page(
                     snapshot_needs_write = true;
                     allow_snapshot_replace = true;
                 } else {
-                    match reuse_loaded_snapshot(
-                        &walk,
-                        loaded,
-                        &mut budget,
-                        started,
-                        timeout_ms,
-                    ) {
+                    match reuse_loaded_snapshot(&walk, loaded, &mut budget, started, timeout_ms) {
                         Ok(reused) => {
                             snapshot_status = "REUSED".to_string();
                             snapshot_file =
@@ -3017,12 +3016,7 @@ pub fn search_corpus_page(
     limits: &SimilarityLimits,
     options: &CorpusSearchOptions,
 ) -> Result<CorpusSearchResult, SimilarityError> {
-    search_corpus_page_with_work_budget(
-        root,
-        limits,
-        options,
-        DEFAULT_CANDIDATE_WORK_BUDGET,
-    )
+    search_corpus_page_with_work_budget(root, limits, options, DEFAULT_CANDIDATE_WORK_BUDGET)
 }
 
 fn search_corpus_page_with_work_budget(
@@ -3032,13 +3026,7 @@ fn search_corpus_page_with_work_budget(
     candidate_work_budget: u64,
 ) -> Result<CorpusSearchResult, SimilarityError> {
     let strict_timeout = options.mode != SearchMode::Bounded;
-    execute_search_page(
-        root,
-        limits,
-        options,
-        strict_timeout,
-        candidate_work_budget,
-    )
+    execute_search_page(root, limits, options, strict_timeout, candidate_work_budget)
 }
 
 /// Backwards-compatible corpus search.
@@ -3055,16 +3043,13 @@ pub fn search_corpus(
     max_results: Option<usize>,
 ) -> Result<CorpusSearchResult, SimilarityError> {
     let options = CorpusSearchOptions::new(SearchMode::Complete, min_score, max_results);
-    execute_search_page(
-        root,
-        limits,
-        &options,
-        true,
-        DEFAULT_CANDIDATE_WORK_BUDGET,
-    )
+    execute_search_page(root, limits, &options, true, DEFAULT_CANDIDATE_WORK_BUDGET)
 }
 
-fn validate_pair_reference(pair: &PairReference, envelope: &CorpusSearchEnvelope) -> Result<(), SimilarityError> {
+fn validate_pair_reference(
+    pair: &PairReference,
+    envelope: &CorpusSearchEnvelope,
+) -> Result<(), SimilarityError> {
     if pair.candidate_ordinal >= envelope.candidate_pairs_available
         || pair.path_a.is_empty()
         || pair.path_b.is_empty()
@@ -3174,7 +3159,10 @@ pub fn validate_corpus_result(result: &CorpusSearchResult) -> Result<(), Similar
                 "corpus match falls below the declared min_score".to_string(),
             ));
         }
-        for artifact in [&matched.comparison.artifact_a, &matched.comparison.artifact_b] {
+        for artifact in [
+            &matched.comparison.artifact_a,
+            &matched.comparison.artifact_b,
+        ] {
             let known = result
                 .entries
                 .iter()
@@ -3228,9 +3216,7 @@ pub fn validate_corpus_result(result: &CorpusSearchResult) -> Result<(), Similar
             ));
         }
         if let Some(exhaustive) = envelope.exhaustive_search {
-            if exhaustive
-                != (envelope.mode == SearchMode::Complete && envelope.complete_search)
-            {
+            if exhaustive != (envelope.mode == SearchMode::Complete && envelope.complete_search) {
                 return Err(SimilarityError::InvalidResult(
                     "exhaustive_search disagrees with mode/complete_search".to_string(),
                 ));
@@ -3267,16 +3253,25 @@ pub fn validate_corpus_result(result: &CorpusSearchResult) -> Result<(), Similar
         }
         if envelope.indexed_files != result.entries.len()
             || envelope.excluded_files != result.skipped_count
-            || envelope.input_files != envelope.indexed_files.saturating_add(envelope.excluded_files)
+            || envelope.input_files
+                != envelope
+                    .indexed_files
+                    .saturating_add(envelope.excluded_files)
         {
             return Err(SimilarityError::InvalidResult(
                 "corpus file accounting disagrees with entries/skipped count".to_string(),
             ));
         }
         if envelope.indexed_unordered_pairs
-            != envelope.indexed_files.saturating_mul(envelope.indexed_files.saturating_sub(1)) / 2
+            != envelope
+                .indexed_files
+                .saturating_mul(envelope.indexed_files.saturating_sub(1))
+                / 2
             || envelope.total_pairs_all_input_files
-                != envelope.input_files.saturating_mul(envelope.input_files.saturating_sub(1)) / 2
+                != envelope
+                    .input_files
+                    .saturating_mul(envelope.input_files.saturating_sub(1))
+                    / 2
             || envelope.possible_comparable_pairs > envelope.indexed_unordered_pairs
         {
             return Err(SimilarityError::InvalidResult(
@@ -3368,7 +3363,9 @@ pub fn validate_corpus_result(result: &CorpusSearchResult) -> Result<(), Similar
             || envelope.pagination.returned_matches != result.matches.len()
             || envelope.pagination.batch_matches_total != envelope.matching_pairs_in_evaluated_batch
             || envelope.pagination.page_size != result.limits.max_results
-            || envelope.pagination.match_offset_in_batch
+            || envelope
+                .pagination
+                .match_offset_in_batch
                 .saturating_add(envelope.displayed_pairs)
                 .saturating_add(envelope.remaining_matching_pairs_in_batch)
                 != envelope.matching_pairs_in_evaluated_batch
@@ -3388,9 +3385,11 @@ pub fn validate_corpus_result(result: &CorpusSearchResult) -> Result<(), Similar
             ));
         }
         if let Some(cursor_token) = &envelope.pagination.next_cursor {
-            let cursor = decode_cursor_token(cursor_token, &envelope.snapshot_id, &envelope.query_id)?;
+            let cursor =
+                decode_cursor_token(cursor_token, &envelope.snapshot_id, &envelope.query_id)?;
             if cursor.candidate_count != envelope.candidate_pairs_available
-                || cursor.candidate_enumeration_truncated != envelope.candidate_enumeration_truncated
+                || cursor.candidate_enumeration_truncated
+                    != envelope.candidate_enumeration_truncated
             {
                 return Err(SimilarityError::InvalidResult(
                     "next_cursor candidate basis disagrees with search envelope".to_string(),
@@ -3472,8 +3471,7 @@ pub fn validate_corpus_result(result: &CorpusSearchResult) -> Result<(), Similar
                 }) && execution.snapshot_file_bytes >= 256
                     && execution.reused_indexed_files == result.entries.len()
                     && execution.verified_files >= execution.reused_indexed_files
-                    && execution.verification_sha256_files
-                        >= execution.reused_indexed_files
+                    && execution.verification_sha256_files >= execution.reused_indexed_files
                     && execution.verification_sha256_files <= execution.verified_files
                     && (execution.verification_sha256_files > 0
                         || execution.verification_bytes_read == 0)
@@ -3617,7 +3615,10 @@ mod v0341_tests {
         );
         assert!(outcome.work_budget_exhausted);
         assert!(outcome.work_units <= 50_000);
-        assert!(outcome.work_units < 50_000, "row reservation stopped before overshoot");
+        assert!(
+            outcome.work_units < 50_000,
+            "row reservation stopped before overshoot"
+        );
         assert!(!outcome.deadline_exceeded);
         assert!(!outcome.candidate_cap_truncated);
         let mut never_deadline_again = || false;
@@ -3651,7 +3652,10 @@ mod v0342_tests {
     #[test]
     fn r05_checked_format_total_rejects_overflow() {
         assert_eq!(checked_format_total_entries([0u64, 0, 0]).unwrap(), 3 * 48);
-        assert_eq!(checked_format_total_entries([2u64, 3, 5]).unwrap(), 50 + 51 + 53);
+        assert_eq!(
+            checked_format_total_entries([2u64, 3, 5]).unwrap(),
+            50 + 51 + 53
+        );
         let err = checked_format_total_entries([u64::MAX]).expect_err("entry overflow");
         match err {
             SimilarityError::LimitExceeded { what, .. } => {
@@ -3696,7 +3700,11 @@ mod v0342_tests {
         assert!(outcome.deadline_exceeded);
         assert!(!outcome.work_budget_exhausted);
         assert!(!outcome.candidate_cap_truncated);
-        assert_eq!(outcome.pairs.len(), 9, "only completed rows 0..=2 are retained");
+        assert_eq!(
+            outcome.pairs.len(),
+            9,
+            "only completed rows 0..=2 are retained"
+        );
         assert!(outcome.pairs.contains(&(0, 1)));
         assert!(outcome.pairs.contains(&(2, 4)));
         assert!(!outcome.pairs.contains(&(3, 4)), "row 3 never ran");
@@ -3752,18 +3760,28 @@ mod v0342_tests {
 
         // Test C: production public path uses DEFAULT budget unchanged.
         assert_eq!(DEFAULT_CANDIDATE_WORK_BUDGET, 100_000_000);
-        let default_result = search_corpus_page(&corpus, &limits, &options).expect("default search");
+        let default_result =
+            search_corpus_page(&corpus, &limits, &options).expect("default search");
         validate_corpus_result(&default_result).expect("default result valid");
         let default_env = default_result.search.as_ref().expect("envelope");
-        assert_eq!(default_env.candidate_work_budget, DEFAULT_CANDIDATE_WORK_BUDGET);
-        assert_eq!(default_env.candidate_filter_version, CANDIDATE_FILTER_VERSION);
+        assert_eq!(
+            default_env.candidate_work_budget,
+            DEFAULT_CANDIDATE_WORK_BUDGET
+        );
+        assert_eq!(
+            default_env.candidate_filter_version,
+            CANDIDATE_FILTER_VERSION
+        );
         assert_eq!(default_env.candidate_basis, "INDEXED_V4_EVIDENCE_BLOCKS");
         assert!(!default_env.candidate_work_budget_exhausted);
         assert!(!default_env.candidate_enumeration_truncated);
         assert_eq!(default_env.exhaustive_search, Some(false));
         assert!(default_env.complete_search);
         let default_units = default_env.candidate_work_units;
-        assert!(default_units > 20, "default synthetic workload too small: {default_units}");
+        assert!(
+            default_units > 20,
+            "default synthetic workload too small: {default_units}"
+        );
 
         // Internal default call must match public result byte-for-byte (serde value).
         let internal_default = search_corpus_page_with_work_budget(
@@ -3798,7 +3816,10 @@ mod v0342_tests {
         assert_eq!(small_env.pairs_skipped_by_candidate_filter, None);
         assert_eq!(small_env.candidate_filter_reduction, None);
         assert!(!small_env.candidate_enumeration_truncated);
-        assert_eq!(small_env.candidate_work_units, 6, "initial count charged, next scan rejected");
+        assert_eq!(
+            small_env.candidate_work_units, 6,
+            "initial count charged, next scan rejected"
+        );
 
         // Near-full budget: partial basis/work reaches final engine result.
         let near_budget = default_units - 1;
@@ -3814,14 +3835,24 @@ mod v0342_tests {
         assert_eq!(near_env.search_status, "PARTIAL");
         assert!(!near_env.complete_search);
         assert_eq!(near_env.exhaustive_search, Some(false));
-        assert!(near_env.search_truncation_reasons.contains(&"CANDIDATE_WORK_BUDGET".to_string()));
+        assert!(
+            near_env
+                .search_truncation_reasons
+                .contains(&"CANDIDATE_WORK_BUDGET".to_string())
+        );
         assert_eq!(near_env.pairs_skipped_by_candidate_filter, None);
         assert_eq!(near_env.candidate_filter_reduction, None);
         assert!(!near_env.candidate_enumeration_truncated);
         assert!(near_env.candidate_pairs_available <= near_env.possible_comparable_pairs);
         assert!(near.pairs_truncated);
-        println!("R01_SMALL_RESULT_JSON={}", serde_json::to_string(&small).unwrap());
-        println!("R01_NEAR_RESULT_JSON={}", serde_json::to_string(&near).unwrap());
+        println!(
+            "R01_SMALL_RESULT_JSON={}",
+            serde_json::to_string(&small).unwrap()
+        );
+        println!(
+            "R01_NEAR_RESULT_JSON={}",
+            serde_json::to_string(&near).unwrap()
+        );
     }
 
     #[test]
@@ -3832,7 +3863,8 @@ mod v0342_tests {
         let incomplete = vec![false; 32];
         let common: BTreeSet<String> = (0..8).map(|index| format!("t{index}")).collect();
         let token_sets = vec![common; 32];
-        let cap_outcome = select_candidate_pairs_v4(&formats, &token_sets, &profiles, &incomplete, 495);
+        let cap_outcome =
+            select_candidate_pairs_v4(&formats, &token_sets, &profiles, &incomplete, 495);
         assert!(cap_outcome.candidate_cap_truncated);
         assert!(!cap_outcome.work_budget_exhausted);
         assert!(!cap_outcome.deadline_exceeded);
@@ -3852,13 +3884,18 @@ mod v0342_tests {
             16,
         )
         .expect_err("memory budget must fail explicitly");
-        assert!(matches!(memory_error, SimilarityError::MemoryBudgetExceeded { .. }));
+        assert!(matches!(
+            memory_error,
+            SimilarityError::MemoryBudgetExceeded { .. }
+        ));
         assert_eq!(memory_error.code(), "MEMORY_BUDGET_EXCEEDED");
 
         // Deadline expiry: explicit Timeout error, never a result.
         let slow_corpus = workspace.path().join("slow-corpus");
         fs::create_dir_all(&slow_corpus).expect("create slow corpus");
-        let data: Vec<u8> = (0..2_000_000usize).map(|index| (index % 251) as u8).collect();
+        let data: Vec<u8> = (0..2_000_000usize)
+            .map(|index| (index % 251) as u8)
+            .collect();
         let spec = SyntheticPeSpec {
             sections: vec![SyntheticPeSection::code(".text", data)],
             ..SyntheticPeSpec::minimal(true)

@@ -3,8 +3,8 @@
 //! the existing in-crate `synthetic` builders; it is never a real-world dataset.
 
 use layertrace_similarity::synthetic::{
-    SyntheticElfSection, SyntheticMachOSection, SyntheticPeSection, SyntheticPeSpec,
-    build_elf64, build_macho64, build_pe, patterned_bytes, pseudo_random_bytes,
+    SyntheticElfSection, SyntheticMachOSection, SyntheticPeSection, SyntheticPeSpec, build_elf64,
+    build_macho64, build_pe, patterned_bytes, pseudo_random_bytes,
 };
 
 pub const FORMATS: [&str; 3] = ["PE", "ELF", "MACH_O"];
@@ -21,7 +21,10 @@ pub fn balanced_bytes(format: &str, index: usize) -> Vec<u8> {
             let mut spec = SyntheticPeSpec::baseline(seed);
             spec.timestamp = 0x6600_0000u32.wrapping_add((group as u32) * 97 + variant as u32);
             spec.sections = vec![
-                SyntheticPeSection::code(".text", patterned_bytes(seed, 1024 + (group as usize % 3) * 128)),
+                SyntheticPeSection::code(
+                    ".text",
+                    patterned_bytes(seed, 1024 + (group as usize % 3) * 128),
+                ),
                 SyntheticPeSection::data(".rdata", patterned_bytes(seed ^ 0x55, 640), false),
                 SyntheticPeSection::data(
                     &format!(".grp{}", group % 11),
@@ -39,7 +42,11 @@ pub fn balanced_bytes(format: &str, index: usize) -> Vec<u8> {
             spec.imports = vec![
                 (
                     "KERNEL32.dll".to_string(),
-                    vec!["CreateFileA".to_string(), "ReadFile".to_string(), "CloseHandle".to_string()],
+                    vec![
+                        "CreateFileA".to_string(),
+                        "ReadFile".to_string(),
+                        "CloseHandle".to_string(),
+                    ],
                 ),
                 (
                     format!("PROJ{group}.dll"),

@@ -358,10 +358,14 @@ impl MemoryAccount {
     /// account unchanged.
     pub fn charge(&mut self, what: &str, bytes: u64) -> Result<(), MemoryBudgetExceeded> {
         let Some(next) = self.used.checked_add(bytes) else {
-            return Err(MemoryBudgetExceeded::new(what, self.used, bytes, self.limit));
+            return Err(MemoryBudgetExceeded::new(
+                what, self.used, bytes, self.limit,
+            ));
         };
         if next > self.limit {
-            return Err(MemoryBudgetExceeded::new(what, self.used, bytes, self.limit));
+            return Err(MemoryBudgetExceeded::new(
+                what, self.used, bytes, self.limit,
+            ));
         }
         self.used = next;
         self.peak = self.peak.max(next);
@@ -422,9 +426,11 @@ impl MonotonicDeadline {
     /// [`DetectionLimits::HARD_MAX_DEADLINE_MS`] so a caller-supplied limit
     /// cannot silently exceed the hard ceiling the evaluator applies elsewhere.
     pub fn from_limits(limits: &DetectionLimits) -> Self {
-        Self::new(limits
-            .deadline_ms()
-            .min(DetectionLimits::HARD_MAX_DEADLINE_MS))
+        Self::new(
+            limits
+                .deadline_ms()
+                .min(DetectionLimits::HARD_MAX_DEADLINE_MS),
+        )
     }
 
     pub fn deadline_ms(&self) -> u64 {
@@ -488,7 +494,10 @@ mod tests {
             high.max_payload_bytes(),
             DetectionLimits::HARD_MAX_PAYLOAD_BYTES
         );
-        assert_eq!(high.max_diagnostics(), DetectionLimits::HARD_MAX_DIAGNOSTICS);
+        assert_eq!(
+            high.max_diagnostics(),
+            DetectionLimits::HARD_MAX_DIAGNOSTICS
+        );
         assert_eq!(
             high.max_diagnostic_bytes(),
             DetectionLimits::HARD_MAX_DIAGNOSTIC_BYTES

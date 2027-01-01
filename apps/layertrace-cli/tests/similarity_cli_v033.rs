@@ -124,7 +124,10 @@ fn snapshot_cli_lifecycle_reuse_stale_refresh_and_corruption() {
     let reused_env = reused.search.as_ref().expect("envelope");
     assert_eq!(created_env.snapshot_id, reused_env.snapshot_id);
     assert_eq!(created_env.query_id, reused_env.query_id);
-    assert_eq!(created_env.candidate_pairs_available, reused_env.candidate_pairs_available);
+    assert_eq!(
+        created_env.candidate_pairs_available,
+        reused_env.candidate_pairs_available
+    );
     assert_eq!(created.matches, reused.matches);
 
     // Same-size content change makes the snapshot stale and is rejected.
@@ -135,7 +138,11 @@ fn snapshot_cli_lifecycle_reuse_stale_refresh_and_corruption() {
     fs::write(&target, &mutated).expect("write sample");
     let output = run(&mut corpus_command(&corpus, &snapshots));
     assert_eq!(output.status.code(), Some(4), "stderr: {}", stderr(&output));
-    assert!(stderr(&output).contains("stale similarity snapshot"), "{}", stderr(&output));
+    assert!(
+        stderr(&output).contains("stale similarity snapshot"),
+        "{}",
+        stderr(&output)
+    );
 
     // Explicit refresh rebuilds and replaces the validated stale snapshot.
     let mut refresh = corpus_command(&corpus, &snapshots);
@@ -145,7 +152,11 @@ fn snapshot_cli_lifecycle_reuse_stale_refresh_and_corruption() {
     let refreshed: CorpusSearchResult = serde_json::from_str(&stdout(&output)).expect("json");
     validate_corpus_result(&refreshed).expect("refreshed result validates");
     assert_eq!(
-        refreshed.execution.as_ref().expect("execution").snapshot_status,
+        refreshed
+            .execution
+            .as_ref()
+            .expect("execution")
+            .snapshot_status,
         "REFRESHED"
     );
     assert_ne!(
@@ -161,12 +172,20 @@ fn snapshot_cli_lifecycle_reuse_stale_refresh_and_corruption() {
     fs::write(&snapshot_path, &corrupt).expect("write corrupt snapshot");
     let output = run(&mut corpus_command(&corpus, &snapshots));
     assert_eq!(output.status.code(), Some(4), "stderr: {}", stderr(&output));
-    assert!(stderr(&output).contains("invalid similarity snapshot"), "{}", stderr(&output));
+    assert!(
+        stderr(&output).contains("invalid similarity snapshot"),
+        "{}",
+        stderr(&output)
+    );
     let mut refresh = corpus_command(&corpus, &snapshots);
     refresh.arg("--snapshot-refresh");
     let output = run(&mut refresh);
     assert_eq!(output.status.code(), Some(4), "stderr: {}", stderr(&output));
-    assert!(stderr(&output).contains("invalid similarity snapshot"), "{}", stderr(&output));
+    assert!(
+        stderr(&output).contains("invalid similarity snapshot"),
+        "{}",
+        stderr(&output)
+    );
     assert_eq!(
         fs::read(&snapshot_path).expect("corrupt snapshot bytes"),
         corrupt,
@@ -179,7 +198,11 @@ fn snapshot_cli_lifecycle_reuse_stale_refresh_and_corruption() {
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let recreated: CorpusSearchResult = serde_json::from_str(&stdout(&output)).expect("json");
     assert_eq!(
-        recreated.execution.as_ref().expect("execution").snapshot_status,
+        recreated
+            .execution
+            .as_ref()
+            .expect("execution")
+            .snapshot_status,
         "CREATED"
     );
 }
@@ -222,7 +245,11 @@ fn snapshot_cli_cross_root_cursor_is_stale_but_legacy_cursor_is_bound_by_identit
     cross_root.arg("--cursor").arg(&token_a);
     let output = run(&mut cross_root);
     assert_eq!(output.status.code(), Some(4), "stderr: {}", stderr(&output));
-    assert!(stderr(&output).contains("stale similarity cursor"), "{}", stderr(&output));
+    assert!(
+        stderr(&output).contains("stale similarity cursor"),
+        "{}",
+        stderr(&output)
+    );
 
     // Legacy V0.3.2 cursor (no corpus_key) remains decodable and is bound by
     // snapshot/query identity; on a content-identical corpus it continues.
@@ -257,7 +284,11 @@ fn snapshot_cli_cross_root_cursor_is_stale_but_legacy_cursor_is_bound_by_identit
     bad_run.arg("--cursor").arg(&bad_token);
     let output = run(&mut bad_run);
     assert_eq!(output.status.code(), Some(4), "stderr: {}", stderr(&output));
-    assert!(stderr(&output).contains("invalid similarity cursor"), "{}", stderr(&output));
+    assert!(
+        stderr(&output).contains("invalid similarity cursor"),
+        "{}",
+        stderr(&output)
+    );
 }
 
 #[test]
@@ -310,19 +341,16 @@ fn snapshot_flags_require_snapshot_dir_and_historical_results_report() {
 
     // Historical V0.3.2 and V0.3.3 result documents must still be readable by
     // the reporting path without changing legacy semantics.
-    let workspace_root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("..")
-        .join("..");
+    let workspace_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
     let legacy = workspace_root.join("fuzz/seeds/similarity/corpus-v032-indexed-page.json");
-    let current = workspace_root.join("fuzz/seeds/similarity/corpus-v033-indexed-snapshot-page1.json");
+    let current =
+        workspace_root.join("fuzz/seeds/similarity/corpus-v033-indexed-snapshot-page1.json");
     for path in [&legacy, &current] {
-        let output = run(
-            layertrace()
-                .arg("similarity")
-                .arg("report")
-                .arg(path)
-                .arg("--json"),
-        );
+        let output = run(layertrace()
+            .arg("similarity")
+            .arg("report")
+            .arg(path)
+            .arg("--json"));
         assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
         let document = parse_result_document(&stdout(&output)).expect("report json parses");
         match document {
@@ -333,18 +361,19 @@ fn snapshot_flags_require_snapshot_dir_and_historical_results_report() {
         }
     }
     // V0.3.3 snapshot execution metadata is retained in the normalized report.
-    let output = run(
-        layertrace()
-            .arg("similarity")
-            .arg("report")
-            .arg(&current)
-            .arg("--json"),
-    );
+    let output = run(layertrace()
+        .arg("similarity")
+        .arg("report")
+        .arg(&current)
+        .arg("--json"));
     assert_eq!(output.status.code(), Some(0), "stderr: {}", stderr(&output));
     let reported: CorpusSearchResult =
         serde_json::from_str(&stdout(&output)).expect("normalized corpus report parses");
     validate_corpus_result(&reported).expect("normalized report validates");
-    let execution = reported.execution.as_ref().expect("execution metadata retained");
+    let execution = reported
+        .execution
+        .as_ref()
+        .expect("execution metadata retained");
     assert_eq!(execution.snapshot_status, "CREATED");
     assert_eq!(
         execution.accounting_model_version,

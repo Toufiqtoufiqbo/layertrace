@@ -29,13 +29,14 @@ fn engine_run(root: &Path, limits: &SimilarityLimits, mode: SearchMode) -> Resul
     let elapsed_ms = ms(started.elapsed());
     validate_corpus_result(&result).map_err(|e| format!("invalid result: {e}"))?;
     let search = result.search.as_ref().ok_or("missing envelope")?;
-    let format_counts: BTreeMap<String, usize> = result
-        .entries
-        .iter()
-        .fold(BTreeMap::new(), |mut acc, entry| {
-            *acc.entry(entry.format.clone()).or_insert(0) += 1;
-            acc
-        });
+    let format_counts: BTreeMap<String, usize> =
+        result
+            .entries
+            .iter()
+            .fold(BTreeMap::new(), |mut acc, entry| {
+                *acc.entry(entry.format.clone()).or_insert(0) += 1;
+                acc
+            });
     Ok(json!({
         "mode": mode_str(mode),
         "ok": true,
@@ -90,7 +91,10 @@ fn scaling_items(count: usize) -> Vec<(String, Vec<u8>)> {
             _ => "macho",
         };
         let bytes = balanced_bytes(format, format_index);
-        items.push((format!("{format}/scale-{file_index:04}-{}.{ext}", format_index), bytes));
+        items.push((
+            format!("{format}/scale-{file_index:04}-{}.{ext}", format_index),
+            bytes,
+        ));
     }
     items
 }
@@ -110,7 +114,10 @@ fn congestion_balanced() -> Vec<(String, Vec<u8>)> {
                 "ELF" => "elf",
                 _ => "macho",
             };
-            items.push((format!("{format}/bal-{format_index}-{i:03}.{ext}"), balanced_bytes(format, i)));
+            items.push((
+                format!("{format}/bal-{format_index}-{i:03}.{ext}"),
+                balanced_bytes(format, i),
+            ));
         }
     }
     items
@@ -132,12 +139,13 @@ fn congestion_common_sections_imports() -> Vec<(String, Vec<u8>)> {
         spec.imports = vec![
             (
                 "KERNEL32.dll".to_string(),
-                vec!["CreateFileA".to_string(), "ReadFile".to_string(), "CloseHandle".to_string()],
+                vec![
+                    "CreateFileA".to_string(),
+                    "ReadFile".to_string(),
+                    "CloseHandle".to_string(),
+                ],
             ),
-            (
-                "USER32.dll".to_string(),
-                vec!["MessageBoxA".to_string()],
-            ),
+            ("USER32.dll".to_string(), vec!["MessageBoxA".to_string()]),
             (
                 "ADVAPI32.dll".to_string(),
                 vec!["RegOpenKeyExA".to_string(), "RegCloseKey".to_string()],
@@ -283,7 +291,11 @@ fn congestion_missing_metadata() -> Vec<(String, Vec<u8>)> {
                 )];
                 spec.sections = vec![
                     SyntheticPeSection::code(".text", patterned_bytes(seed, 512)),
-                    SyntheticPeSection::data(&format!(".m{}", group % 8), patterned_bytes(seed ^ 0x44, 256), true),
+                    SyntheticPeSection::data(
+                        &format!(".m{}", group % 8),
+                        patterned_bytes(seed ^ 0x44, 256),
+                        true,
+                    ),
                 ];
                 items.push((format!("PE/missing-{i:03}.exe"), build_pe(&spec)));
             }
@@ -400,7 +412,11 @@ fn coverage_items() -> Vec<(String, Vec<u8>)> {
                         readable: true,
                     },
                 ];
-                build_macho64(&sections, &["/usr/lib/libSystem.B.dylib".to_string()], Some(0x400))
+                build_macho64(
+                    &sections,
+                    &["/usr/lib/libSystem.B.dylib".to_string()],
+                    Some(0x400),
+                )
             }
         };
         items.push((format!("{format}/coverage-{i:03}.{ext}"), bytes));
@@ -408,7 +424,10 @@ fn coverage_items() -> Vec<(String, Vec<u8>)> {
     items
 }
 
-fn coverage_summary(items: &[(String, Vec<u8>)], limits: &SimilarityLimits) -> Result<Value, String> {
+fn coverage_summary(
+    items: &[(String, Vec<u8>)],
+    limits: &SimilarityLimits,
+) -> Result<Value, String> {
     let files = fingerprint_set(items, limits)?;
     let mut statuses: BTreeMap<String, usize> = BTreeMap::new();
     let mut chunks: Vec<usize> = Vec::new();
@@ -486,12 +505,36 @@ pub fn run(samples: &str, work_dir: &str, artifacts_dir: &str) -> Result<(), Str
 
     let mut congestion = Vec::new();
     let corpus_specs: Vec<(&str, &str, Vec<(String, Vec<u8>)>)> = vec![
-        ("single_format", "One format (48 PE) with structured variant groups.", congestion_single_format()),
-        ("balanced_pe_elf_macho", "Balanced PE/ELF/Mach-O (16 each).", congestion_balanced()),
-        ("common_sections_imports", "48 PE files sharing identical section names, imports and exports; only content and timestamps differ.", congestion_common_sections_imports()),
-        ("empty_sections", "48 files (16 per format) with zero-length section payloads.", congestion_empty_sections()),
-        ("few_features", "48 minimal files with one 16-byte section and no imports/exports/dylibs.", congestion_few_features()),
-        ("missing_metadata", "48 files with absent optional metadata (timestamp/entry/image base/exports/dylibs/addresses).", congestion_missing_metadata()),
+        (
+            "single_format",
+            "One format (48 PE) with structured variant groups.",
+            congestion_single_format(),
+        ),
+        (
+            "balanced_pe_elf_macho",
+            "Balanced PE/ELF/Mach-O (16 each).",
+            congestion_balanced(),
+        ),
+        (
+            "common_sections_imports",
+            "48 PE files sharing identical section names, imports and exports; only content and timestamps differ.",
+            congestion_common_sections_imports(),
+        ),
+        (
+            "empty_sections",
+            "48 files (16 per format) with zero-length section payloads.",
+            congestion_empty_sections(),
+        ),
+        (
+            "few_features",
+            "48 minimal files with one 16-byte section and no imports/exports/dylibs.",
+            congestion_few_features(),
+        ),
+        (
+            "missing_metadata",
+            "48 files with absent optional metadata (timestamp/entry/image base/exports/dylibs/addresses).",
+            congestion_missing_metadata(),
+        ),
     ];
     for (name, description, items) in corpus_specs {
         let corpus_dir = work.join(format!("congestion-{name}"));
@@ -538,9 +581,24 @@ pub fn run(samples: &str, work_dir: &str, artifacts_dir: &str) -> Result<(), Str
     let loaded_sampled = fingerprint_set(&items, &sampled_limits)?;
     let mut coverage_runs = Vec::new();
     for (variant, variant_limits, loaded, cov) in [
-        ("full_default_limits", &limits, &loaded_full, default_coverage.clone()),
-        ("sampled_max_content_chunks_2", &sampled_limits, &loaded_sampled, sampled_coverage.clone()),
-        ("partial_max_content_bytes_4096", &partial_limits, &fingerprint_set(&items, &partial_limits)?, partial_coverage.clone()),
+        (
+            "full_default_limits",
+            &limits,
+            &loaded_full,
+            default_coverage.clone(),
+        ),
+        (
+            "sampled_max_content_chunks_2",
+            &sampled_limits,
+            &loaded_sampled,
+            sampled_coverage.clone(),
+        ),
+        (
+            "partial_max_content_bytes_4096",
+            &partial_limits,
+            &fingerprint_set(&items, &partial_limits)?,
+            partial_coverage.clone(),
+        ),
     ] {
         let indexed = engine_run(&coverage_dir, variant_limits, SearchMode::Indexed)?;
         let complete = engine_run(&coverage_dir, variant_limits, SearchMode::Complete)?;
@@ -584,7 +642,10 @@ pub fn run(samples: &str, work_dir: &str, artifacts_dir: &str) -> Result<(), Str
             "Candidate enumeration hard cap 500,000 was not reached by these synthetic corpora; the cap is tested separately by unit/fuzz tests and real corpus is 1,291 pairs."
         ],
     });
-    write_json(&artifacts.join("large-corpus/scaling-and-congestion.json"), &report)?;
+    write_json(
+        &artifacts.join("large-corpus/scaling-and-congestion.json"),
+        &report,
+    )?;
     println!("scaling evaluation complete");
     Ok(())
 }

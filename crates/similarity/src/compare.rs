@@ -272,11 +272,17 @@ fn compute_raw_differences(
     metadata_diff("endianness", ma.endianness != mb.endianness);
     metadata_diff("bits", ma.bits != mb.bits);
     metadata_diff("entry_point", ma.entry_point != mb.entry_point);
-    metadata_diff("entry_point_kind", ma.entry_point_kind != mb.entry_point_kind);
+    metadata_diff(
+        "entry_point_kind",
+        ma.entry_point_kind != mb.entry_point_kind,
+    );
     metadata_diff("file_size", ma.file_size != mb.file_size);
     metadata_diff("image_base", ma.image_base != mb.image_base);
     metadata_diff("pe_timestamp", ma.pe_timestamp != mb.pe_timestamp);
-    metadata_diff("section_alignment", ma.section_alignment != mb.section_alignment);
+    metadata_diff(
+        "section_alignment",
+        ma.section_alignment != mb.section_alignment,
+    );
     metadata_diff("file_alignment", ma.file_alignment != mb.file_alignment);
     metadata_diff("overlay_size", ma.overlay_size != mb.overlay_size);
     metadata_diff("section_count", ma.section_count != mb.section_count);
@@ -293,11 +299,17 @@ fn compute_raw_differences(
             }
         };
         differ("name", left.name != right.name);
-        differ("virtual_address", left.virtual_address != right.virtual_address);
+        differ(
+            "virtual_address",
+            left.virtual_address != right.virtual_address,
+        );
         differ("virtual_size", left.virtual_size != right.virtual_size);
         differ("file_offset", left.file_offset != right.file_offset);
         differ("file_size", left.file_size != right.file_size);
-        differ("entropy_scaled", left.entropy_scaled != right.entropy_scaled);
+        differ(
+            "entropy_scaled",
+            left.entropy_scaled != right.entropy_scaled,
+        );
         differ(
             "permissions",
             left.readable != right.readable
@@ -373,7 +385,10 @@ pub fn availability_signature(comparison: &PairwiseComparison) -> String {
                 format!(
                     "{}:unavailable:reason={}",
                     component.name,
-                    component.unavailable_reason.as_deref().unwrap_or("unspecified")
+                    component
+                        .unavailable_reason
+                        .as_deref()
+                        .unwrap_or("unspecified")
                 )
             }
         })
@@ -452,10 +467,7 @@ fn build_content_coverage_summary(
     };
     let fully_examined_content = same_format
         && content_available
-        && matches!(
-            status.as_str(),
-            "FULL" | "LEGACY_V1_COMPLETE_AS_REPORTED"
-        );
+        && matches!(status.as_str(), "FULL" | "LEGACY_V1_COMPLETE_AS_REPORTED");
 
     let examined_digest_differs = match (&a_cov, &b_cov) {
         (Some(left), Some(right)) => {
@@ -777,7 +789,11 @@ pub fn compare_files(
     }
     let fingerprint_a = fingerprint_file(path_a, &limits)?;
     let fingerprint_b = fingerprint_file(path_b, &limits)?;
-    Ok(compare_fingerprints(&fingerprint_a, &fingerprint_b, &limits))
+    Ok(compare_fingerprints(
+        &fingerprint_a,
+        &fingerprint_b,
+        &limits,
+    ))
 }
 
 /// Validate a comparison document including its deterministic comparison id.
@@ -827,8 +843,14 @@ pub fn validate_comparison(comparison: &PairwiseComparison) -> Result<(), Simila
                 "format mismatch must not carry an overall score".to_string(),
             ));
         }
-        if comparison.components.iter().any(|component| component.available)
-            || comparison.components.iter().any(|component| component.score.is_some())
+        if comparison
+            .components
+            .iter()
+            .any(|component| component.available)
+            || comparison
+                .components
+                .iter()
+                .any(|component| component.score.is_some())
         {
             return Err(SimilarityError::InvalidResult(
                 "format mismatch must not expose component scores".to_string(),
@@ -922,10 +944,8 @@ pub fn validate_comparison(comparison: &PairwiseComparison) -> Result<(), Simila
         }
     }
     if comparison.shared_features.len() > SimilarityLimits::HARD_MAX_EXPLANATION_FEATURES
-        || comparison.different_features.len()
-            > SimilarityLimits::HARD_MAX_EXPLANATION_FEATURES
-        || comparison.raw_field_differences.len()
-            > SimilarityLimits::HARD_MAX_EXPLANATION_FEATURES
+        || comparison.different_features.len() > SimilarityLimits::HARD_MAX_EXPLANATION_FEATURES
+        || comparison.raw_field_differences.len() > SimilarityLimits::HARD_MAX_EXPLANATION_FEATURES
     {
         return Err(SimilarityError::InvalidResult(
             "aggregate feature or raw-difference lists exceed hard bounds".to_string(),

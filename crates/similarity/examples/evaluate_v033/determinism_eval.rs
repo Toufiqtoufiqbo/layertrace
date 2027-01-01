@@ -9,8 +9,8 @@ use std::time::Instant;
 
 use layertrace_core::sha256_hex;
 use layertrace_similarity::{
-    CorpusSearchOptions, CorpusSearchResult, SearchMode, SimilarityError, SimilarityLimits,
-    SnapshotOptions, SNAPSHOT_HEADER_BYTES, search_corpus_page, validate_corpus_result,
+    CorpusSearchOptions, CorpusSearchResult, SNAPSHOT_HEADER_BYTES, SearchMode, SimilarityError,
+    SimilarityLimits, SnapshotOptions, search_corpus_page, validate_corpus_result,
 };
 use serde_json::{Value, json};
 
@@ -104,7 +104,11 @@ fn snapshot_file_name(dir: &Path) -> Result<String, String> {
         .collect();
     files.sort();
     if files.len() != 1 {
-        return Err(format!("expected one snapshot in {}, got {}", dir.display(), files.len()));
+        return Err(format!(
+            "expected one snapshot in {}, got {}",
+            dir.display(),
+            files.len()
+        ));
     }
     files[0]
         .file_name()
@@ -132,7 +136,11 @@ fn snapshot_payload_sha(dir: &Path) -> Result<String, String> {
         .collect();
     files.sort();
     if files.len() != 1 {
-        return Err(format!("expected one snapshot in {}, got {}", dir.display(), files.len()));
+        return Err(format!(
+            "expected one snapshot in {}, got {}",
+            dir.display(),
+            files.len()
+        ));
     }
     let bytes = fs::read(&files[0]).map_err(|e| format!("read snapshot: {e}"))?;
     if bytes.len() < SNAPSHOT_HEADER_BYTES {
@@ -191,7 +199,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     let reference = run_page(root, &limits, SearchMode::Indexed, 1000, None, None)?;
     let reference_ms = ms(started.elapsed());
     if reference.matches.len() != 820 {
-        return Err(format!("reference expected 820 matches, got {}", reference.matches.len()));
+        return Err(format!(
+            "reference expected 820 matches, got {}",
+            reference.matches.len()
+        ));
     }
     let reference_digest = digest(&reference);
     let reference_seq = seq_of(&reference);
@@ -227,7 +238,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         None,
         Some(SnapshotOptions::new(&snap_a)),
     )?;
-    let created_status = created.execution.as_ref().map(|e| e.snapshot_status.clone());
+    let created_status = created
+        .execution
+        .as_ref()
+        .map(|e| e.snapshot_status.clone());
     if created_status.as_deref() != Some("CREATED") {
         return Err(format!("expected CREATED, got {created_status:?}"));
     }
@@ -308,7 +322,16 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         &limits,
         SearchMode::Indexed,
         50,
-        Some(created.search.as_ref().unwrap().pagination.next_cursor.clone().unwrap()),
+        Some(
+            created
+                .search
+                .as_ref()
+                .unwrap()
+                .pagination
+                .next_cursor
+                .clone()
+                .unwrap(),
+        ),
         Some(SnapshotOptions::new(&snap_a)),
     )?;
     let replay_identical = first_resumed_page
@@ -338,13 +361,23 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     let mut refresh_options = SnapshotOptions::new(&snap_a);
     refresh_options.refresh = true;
     let started = Instant::now();
-    let refreshed = run_page(root, &limits, SearchMode::Indexed, 50, None, Some(refresh_options))?;
-    let refreshed_status = refreshed.execution.as_ref().map(|e| e.snapshot_status.clone());
+    let refreshed = run_page(
+        root,
+        &limits,
+        SearchMode::Indexed,
+        50,
+        None,
+        Some(refresh_options),
+    )?;
+    let refreshed_status = refreshed
+        .execution
+        .as_ref()
+        .map(|e| e.snapshot_status.clone());
     let payload_sha_refreshed = snapshot_payload_sha(&snap_a)?;
     let semantics_refreshed = snapshot_semantics(&snap_a.join(snapshot_file_name(&snap_a)?))?;
-    let semantic_identical =
-        semantics_refreshed.semantic_payload_sha256 == semantics_created.semantic_payload_sha256
-            && semantics_refreshed.snapshot_id == semantics_created.snapshot_id;
+    let semantic_identical = semantics_refreshed.semantic_payload_sha256
+        == semantics_created.semantic_payload_sha256
+        && semantics_refreshed.snapshot_id == semantics_created.snapshot_id;
     let rebuilt_ok = refreshed_status.as_deref() == Some("REFRESHED") && semantic_identical;
     scenarios.push(json!({
         "scenario": "snapshot_refresh_rebuilt",
@@ -378,7 +411,11 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         Some(SnapshotOptions::new(&snap_a)),
     )?;
     let cached_ok = same_content(&reference, &cached)
-        && cached.execution.as_ref().map(|e| e.snapshot_status.as_str()) == Some("REUSED");
+        && cached
+            .execution
+            .as_ref()
+            .map(|e| e.snapshot_status.as_str())
+            == Some("REUSED");
     scenarios.push(json!({
         "scenario": "cached_snapshot_reuse_full_result",
         "elapsed_ms": ms(started.elapsed()),
@@ -422,7 +459,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         None,
         Some(SnapshotOptions::new(&snap_a)),
     )?;
-    let foreign_dir_status = foreign_dir_run.execution.as_ref().map(|e| e.snapshot_status.clone());
+    let foreign_dir_status = foreign_dir_run
+        .execution
+        .as_ref()
+        .map(|e| e.snapshot_status.clone());
     let snap_a_files = snapshot_file_names(&snap_a)?;
     let original_preserved = original_snapshot_path.exists()
         && sha256_file(&original_snapshot_path)? == original_file_sha_before;
@@ -433,7 +473,8 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     let poison_dir = work.join("snap-poison");
     fs::create_dir_all(&poison_dir).map_err(|e| format!("mkdir snap-poison: {e}"))?;
     let poisoned_path = poison_dir.join(&copy_snapshot_file);
-    fs::copy(&original_snapshot_path, &poisoned_path).map_err(|e| format!("plant poison snapshot: {e}"))?;
+    fs::copy(&original_snapshot_path, &poisoned_path)
+        .map_err(|e| format!("plant poison snapshot: {e}"))?;
     let poisoned_file_sha_before = sha256_file(&poisoned_path)?;
     let poisoned_error = run_page_raw(
         &copy_root,
@@ -445,8 +486,8 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     )
     .err()
     .map(|e| error_code(&e));
-    let poison_preserved = poisoned_path.exists()
-        && sha256_file(&poisoned_path)? == poisoned_file_sha_before;
+    let poison_preserved =
+        poisoned_path.exists() && sha256_file(&poisoned_path)? == poisoned_file_sha_before;
     // Cursor from original root on copy root: StaleCursor (new cursors bind
     // canonical root key).
     let cross_root_cursor = run_page_raw(
@@ -454,7 +495,16 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         &limits,
         SearchMode::Indexed,
         50,
-        Some(created.search.as_ref().unwrap().pagination.next_cursor.clone().unwrap()),
+        Some(
+            created
+                .search
+                .as_ref()
+                .unwrap()
+                .pagination
+                .next_cursor
+                .clone()
+                .unwrap(),
+        ),
         Some(SnapshotOptions::new(&snap_copy)),
     )
     .err()
@@ -486,21 +536,37 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     if !copy_fresh_ok {
         return Err("copy-root fresh result differed".to_string());
     }
-    if foreign_dir_status.as_deref() != Some("CREATED") || !original_preserved || snap_a_files.len() != 2 {
-        return Err(format!("foreign snapshot dir handling unexpected: status={foreign_dir_status:?} preserved={original_preserved} files={snap_a_files:?}"));
+    if foreign_dir_status.as_deref() != Some("CREATED")
+        || !original_preserved
+        || snap_a_files.len() != 2
+    {
+        return Err(format!(
+            "foreign snapshot dir handling unexpected: status={foreign_dir_status:?} preserved={original_preserved} files={snap_a_files:?}"
+        ));
     }
     if poisoned_error.as_deref() != Some("INVALID_SNAPSHOT") || !poison_preserved {
-        return Err(format!("expected INVALID_SNAPSHOT for foreign payload at expected filename, got {poisoned_error:?}"));
+        return Err(format!(
+            "expected INVALID_SNAPSHOT for foreign payload at expected filename, got {poisoned_error:?}"
+        ));
     }
     if cross_root_cursor.as_deref() != Some("STALE_CURSOR") {
-        return Err(format!("expected STALE_CURSOR for cross-root cursor, got {cross_root_cursor:?}"));
+        return Err(format!(
+            "expected STALE_CURSOR for cross-root cursor, got {cross_root_cursor:?}"
+        ));
     }
 
     // 7. Reversed file-creation order copy.
     let reverse_root = work.join("reverse-root");
     let copied_reverse = copy_tree(root, &reverse_root, true)?;
     let started = Instant::now();
-    let reverse_fresh = run_page(&reverse_root, &limits, SearchMode::Indexed, 1000, None, None)?;
+    let reverse_fresh = run_page(
+        &reverse_root,
+        &limits,
+        SearchMode::Indexed,
+        1000,
+        None,
+        None,
+    )?;
     let reverse_ok = same_content(&reference, &reverse_fresh);
     scenarios.push(json!({
         "scenario": "reversed_file_creation_order_root",
@@ -570,9 +636,20 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     .map(|e| error_code(&e));
     let mut refresh_mut = SnapshotOptions::new(&snap_mut);
     refresh_mut.refresh = true;
-    let edit_refresh = run_page(&mutable, &limits, SearchMode::Indexed, 50, None, Some(refresh_mut))?;
-    let edit_refresh_status = edit_refresh.execution.as_ref().map(|e| e.snapshot_status.clone());
-    let no_snapshot_after_edit = run_page(&mutable, &limits, SearchMode::Indexed, 1000, None, None)?;
+    let edit_refresh = run_page(
+        &mutable,
+        &limits,
+        SearchMode::Indexed,
+        50,
+        None,
+        Some(refresh_mut),
+    )?;
+    let edit_refresh_status = edit_refresh
+        .execution
+        .as_ref()
+        .map(|e| e.snapshot_status.clone());
+    let no_snapshot_after_edit =
+        run_page(&mutable, &limits, SearchMode::Indexed, 1000, None, None)?;
     let edit_changed_matches = no_snapshot_after_edit
         .search
         .as_ref()
@@ -595,8 +672,11 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     .err()
     .map(|e| error_code(&e));
     // Add a file -> stale snapshot.
-    fs::copy(mutable.join("PE/controlled_o0.exe"), mutable.join("added-copy.exe"))
-        .map_err(|e| format!("add target: {e}"))?;
+    fs::copy(
+        mutable.join("PE/controlled_o0.exe"),
+        mutable.join("added-copy.exe"),
+    )
+    .map_err(|e| format!("add target: {e}"))?;
     let add_snapshot_error = run_page_raw(
         &mutable,
         &limits,
@@ -615,7 +695,14 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
     fs::write(&target, &original_bytes).map_err(|e| format!("restore edited: {e}"))?;
     let mut restore_refresh = SnapshotOptions::new(&snap_mut);
     restore_refresh.refresh = true;
-    let restored_refresh = run_page(&mutable, &limits, SearchMode::Indexed, 50, None, Some(restore_refresh))?;
+    let restored_refresh = run_page(
+        &mutable,
+        &limits,
+        SearchMode::Indexed,
+        50,
+        None,
+        Some(restore_refresh),
+    )?;
     let restored_full = run_page(
         &mutable,
         &limits,
@@ -625,7 +712,11 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         Some(SnapshotOptions::new(&snap_mut)),
     )?;
     let restored_ok = same_content(&reference, &restored_full)
-        && restored_full.execution.as_ref().map(|e| e.snapshot_status.as_str()) == Some("REUSED");
+        && restored_full
+            .execution
+            .as_ref()
+            .map(|e| e.snapshot_status.as_str())
+            == Some("REUSED");
     scenarios.push(json!({
         "scenario": "post_snapshot_corpus_changes",
         "same_size_edit": {
@@ -661,7 +752,10 @@ pub fn run(samples: &str, artifacts_dir: &str, work_dir: &str) -> Result<(), Str
         "scenarios": scenarios,
         "note": "Each copy contains only temporary working copies created by the harness; the external read-only sample directory was never modified. Cross-root snapshot/cursor rejection confirms canonical-root binding; legacy cursors lacking corpus_key remain readable by explicit compatibility design (documented limitation).",
     });
-    write_json(&artifacts.join("determinism/real-determinism.json"), &report)?;
+    write_json(
+        &artifacts.join("determinism/real-determinism.json"),
+        &report,
+    )?;
     println!("determinism evaluation complete");
     Ok(())
 }

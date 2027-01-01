@@ -8,17 +8,22 @@ use std::path::Path;
 use std::time::Instant;
 
 use layertrace_similarity::{
-    Fingerprint, SimilarityLimits, compare_fingerprints, fingerprint_bytes, select_candidate_pairs_v2,
+    Fingerprint, SimilarityLimits, compare_fingerprints, fingerprint_bytes,
+    select_candidate_pairs_v2,
 };
 use serde_json::{Value, json};
 
 use super::common::*;
 use super::synth::{FORMATS as SYNTH_FORMATS, balanced_bytes};
 
-pub fn fingerprint_set(items: &[(String, Vec<u8>)], limits: &SimilarityLimits) -> Result<Vec<LoadedFile>, String> {
+pub fn fingerprint_set(
+    items: &[(String, Vec<u8>)],
+    limits: &SimilarityLimits,
+) -> Result<Vec<LoadedFile>, String> {
     let mut out = Vec::with_capacity(items.len());
     for (rel, bytes) in items {
-        let fingerprint = fingerprint_bytes(bytes, rel, limits).map_err(|e| format!("fp {rel}: {e}"))?;
+        let fingerprint =
+            fingerprint_bytes(bytes, rel, limits).map_err(|e| format!("fp {rel}: {e}"))?;
         let tokens = layertrace_similarity::similarity::feature_tokens(&fingerprint.normalized);
         out.push(LoadedFile {
             rel: rel.clone(),
@@ -55,13 +60,8 @@ pub fn evaluate_dataset(
     let mut truncated = false;
     for _ in 0..3 {
         let started = Instant::now();
-        let (pairs, trunc) = select_candidate_pairs_v2(
-            &formats,
-            &tokens,
-            &profiles,
-            &incomplete,
-            500_000,
-        );
+        let (pairs, trunc) =
+            select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, 500_000);
         filter_times.push(ms(started.elapsed()));
         candidates = pairs;
         truncated = trunc;
@@ -327,7 +327,10 @@ pub fn run(samples: &str, artifacts_dir: &str) -> Result<(), String> {
         "synthetic_label": "SYNTHETIC rows are generated synthetic load corpora, NOT real evaluation. Only rows marked REAL_V031_DOCUMENTED_CORPUS (and the real portions of expanded rows) come from the read-only 83-sample documented dataset.",
         "method": "For each dataset: build candidate-filter v2 candidate pairs from fingerprints, measure pure filter time (median of 3), compare every same-format pair exhaustively, compare candidates separately, and count candidate coverage/recall/reduction. Candidate correctness is judged against exhaustive scores; reduction never overrides recall.",
     });
-    write_json(&artifacts.join("large-corpus/filter-v2-evaluation.json"), &report)?;
+    write_json(
+        &artifacts.join("large-corpus/filter-v2-evaluation.json"),
+        &report,
+    )?;
     let ground_truth_copy = json!({
         "schema_version": "layertrace.v033.filter-ground-truth.v1",
         "real_all_summary": report["real_all_summary"],
@@ -336,7 +339,10 @@ pub fn run(samples: &str, artifacts_dir: &str) -> Result<(), String> {
         }).cloned().collect::<Vec<_>>()),
         "full_evaluation_file": "large-corpus/filter-v2-evaluation.json",
     });
-    write_json(&artifacts.join("ground-truth/filter-v2-recall.json"), &ground_truth_copy)?;
+    write_json(
+        &artifacts.join("ground-truth/filter-v2-recall.json"),
+        &ground_truth_copy,
+    )?;
     println!("filter evaluation complete: datasets={}", datasets.len());
     Ok(())
 }

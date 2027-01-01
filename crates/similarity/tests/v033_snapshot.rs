@@ -11,9 +11,9 @@ use layertrace_similarity::synthetic::{
     SyntheticPeSection, SyntheticPeSpec, build_pe, pe_baseline, pseudo_random_bytes,
 };
 use layertrace_similarity::{
-    CorpusSearchResult, MemoryBudget, SearchMode, SimilarityError, SimilarityLimits,
-    SnapshotOptions, validate_corpus_result, validate_snapshot_file_bytes,
-    validate_snapshot_payload_bytes, CorpusSearchOptions, search_corpus_page,
+    CorpusSearchOptions, CorpusSearchResult, MemoryBudget, SearchMode, SimilarityError,
+    SimilarityLimits, SnapshotOptions, search_corpus_page, validate_corpus_result,
+    validate_snapshot_file_bytes, validate_snapshot_payload_bytes,
 };
 use serde_json::Value;
 
@@ -163,7 +163,11 @@ fn snapshot_create_reuse_refresh_and_bounds_are_explicit() {
     let snapshot_path = files[0].clone();
     let snapshot_bytes = fs::read(&snapshot_path).expect("snapshot bytes");
     assert_eq!(snapshot_bytes.len() as u64, exec.snapshot_file_bytes);
-    assert_eq!(&snapshot_bytes[..2], b"la", "fixed schema header, not a binary executable");
+    assert_eq!(
+        &snapshot_bytes[..2],
+        b"la",
+        "fixed schema header, not a binary executable"
+    );
     let snapshot_sha = sha256_hex(&snapshot_bytes);
 
     let second = search_corpus_page(&corpus, &limits, &options).expect("reuse snapshot run");
@@ -179,8 +183,10 @@ fn snapshot_create_reuse_refresh_and_bounds_are_explicit() {
     assert_eq!(reuse_exec.fingerprint_bytes_read, 0);
     assert_eq!(reuse_exec.candidate_tokens_computed_files, 0);
     assert!(reuse_exec.candidate_filter_rebuilt);
-    assert_eq!(first.search.as_ref().unwrap().snapshot_id,
-        second.search.as_ref().unwrap().snapshot_id);
+    assert_eq!(
+        first.search.as_ref().unwrap().snapshot_id,
+        second.search.as_ref().unwrap().snapshot_id
+    );
     assert_eq!(first.entries, second.entries);
     assert_eq!(first.matches, second.matches);
     assert_eq!(first.total_matches, second.total_matches);
@@ -237,10 +243,19 @@ fn snapshot_create_reuse_refresh_and_bounds_are_explicit() {
         &options_with_snapshot(SearchMode::Indexed, 0.0, 50, tiny),
     )
     .expect_err("snapshot larger than 512 bytes must be rejected");
-    assert!(matches!(error, SimilarityError::LimitExceeded { .. }), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::LimitExceeded { .. }),
+        "{error:?}"
+    );
     assert!(snapshot_files(&tiny_dir).is_empty());
-    let leftover: Vec<_> = fs::read_dir(&tiny_dir).unwrap().filter_map(|e| e.ok()).collect();
-    assert!(leftover.is_empty(), "temp snapshot file must be cleaned after failure");
+    let leftover: Vec<_> = fs::read_dir(&tiny_dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .collect();
+    assert!(
+        leftover.is_empty(),
+        "temp snapshot file must be cleaned after failure"
+    );
 }
 
 #[test]
@@ -257,7 +272,10 @@ fn snapshot_detects_corpus_changes_same_size_content_and_skipped_files() {
         SnapshotOptions::new(&snapshot_dir),
     );
     let created = search_corpus_page(&corpus, &limits, &options).expect("create");
-    assert_eq!(created.execution.as_ref().unwrap().snapshot_status, "CREATED");
+    assert_eq!(
+        created.execution.as_ref().unwrap().snapshot_status,
+        "CREATED"
+    );
     let snapshot_path = snapshot_files(&snapshot_dir)[0].clone();
     let original_snapshot_sha = sha256_hex(&fs::read(&snapshot_path).unwrap());
     let target = corpus.join("metadata-only-b.exe");
@@ -275,7 +293,10 @@ fn snapshot_detects_corpus_changes_same_size_content_and_skipped_files() {
     modified[last] ^= 0x01;
     fs::write(&target, &modified).unwrap();
     let error = search_corpus_page(&corpus, &limits, &options).expect_err("stale content");
-    assert!(matches!(error, SimilarityError::StaleSnapshot(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::StaleSnapshot(_)),
+        "{error:?}"
+    );
     assert_eq!(
         original_snapshot_sha,
         sha256_hex(&fs::read(&snapshot_path).unwrap()),
@@ -290,7 +311,10 @@ fn snapshot_detects_corpus_changes_same_size_content_and_skipped_files() {
         &options_with_snapshot(SearchMode::Indexed, 0.0, 50, refresh),
     )
     .expect("refresh after content change");
-    assert_eq!(refreshed.execution.as_ref().unwrap().snapshot_status, "REFRESHED");
+    assert_eq!(
+        refreshed.execution.as_ref().unwrap().snapshot_status,
+        "REFRESHED"
+    );
     let new_sha = refreshed
         .entries
         .iter()
@@ -417,7 +441,10 @@ fn snapshot_detects_corpus_changes_same_size_content_and_skipped_files() {
         ),
     )
     .expect("oversized same-size skip is size-bound only");
-    assert_eq!(same_size.execution.as_ref().unwrap().snapshot_status, "REUSED");
+    assert_eq!(
+        same_size.execution.as_ref().unwrap().snapshot_status,
+        "REUSED"
+    );
     assert_eq!(same_size.skipped_count, 1);
     fs::write(&oversized, vec![0x43u8; 8193]).unwrap();
     assert!(matches!(
@@ -492,7 +519,10 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
         ("bad magic", bad_magic),
         ("short file", valid_bytes[..100].to_vec()),
         ("255 byte file", valid_bytes[..255].to_vec()),
-        ("truncated payload", valid_bytes[..valid_bytes.len() - 1].to_vec()),
+        (
+            "truncated payload",
+            valid_bytes[..valid_bytes.len() - 1].to_vec(),
+        ),
         ("header trailing bad terminator", {
             let mut b = valid_bytes.clone();
             b[255] = b'X';
@@ -518,7 +548,11 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
             ),
             "{label}: {error:?}"
         );
-        assert_eq!(fs::read(&snapshot_path).unwrap(), bytes, "{label}: untouched");
+        assert_eq!(
+            fs::read(&snapshot_path).unwrap(),
+            bytes,
+            "{label}: untouched"
+        );
     }
 
     // Trailing garbage appended after a valid payload.
@@ -543,7 +577,11 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
     assert_eq!(fs::read(&snapshot_path).unwrap(), with_trailing);
 
     // Foreign file at the deterministic target path.
-    fs::write(&snapshot_path, b"user data that must not be deleted or overwritten").unwrap();
+    fs::write(
+        &snapshot_path,
+        b"user data that must not be deleted or overwritten",
+    )
+    .unwrap();
     let foreign = fs::read(&snapshot_path).unwrap();
     assert_invalid(
         &corpus,
@@ -635,7 +673,10 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
         .unwrap_err(),
         "snapshot dir inside corpus",
     );
-    assert!(inside_existing.is_dir(), "pre-existing user directory preserved");
+    assert!(
+        inside_existing.is_dir(),
+        "pre-existing user directory preserved"
+    );
     fs::remove_dir(&inside_existing).unwrap();
     let inside_new = corpus.join("cache-new-inside");
     assert_invalid(
@@ -653,7 +694,10 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
         .unwrap_err(),
         "new snapshot dir inside corpus",
     );
-    assert!(!inside_new.exists(), "directory created by us is removed on rejection");
+    assert!(
+        !inside_new.exists(),
+        "directory created by us is removed on rejection"
+    );
 
     // Restore a valid snapshot then exercise payload semantic tampering.
     fs::write(&snapshot_path, &valid_bytes).unwrap();
@@ -774,7 +818,11 @@ fn snapshot_corruption_foreign_files_and_version_binding_are_rejected_without_ov
             matches!(error, SimilarityError::InvalidSnapshot(_)),
             "{label}: {error:?}"
         );
-        assert_eq!(fs::read(&snapshot_path).unwrap(), before, "{label}: untouched");
+        assert_eq!(
+            fs::read(&snapshot_path).unwrap(),
+            before,
+            "{label}: untouched"
+        );
         // Pure in-memory validators must reject the same crafted bytes.
         // Context-bound mutations (index-limit binding and corpus-root key)
         // cannot be checked by a pure validator that has no live limits or
@@ -900,8 +948,14 @@ fn snapshot_expiry_removes_valid_snapshot_and_requires_explicit_rebuild() {
         &options_with_snapshot(SearchMode::Indexed, 0.0, 50, short.clone()),
     )
     .expect_err("expired snapshot must be rejected explicitly");
-    assert!(matches!(error, SimilarityError::SnapshotExpired(_)), "{error:?}");
-    assert!(!snapshot_path.exists(), "validated expired snapshot was removed");
+    assert!(
+        matches!(error, SimilarityError::SnapshotExpired(_)),
+        "{error:?}"
+    );
+    assert!(
+        !snapshot_path.exists(),
+        "validated expired snapshot was removed"
+    );
     // Even refresh does not silently rebuild in the same call; next run creates.
     let mut refresh = SnapshotOptions::new(&snapshot_dir);
     refresh.refresh = true;
@@ -917,7 +971,10 @@ fn snapshot_expiry_removes_valid_snapshot_and_requires_explicit_rebuild() {
         &options_with_snapshot(SearchMode::Indexed, 0.0, 50, refresh),
     )
     .unwrap_err();
-    assert!(matches!(error, SimilarityError::SnapshotExpired(_)), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::SnapshotExpired(_)),
+        "{error:?}"
+    );
     assert!(!snapshot_path.exists());
 
     // Next run sees no snapshot and creates a fresh one.
@@ -953,7 +1010,8 @@ fn orphan_temp_cleanup_only_removes_old_engine_temp_files() {
     }
     let old_time = SystemTime::now() - Duration::from_secs(48 * 60 * 60);
     let file = fs::OpenOptions::new().write(true).open(&old_temp).unwrap();
-    file.set_times(fs::FileTimes::new().set_modified(old_time)).unwrap();
+    file.set_times(fs::FileTimes::new().set_modified(old_time))
+        .unwrap();
     drop(file);
     let _ = create_valid_snapshot(&corpus, &snapshot_dir);
     assert!(!old_temp.exists(), "old orphan engine temp must be cleaned");
@@ -1012,11 +1070,18 @@ fn memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded() {
         }
         other => panic!("unexpected error {other:?}"),
     }
-    assert_eq!(budget.used_bytes(), 0, "rejected charge leaves usage untouched");
+    assert_eq!(
+        budget.used_bytes(),
+        0,
+        "rejected charge leaves usage untouched"
+    );
     budget.charge("a", 100).unwrap();
     assert!(matches!(
         budget.charge("overflow", u64::MAX).unwrap_err(),
-        SimilarityError::MemoryBudgetExceeded { projected_bytes: u64::MAX, .. }
+        SimilarityError::MemoryBudgetExceeded {
+            projected_bytes: u64::MAX,
+            ..
+        }
     ));
     budget.release(100);
     assert_eq!(budget.used_bytes(), 0);
@@ -1029,7 +1094,10 @@ fn memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded() {
     let limits = SimilarityLimits::default();
     let (_created, snapshot_path) = create_valid_snapshot(&corpus, &snapshot_dir);
     let snapshot_size = fs::metadata(&snapshot_path).unwrap().len();
-    assert!(snapshot_size > 8192, "fixture snapshot unexpectedly tiny: {snapshot_size}");
+    assert!(
+        snapshot_size > 8192,
+        "fixture snapshot unexpectedly tiny: {snapshot_size}"
+    );
     let snapshot_sha = sha256_hex(&fs::read(&snapshot_path).unwrap());
 
     // Loading under a budget below the snapshot file size rejects before
@@ -1063,10 +1131,13 @@ fn memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded() {
 
     // Tiny budget fails explicitly for fresh indexing too; after failure a
     // normal run in the same process succeeds and is unaffected.
-    let tiny_options = CorpusSearchOptions::new(SearchMode::Indexed, 0.0, Some(50))
-        .with_memory_budget(Some(1));
+    let tiny_options =
+        CorpusSearchOptions::new(SearchMode::Indexed, 0.0, Some(50)).with_memory_budget(Some(1));
     let error = search_corpus_page(&corpus, &limits, &tiny_options).unwrap_err();
-    assert!(matches!(error, SimilarityError::MemoryBudgetExceeded { .. }));
+    assert!(matches!(
+        error,
+        SimilarityError::MemoryBudgetExceeded { .. }
+    ));
     let recovered = search_corpus_page(
         &corpus,
         &limits,
@@ -1124,7 +1195,10 @@ fn memory_budget_rejects_explicitly_releases_and_snapshot_load_is_bounded() {
         .with_snapshot(Some(SnapshotOptions::new(&tight_snapshot_dir)))
         .with_memory_budget(Some(plain_peak));
     let error = search_corpus_page(&plain_corpus, &plain_limits, &tight_options).unwrap_err();
-    assert!(matches!(error, SimilarityError::MemoryBudgetExceeded { .. }), "{error:?}");
+    assert!(
+        matches!(error, SimilarityError::MemoryBudgetExceeded { .. }),
+        "{error:?}"
+    );
     // Depending on where the tight budget first trips, no snapshot or a fully
     // written valid snapshot may exist, but never a partial temp file.
     for entry in fs::read_dir(&tight_snapshot_dir).unwrap() {
@@ -1177,7 +1251,10 @@ fn execution_metadata_is_optional_and_validated() {
     .expect("legacy search");
     assert!(legacy.execution.is_none());
     let text = serde_json::to_string(&legacy).unwrap();
-    assert!(!text.contains("\"execution\""), "legacy JSON must not gain an execution field");
+    assert!(
+        !text.contains("\"execution\""),
+        "legacy JSON must not gain an execution field"
+    );
     validate_corpus_result(&legacy).unwrap();
 
     // Explicit memory budget reports DISABLED snapshot status with fresh
@@ -1203,7 +1280,10 @@ fn execution_metadata_is_optional_and_validated() {
     let text = serde_json::to_string(&budgeted).unwrap();
     assert!(text.contains("\"execution\""));
     let parsed = layertrace_similarity::parse_result_document(&text).expect("parse budgeted JSON");
-    assert!(matches!(parsed, layertrace_similarity::ResultDocument::Corpus(_)));
+    assert!(matches!(
+        parsed,
+        layertrace_similarity::ResultDocument::Corpus(_)
+    ));
 
     // Tampered execution metadata must fail validation.
     let mut bad = budgeted.clone();
@@ -1246,11 +1326,17 @@ fn execution_metadata_is_optional_and_validated() {
 
     // A synthetic toy corpus validates snapshot invariants across a failure
     // and retry with identical output ordering.
-    let _ = (MemoryBudget::resolve(None).limit_bytes(), SyntheticPeSpec::baseline(1));
+    let _ = (
+        MemoryBudget::resolve(None).limit_bytes(),
+        SyntheticPeSpec::baseline(1),
+    );
     let big = build_pe(&SyntheticPeSpec::baseline(1));
     assert!(big.len() < 1024 * 1024);
     let mut spec = SyntheticPeSpec::minimal(true);
-    spec.sections = vec![SyntheticPeSection::code(".text", pseudo_random_bytes(7, 4096))];
+    spec.sections = vec![SyntheticPeSection::code(
+        ".text",
+        pseudo_random_bytes(7, 4096),
+    )];
     pass_through_pe(&spec);
 }
 

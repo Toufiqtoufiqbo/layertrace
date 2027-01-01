@@ -221,9 +221,8 @@ fn parse_unit_score(text: &str) -> Result<f64, String> {
 }
 
 fn parse_search_mode(text: &str) -> Result<SearchMode, String> {
-    SearchMode::parse(text).ok_or_else(|| {
-        "mode must be one of: complete, indexed, bounded".to_string()
-    })
+    SearchMode::parse(text)
+        .ok_or_else(|| "mode must be one of: complete, indexed, bounded".to_string())
 }
 
 fn canonical_for_write(path: &Path) -> PathBuf {
@@ -446,7 +445,11 @@ pub fn run(action: SimilarityAction) -> Result<u8, CliError> {
                 ResultDocument::Corpus(corpus)
                     if corpus.search.as_ref().is_some_and(|search| !search.complete_search)
             );
-            Ok(if partial { EXIT_PARTIAL_RESULT } else { EXIT_OK })
+            Ok(if partial {
+                EXIT_PARTIAL_RESULT
+            } else {
+                EXIT_OK
+            })
         }
     }
 }
@@ -679,7 +682,10 @@ fn render_comparison_human(comparison: &PairwiseComparison) -> String {
             coverage.content_similarity_scope,
             coverage.sampled_score_hides_byte_difference
         ));
-        out.push_str(&format!("content coverage disclosure: {}\n", coverage.disclosure));
+        out.push_str(&format!(
+            "content coverage disclosure: {}\n",
+            coverage.disclosure
+        ));
         for (label, side) in [("A", &coverage.a), ("B", &coverage.b)] {
             if let Some(side) = side {
                 out.push_str(&format!(
@@ -698,7 +704,9 @@ fn render_comparison_human(comparison: &PairwiseComparison) -> String {
             }
         }
     } else {
-        out.push_str("content coverage: absent (legacy comparison document; coverage unspecified)\n");
+        out.push_str(
+            "content coverage: absent (legacy comparison document; coverage unspecified)\n",
+        );
     }
     if !comparison.raw_field_differences.is_empty() {
         out.push_str(&format!(
@@ -751,10 +759,7 @@ fn render_corpus_human(result: &CorpusSearchResult) -> String {
         ));
         out.push_str(&format!(
             "identity: snapshot_id={} query_id={} accounting_version={} cursor_version={}\n",
-            search.snapshot_id,
-            search.query_id,
-            search.accounting_version,
-            search.cursor_version
+            search.snapshot_id, search.query_id, search.accounting_version, search.cursor_version
         ));
         out.push_str(&format!(
             "file_accounting: input_files={} indexed_files={} excluded_files={}\n",
@@ -809,7 +814,12 @@ fn render_corpus_human(result: &CorpusSearchResult) -> String {
         if let Some(pair) = &search.first_unexamined_pair {
             out.push_str(&format!(
                 "first_unexamined_pair: ordinal={} format={} A={} ({}) B={} ({})\n",
-                pair.candidate_ordinal, pair.format, pair.path_a, pair.sha256_a, pair.path_b, pair.sha256_b
+                pair.candidate_ordinal,
+                pair.format,
+                pair.path_a,
+                pair.sha256_a,
+                pair.path_b,
+                pair.sha256_b
             ));
         } else {
             out.push_str("first_unexamined_pair: none\n");

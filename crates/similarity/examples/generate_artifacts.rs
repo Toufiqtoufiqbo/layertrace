@@ -745,8 +745,13 @@ fn main() {
         let bytes = fs::read(fixtures_dir.join(&entry.name)).expect("read fixture");
         match fingerprint_bytes(&bytes, &entry.name, &limits) {
             Ok(fingerprint) => {
-                *by_format.entry(fingerprint.parser.format.clone()).or_insert(0) += 1;
-                fingerprint_ok_checks.push(format!("{} => {} ok", entry.name, fingerprint.parser.format));
+                *by_format
+                    .entry(fingerprint.parser.format.clone())
+                    .or_insert(0) += 1;
+                fingerprint_ok_checks.push(format!(
+                    "{} => {} ok",
+                    entry.name, fingerprint.parser.format
+                ));
             }
             Err(error) => {
                 fingerprint_ok_checks.push(format!(
@@ -880,7 +885,8 @@ fn main() {
         validate_comparison(&comparison).expect("comparison validates");
         let summary = summary_for(pair, &comparison, (&fp_a, &fp_b));
         let result_text = layertrace_similarity::to_json_pretty(&comparison).expect("json");
-        fs::write(results_dir.join(format!("{}.json", pair.id)), &result_text).expect("write result");
+        fs::write(results_dir.join(format!("{}.json", pair.id)), &result_text)
+            .expect("write result");
 
         let score = comparison.overall_score;
         match pair.group {
@@ -891,9 +897,10 @@ fn main() {
                     && (pair.id != "identical" || comparison.exact_identity.identical)
                     && (pair.id != "metadata-only" || !comparison.exact_identity.identical)
                     && (pair.id != "zero-sections" && pair.id != "empty-sections"
-                        || comparison.components.iter().any(|component| {
-                            component.name == "content" && !component.available
-                        }));
+                        || comparison
+                            .components
+                            .iter()
+                            .any(|component| component.name == "content" && !component.available));
                 if passed {
                     positive_true += 1;
                 }
@@ -957,7 +964,8 @@ fn main() {
         }
         summaries.push(summary);
     }
-    let false_negative_cases = positive_cases - positive_true + component_targeted_cases - component_targeted_true;
+    let false_negative_cases =
+        positive_cases - positive_true + component_targeted_cases - component_targeted_true;
     let false_positive_count = negative_cases - true_negative_cases;
 
     // ------------------------------------------------------- corpus search
@@ -967,9 +975,11 @@ fn main() {
         layertrace_similarity::to_json_pretty(&corpus).expect("corpus json"),
     )
     .expect("write corpus result");
-    let corpus_graph =
-        build_corpus_graph(&corpus, &layertrace_investigation_graph::GraphLimits::default())
-            .expect("corpus graph");
+    let corpus_graph = build_corpus_graph(
+        &corpus,
+        &layertrace_investigation_graph::GraphLimits::default(),
+    )
+    .expect("corpus graph");
     fs::write(
         manifests_dir.join("corpus-graph.json"),
         layertrace_investigation_graph::to_json_pretty(&corpus_graph).expect("graph json"),

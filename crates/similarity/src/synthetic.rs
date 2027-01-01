@@ -141,10 +141,7 @@ impl SyntheticPeSpec {
                         "CloseHandle".to_string(),
                     ],
                 ),
-                (
-                    "USER32.dll".to_string(),
-                    vec!["MessageBoxA".to_string()],
-                ),
+                ("USER32.dll".to_string(), vec!["MessageBoxA".to_string()]),
             ],
             exports: vec!["entry".to_string(), "helper".to_string()],
             export_module: Some("fixture.dll".to_string()),
@@ -280,7 +277,11 @@ fn build_pe_export_section(exports: &[String], module: &str, base_rva: u32) -> V
             functions_offset + index * 4,
             0x1000u32.saturating_add((index as u32) * 16),
         );
-        put_u32(&mut bytes, names_offset + index * 4, rva(name_offsets[index]));
+        put_u32(
+            &mut bytes,
+            names_offset + index * 4,
+            rva(name_offsets[index]),
+        );
         put_u16(&mut bytes, ordinals_offset + index * 2, index as u16);
         let offset = name_offsets[index];
         if let Some(slot) = bytes.get_mut(offset..offset + name.len() + 1) {
@@ -411,9 +412,11 @@ pub fn build_pe(spec: &SyntheticPeSpec) -> Vec<u8> {
     let first_section_va = section_vas.first().copied().unwrap_or(0);
     let entry_rva = spec.entry_point_rva.unwrap_or(first_section_va);
     put_u32(&mut bytes, optional_offset + 16, entry_rva);
-    let image_base = spec
-        .image_base
-        .unwrap_or(if spec.is_64 { 0x1_4000_0000 } else { 0x0040_0000 });
+    let image_base = spec.image_base.unwrap_or(if spec.is_64 {
+        0x1_4000_0000
+    } else {
+        0x0040_0000
+    });
     if spec.is_64 {
         put_u64(&mut bytes, optional_offset + 24, image_base);
     } else {
@@ -501,11 +504,7 @@ pub struct SyntheticElfSection {
 }
 
 /// Build a synthetic ELF64 little-endian executable with the given sections.
-pub fn build_elf64(
-    sections: &[SyntheticElfSection],
-    entry: u64,
-    machine: u16,
-) -> Vec<u8> {
+pub fn build_elf64(sections: &[SyntheticElfSection], entry: u64, machine: u16) -> Vec<u8> {
     let mut names = vec![String::from(".shstrtab")];
     for section in sections {
         names.push(section.name.clone());
@@ -674,7 +673,11 @@ pub fn build_macho64(
         let command = command_offset;
         put_u32(&mut bytes, command, 0x19); // LC_SEGMENT_64
         put_u32(&mut bytes, command + 4, segment_cmd_size as u32);
-        let segname = if section.executable { "__TEXT" } else { "__DATA" };
+        let segname = if section.executable {
+            "__TEXT"
+        } else {
+            "__DATA"
+        };
         put_name(&mut bytes, command + 8, 16, segname);
         put_u64(&mut bytes, command + 24, section_addresses[index]);
         let span = align_up(section.data.len().max(1), 0x1000) as u64;

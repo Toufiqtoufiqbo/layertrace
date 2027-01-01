@@ -7,16 +7,14 @@ use std::path::{Path, PathBuf};
 use layertrace_core::sha256_hex;
 use layertrace_similarity::similarity::feature_tokens;
 use layertrace_similarity::synthetic::{
-    SyntheticElfSection, SyntheticMachOSection, SyntheticPeSection, SyntheticPeSpec,
-    build_elf64, build_macho64, build_pe, elf_baseline, macho_baseline, patterned_bytes,
-    pseudo_random_bytes,
+    SyntheticElfSection, SyntheticMachOSection, SyntheticPeSection, SyntheticPeSpec, build_elf64,
+    build_macho64, build_pe, elf_baseline, macho_baseline, patterned_bytes, pseudo_random_bytes,
 };
 use layertrace_similarity::{
     CURSOR_VERSION, CorpusCursor, CorpusSearchOptions, CorpusSearchResult, Fingerprint,
-    SIMILARITY_ALGORITHM_VERSION, SearchMode, SimilarityError,
-    SimilarityLimits, SnapshotOptions, compare_fingerprints, decode_cursor_token, encode_cursor,
-    fingerprint_bytes, search_corpus_page, select_candidate_pairs_v2, validate_comparison,
-    validate_corpus_result,
+    SIMILARITY_ALGORITHM_VERSION, SearchMode, SimilarityError, SimilarityLimits, SnapshotOptions,
+    compare_fingerprints, decode_cursor_token, encode_cursor, fingerprint_bytes,
+    search_corpus_page, select_candidate_pairs_v2, validate_comparison, validate_corpus_result,
 };
 use serde_json::Value;
 
@@ -114,11 +112,7 @@ fn hex_decode(text: &str) -> Vec<u8> {
 /// Re-encode a cursor JSON payload with a fresh valid checksum.
 fn encode_payload(json: &str) -> String {
     let bytes = json.as_bytes();
-    format!(
-        "ltc1.{}.{}",
-        hex_encode(bytes),
-        sha256_hex(bytes)
-    )
+    format!("ltc1.{}.{}", hex_encode(bytes), sha256_hex(bytes))
 }
 
 fn raw_cursor_payload(token: &str) -> Value {
@@ -214,7 +208,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
         sequence.extend(match_sequence(page));
         assert!(page.execution.is_none(), "no snapshot/memory option used");
         let evaluated_all = envelope.complete_search;
-        assert_eq!(evaluated_all, envelope.batch_end_candidate_exclusive == envelope.candidate_pairs_available);
+        assert_eq!(
+            evaluated_all,
+            envelope.batch_end_candidate_exclusive == envelope.candidate_pairs_available
+        );
         if index + 1 < pages.len() {
             assert!(envelope.continuation_available);
             assert!(envelope.pagination.next_cursor.is_some());
@@ -282,7 +279,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(indexed_cursor.clone())),
     )
     .unwrap_err();
-    assert!(matches!(wrong_mode, SimilarityError::InvalidCursor(_)), "{wrong_mode:?}");
+    assert!(
+        matches!(wrong_mode, SimilarityError::InvalidCursor(_)),
+        "{wrong_mode:?}"
+    );
     let wrong_score = search_corpus_page(
         &corpus,
         &limits,
@@ -290,7 +290,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(indexed_cursor.clone())),
     )
     .unwrap_err();
-    assert!(matches!(wrong_score, SimilarityError::InvalidCursor(_)), "{wrong_score:?}");
+    assert!(
+        matches!(wrong_score, SimilarityError::InvalidCursor(_)),
+        "{wrong_score:?}"
+    );
     let mut different_limits = SimilarityLimits::default();
     different_limits.max_candidate_pairs = 7;
     let wrong_limits = search_corpus_page(
@@ -300,7 +303,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(indexed_cursor.clone())),
     )
     .unwrap_err();
-    assert!(matches!(wrong_limits, SimilarityError::InvalidCursor(_)), "{wrong_limits:?}");
+    assert!(
+        matches!(wrong_limits, SimilarityError::InvalidCursor(_)),
+        "{wrong_limits:?}"
+    );
     // Page size (max_results) is excluded from the query identity.
     let mut page_only_limits = SimilarityLimits::default();
     page_only_limits.max_results = 9;
@@ -316,7 +322,8 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
     let empty = search_corpus_page(
         &corpus,
         &limits,
-        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(5)).with_cursor(Some(String::new())),
+        &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(5))
+            .with_cursor(Some(String::new())),
     )
     .unwrap_err();
     assert!(matches!(empty, SimilarityError::InvalidCursor(_)));
@@ -340,11 +347,13 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
         let error = search_corpus_page(
             &corpus,
             &limits,
-            &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(5))
-                .with_cursor(Some(token)),
+            &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(5)).with_cursor(Some(token)),
         )
         .unwrap_err();
-        assert!(matches!(error, SimilarityError::InvalidCursor(_)), "{error:?}");
+        assert!(
+            matches!(error, SimilarityError::InvalidCursor(_)),
+            "{error:?}"
+        );
     }
     let wrong_checksum = format!("{first_cursor}0");
     let error = search_corpus_page(
@@ -359,22 +368,32 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
     // Valid-checksum forged cursors: identity mismatch (Stale/Invalid),
     // version/bounds corruption (Invalid).
     let decoded = cursor_from_token(&first_cursor);
-    assert!(decoded.corpus_key.is_some(), "new cursors bind the canonical root");
-    let assert_forged_error = |mutate: &dyn Fn(&mut CorpusCursor), want_stale: bool, label: &str| {
+    assert!(
+        decoded.corpus_key.is_some(),
+        "new cursors bind the canonical root"
+    );
+    let assert_forged_error = |mutate: &dyn Fn(&mut CorpusCursor),
+                               want_stale: bool,
+                               label: &str| {
         let mut forged = decoded.clone();
         mutate(&mut forged);
         let token = forge_cursor(&forged);
         let error = search_corpus_page(
             &corpus,
             &limits,
-            &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(5))
-                .with_cursor(Some(token)),
+            &CorpusSearchOptions::new(SearchMode::Complete, 0.0, Some(5)).with_cursor(Some(token)),
         )
         .unwrap_err();
         if want_stale {
-            assert!(matches!(error, SimilarityError::StaleCursor(_)), "{label}: {error:?}");
+            assert!(
+                matches!(error, SimilarityError::StaleCursor(_)),
+                "{label}: {error:?}"
+            );
         } else {
-            assert!(matches!(error, SimilarityError::InvalidCursor(_)), "{label}: {error:?}");
+            assert!(
+                matches!(error, SimilarityError::InvalidCursor(_)),
+                "{label}: {error:?}"
+            );
         }
     };
     assert_forged_error(
@@ -445,7 +464,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(first_cursor.clone())),
     )
     .unwrap_err();
-    assert!(matches!(stale, SimilarityError::StaleCursor(_)), "{stale:?}");
+    assert!(
+        matches!(stale, SimilarityError::StaleCursor(_)),
+        "{stale:?}"
+    );
     fs::write(&target, &original).unwrap();
     // Deleted file also invalidates via snapshot identity / walk.
     fs::remove_file(corpus.join("different-sha-a.exe")).unwrap();
@@ -456,7 +478,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(first_cursor.clone())),
     )
     .unwrap_err();
-    assert!(matches!(stale_deleted, SimilarityError::StaleCursor(_)), "{stale_deleted:?}");
+    assert!(
+        matches!(stale_deleted, SimilarityError::StaleCursor(_)),
+        "{stale_deleted:?}"
+    );
     copy_fixture_subset(&corpus, &SUBSET);
 
     // A different root with identical content has the same content snapshot_id
@@ -470,7 +495,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(first_cursor.clone())),
     )
     .unwrap_err();
-    assert!(matches!(cross_root, SimilarityError::StaleCursor(_)), "{cross_root:?}");
+    assert!(
+        matches!(cross_root, SimilarityError::StaleCursor(_)),
+        "{cross_root:?}"
+    );
 
     // Legacy V0.3.2 cursors omit corpus_key and remain decodable. They are
     // still bound to snapshot/query identity, so different content is stale;
@@ -479,7 +507,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
     legacy.corpus_key = None;
     let legacy_token = {
         let value = serde_json::to_value(&legacy).unwrap();
-        assert!(value.get("corpus_key").is_none(), "legacy JSON omits corpus_key");
+        assert!(
+            value.get("corpus_key").is_none(),
+            "legacy JSON omits corpus_key"
+        );
         encode_payload(&serde_json::to_string(&legacy).unwrap())
     };
     // The legacy cursor's query identity was for Complete 0.0, same as
@@ -491,7 +522,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(legacy_token.clone())),
     )
     .unwrap_err();
-    assert!(matches!(legacy_wrong_query, SimilarityError::InvalidCursor(_)));
+    assert!(matches!(
+        legacy_wrong_query,
+        SimilarityError::InvalidCursor(_)
+    ));
     // Same root resumes at the identical continuation.
     let legacy_resumed = run(
         &corpus,
@@ -524,7 +558,10 @@ fn cursor_pagination_integrity_and_tamper_rejection() {
             .with_cursor(Some(legacy_token)),
     )
     .unwrap_err();
-    assert!(matches!(legacy_stale, SimilarityError::StaleCursor(_)), "{legacy_stale:?}");
+    assert!(
+        matches!(legacy_stale, SimilarityError::StaleCursor(_)),
+        "{legacy_stale:?}"
+    );
 
     // Cursor encode/decode direct API rejects malformed inputs without panic.
     let snapshot = "a".repeat(64);
@@ -580,7 +617,10 @@ fn cursor_resumes_across_candidate_batches_and_replay_roundtrips() {
             envelope.batch_end_candidate_exclusive,
         ));
         for matched in &page.matches {
-            assert!(seen.insert(match_key(matched)), "duplicate pair across pages");
+            assert!(
+                seen.insert(match_key(matched)),
+                "duplicate pair across pages"
+            );
         }
         let next = envelope.pagination.next_cursor.clone();
         let complete = envelope.complete_search;
@@ -691,7 +731,11 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
 
     // 1. Expanded corpus built from all supported V0.3.0 fixtures (30 files).
     let fixtures = load_fixture_fingerprints();
-    assert!(fixtures.len() >= 29, "fixture corpus available: {}", fixtures.len());
+    assert!(
+        fixtures.len() >= 29,
+        "fixture corpus available: {}",
+        fixtures.len()
+    );
     let formats: Vec<String> = fixtures
         .iter()
         .map(|(_, fp)| fp.parser.format.clone())
@@ -708,21 +752,11 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
         .iter()
         .map(|(_, fp)| incomplete_from_fingerprint(fp))
         .collect();
-    let (candidates, truncated) = select_candidate_pairs_v2(
-        &formats,
-        &token_sets,
-        &profiles,
-        &incomplete,
-        500_000,
-    );
+    let (candidates, truncated) =
+        select_candidate_pairs_v2(&formats, &token_sets, &profiles, &incomplete, 500_000);
     assert!(!truncated);
-    let (repeat, repeat_truncated) = select_candidate_pairs_v2(
-        &formats,
-        &token_sets,
-        &profiles,
-        &incomplete,
-        500_000,
-    );
+    let (repeat, repeat_truncated) =
+        select_candidate_pairs_v2(&formats, &token_sets, &profiles, &incomplete, 500_000);
     assert_eq!(candidates, repeat);
     assert!(!repeat_truncated);
     let candidate_set: BTreeSet<(usize, usize)> = candidates.iter().copied().collect();
@@ -739,7 +773,10 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
                 .count()
         })
         .sum();
-    assert!(candidates.len() < possible, "filter should reduce fixture pairs");
+    assert!(
+        candidates.len() < possible,
+        "filter should reduce fixture pairs"
+    );
 
     let mut high_score = 0usize;
     let mut high_missed = Vec::new();
@@ -793,22 +830,46 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
     // with structural, metadata and content variants.
     let mut synthetic: Vec<(String, String, Vec<u8>)> = Vec::new();
     for seed in 1..=5u64 {
-        synthetic.push((format!("pe{seed}.exe"), "PE".to_string(), build_pe(&SyntheticPeSpec::baseline(seed))));
-        synthetic.push((format!("elf{seed}.elf"), "ELF".to_string(), elf_baseline(seed)));
-        synthetic.push((format!("macho{seed}.macho"), "MACH_O".to_string(), macho_baseline(seed)));
+        synthetic.push((
+            format!("pe{seed}.exe"),
+            "PE".to_string(),
+            build_pe(&SyntheticPeSpec::baseline(seed)),
+        ));
+        synthetic.push((
+            format!("elf{seed}.elf"),
+            "ELF".to_string(),
+            elf_baseline(seed),
+        ));
+        synthetic.push((
+            format!("macho{seed}.macho"),
+            "MACH_O".to_string(),
+            macho_baseline(seed),
+        ));
     }
     // PE: metadata-only change (timestamp) and section content variation.
     let mut metadata_only = SyntheticPeSpec::baseline(1);
     metadata_only.timestamp = 0x6600_1234;
-    synthetic.push(("pe-meta.exe".to_string(), "PE".to_string(), build_pe(&metadata_only)));
+    synthetic.push((
+        "pe-meta.exe".to_string(),
+        "PE".to_string(),
+        build_pe(&metadata_only),
+    ));
     let mut content_variant = SyntheticPeSpec::baseline(1);
     content_variant.sections[0].data = pseudo_random_bytes(77, 1536);
-    synthetic.push(("pe-content.exe".to_string(), "PE".to_string(), build_pe(&content_variant)));
+    synthetic.push((
+        "pe-content.exe".to_string(),
+        "PE".to_string(),
+        build_pe(&content_variant),
+    ));
     let mut pe_small = SyntheticPeSpec::baseline(1);
     pe_small.sections = vec![SyntheticPeSection::code(".text", patterned_bytes(5, 512))];
     pe_small.imports = Vec::new();
     pe_small.exports = Vec::new();
-    synthetic.push(("pe-small.exe".to_string(), "PE".to_string(), build_pe(&pe_small)));
+    synthetic.push((
+        "pe-small.exe".to_string(),
+        "PE".to_string(),
+        build_pe(&pe_small),
+    ));
 
     // ELF: content variation with identical section layout, and additional
     // section name variant (names alone must not be used as evidence).
@@ -872,7 +933,10 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
         "MACH_O".to_string(),
         build_macho64(
             &macho_sections,
-            &["/usr/lib/libSystem.B.dylib".to_string(), "/usr/lib/libz.1.dylib".to_string()],
+            &[
+                "/usr/lib/libSystem.B.dylib".to_string(),
+                "/usr/lib/libz.1.dylib".to_string(),
+            ],
             Some(0x1000),
         ),
     ));
@@ -966,8 +1030,9 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
 
     let mut synthetic_fps: Vec<(String, String, Fingerprint)> = Vec::new();
     for (label, expected_format, bytes) in &synthetic {
-        let fp = fingerprint_bytes(bytes, label, &limits)
-            .unwrap_or_else(|error| panic!("synthetic {label} ({expected_format}) failed: {error}"));
+        let fp = fingerprint_bytes(bytes, label, &limits).unwrap_or_else(|error| {
+            panic!("synthetic {label} ({expected_format}) failed: {error}")
+        });
         assert_eq!(&fp.parser.format, expected_format, "{label}");
         synthetic_fps.push((label.clone(), expected_format.clone(), fp));
     }
@@ -1020,14 +1085,22 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
                 }
                 let shares_rare = fmt_tokens[i].iter().any(|token| {
                     fmt_tokens[j].contains(token)
-                        && df.get(&(fmt_formats[i].clone(), token.clone())).copied().unwrap_or(usize::MAX)
+                        && df
+                            .get(&(fmt_formats[i].clone(), token.clone()))
+                            .copied()
+                            .unwrap_or(usize::MAX)
                             <= threshold
                 });
                 assert!(!shares_rare, "{format}: skipped pair shares rare token");
-                assert_ne!(fmt_profiles[i], fmt_profiles[j], "{format}: skipped pair shares profile");
-                assert!(!fmt_incomplete[i] && !fmt_incomplete[j], "{format}: skipped incomplete pair");
-                let comparison =
-                    compare_fingerprints(&subset[i].2, &subset[j].2, &limits);
+                assert_ne!(
+                    fmt_profiles[i], fmt_profiles[j],
+                    "{format}: skipped pair shares profile"
+                );
+                assert!(
+                    !fmt_incomplete[i] && !fmt_incomplete[j],
+                    "{format}: skipped incomplete pair"
+                );
+                let comparison = compare_fingerprints(&subset[i].2, &subset[j].2, &limits);
                 validate_comparison(&comparison).unwrap();
             }
         }
@@ -1055,8 +1128,7 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
                     subset[a].0,
                     subset[b].0
                 );
-                let comparison =
-                    compare_fingerprints(&subset[a].2, &subset[b].2, &limits);
+                let comparison = compare_fingerprints(&subset[a].2, &subset[b].2, &limits);
                 validate_comparison(&comparison).unwrap();
                 assert!(
                     comparison.overall_score.unwrap_or(0.0) >= 0.75,
@@ -1091,7 +1163,10 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
     ];
     let (profile_pairs, _) =
         select_candidate_pairs_v2(&fmt, &tokens, &profiles, &[false; 4], 500_000);
-    assert!(profile_pairs.is_empty(), "distinct profiles without evidence yield no pairs");
+    assert!(
+        profile_pairs.is_empty(),
+        "distinct profiles without evidence yield no pairs"
+    );
     let shared_profiles = vec![
         "a".repeat(64),
         "a".repeat(64),
@@ -1115,8 +1190,7 @@ fn candidate_filter_v2_recall_matches_exhaustive_on_fixtures_and_synthetic_corpo
     token_a.insert("api:CreateFileA".to_string());
     let token_b = token_a.clone();
     let tokens = vec![token_a, token_b, empty.clone(), empty.clone()];
-    let (rare_pairs, _) =
-        select_candidate_pairs_v2(&fmt, &tokens, &profiles, &[false; 4], 500_000);
+    let (rare_pairs, _) = select_candidate_pairs_v2(&fmt, &tokens, &profiles, &[false; 4], 500_000);
     assert!(rare_pairs.contains(&(0, 1)));
     // All pairs with a mixture of formats never cross format boundaries.
     let mixed = vec![
@@ -1185,10 +1259,7 @@ fn determinism_input_order_root_page_size_and_snapshot_rebuild() {
         let last = pages.last().unwrap();
         assert!(last.search.as_ref().unwrap().complete_search);
         for page in &pages {
-            assert_eq!(
-                page.search.as_ref().unwrap().candidate_pairs_available,
-                28
-            );
+            assert_eq!(page.search.as_ref().unwrap().candidate_pairs_available, 28);
         }
     }
 
@@ -1221,8 +1292,14 @@ fn determinism_input_order_root_page_size_and_snapshot_rebuild() {
     };
     let created_a = run(&root_a, &limits, &snapshot_options(&snap_a));
     let created_b = run(&root_b, &limits, &snapshot_options(&snap_b));
-    assert_eq!(created_a.execution.as_ref().unwrap().snapshot_status, "CREATED");
-    assert_eq!(created_b.execution.as_ref().unwrap().snapshot_status, "CREATED");
+    assert_eq!(
+        created_a.execution.as_ref().unwrap().snapshot_status,
+        "CREATED"
+    );
+    assert_eq!(
+        created_b.execution.as_ref().unwrap().snapshot_status,
+        "CREATED"
+    );
     assert_eq!(created_a.entries, created_b.entries);
     assert_eq!(created_a.matches, created_b.matches);
     assert_eq!(
@@ -1234,16 +1311,26 @@ fn determinism_input_order_root_page_size_and_snapshot_rebuild() {
         full_a.search.as_ref().unwrap().snapshot_id
     );
     assert_eq!(
-        created_a.execution.as_ref().unwrap().accounting_model_version,
+        created_a
+            .execution
+            .as_ref()
+            .unwrap()
+            .accounting_model_version,
         layertrace_similarity::MEMORY_ACCOUNTING_MODEL_VERSION
     );
 
     let reused_a = run(&root_a, &limits, &snapshot_options(&snap_a));
     let reused_a_again = run(&root_a, &limits, &snapshot_options(&snap_a));
-    assert_eq!(reused_a.execution.as_ref().unwrap().snapshot_status, "REUSED");
+    assert_eq!(
+        reused_a.execution.as_ref().unwrap().snapshot_status,
+        "REUSED"
+    );
     assert_eq!(reused_a.entries, created_a.entries);
     assert_eq!(reused_a.matches, created_a.matches);
-    assert_eq!(reused_a.search.as_ref().unwrap().snapshot_id, created_a.search.as_ref().unwrap().snapshot_id);
+    assert_eq!(
+        reused_a.search.as_ref().unwrap().snapshot_id,
+        created_a.search.as_ref().unwrap().snapshot_id
+    );
     assert_eq!(reused_a.entries, reused_a_again.entries);
     assert_eq!(reused_a.matches, reused_a_again.matches);
 
@@ -1252,10 +1339,12 @@ fn determinism_input_order_root_page_size_and_snapshot_rebuild() {
     let refreshed = run(
         &root_a,
         &limits,
-        &CorpusSearchOptions::new(SearchMode::Indexed, 0.0, Some(50))
-            .with_snapshot(Some(refresh)),
+        &CorpusSearchOptions::new(SearchMode::Indexed, 0.0, Some(50)).with_snapshot(Some(refresh)),
     );
-    assert_eq!(refreshed.execution.as_ref().unwrap().snapshot_status, "REFRESHED");
+    assert_eq!(
+        refreshed.execution.as_ref().unwrap().snapshot_status,
+        "REFRESHED"
+    );
     assert_eq!(refreshed.entries, created_a.entries);
     assert_eq!(refreshed.matches, created_a.matches);
     assert_eq!(
@@ -1264,7 +1353,10 @@ fn determinism_input_order_root_page_size_and_snapshot_rebuild() {
     );
     // Post-refresh snapshot is still reusable and unchanged.
     let after_refresh = run(&root_a, &limits, &snapshot_options(&snap_a));
-    assert_eq!(after_refresh.execution.as_ref().unwrap().snapshot_status, "REUSED");
+    assert_eq!(
+        after_refresh.execution.as_ref().unwrap().snapshot_status,
+        "REUSED"
+    );
     assert_eq!(after_refresh.entries, created_a.entries);
     assert_eq!(after_refresh.matches, created_a.matches);
 
@@ -1273,7 +1365,10 @@ fn determinism_input_order_root_page_size_and_snapshot_rebuild() {
     // the digest changes with mode/min_score/query limits but not page size.
     let snapshot_id = created_a.search.as_ref().unwrap().snapshot_id.clone();
     let query_id = created_a.search.as_ref().unwrap().query_id.clone();
-    assert_eq!(SIMILARITY_ALGORITHM_VERSION, "layertrace.similarity.weighted-jaccard.v1");
+    assert_eq!(
+        SIMILARITY_ALGORITHM_VERSION,
+        "layertrace.similarity.weighted-jaccard.v1"
+    );
     assert_eq!(CURSOR_VERSION, "layertrace.similarity.cursor.v1");
     let paged = run(
         &root_a,
@@ -1318,7 +1413,9 @@ fn cursor_and_snapshot_reject_filter_and_fingerprint_version_mismatch() {
     assert!(bytes.len() > 516);
     let payload: Value = serde_json::from_slice(&bytes[256..]).unwrap();
     let payload_bytes = serde_json::to_vec(&payload).unwrap();
-    assert!(layertrace_similarity::validate_snapshot_payload_bytes(&payload_bytes, 1 << 30).is_ok());
+    assert!(
+        layertrace_similarity::validate_snapshot_payload_bytes(&payload_bytes, 1 << 30).is_ok()
+    );
 
     for field in [
         "candidate_filter_version",

@@ -14,9 +14,9 @@ use layertrace_binary_analysis::{
 };
 use layertrace_core::Diagnostic;
 use layertrace_detection::{
-    approved_rule_specs, evaluate, extract_feature_context, DetectionFinding, DetectionLimits,
-    EvaluationOutcome, FeatureCatalog, FeatureContext, FindingStatus, NeverDeadline, RuleId,
-    RuleRegistry, RuleSpec, RuleStatus,
+    DetectionFinding, DetectionLimits, EvaluationOutcome, FeatureCatalog, FeatureContext,
+    FindingStatus, NeverDeadline, RuleId, RuleRegistry, RuleSpec, RuleStatus, approved_rule_specs,
+    evaluate, extract_feature_context,
 };
 
 const SHA: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";

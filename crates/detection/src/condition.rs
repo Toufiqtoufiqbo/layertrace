@@ -6,9 +6,8 @@ use serde::de::{self, DeserializeSeed, Deserializer, MapAccess, SeqAccess, Visit
 use serde::{Deserialize, Serialize};
 
 use crate::dto::{
-    BoundedString, MAX_DTO_COLLECTION_ITEMS, MAX_DTO_CONDITION_DEPTH,
-    MAX_DTO_CONDITION_NODES, MAX_DTO_PAYLOAD_BYTES, MAX_DTO_STRING_BYTES,
-    MAX_DTO_TOKEN_BYTES,
+    BoundedString, MAX_DTO_COLLECTION_ITEMS, MAX_DTO_CONDITION_DEPTH, MAX_DTO_CONDITION_NODES,
+    MAX_DTO_PAYLOAD_BYTES, MAX_DTO_STRING_BYTES, MAX_DTO_TOKEN_BYTES,
 };
 use crate::feature::{FeatureKey, FeatureValue};
 
@@ -294,9 +293,9 @@ fn expected_payload_bytes(expected: &ExpectedValue) -> usize {
         ExpectedValue::Range { min, max } => {
             min.payload_bytes().saturating_add(max.payload_bytes())
         }
-        ExpectedValue::Values(values) => values
-            .iter()
-            .fold(0usize, |acc, value| acc.saturating_add(value.payload_bytes())),
+        ExpectedValue::Values(values) => values.iter().fold(0usize, |acc, value| {
+            acc.saturating_add(value.payload_bytes())
+        }),
         ExpectedValue::Strings(values) => values
             .iter()
             .fold(0usize, |acc, value| acc.saturating_add(value.len())),
@@ -353,7 +352,10 @@ impl PredicateOperator {
 pub enum ExpectedValue {
     None,
     Scalar(FeatureValue),
-    Range { min: FeatureValue, max: FeatureValue },
+    Range {
+        min: FeatureValue,
+        max: FeatureValue,
+    },
     Values(Vec<FeatureValue>),
     Strings(Vec<String>),
     Count(u64),
@@ -431,10 +433,7 @@ impl<'de> Deserialize<'de> for ExpectedValue {
                                 other => {
                                     return Err(de::Error::unknown_variant(
                                         other,
-                                        &[
-                                            "NONE", "SCALAR", "RANGE", "VALUES", "STRINGS",
-                                            "COUNT",
-                                        ],
+                                        &["NONE", "SCALAR", "RANGE", "VALUES", "STRINGS", "COUNT"],
                                     ));
                                 }
                             });
@@ -473,10 +472,7 @@ impl<'de> Deserialize<'de> for ExpectedValue {
     }
 }
 
-fn parse_expected_value<'de, A>(
-    tag: ExpectedTag,
-    map: &mut A,
-) -> Result<ExpectedValue, A::Error>
+fn parse_expected_value<'de, A>(tag: ExpectedTag, map: &mut A) -> Result<ExpectedValue, A::Error>
 where
     A: MapAccess<'de>,
 {
@@ -587,9 +583,7 @@ impl<'de> DeserializeSeed<'de> for BoundedStringListSeed {
             {
                 let mut values = Vec::new();
                 let mut payload = 0usize;
-                while let Some(value) =
-                    seq.next_element::<BoundedString<MAX_DTO_STRING_BYTES>>()?
-                {
+                while let Some(value) = seq.next_element::<BoundedString<MAX_DTO_STRING_BYTES>>()? {
                     if values.len() >= MAX_DTO_COLLECTION_ITEMS {
                         return Err(de::Error::custom(format!(
                             "expected string list exceeds maximum {MAX_DTO_COLLECTION_ITEMS} items"

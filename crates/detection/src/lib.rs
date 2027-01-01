@@ -37,18 +37,18 @@ pub use error::{
 pub use evaluate::evaluate;
 pub use extract::extract_feature_context;
 pub use feature::{
-    is_supported_feature_model_version, is_valid_sha256_hex, AvailabilityReason,
-    FeatureAvailability, FeatureCatalog, FeatureContext, FeatureKey, FeatureObservation,
-    FeatureProvenance, FeatureRole, FeatureSourceLayer, FeatureSpec, FeatureValue,
-    FeatureValueType, ObservationCompleteness, ObservationKind, ParserProvenanceStatus,
-    MAX_FEATURE_COLLECTION_ITEMS, MAX_FEATURE_PAYLOAD_BYTES, MAX_FEATURE_STRING_BYTES,
-    MVP_SOURCE_COMPONENT, SUPPORTED_FEATURE_MODEL_VERSIONS,
+    AvailabilityReason, FeatureAvailability, FeatureCatalog, FeatureContext, FeatureKey,
+    FeatureObservation, FeatureProvenance, FeatureRole, FeatureSourceLayer, FeatureSpec,
+    FeatureValue, FeatureValueType, MAX_FEATURE_COLLECTION_ITEMS, MAX_FEATURE_PAYLOAD_BYTES,
+    MAX_FEATURE_STRING_BYTES, MVP_SOURCE_COMPONENT, ObservationCompleteness, ObservationKind,
+    ParserProvenanceStatus, SUPPORTED_FEATURE_MODEL_VERSIONS, is_supported_feature_model_version,
+    is_valid_sha256_hex,
 };
 pub use limits::{
-    DeadlineCheck, DetectionLimits, MemoryAccount, MonotonicDeadline, NeverDeadline, WorkAccount,
-    MAX_DTO_COLLECTION_ITEMS, MAX_DTO_CONDITION_DEPTH, MAX_DTO_CONDITION_NODES,
-    MAX_DTO_PAYLOAD_BYTES, MAX_DTO_STRING_BYTES, MAX_FEATURE_CONTEXT_OBSERVATIONS,
-    WORK_UNIT_CANONICAL_BYTES, WORK_UNIT_STRING_BYTES,
+    DeadlineCheck, DetectionLimits, MAX_DTO_COLLECTION_ITEMS, MAX_DTO_CONDITION_DEPTH,
+    MAX_DTO_CONDITION_NODES, MAX_DTO_PAYLOAD_BYTES, MAX_DTO_STRING_BYTES,
+    MAX_FEATURE_CONTEXT_OBSERVATIONS, MemoryAccount, MonotonicDeadline, NeverDeadline,
+    WORK_UNIT_CANONICAL_BYTES, WORK_UNIT_STRING_BYTES, WorkAccount,
 };
 pub use logic::TruthValue;
 pub use model::{
@@ -57,10 +57,10 @@ pub use model::{
     RuleEvaluationResult, RuleNotEvaluated, StopReason,
 };
 pub use rule::{
-    APPROVED_RULE_IDS, AvailabilityPolicy, EvidenceRequirement, FindingClass, RuleCategory,
-    RuleCompatibility, RuleId, RuleProvenance, RuleRegistry, RuleSetProvenance, RuleSpec,
-    RuleStatus, RuleVersion, Severity, approved_rule_specs, validate_rule_spec,
-    CUSTOM_RULESET_VERSION_PREFIX, OFFICIAL_RULESET_SHA256,
+    APPROVED_RULE_IDS, AvailabilityPolicy, CUSTOM_RULESET_VERSION_PREFIX, EvidenceRequirement,
+    FindingClass, OFFICIAL_RULESET_SHA256, RuleCategory, RuleCompatibility, RuleId, RuleProvenance,
+    RuleRegistry, RuleSetProvenance, RuleSpec, RuleStatus, RuleVersion, Severity,
+    approved_rule_specs, validate_rule_spec,
 };
 
 /// Frozen V0.4.0 detection result/report schema version.

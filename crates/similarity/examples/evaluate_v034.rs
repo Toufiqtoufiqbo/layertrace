@@ -34,7 +34,11 @@ fn median(mut values: Vec<f64>) -> f64 {
     values[values.len() / 2]
 }
 
-fn filter_pairs(files: &[LoadedFile], kind: FilterKind, cap: usize) -> (Vec<(usize, usize)>, bool, f64) {
+fn filter_pairs(
+    files: &[LoadedFile],
+    kind: FilterKind,
+    cap: usize,
+) -> (Vec<(usize, usize)>, bool, f64) {
     let formats: Vec<String> = files.iter().map(|f| f.format.clone()).collect();
     let tokens: Vec<BTreeSet<String>> = files.iter().map(|f| f.tokens_v2.clone()).collect();
     let profiles: Vec<String> = files.iter().map(|f| f.profile_key.clone()).collect();
@@ -45,8 +49,12 @@ fn filter_pairs(files: &[LoadedFile], kind: FilterKind, cap: usize) -> (Vec<(usi
     for _ in 0..3 {
         let started = Instant::now();
         let (p, t) = match kind {
-            FilterKind::V2 => select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, cap),
-            FilterKind::V3 => select_candidate_pairs_v3(&formats, &tokens, &profiles, &incomplete, cap),
+            FilterKind::V2 => {
+                select_candidate_pairs_v2(&formats, &tokens, &profiles, &incomplete, cap)
+            }
+            FilterKind::V3 => {
+                select_candidate_pairs_v3(&formats, &tokens, &profiles, &incomplete, cap)
+            }
         };
         times.push(ms(started.elapsed()));
         pairs = p;
@@ -71,7 +79,11 @@ fn observe(
         .collect();
     let started = Instant::now();
     for &(i, j) in &candidate_pairs {
-        let comparison = compare_fingerprints(&files[i].fingerprint, &files[j].fingerprint, &SimilarityLimits::default().sanitized());
+        let comparison = compare_fingerprints(
+            &files[i].fingerprint,
+            &files[j].fingerprint,
+            &SimilarityLimits::default().sanitized(),
+        );
         let _ = comparison.overall_score;
     }
     let indexed_compare_ms = ms(started.elapsed());
@@ -132,7 +144,11 @@ fn observe(
         }
     }
     let ratio = |num: usize, den: usize| -> Option<f64> {
-        if den == 0 { None } else { Some(num as f64 / den as f64) }
+        if den == 0 {
+            None
+        } else {
+            Some(num as f64 / den as f64)
+        }
     };
     let reduction = 1.0 - candidate_pairs.len() as f64 / possible.len().max(1) as f64;
     json!({
@@ -182,8 +198,20 @@ fn evaluate_dataset(
         exhaustive_scores.push(comparison.overall_score);
     }
     let exhaustive_ms = ms(started.elapsed());
-    let v2 = observe(files, &possible, &exhaustive_scores, relations, FilterKind::V2);
-    let v3 = observe(files, &possible, &exhaustive_scores, relations, FilterKind::V3);
+    let v2 = observe(
+        files,
+        &possible,
+        &exhaustive_scores,
+        relations,
+        FilterKind::V2,
+    );
+    let v3 = observe(
+        files,
+        &possible,
+        &exhaustive_scores,
+        relations,
+        FilterKind::V3,
+    );
     json!({
         "label": label,
         "corpus_kind": corpus_kind,
@@ -194,10 +222,17 @@ fn evaluate_dataset(
 }
 
 fn subset(files: &[LoadedFile], format: &str) -> Vec<LoadedFile> {
-    files.iter().filter(|file| file.format == format).cloned().collect()
+    files
+        .iter()
+        .filter(|file| file.format == format)
+        .cloned()
+        .collect()
 }
 
-fn fingerprint_items(items: &[(String, Vec<u8>)], limits: &SimilarityLimits) -> Result<Vec<LoadedFile>, String> {
+fn fingerprint_items(
+    items: &[(String, Vec<u8>)],
+    limits: &SimilarityLimits,
+) -> Result<Vec<LoadedFile>, String> {
     let mut out = Vec::with_capacity(items.len());
     for (rel, bytes) in items {
         let fingerprint = layertrace_similarity::fingerprint_bytes(bytes, rel, limits)
@@ -323,6 +358,9 @@ fn run(samples: &str, compiler_binaries: &str, out_file: &str) -> Result<(), Str
         "method": "For each dataset: compute exhaustive same-format scores once; run v2 and v3 predicates; compare candidate counts, reduction, positive/high/same-origin recall and timings. Candidate membership is never based on scores or ground-truth labels.",
     });
     write_json(Path::new(out_file), &report)?;
-    println!("v0.3.4 filter evaluation complete: datasets={}", report["datasets"].as_array().map(|a| a.len()).unwrap_or(0));
+    println!(
+        "v0.3.4 filter evaluation complete: datasets={}",
+        report["datasets"].as_array().map(|a| a.len()).unwrap_or(0)
+    );
     Ok(())
 }

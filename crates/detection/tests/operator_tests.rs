@@ -59,7 +59,12 @@ fn outcome_for_state(
     run(rule, &ctx)
 }
 
-fn finding_status(rule: RuleSpec, format: &str, feature: &str, value: FeatureValue) -> FindingStatus {
+fn finding_status(
+    rule: RuleSpec,
+    format: &str,
+    feature: &str,
+    value: FeatureValue,
+) -> FindingStatus {
     let mut ctx = context(format);
     ctx.insert_present(feature, value).expect("insert");
     run(rule, &ctx).findings()[0].status()
@@ -228,11 +233,7 @@ fn eq_bool_and_not_eq_matrix() {
 
 #[test]
 fn eq_enum_string_and_in_set() {
-    let all_formats = vec![
-        BinaryFormat::Pe,
-        BinaryFormat::Elf,
-        BinaryFormat::MachO,
-    ];
+    let all_formats = vec![BinaryFormat::Pe, BinaryFormat::Elf, BinaryFormat::MachO];
     let in_set_rule = RuleSpec::new(
         layertrace_detection::RuleId::new("LT-INTEGRITY-0205"),
         1,
@@ -261,11 +262,7 @@ fn eq_enum_string_and_in_set() {
         ("MACH_O", FindingStatus::NoMatch),
     ] {
         let outcome = run(in_set_rule.clone(), &context(format));
-        assert_eq!(
-            outcome.findings()[0].status(),
-            expected,
-            "format {format}"
-        );
+        assert_eq!(outcome.findings()[0].status(), expected, "format {format}");
     }
 
     let string_eq_rule = single_rule(
@@ -316,12 +313,7 @@ fn numeric_operators_uint_boundaries() {
             operator,
             ExpectedValue::scalar(FeatureValue::UInt(expected)),
         );
-        let status = finding_status(
-            rule,
-            "PE",
-            feature,
-            FeatureValue::UInt(actual),
-        );
+        let status = finding_status(rule, "PE", feature, FeatureValue::UInt(actual));
         assert_eq!(
             status,
             if matched {
@@ -398,10 +390,15 @@ fn numeric_operators_int_and_between_inclusive_boundaries() {
         );
     }
 
-    for (index, (actual, matched)) in
-        [(-10i64, false), (-5, true), (0, true), (5, true), (6, false)]
-            .into_iter()
-            .enumerate()
+    for (index, (actual, matched)) in [
+        (-10i64, false),
+        (-5, true),
+        (0, true),
+        (5, true),
+        (6, false),
+    ]
+    .into_iter()
+    .enumerate()
     {
         let rule = single_rule(
             &format!("LT-INTEGRITY-{:04}", 420 + index),
@@ -464,15 +461,17 @@ fn set_contains_and_set_contains_any_matrix() {
     let mut ctx = context("PE");
     ctx.insert_present(
         feature,
-        FeatureValue::StringSet(string_set(&[
-            "PE_SECTION_OUT_OF_BOUNDS",
-            "B",
-            "OTHER",
-        ])),
+        FeatureValue::StringSet(string_set(&["PE_SECTION_OUT_OF_BOUNDS", "B", "OTHER"])),
     )
     .expect("insert set");
-    assert_eq!(run(contains.clone(), &ctx).findings()[0].status(), FindingStatus::Match);
-    assert_eq!(run(contains_any.clone(), &ctx).findings()[0].status(), FindingStatus::Match);
+    assert_eq!(
+        run(contains.clone(), &ctx).findings()[0].status(),
+        FindingStatus::Match
+    );
+    assert_eq!(
+        run(contains_any.clone(), &ctx).findings()[0].status(),
+        FindingStatus::Match
+    );
     assert_eq!(
         run(contains.clone(), &ctx).findings()[0].condition_results()[0]
             .actual_value()
@@ -485,23 +484,38 @@ fn set_contains_and_set_contains_any_matrix() {
     empty
         .insert_present(feature, FeatureValue::StringSet(BTreeSet::new()))
         .expect("insert empty");
-    assert_eq!(run(contains.clone(), &empty).findings()[0].status(), FindingStatus::NoMatch);
-    assert_eq!(run(contains_any.clone(), &empty).findings()[0].status(), FindingStatus::NoMatch);
+    assert_eq!(
+        run(contains.clone(), &empty).findings()[0].status(),
+        FindingStatus::NoMatch
+    );
+    assert_eq!(
+        run(contains_any.clone(), &empty).findings()[0].status(),
+        FindingStatus::NoMatch
+    );
 
     let mut missing = context("PE");
     missing
         .insert_present(feature, FeatureValue::StringSet(string_set(&["C"])))
         .expect("insert");
-    assert_eq!(run(contains.clone(), &missing).findings()[0].status(), FindingStatus::NoMatch);
-    assert_eq!(run(contains_any, &missing).findings()[0].status(), FindingStatus::NoMatch);
+    assert_eq!(
+        run(contains.clone(), &missing).findings()[0].status(),
+        FindingStatus::NoMatch
+    );
+    assert_eq!(
+        run(contains_any, &missing).findings()[0].status(),
+        FindingStatus::NoMatch
+    );
 
-    for rule in [contains, single_rule(
-        "LT-INTEGRITY-0503",
-        BinaryFormat::Pe,
-        feature,
-        PredicateOperator::SetContainsAny,
-        ExpectedValue::strings(vec!["A".to_string()]),
-    )] {
+    for rule in [
+        contains,
+        single_rule(
+            "LT-INTEGRITY-0503",
+            BinaryFormat::Pe,
+            feature,
+            PredicateOperator::SetContainsAny,
+            ExpectedValue::strings(vec!["A".to_string()]),
+        ),
+    ] {
         let unknown = outcome_for_state(
             rule.clone(),
             "PE",
@@ -587,7 +601,13 @@ fn count_operators_boundaries_and_unknown_matrix() {
     ] {
         // AbsentConfirmed has no availability_reason; only check reason for
         // unknown/partial observations.
-        let outcome = outcome_for_state(rule.clone(), "PE", feature, availability.clone(), completeness);
+        let outcome = outcome_for_state(
+            rule.clone(),
+            "PE",
+            feature,
+            availability.clone(),
+            completeness,
+        );
         assert_eq!(outcome.findings()[0].status(), FindingStatus::Indeterminate);
         if !matches!(availability, FeatureAvailability::AbsentConfirmed) {
             assert_eq!(
@@ -600,7 +620,10 @@ fn count_operators_boundaries_and_unknown_matrix() {
                 None
             );
         }
-        assert_eq!(outcome.findings()[0].condition_results()[0].actual_value(), None);
+        assert_eq!(
+            outcome.findings()[0].condition_results()[0].actual_value(),
+            None
+        );
     }
 }
 
@@ -707,13 +730,8 @@ fn every_operator_returns_unknown_for_unknown_absent_and_partial_inputs() {
             ),
         ];
         for (availability, completeness) in inputs {
-            let outcome = outcome_for_state(
-                rule.clone(),
-                "PE",
-                feature,
-                availability,
-                completeness,
-            );
+            let outcome =
+                outcome_for_state(rule.clone(), "PE", feature, availability, completeness);
             assert_eq!(
                 outcome.findings()[0].status(),
                 FindingStatus::Indeterminate,
@@ -743,10 +761,16 @@ fn type_mismatch_context_value_is_evaluation_failed_not_no_match() {
     let finding = &outcome.findings()[0];
     assert_eq!(finding.status(), FindingStatus::EvaluationFailed);
     assert_eq!(finding.status_reason(), Some("EVALUATION_FAILED"));
-    assert_eq!(finding.condition_results()[0].result(), ConditionResultValue::EvaluationFailed);
+    assert_eq!(
+        finding.condition_results()[0].result(),
+        ConditionResultValue::EvaluationFailed
+    );
     assert_eq!(
         finding.evaluation_error().map(|error| error.code()),
         Some("FEATURE_VALUE_TYPE_MISMATCH")
     );
-    assert_eq!(outcome.status(), layertrace_detection::EvaluationStatus::Partial);
+    assert_eq!(
+        outcome.status(),
+        layertrace_detection::EvaluationStatus::Partial
+    );
 }

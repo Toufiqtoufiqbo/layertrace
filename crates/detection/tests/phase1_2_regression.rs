@@ -5,19 +5,19 @@ use std::collections::BTreeSet;
 use common::*;
 use layertrace_binary_analysis::BinaryFormat;
 use layertrace_detection::{
+    AvailabilityReason, Condition, ConditionResultValue, DETECTION_FEATURE_MODEL_VERSION,
+    DETECTION_RULE_SET_VERSION, DeadlineCheck, DetectionError, DetectionFinding, DetectionLimits,
+    EvaluationOutcome, EvaluationStatus, ExpectedValue, FeatureAvailability, FeatureCatalog,
+    FeatureContext, FeatureObservation, FeatureProvenance, FeatureRole, FeatureSourceLayer,
+    FeatureValue, FindingClass, FindingStatus, MAX_FEATURE_COLLECTION_ITEMS,
+    MAX_FEATURE_PAYLOAD_BYTES, MAX_FEATURE_STRING_BYTES, MonotonicDeadline, NeverDeadline,
+    OFFICIAL_RULESET_SHA256, ObservationCompleteness, ObservationKind, ParserProvenanceStatus,
+    PredicateOperator, RuleCategory, RuleCompatibility, RuleId, RuleProvenance, RuleRegistry,
+    RuleSetProvenance, RuleSpec, RuleStatus, RuleValidationCode, Severity, StopReason,
     approved_rule_specs, evaluate, is_supported_feature_model_version, is_valid_sha256_hex,
-    validate_rule_spec, AvailabilityReason, Condition, ConditionResultValue, DeadlineCheck,
-    DetectionError, DetectionFinding, DetectionLimits, EvaluationOutcome, EvaluationStatus,
-    ExpectedValue, FeatureAvailability, FeatureCatalog, FeatureContext, FeatureObservation,
-    FeatureProvenance, FeatureRole, FeatureSourceLayer, FeatureValue, FindingClass,
-    FindingStatus, MonotonicDeadline, NeverDeadline, ObservationCompleteness, ObservationKind,
-    ParserProvenanceStatus, PredicateOperator, RuleCategory, RuleCompatibility, RuleId,
-    RuleProvenance, RuleRegistry, RuleSetProvenance, RuleSpec, RuleStatus, RuleValidationCode,
-    Severity, StopReason, MAX_FEATURE_COLLECTION_ITEMS, MAX_FEATURE_PAYLOAD_BYTES,
-    MAX_FEATURE_STRING_BYTES, OFFICIAL_RULESET_SHA256, DETECTION_FEATURE_MODEL_VERSION,
-    DETECTION_RULE_SET_VERSION,
+    validate_rule_spec,
 };
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 fn run_with_custom_catalog(
     rule: RuleSpec,
@@ -25,7 +25,8 @@ fn run_with_custom_catalog(
     catalog: &FeatureCatalog,
     limits: &DetectionLimits,
 ) -> EvaluationOutcome {
-    let registry = RuleRegistry::custom(vec![rule], catalog, limits).expect("valid custom registry");
+    let registry =
+        RuleRegistry::custom(vec![rule], catalog, limits).expect("valid custom registry");
     let mut deadline = NeverDeadline;
     evaluate(&registry, ctx, limits, &mut deadline)
 }
@@ -87,10 +88,7 @@ fn official_registry_is_authoritative_pending_and_fails_no_valid_rules() {
     let registry = RuleRegistry::approved(&limits).expect("official ruleset");
     assert!(registry.is_official());
     assert_eq!(registry.provenance(), RuleSetProvenance::OfficialBuiltIn);
-    assert_eq!(
-        registry.rule_set_version(),
-        DETECTION_RULE_SET_VERSION
-    );
+    assert_eq!(registry.rule_set_version(), DETECTION_RULE_SET_VERSION);
     assert_eq!(registry.ruleset_digest(), OFFICIAL_RULESET_SHA256);
     assert_eq!(
         RuleRegistry::official_ruleset_sha256(),
@@ -98,23 +96,30 @@ fn official_registry_is_authoritative_pending_and_fails_no_valid_rules() {
     );
     assert_eq!(registry.len(), 5);
     assert_eq!(registry.active_rule_count(), 0);
-    assert!(registry
-        .rules()
-        .iter()
-        .all(|rule| rule.status() == RuleStatus::ApprovedPendingTestsAndBenignReview
-            && !rule.status().is_active()));
-    assert!(approved_rule_specs()
-        .iter()
-        .all(|rule| rule.status() == RuleStatus::ApprovedPendingTestsAndBenignReview));
+    assert!(registry.rules().iter().all(|rule| rule.status()
+        == RuleStatus::ApprovedPendingTestsAndBenignReview
+        && !rule.status().is_active()));
+    assert!(
+        approved_rule_specs()
+            .iter()
+            .all(|rule| rule.status() == RuleStatus::ApprovedPendingTestsAndBenignReview)
+    );
 
     let mut ctx = context("PE");
     ctx.insert_present(
         "binary.parser_diagnostic_codes",
-        FeatureValue::StringSet(["PE_SECTION_OUT_OF_BOUNDS".to_string()].into_iter().collect()),
+        FeatureValue::StringSet(
+            ["PE_SECTION_OUT_OF_BOUNDS".to_string()]
+                .into_iter()
+                .collect(),
+        ),
     )
     .unwrap();
-    ctx.insert_present("pe.alignment_relation_inconsistent", FeatureValue::Bool(true))
-        .unwrap();
+    ctx.insert_present(
+        "pe.alignment_relation_inconsistent",
+        FeatureValue::Bool(true),
+    )
+    .unwrap();
     ctx.insert_present(
         "pe.entry_point_in_parsed_sections",
         FeatureValue::Enum("OUTSIDE".to_string()),
@@ -136,14 +141,18 @@ fn official_registry_is_authoritative_pending_and_fails_no_valid_rules() {
     assert_eq!(outcome.rules_evaluated(), 0);
     assert_eq!(outcome.not_evaluated_total(), 5);
     assert_eq!(outcome.not_evaluated().len(), 5);
-    assert!(outcome
-        .not_evaluated()
-        .iter()
-        .all(|record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive));
+    assert!(
+        outcome.not_evaluated().iter().all(
+            |record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive
+        )
+    );
     assert_eq!(outcome.findings().len(), 0);
     assert_eq!(outcome.results().len(), 0);
     assert_eq!(outcome.work_units_used(), 0);
-    assert_eq!(outcome.rule_set_provenance(), RuleSetProvenance::OfficialBuiltIn);
+    assert_eq!(
+        outcome.rule_set_provenance(),
+        RuleSetProvenance::OfficialBuiltIn
+    );
     assert_eq!(outcome.rule_set_version(), DETECTION_RULE_SET_VERSION);
     let roundtrip: EvaluationOutcome =
         serde_json::from_value(serde_json::to_value(&outcome).expect("serialize official outcome"))
@@ -179,20 +188,24 @@ fn custom_registry_cannot_impersonate_official_ruleset_or_activate_official_id()
         .expect_err("official ID must be rejected in custom registry");
     match error {
         DetectionError::RuleValidation(report) => {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|issue| issue.code() == RuleValidationCode::OfficialRuleIdReserved));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|issue| issue.code() == RuleValidationCode::OfficialRuleIdReserved)
+            );
         }
         other => panic!("unexpected error: {other:?}"),
     }
     // Standalone validation also rejects an official ID marked ACTIVE; the
     // current official ruleset is pending-only.
     let direct_report = validate_rule_spec(&impersonating_active, &FeatureCatalog::mvp(), &limits);
-    assert!(direct_report
-        .issues()
-        .iter()
-        .any(|issue| issue.code() == RuleValidationCode::OfficialRuleIdReserved));
+    assert!(
+        direct_report
+            .issues()
+            .iter()
+            .any(|issue| issue.code() == RuleValidationCode::OfficialRuleIdReserved)
+    );
 
     // Deserialization cannot bypass the boundary: modified official JSON with
     // status ACTIVE and changed content is still rejected by custom registry.
@@ -209,10 +222,12 @@ fn custom_registry_cannot_impersonate_official_ruleset_or_activate_official_id()
     // Official constructor never accepts caller rules/catalog; remains pending.
     let official_registry = RuleRegistry::approved(&limits).expect("official registry");
     assert_eq!(official_registry.active_rule_count(), 0);
-    assert!(official_registry
-        .rules()
-        .iter()
-        .all(|rule| rule.status() == RuleStatus::ApprovedPendingTestsAndBenignReview));
+    assert!(
+        official_registry
+            .rules()
+            .iter()
+            .all(|rule| rule.status() == RuleStatus::ApprovedPendingTestsAndBenignReview)
+    );
 
     // A custom non-official rule with the same condition gets custom identity
     // and can never be stamped with the official version/provenance.
@@ -252,7 +267,10 @@ fn custom_registry_cannot_impersonate_official_ruleset_or_activate_official_id()
         custom_rule.description(),
         custom_rule.category(),
         custom_rule.supported_formats().to_vec(),
-        vec![key("artifact.format"), key("binary.parser_diagnostic_codes")],
+        vec![
+            key("artifact.format"),
+            key("binary.parser_diagnostic_codes"),
+        ],
         custom_rule.condition().clone(),
         custom_rule.severity(),
         custom_rule.finding_class(),
@@ -264,14 +282,23 @@ fn custom_registry_cannot_impersonate_official_ruleset_or_activate_official_id()
         RuleRegistry::custom(vec![custom_rule], &catalog, &limits).expect("custom registry");
     assert_eq!(custom_registry.provenance(), RuleSetProvenance::Custom);
     assert!(!custom_registry.is_official());
-    assert!(custom_registry
-        .rule_set_version()
-        .starts_with(layertrace_detection::CUSTOM_RULESET_VERSION_PREFIX));
-    assert_ne!(custom_registry.rule_set_version(), DETECTION_RULE_SET_VERSION);
+    assert!(
+        custom_registry
+            .rule_set_version()
+            .starts_with(layertrace_detection::CUSTOM_RULESET_VERSION_PREFIX)
+    );
+    assert_ne!(
+        custom_registry.rule_set_version(),
+        DETECTION_RULE_SET_VERSION
+    );
     let mut ctx = context("PE");
     ctx.insert_present(
         "binary.parser_diagnostic_codes",
-        FeatureValue::StringSet(["PE_SECTION_OUT_OF_BOUNDS".to_string()].into_iter().collect()),
+        FeatureValue::StringSet(
+            ["PE_SECTION_OUT_OF_BOUNDS".to_string()]
+                .into_iter()
+                .collect(),
+        ),
     )
     .unwrap();
     let mut deadline = NeverDeadline;
@@ -279,15 +306,23 @@ fn custom_registry_cannot_impersonate_official_ruleset_or_activate_official_id()
     assert_outcome_invariants(&outcome);
     assert_eq!(outcome.status(), EvaluationStatus::Completed);
     assert_eq!(outcome.rule_set_provenance(), RuleSetProvenance::Custom);
-    assert_eq!(outcome.rule_set_version(), custom_registry.rule_set_version());
+    assert_eq!(
+        outcome.rule_set_version(),
+        custom_registry.rule_set_version()
+    );
     let finding = &outcome.findings()[0];
     assert_eq!(finding.status(), FindingStatus::Match);
     assert_eq!(finding.rule_id().as_str(), "LT-INTEGRITY-9001");
     assert_eq!(finding.rule_set_provenance(), RuleSetProvenance::Custom);
-    assert_eq!(finding.rule_set_version(), custom_registry.rule_set_version());
-    assert!(serde_json::to_string(finding)
-        .expect("json")
-        .contains("\"rule_set_provenance\":\"CUSTOM\""));
+    assert_eq!(
+        finding.rule_set_version(),
+        custom_registry.rule_set_version()
+    );
+    assert!(
+        serde_json::to_string(finding)
+            .expect("json")
+            .contains("\"rule_set_provenance\":\"CUSTOM\"")
+    );
 }
 
 #[test]
@@ -340,10 +375,11 @@ fn empty_inactive_and_all_evaluation_states_obey_invariants() {
     assert_eq!(outcome.rules_active(), 0);
     assert_eq!(outcome.not_evaluated_total(), 2);
     assert_eq!(outcome.not_evaluated().len(), 2);
-    assert!(outcome
-        .not_evaluated()
-        .iter()
-        .all(|record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive));
+    assert!(
+        outcome.not_evaluated().iter().all(
+            |record| record.reason() == layertrace_detection::NotEvaluatedReason::RuleNotActive
+        )
+    );
 
     let active_rule = custom_active(
         "LT-INTEGRITY-7010",
@@ -351,7 +387,8 @@ fn empty_inactive_and_all_evaluation_states_obey_invariants() {
         vec!["test.bool_a"],
         eq_bool("test.bool_a", true),
     );
-    let active_registry = RuleRegistry::custom(vec![active_rule], &catalog, &limits).expect("active");
+    let active_registry =
+        RuleRegistry::custom(vec![active_rule], &catalog, &limits).expect("active");
 
     // NO_MATCH -> Completed (valid active rule evaluated; no findings is NOT clean).
     let mut false_ctx = context("PE");
@@ -383,7 +420,10 @@ fn empty_inactive_and_all_evaluation_states_obey_invariants() {
     assert_outcome_invariants(&outcome);
     assert_eq!(outcome.status(), EvaluationStatus::Partial);
     assert_eq!(outcome.stop_reason(), Some(StopReason::EvaluationError));
-    assert_eq!(outcome.findings()[0].status(), FindingStatus::EvaluationFailed);
+    assert_eq!(
+        outcome.findings()[0].status(),
+        FindingStatus::EvaluationFailed
+    );
 
     // WORK_BUDGET stop -> Partial.
     let mut deadline = NeverDeadline;
@@ -467,10 +507,12 @@ fn rule_id_category_tokens_and_mismatches_are_validated() {
         RuleCompatibility::current(),
     );
     let report = validate_rule_spec(&wrong_token, &catalog, &limits);
-    assert!(report
-        .issues()
-        .iter()
-        .any(|issue| issue.code() == RuleValidationCode::InvalidCategory));
+    assert!(
+        report
+            .issues()
+            .iter()
+            .any(|issue| issue.code() == RuleValidationCode::InvalidCategory)
+    );
 
     let mismatch = RuleSpec::new(
         RuleId::new("LT-STRUCT-7201"),
@@ -488,10 +530,12 @@ fn rule_id_category_tokens_and_mismatches_are_validated() {
         RuleCompatibility::current(),
     );
     let report = validate_rule_spec(&mismatch, &catalog, &limits);
-    assert!(report
-        .issues()
-        .iter()
-        .any(|issue| issue.code() == RuleValidationCode::CategoryMismatch));
+    assert!(
+        report
+            .issues()
+            .iter()
+            .any(|issue| issue.code() == RuleValidationCode::CategoryMismatch)
+    );
 }
 
 #[test]
@@ -518,17 +562,20 @@ fn operand_literals_and_feature_context_payloads_are_bounded_and_work_scales() {
         let report = validate_rule_spec(&rule, &catalog, &limits);
         assert_eq!(report.is_valid(), valid, "count={count}: {report:?}");
         if !valid {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|issue| issue.code() == RuleValidationCode::CollectionSizeLimitExceeded));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|issue| issue.code() == RuleValidationCode::CollectionSizeLimitExceeded)
+            );
             assert!(report.is_truncated());
         }
     }
 
     // String length boundaries: below/equal/above 4096.
-    for (index, (length, valid)) in
-        [(4095usize, true), (4096, true), (4097, false)].into_iter().enumerate()
+    for (index, (length, valid)) in [(4095usize, true), (4096, true), (4097, false)]
+        .into_iter()
+        .enumerate()
     {
         let rule = custom_active(
             &format!("LT-INTEGRITY-{:04}", 7310 + index),
@@ -543,18 +590,19 @@ fn operand_literals_and_feature_context_payloads_are_bounded_and_work_scales() {
         let report = validate_rule_spec(&rule, &catalog, &limits);
         assert_eq!(report.is_valid(), valid, "len={length}: {report:?}");
         if !valid {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|issue| issue.code() == RuleValidationCode::StringLengthLimitExceeded));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|issue| issue.code() == RuleValidationCode::StringLengthLimitExceeded)
+            );
         }
     }
 
     // Total condition payload boundary: 20 exact valid, 21 invalid.
-    for (index, (len_a, len_b, valid)) in
-        [(10usize, 10usize, true), (11usize, 10usize, false)]
-            .into_iter()
-            .enumerate()
+    for (index, (len_a, len_b, valid)) in [(10usize, 10usize, true), (11usize, 10usize, false)]
+        .into_iter()
+        .enumerate()
     {
         let rule = custom_active(
             &format!("LT-INTEGRITY-{:04}", 7320 + index),
@@ -573,17 +621,20 @@ fn operand_literals_and_feature_context_payloads_are_bounded_and_work_scales() {
         let report = validate_rule_spec(&rule, &catalog, &payload_limits);
         assert_eq!(report.is_valid(), valid, "payload case {index}: {report:?}");
         if !valid {
-            assert!(report
-                .issues()
-                .iter()
-                .any(|issue| issue.code() == RuleValidationCode::PayloadSizeLimitExceeded));
+            assert!(
+                report
+                    .issues()
+                    .iter()
+                    .any(|issue| issue.code() == RuleValidationCode::PayloadSizeLimitExceeded)
+            );
         }
     }
 
     // Work scales with InSet cardinality (100 vs 200 values) and exhaustion
     // produces an explicit PARTIAL stop rather than MATCH/NO_MATCH.
     let mut ctx = context("PE");
-    ctx.insert_present("test.uint", FeatureValue::UInt(99)).unwrap();
+    ctx.insert_present("test.uint", FeatureValue::UInt(99))
+        .unwrap();
     let rule_100 = custom_active(
         "LT-INTEGRITY-7330",
         vec![BinaryFormat::Pe],
@@ -610,7 +661,10 @@ fn operand_literals_and_feature_context_payloads_are_bounded_and_work_scales() {
     assert_eq!(outcome_200.findings()[0].status(), FindingStatus::Match);
     assert_eq!(outcome_100.work_units_used(), 105);
     assert_eq!(outcome_200.work_units_used(), 205);
-    assert_eq!(outcome_200.work_units_used() - outcome_100.work_units_used(), 100);
+    assert_eq!(
+        outcome_200.work_units_used() - outcome_100.work_units_used(),
+        100
+    );
 
     let tight_limits = limits.clone().with_work_budget_units(100);
     let stopped = run_with_custom_catalog(rule_200, &ctx, &catalog, &tight_limits);
@@ -650,8 +704,7 @@ fn operand_literals_and_feature_context_payloads_are_bounded_and_work_scales() {
         ),
     );
     let short_outcome = run_with_custom_catalog(short_rule, &string_ctx, &catalog, &limits);
-    let long_outcome =
-        run_with_custom_catalog(long_rule, &string_ctx, &catalog, &limits);
+    let long_outcome = run_with_custom_catalog(long_rule, &string_ctx, &catalog, &limits);
     assert_eq!(long_outcome.findings()[0].status(), FindingStatus::Match);
     assert!(long_outcome.work_units_used() > short_outcome.work_units_used() + 16);
     let tight_string = limits.clone().with_work_budget_units(5);
@@ -665,33 +718,40 @@ fn operand_literals_and_feature_context_payloads_are_bounded_and_work_scales() {
             ExpectedValue::scalar(FeatureValue::String("x".repeat(4096))),
         ),
     );
-    let stopped_string = run_with_custom_catalog(long_rule_stop, &string_ctx, &catalog, &tight_string);
+    let stopped_string =
+        run_with_custom_catalog(long_rule_stop, &string_ctx, &catalog, &tight_string);
     assert_eq!(stopped_string.status(), EvaluationStatus::Partial);
     assert_eq!(stopped_string.stop_reason(), Some(StopReason::WorkBudget));
     assert_ne!(stopped_string.findings()[0].status(), FindingStatus::Match);
 
     // FeatureContext value/collection/total payload bounds.
     let mut bounded_ctx = FeatureContext::new(ARTIFACT_SHA).expect("valid sha");
-    assert!(bounded_ctx
-        .insert_present(
-            "test.string",
-            FeatureValue::String("x".repeat(MAX_FEATURE_STRING_BYTES))
-        )
-        .is_ok());
+    assert!(
+        bounded_ctx
+            .insert_present(
+                "test.string",
+                FeatureValue::String("x".repeat(MAX_FEATURE_STRING_BYTES))
+            )
+            .is_ok()
+    );
     let mut too_many = BTreeSet::new();
     for index in 0..=MAX_FEATURE_COLLECTION_ITEMS {
         too_many.insert(format!("s{index}"));
     }
-    assert!(bounded_ctx
-        .insert_present("test.set", FeatureValue::StringSet(too_many))
-        .is_err());
+    assert!(
+        bounded_ctx
+            .insert_present("test.set", FeatureValue::StringSet(too_many))
+            .is_err()
+    );
     let mut too_long_ctx = FeatureContext::new(ARTIFACT_SHA).expect("valid sha");
-    assert!(too_long_ctx
-        .insert_present(
-            "test.string",
-            FeatureValue::String("x".repeat(MAX_FEATURE_STRING_BYTES + 1))
-        )
-        .is_err());
+    assert!(
+        too_long_ctx
+            .insert_present(
+                "test.string",
+                FeatureValue::String("x".repeat(MAX_FEATURE_STRING_BYTES + 1))
+            )
+            .is_err()
+    );
 
     let mut total_ctx = FeatureContext::new(ARTIFACT_SHA).expect("valid sha");
     let big = "x".repeat(4_000);
@@ -717,8 +777,12 @@ fn operand_literals_and_feature_context_payloads_are_bounded_and_work_scales() {
 fn artifact_sha_and_feature_model_version_are_strictly_validated() {
     let valid_sha = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
     assert!(is_valid_sha256_hex(valid_sha));
-    assert!(is_supported_feature_model_version(DETECTION_FEATURE_MODEL_VERSION));
-    assert!(!is_supported_feature_model_version("layertrace.detection.features.v99"));
+    assert!(is_supported_feature_model_version(
+        DETECTION_FEATURE_MODEL_VERSION
+    ));
+    assert!(!is_supported_feature_model_version(
+        "layertrace.detection.features.v99"
+    ));
     for bad in [
         String::new(),
         "abc".to_string(),
@@ -729,7 +793,10 @@ fn artifact_sha_and_feature_model_version_are_strictly_validated() {
         format!(" {valid_sha}"),
         "g".repeat(64),
     ] {
-        assert!(is_valid_sha256_hex(&bad) == false, "bad sha accepted: {bad}");
+        assert!(
+            is_valid_sha256_hex(&bad) == false,
+            "bad sha accepted: {bad}"
+        );
         assert!(matches!(
             FeatureContext::new(bad),
             Err(DetectionError::InvalidArtifactSha256(_))
@@ -739,8 +806,7 @@ fn artifact_sha_and_feature_model_version_are_strictly_validated() {
     ctx.insert_present("artifact.format", FeatureValue::Enum("PE".to_string()))
         .unwrap();
     let serialized = serde_json::to_value(&ctx).expect("serialize");
-    let roundtrip: FeatureContext =
-        serde_json::from_value(serialized.clone()).expect("roundtrip");
+    let roundtrip: FeatureContext = serde_json::from_value(serialized.clone()).expect("roundtrip");
     assert_eq!(roundtrip, ctx);
 
     let mut bad_sha = serialized.clone();
@@ -774,10 +840,12 @@ fn artifact_sha_and_feature_model_version_are_strictly_validated() {
         &FeatureCatalog::mvp(),
         &DetectionLimits::provisional_default(),
     );
-    assert!(report
-        .issues()
-        .iter()
-        .any(|issue| issue.code() == RuleValidationCode::InvalidCompatibility));
+    assert!(
+        report
+            .issues()
+            .iter()
+            .any(|issue| issue.code() == RuleValidationCode::InvalidCompatibility)
+    );
 }
 
 #[test]
@@ -834,11 +902,13 @@ fn direct_presence_contradictions_are_rejected_and_scope_is_explicit() {
             condition,
         );
         let report = validate_rule_spec(&rule, &catalog, &limits);
-        assert!(report
-            .issues()
-            .iter()
-            .any(|issue| issue.code() == RuleValidationCode::ContradictoryDefinition),
-            "case {index}: {report:?}");
+        assert!(
+            report
+                .issues()
+                .iter()
+                .any(|issue| issue.code() == RuleValidationCode::ContradictoryDefinition),
+            "case {index}: {report:?}"
+        );
     }
 
     // NOT Present AND NOT Absent is consistent ("unknown/missing") and not a
@@ -874,12 +944,30 @@ fn feature_roles_reject_identity_and_metadata_only_predicates() {
     assert_eq!(role("pe.section_alignment"), FeatureRole::MetadataOnly);
     assert_eq!(role("pe.file_alignment"), FeatureRole::MetadataOnly);
     assert_eq!(role("pe.entry_point_rva"), FeatureRole::MetadataOnly);
-    assert_eq!(role("pe.sections.parsed_complete"), FeatureRole::MetadataOnly);
-    assert_eq!(role("binary.sections.parse_complete"), FeatureRole::MetadataOnly);
-    assert_eq!(role("macho.load_commands_complete"), FeatureRole::MetadataOnly);
-    assert_eq!(role("pe.alignment_relation_inconsistent"), FeatureRole::PredicateEligible);
-    assert_eq!(role("pe.entry_point_in_parsed_sections"), FeatureRole::PredicateEligible);
-    assert_eq!(role("binary.sections.rwx_descriptors"), FeatureRole::PredicateEligible);
+    assert_eq!(
+        role("pe.sections.parsed_complete"),
+        FeatureRole::MetadataOnly
+    );
+    assert_eq!(
+        role("binary.sections.parse_complete"),
+        FeatureRole::MetadataOnly
+    );
+    assert_eq!(
+        role("macho.load_commands_complete"),
+        FeatureRole::MetadataOnly
+    );
+    assert_eq!(
+        role("pe.alignment_relation_inconsistent"),
+        FeatureRole::PredicateEligible
+    );
+    assert_eq!(
+        role("pe.entry_point_in_parsed_sections"),
+        FeatureRole::PredicateEligible
+    );
+    assert_eq!(
+        role("binary.sections.rwx_descriptors"),
+        FeatureRole::PredicateEligible
+    );
     assert_eq!(role("macho.encrypted"), FeatureRole::PredicateEligible);
 
     let disallowed = [
@@ -922,10 +1010,12 @@ fn feature_roles_reject_identity_and_metadata_only_predicates() {
             predicate(feature, PredicateOperator::Eq, expected),
         );
         let report = validate_rule_spec(&rule, &catalog, &limits);
-        assert!(report
-            .issues()
-            .iter()
-            .any(|issue| issue.code() == RuleValidationCode::FeatureNotPredicateEligible));
+        assert!(
+            report
+                .issues()
+                .iter()
+                .any(|issue| issue.code() == RuleValidationCode::FeatureNotPredicateEligible)
+        );
     }
 
     // Metadata-only features may still be declared required inputs while the
@@ -1397,12 +1487,20 @@ fn work_memory_accounting_and_diagnostic_limits_are_complete_and_bounded() {
         big_mem.memory_peak_accounted_bytes() > small_mem.memory_peak_accounted_bytes() + 10_000
     );
     let tight_mem_limits = limits.clone().with_memory_budget_bytes(5_000);
-    let tiny_under_tight =
-        run_with_custom_catalog(small_set_rule.clone(), &tiny_ctx, &catalog, &tight_mem_limits);
+    let tiny_under_tight = run_with_custom_catalog(
+        small_set_rule.clone(),
+        &tiny_ctx,
+        &catalog,
+        &tight_mem_limits,
+    );
     assert_eq!(tiny_under_tight.status(), EvaluationStatus::Completed);
-    let big_under_tight = run_with_custom_catalog(small_set_rule, &big_ctx, &catalog, &tight_mem_limits);
+    let big_under_tight =
+        run_with_custom_catalog(small_set_rule, &big_ctx, &catalog, &tight_mem_limits);
     assert_eq!(big_under_tight.status(), EvaluationStatus::Partial);
-    assert_eq!(big_under_tight.stop_reason(), Some(StopReason::MemoryBudget));
+    assert_eq!(
+        big_under_tight.stop_reason(),
+        Some(StopReason::MemoryBudget)
+    );
     assert!(big_under_tight.memory_peak_accounted_bytes() <= 5_000);
 
     // Not-evaluated sample records are memory-accounted; budget 0 omits them
@@ -1503,18 +1601,16 @@ fn work_memory_accounting_and_diagnostic_limits_are_complete_and_bounded() {
     let report = validate_rule_spec(&deep_rule, &catalog, &limits);
     assert!(!report.is_valid());
     assert!(report.is_truncated());
-    assert!(report
-        .issues()
-        .iter()
-        .any(|issue| issue.code() == RuleValidationCode::EvaluationDepthLimitExceeded));
+    assert!(
+        report
+            .issues()
+            .iter()
+            .any(|issue| issue.code() == RuleValidationCode::EvaluationDepthLimitExceeded)
+    );
     assert!(report.issues().len() <= 2);
     assert!(serde_json::to_string(&report).expect("json").len() < 4_096);
 
-    let wide = Condition::all(
-        (0..1_000)
-            .map(|_| eq_bool("test.bool_a", true))
-            .collect(),
-    );
+    let wide = Condition::all((0..1_000).map(|_| eq_bool("test.bool_a", true)).collect());
     let wide_rule = custom_active(
         "LT-INTEGRITY-7821",
         vec![BinaryFormat::Pe],
@@ -1523,18 +1619,16 @@ fn work_memory_accounting_and_diagnostic_limits_are_complete_and_bounded() {
     );
     let report = validate_rule_spec(&wide_rule, &catalog, &limits);
     assert!(report.is_truncated());
-    assert!(report
-        .issues()
-        .iter()
-        .any(|issue| issue.code() == RuleValidationCode::ConditionCountLimitExceeded));
+    assert!(
+        report
+            .issues()
+            .iter()
+            .any(|issue| issue.code() == RuleValidationCode::ConditionCountLimitExceeded)
+    );
 
     // Extremely wide ASTs are rejected from pending-node count before pushing
     // the full child list onto the validation stack.
-    let very_wide = Condition::all(
-        (0..20_000)
-            .map(|_| eq_bool("test.bool_a", true))
-            .collect(),
-    );
+    let very_wide = Condition::all((0..20_000).map(|_| eq_bool("test.bool_a", true)).collect());
     let very_wide_rule = custom_active(
         "LT-INTEGRITY-7822",
         vec![BinaryFormat::Pe],
@@ -1577,7 +1671,10 @@ fn work_memory_accounting_and_diagnostic_limits_are_complete_and_bounded() {
         DetectionError::RuleValidation(report) => {
             assert!(report.is_truncated());
             assert_eq!(report.issues().len(), 1);
-            assert_eq!(report.issues()[0].code(), RuleValidationCode::RuleCountLimitExceeded);
+            assert_eq!(
+                report.issues()[0].code(),
+                RuleValidationCode::RuleCountLimitExceeded
+            );
         }
         other => panic!("unexpected error: {other:?}"),
     }
@@ -1678,8 +1775,11 @@ fn partial_collections_remain_unknown_across_collection_operators() {
         );
         let mut ctx = context("PE");
         ctx.insert_observation(
-            FeatureObservation::present(key("binary.sections.rwx_descriptors"), partial_set.clone())
-                .partial(),
+            FeatureObservation::present(
+                key("binary.sections.rwx_descriptors"),
+                partial_set.clone(),
+            )
+            .partial(),
         )
         .unwrap();
         let outcome = run_with_custom_catalog(rule, &ctx, &catalog, &limits);

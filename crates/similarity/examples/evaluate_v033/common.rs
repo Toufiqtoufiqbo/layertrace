@@ -27,7 +27,11 @@ pub fn write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), String> {
 }
 
 pub fn walk_files(root: &Path) -> Result<Vec<(String, PathBuf)>, String> {
-    fn recurse(root: &Path, current: &Path, out: &mut Vec<(String, PathBuf)>) -> Result<(), String> {
+    fn recurse(
+        root: &Path,
+        current: &Path,
+        out: &mut Vec<(String, PathBuf)>,
+    ) -> Result<(), String> {
         let mut entries: Vec<_> = fs::read_dir(current)
             .map_err(|e| format!("read_dir {}: {e}", current.display()))?
             .filter_map(|entry| entry.ok())
@@ -140,7 +144,10 @@ pub fn score_micros(score: Option<f64>) -> i64 {
     (score.unwrap_or(0.0) * 1_000_000.0).round() as i64
 }
 
-pub fn direct_compare(files: &[LoadedFile], limits: &SimilarityLimits) -> Result<Vec<DirectPair>, String> {
+pub fn direct_compare(
+    files: &[LoadedFile],
+    limits: &SimilarityLimits,
+) -> Result<Vec<DirectPair>, String> {
     let mut out = Vec::new();
     let mut ordinal = 0usize;
     for i in 0..files.len() {
@@ -148,8 +155,10 @@ pub fn direct_compare(files: &[LoadedFile], limits: &SimilarityLimits) -> Result
             if files[i].format != files[j].format {
                 continue;
             }
-            let comparison = compare_fingerprints(&files[i].fingerprint, &files[j].fingerprint, limits);
-            validate_comparison(&comparison).map_err(|e| format!("invalid direct comparison: {e}"))?;
+            let comparison =
+                compare_fingerprints(&files[i].fingerprint, &files[j].fingerprint, limits);
+            validate_comparison(&comparison)
+                .map_err(|e| format!("invalid direct comparison: {e}"))?;
             out.push(DirectPair {
                 ordinal,
                 i,
@@ -221,17 +230,18 @@ pub struct MatchSig {
 
 impl MatchSig {
     pub fn from_match(matched: &CorpusMatch) -> Self {
-        let (path_a, path_b) = if matched.comparison.artifact_a.path <= matched.comparison.artifact_b.path {
-            (
-                matched.comparison.artifact_a.path.clone(),
-                matched.comparison.artifact_b.path.clone(),
-            )
-        } else {
-            (
-                matched.comparison.artifact_b.path.clone(),
-                matched.comparison.artifact_a.path.clone(),
-            )
-        };
+        let (path_a, path_b) =
+            if matched.comparison.artifact_a.path <= matched.comparison.artifact_b.path {
+                (
+                    matched.comparison.artifact_a.path.clone(),
+                    matched.comparison.artifact_b.path.clone(),
+                )
+            } else {
+                (
+                    matched.comparison.artifact_b.path.clone(),
+                    matched.comparison.artifact_a.path.clone(),
+                )
+            };
         Self {
             path_a,
             path_b,
@@ -248,11 +258,7 @@ impl MatchSig {
     pub fn line(&self) -> String {
         format!(
             "{}\u{1f}{}\u{1f}{}\u{1f}{}\u{1f}{}",
-            self.path_a,
-            self.path_b,
-            self.comparison_id,
-            self.score_micros,
-            self.exact_identical
+            self.path_a, self.path_b, self.comparison_id, self.score_micros, self.exact_identical
         )
     }
 }
@@ -288,16 +294,15 @@ pub fn format_counts(files: &[LoadedFile]) -> BTreeMap<String, usize> {
 }
 
 pub fn load_pair_relations(workspace_root: &Path) -> Result<BTreeMap<String, String>, String> {
-    let manifest_path = workspace_root
-        .join("artifacts/v0.3.1-similarity-evaluation/dataset/dataset-manifest.json");
+    let manifest_path =
+        workspace_root.join("artifacts/v0.3.1-similarity-evaluation/dataset/dataset-manifest.json");
     let gt_path = workspace_root
         .join("artifacts/v0.3.1-similarity-evaluation/ground-truth/ground-truth.json");
-    let manifest_text = fs::read_to_string(&manifest_path)
-        .map_err(|e| format!("read manifest: {e}"))?;
-    let manifest: serde_json::Value = serde_json::from_str(
-        manifest_text.trim_start_matches('\u{feff}'),
-    )
-    .map_err(|e| format!("parse manifest: {e}"))?;
+    let manifest_text =
+        fs::read_to_string(&manifest_path).map_err(|e| format!("read manifest: {e}"))?;
+    let manifest: serde_json::Value =
+        serde_json::from_str(manifest_text.trim_start_matches('\u{feff}'))
+            .map_err(|e| format!("parse manifest: {e}"))?;
     let mut sample_paths: BTreeMap<String, String> = BTreeMap::new();
     for sample in manifest["samples"]
         .as_array()

@@ -31,8 +31,8 @@ use crate::feature::{
     FeatureValue, ObservationCompleteness,
 };
 use crate::limits::{
-    DeadlineCheck, DetectionLimits, MemoryAccount, WorkAccount, WORK_UNIT_CANONICAL_BYTES,
-    WORK_UNIT_STRING_BYTES,
+    DeadlineCheck, DetectionLimits, MemoryAccount, WORK_UNIT_CANONICAL_BYTES,
+    WORK_UNIT_STRING_BYTES, WorkAccount,
 };
 use crate::logic::TruthValue;
 use crate::model::{
@@ -66,8 +66,9 @@ fn expected_operand_work_units(expected: &ExpectedValue) -> u64 {
     match expected {
         ExpectedValue::None | ExpectedValue::Count(_) => 0,
         ExpectedValue::Scalar(value) => feature_value_work_units(value),
-        ExpectedValue::Range { min, max } => feature_value_work_units(min)
-            .saturating_add(feature_value_work_units(max)),
+        ExpectedValue::Range { min, max } => {
+            feature_value_work_units(min).saturating_add(feature_value_work_units(max))
+        }
         ExpectedValue::Values(values) => {
             let item_units = values.len() as u64;
             values.iter().fold(item_units, |acc, value| {
@@ -367,15 +368,12 @@ impl EvalState<'_> {
         }
         let (payload_work, cache_bytes) = match self.context.get(key.as_str()) {
             Some(observation) => {
-                let value_work = if observation.completeness()
-                    == ObservationCompleteness::Partial
-                {
+                let value_work = if observation.completeness() == ObservationCompleteness::Partial {
                     0
                 } else {
                     match observation.availability() {
                         FeatureAvailability::Present(value) => feature_value_work_units(value),
-                        FeatureAvailability::AbsentConfirmed
-                        | FeatureAvailability::Unknown(_) => 0,
+                        FeatureAvailability::AbsentConfirmed | FeatureAvailability::Unknown(_) => 0,
                     }
                 };
                 let provenance_work = provenance_work_units(observation.provenance());
@@ -465,8 +463,7 @@ fn record_finalization_work(state: &mut EvalState<'_>, extra_units: u64) -> bool
     if recorded {
         state.check_interval_deadline();
     } else {
-        state.unaccounted_work_units =
-            state.unaccounted_work_units.saturating_add(units);
+        state.unaccounted_work_units = state.unaccounted_work_units.saturating_add(units);
     }
     recorded
 }
@@ -626,20 +623,20 @@ fn finalize_terminal_rule(
     // 1 unit (+ canonical payload units) for result/finding construction.
     let _ = record_finalization_work(state, 0);
 
-    let (status, status_reason) = if state.stop.is_some() && base_status != FindingStatus::EvaluationFailed
-    {
-        (
-            FindingStatus::Partial,
-            Some(
-                state
-                    .stop
-                    .map(|stop| stop.as_str().to_string())
-                    .unwrap_or_else(|| "PARTIAL".to_string()),
-            ),
-        )
-    } else {
-        (base_status, base_reason)
-    };
+    let (status, status_reason) =
+        if state.stop.is_some() && base_status != FindingStatus::EvaluationFailed {
+            (
+                FindingStatus::Partial,
+                Some(
+                    state
+                        .stop
+                        .map(|stop| stop.as_str().to_string())
+                        .unwrap_or_else(|| "PARTIAL".to_string()),
+                ),
+            )
+        } else {
+            (base_status, base_reason)
+        };
     let analysis_completeness = if status == FindingStatus::Partial
         || status == FindingStatus::EvaluationFailed
         || state.stop.is_some()
@@ -816,11 +813,8 @@ fn finalize_rule(
 ) -> ActiveRuleOutcome {
     // Canonical pointer hashing/encoding scratch memory is charged before
     // construction and released immediately after (peak still observed).
-    let scratch_bytes = estimate_finding_scratch_bytes(
-        rule,
-        &result,
-        state.context.feature_model_version(),
-    );
+    let scratch_bytes =
+        estimate_finding_scratch_bytes(rule, &result, state.context.feature_model_version());
     if !state.charge_retained_memory("canonical_scratch", scratch_bytes) {
         state.release_rule_memory();
         state.set_stop(StopReason::MemoryBudget);
@@ -828,22 +822,16 @@ fn finalize_rule(
     }
     // Charge finding-retained bytes before allocating the finding so the
     // scratch + final finding overlap is represented in the peak account.
-    let finding_bytes = estimate_finding_bytes_from_parts(
-        rule,
-        &result,
-        state.context.feature_model_version(),
-    );
+    let finding_bytes =
+        estimate_finding_bytes_from_parts(rule, &result, state.context.feature_model_version());
     if !state.charge_memory("finding", finding_bytes) {
         state.memory.release(scratch_bytes);
         state.release_rule_memory();
         state.set_stop(StopReason::MemoryBudget);
         return ActiveRuleOutcome::NotEvaluated(NotEvaluatedReason::MemoryBudget);
     }
-    let finding = DetectionFinding::from_evaluation(
-        rule,
-        &result,
-        state.context.feature_model_version(),
-    );
+    let finding =
+        DetectionFinding::from_evaluation(rule, &result, state.context.feature_model_version());
     state.memory.release(scratch_bytes);
     state.retain_rule_memory();
     results.push(result);
@@ -862,21 +850,23 @@ fn format_applicability(context: &FeatureContext, rule: &RuleSpec) -> FormatAppl
     let key = FeatureKey::new("artifact.format");
     let (availability, _provenance) = resolve_effective_observation(context, &key);
     match availability {
-        FeatureAvailability::Present(FeatureValue::Enum(label)) => match format_from_label(&label) {
-            Some(format) => {
-                if rule.supported_formats().contains(&format) {
-                    FormatApplicability::Supported
-                } else {
-                    FormatApplicability::Unsupported
+        FeatureAvailability::Present(FeatureValue::Enum(label)) => {
+            match format_from_label(&label) {
+                Some(format) => {
+                    if rule.supported_formats().contains(&format) {
+                        FormatApplicability::Supported
+                    } else {
+                        FormatApplicability::Unsupported
+                    }
                 }
+                None => FormatApplicability::Invalid(
+                    "artifact.format enum value is not in the frozen MVP catalog".to_string(),
+                ),
             }
-            None => FormatApplicability::Invalid(
-                "artifact.format enum value is not in the frozen MVP catalog".to_string(),
-            ),
-        },
-        FeatureAvailability::Present(_) => FormatApplicability::Invalid(
-            "artifact.format must be a stable Enum value".to_string(),
-        ),
+        }
+        FeatureAvailability::Present(_) => {
+            FormatApplicability::Invalid("artifact.format must be a stable Enum value".to_string())
+        }
         // Confirmed absence of a recognized binary format or explicit
         // unsupported-format reason is scope incompatibility, not NO_MATCH.
         FeatureAvailability::AbsentConfirmed => FormatApplicability::Unsupported,
@@ -1027,7 +1017,10 @@ fn eval_leaf(
     // present-value payload inspection (sets, long strings).
     let leaf_work = 1u64
         .saturating_add(expected_operand_work_units(predicate.expected()))
-        .saturating_add(resolved_value_work_units(state.context, predicate.feature()));
+        .saturating_add(resolved_value_work_units(
+            state.context,
+            predicate.feature(),
+        ));
     if !state.record_work(leaf_work) {
         let stop_reason = state.stop.unwrap_or(StopReason::WorkBudget);
         push_not_evaluated_condition(state, predicate, path, stop_reason, results);
@@ -1186,12 +1179,10 @@ fn evaluate_present_value(
 ) -> Result<bool, EvaluationErrorInfo> {
     let error = |code: &str, message: String| EvaluationErrorInfo::new(code, message);
     match operator {
-        PredicateOperator::FeaturePresent | PredicateOperator::FeatureAbsent => {
-            Err(error(
-                "INVALID_PREDICATE_EXECUTION",
-                "presence predicate reached value comparison".to_string(),
-            ))
-        }
+        PredicateOperator::FeaturePresent | PredicateOperator::FeatureAbsent => Err(error(
+            "INVALID_PREDICATE_EXECUTION",
+            "presence predicate reached value comparison".to_string(),
+        )),
         PredicateOperator::Eq => {
             let ExpectedValue::Scalar(expected_value) = expected else {
                 return Err(error(

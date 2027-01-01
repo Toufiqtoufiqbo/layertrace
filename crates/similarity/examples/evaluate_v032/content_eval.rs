@@ -1,7 +1,7 @@
 use super::*;
 use layertrace_core::sha256_hex;
-use layertrace_similarity::synthetic::patterned_bytes;
 use layertrace_similarity::FINGERPRINT_VERSION;
+use layertrace_similarity::synthetic::patterned_bytes;
 
 fn content_pe(section_name: &str, data: Vec<u8>) -> Vec<u8> {
     let mut spec = SyntheticPeSpec::minimal(true);
@@ -24,7 +24,11 @@ fn two_section_content_pe(text: Vec<u8>, rdata: Vec<u8>) -> Vec<u8> {
 
 fn flip_range(data: &mut [u8], offset: usize, length: usize, mask: u8) {
     let end = (offset + length).min(data.len());
-    for byte in data.iter_mut().skip(offset).take(end.saturating_sub(offset)) {
+    for byte in data
+        .iter_mut()
+        .skip(offset)
+        .take(end.saturating_sub(offset))
+    {
         *byte ^= mask;
     }
 }
@@ -48,8 +52,16 @@ fn content_record(
         .find(|component| component.name == "content")
         .expect("content component");
     let cov = cmp.content_coverage.as_ref().expect("coverage summary");
-    let ca = fp_a.normalized.content_coverage.as_ref().expect("coverage a");
-    let cb = fp_b.normalized.content_coverage.as_ref().expect("coverage b");
+    let ca = fp_a
+        .normalized
+        .content_coverage
+        .as_ref()
+        .expect("coverage a");
+    let cb = fp_b
+        .normalized
+        .content_coverage
+        .as_ref()
+        .expect("coverage b");
     json!({
         "case": name,
         "description": description,
@@ -92,19 +104,22 @@ fn assert_no_false_full_completeness(label: &str, record: &Value) {
     }
     let score = record["content_score"].as_f64();
     let fully = record["fully_examined_content"].as_bool().unwrap_or(true);
-    let hides = record["sampled_score_hides_byte_difference"].as_bool().unwrap_or(false);
+    let hides = record["sampled_score_hides_byte_difference"]
+        .as_bool()
+        .unwrap_or(false);
     let status = record["comparison_coverage_status"].as_str().unwrap_or("");
     let disclosure = record["disclosure"].as_str().unwrap_or("");
-    let detected_or_disclosed = score.is_some_and(|value| value < 1.0)
-        || !fully
-        || hides
-        || status != "FULL";
+    let detected_or_disclosed =
+        score.is_some_and(|value| value < 1.0) || !fully || hides || status != "FULL";
     assert!(
         detected_or_disclosed,
         "case {label} falsely reported full content identity: {record}"
     );
     if score == Some(1.0) && !fully {
-        assert!(disclosure.contains("not a full-content identity claim"), "{label}: {disclosure}");
+        assert!(
+            disclosure.contains("not a full-content identity claim"),
+            "{label}: {disclosure}"
+        );
     }
     if hides {
         assert!(disclosure.contains("WARNING"), "{label}: {disclosure}");
@@ -300,13 +315,27 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
     for case in cases.iter().take(8) {
         let label = case["case"].as_str().unwrap_or("?");
         assert!(
-            case["content_score"].as_f64().is_some_and(|score| score < 1.0),
+            case["content_score"]
+                .as_f64()
+                .is_some_and(|score| score < 1.0),
             "{label} content score should be < 1.0: {}",
             case
         );
-        assert_eq!(case["coverage_a"]["status"].as_str(), Some("FULL"), "{label}");
-        assert_eq!(case["coverage_b"]["status"].as_str(), Some("FULL"), "{label}");
-        assert_eq!(case["fully_examined_content"].as_bool(), Some(true), "{label}");
+        assert_eq!(
+            case["coverage_a"]["status"].as_str(),
+            Some("FULL"),
+            "{label}"
+        );
+        assert_eq!(
+            case["coverage_b"]["status"].as_str(),
+            Some("FULL"),
+            "{label}"
+        );
+        assert_eq!(
+            case["fully_examined_content"].as_bool(),
+            Some(true),
+            "{label}"
+        );
         assert_eq!(case["exact_identical"].as_bool(), Some(false), "{label}");
     }
     let short_case = &cases[9];
@@ -347,14 +376,42 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
         &small_budget,
     );
     assert_eq!(partial_tail["content_score"], json!(1.0));
-    assert_eq!(partial_tail["comparison_coverage_status"].as_str(), Some("PARTIAL"));
-    assert_eq!(partial_tail["fully_examined_content"].as_bool(), Some(false));
-    assert_eq!(partial_tail["coverage_a"]["bytes_examined"].as_u64(), Some(1024 * 1024));
-    assert_eq!(partial_tail["coverage_a"]["bytes_unexamined"].as_u64(), Some(512 * 1024));
-    assert_eq!(partial_tail["coverage_a"]["unexamined_ranges_count"].as_u64(), Some(1));
-    assert_eq!(partial_tail["coverage_a"]["unexamined_ranges"][0]["length"].as_u64(), Some(512 * 1024));
-    assert!(partial_tail["disclosure"].as_str().unwrap().contains("only part"));
-    assert!(partial_tail["summary"].as_str().unwrap().contains("not the full file"));
+    assert_eq!(
+        partial_tail["comparison_coverage_status"].as_str(),
+        Some("PARTIAL")
+    );
+    assert_eq!(
+        partial_tail["fully_examined_content"].as_bool(),
+        Some(false)
+    );
+    assert_eq!(
+        partial_tail["coverage_a"]["bytes_examined"].as_u64(),
+        Some(1024 * 1024)
+    );
+    assert_eq!(
+        partial_tail["coverage_a"]["bytes_unexamined"].as_u64(),
+        Some(512 * 1024)
+    );
+    assert_eq!(
+        partial_tail["coverage_a"]["unexamined_ranges_count"].as_u64(),
+        Some(1)
+    );
+    assert_eq!(
+        partial_tail["coverage_a"]["unexamined_ranges"][0]["length"].as_u64(),
+        Some(512 * 1024)
+    );
+    assert!(
+        partial_tail["disclosure"]
+            .as_str()
+            .unwrap()
+            .contains("only part")
+    );
+    assert!(
+        partial_tail["summary"]
+            .as_str()
+            .unwrap()
+            .contains("not the full file")
+    );
     let full_tail_after_1mib = content_record(
         "full_default_budget_tail_after_1mib",
         "same 1.5 MiB pair under the V0.3.2 default budget (full valid section bytes)",
@@ -363,7 +420,9 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
         &limits,
     );
     write_json(
-        &artifacts.join("content-coverage/tail-modification-tests/partial-budget-no-false-completeness.json"),
+        &artifacts.join(
+            "content-coverage/tail-modification-tests/partial-budget-no-false-completeness.json",
+        ),
         &json!({
             "schema_version": "layertrace.v032.partial-budget-disclosure.v1",
             "baseline_d_regression_condition": {
@@ -392,7 +451,10 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
     assert_eq!(large_cov.bytes_examined, large_cov.bytes_available);
     assert_eq!(large_cov.bytes_available as usize, large_len);
     assert!(large_cov.unexamined_ranges.is_empty());
-    assert_eq!(large_fp.normalized.content_chunks.len(), limits.max_content_chunks);
+    assert_eq!(
+        large_fp.normalized.content_chunks.len(),
+        limits.max_content_chunks
+    );
     assert!(large_fp.normalized.content_truncated);
 
     let mut large_head_data = large_data.clone();
@@ -427,7 +489,10 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
     for case in &large_cases {
         assert_eq!(case["comparison_coverage_status"].as_str(), Some("SAMPLED"));
         assert_eq!(case["fully_examined_content"].as_bool(), Some(false));
-        assert_eq!(case["coverage_a"]["chunk_retention_status"].as_str(), Some("BOTTOM_K_SAMPLED"));
+        assert_eq!(
+            case["coverage_a"]["chunk_retention_status"].as_str(),
+            Some("BOTTOM_K_SAMPLED")
+        );
         assert_eq!(case["coverage_a"]["bytes_unexamined"].as_u64(), Some(0));
         assert_no_false_full_completeness(case["case"].as_str().unwrap(), case);
     }
@@ -466,7 +531,8 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
     let design_b_tail_detected = design_b_windows_base != design_b_windows_tail;
     let mut end_window_edit = base_data.clone();
     flip_range(&mut end_window_edit, base_len - 1024, 32, 0x77);
-    let design_b_end_detected = design_b_windows_base != window_digests(&end_window_edit, 64 * 1024);
+    let design_b_end_detected =
+        design_b_windows_base != window_digests(&end_window_edit, 64 * 1024);
 
     let full_8mib_base = full_chunk_hashes(&large_data);
     let full_8mib_tail = large_tail_data.clone();
@@ -479,10 +545,15 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
     full_8mib_tail_unique.dedup();
     let design_a_8mib_score = jaccard_sets(&full_8mib_base_unique, &full_8mib_tail_unique);
     let design_a_8mib_mem_estimate = full_8mib_base_unique.len() * 40usize;
-    let design_c_8mib_mem_estimate = large_fp.normalized.content_chunks.len() * 40usize + 2048 + 64 * 1024;
+    let design_c_8mib_mem_estimate =
+        large_fp.normalized.content_chunks.len() * 40usize + 2048 + 64 * 1024;
     let large_tail_record = &large_cases[2];
-    let design_c_8mib_detected = large_tail_record["content_score"].as_f64().is_some_and(|v| v < 1.0)
-        || large_tail_record["sampled_score_hides_byte_difference"].as_bool().unwrap_or(false);
+    let design_c_8mib_detected = large_tail_record["content_score"]
+        .as_f64()
+        .is_some_and(|v| v < 1.0)
+        || large_tail_record["sampled_score_hides_byte_difference"]
+            .as_bool()
+            .unwrap_or(false);
 
     let design_a_recall_text = format!(
         "detects every chunk-level change; full chunk Jaccard on 8 MiB tail edit = {}",
@@ -496,62 +567,62 @@ pub fn run_content(artifacts: &Path, scratch: &Path) {
         (large_pe.len() as f64 / (1024.0 * 1024.0)) / (large_fp_ms / 1000.0)
     );
     let design_comparison = json!({
-            "schema_version": "layertrace.v032.content-design-comparison.v1",
-            "designs": {
-                "A_streaming_full_section_chunking": {
-                    "description": "stream whole section, retain every chunk hash (no bounded fingerprint set)",
-                    "recall_sensitivity": design_a_recall_text,
-                    "memory_8mib": {"unique_chunks": full_8mib_base_unique.len(), "estimated_hash_set_bytes": design_a_8mib_mem_estimate, "scales_with": "chunk count / file size (O(bytes))"},
-                    "throughput": "same single CDC pass + hash per chunk",
-                    "determinism": "deterministic for identical bytes and section order",
-                    "insertion_shift_resistance": "CDCs resynchronize locally; most chunks shared",
-                    "large_file_behavior": "coverage FULL but memory grows linearly with file size; for 64 MiB worst case ~65k chunks (~2.6 MB per file at 40 B/hash, more in JSON hex strings)",
-                },
-                "B_deterministic_distributed_sampling": {
-                    "description": "start/middle/end 64 KiB deterministic windows hashed from full section",
-                    "windows_tested": 3,
-                    "window_bytes": 65536,
-                    "tail_edit_at_1200kib_in_1.5mib_detected": design_b_tail_detected,
-                    "near_end_edit_detected": design_b_end_detected,
-                    "memory_bytes": 3 * 32 + 64 * 1024,
-                    "throughput": "reads only 192 KiB of 1.5 MiB (~12.5%)",
-                    "determinism": "deterministic",
-                    "insertion_shift_resistance": "only sampled windows resynchronize; edits between windows are invisible",
-                    "large_file_behavior": "constant memory but deterministic blind spots; a 1200 KiB edit in 1.5 MiB is missed by all three windows",
-                    "verdict": "rejected: sensitivity blind spots reproduce the false-completeness problem",
-                },
-                "C_hybrid_streaming_bounded_fingerprints": {
-                    "chosen": true,
-                    "description": "stream all valid section bytes in 64 KiB blocks through Gear CDC; retain deterministic bottom-k 4096 chunk hashes + per-section examined-byte digest + explicit coverage status/unexamined ranges",
-                    "streaming_block_bytes": 64 * 1024,
-                    "chunk_hash_retained": fp_base.normalized.content_chunks.len(),
-                    "cdc_matches_single_slice_reference": c_chunks_match_slice,
-                    "tail_edit_at_1200kib_1_5mib_full": {
-                        "coverage_status": "FULL",
-                        "content_score": full_tail_after_1mib["content_score"],
-                    },
-                    "large_8mib_tail_detected": design_c_8mib_detected,
-                    "memory_8mib": {"retained_chunks": large_fp.normalized.content_chunks.len(), "estimated_working_bytes": design_c_8mib_mem_estimate, "scales_with": "max_content_chunks (bounded), not total bytes; parser buffer still holds the file up to max_file_size"},
-                    "throughput": {"8mib_fingerprint_ms": large_fp_ms, "mib_per_s": (large_pe.len() as f64 / (1024.0 * 1024.0)) / (large_fp_ms / 1000.0)},
-                    "determinism": "repeat fingerprint equal; cursor/snapshot deterministic",
-                    "insertion_shift_resistance": "Gear CDC resynchronizes; insertion/deletion cases below keep partial chunk overlap",
-                    "large_file_behavior": "all bytes examined up to explicit max_content_bytes_per_file; chunk set SAMPLED above 4096 unique hashes; byte-digest mismatch flag prevents 1.0 from being read as full identity",
-                    "verdict": "chosen: simplest design that keeps full-byte coverage, bounded chunk memory and no false 1.0 completeness",
-                },
+        "schema_version": "layertrace.v032.content-design-comparison.v1",
+        "designs": {
+            "A_streaming_full_section_chunking": {
+                "description": "stream whole section, retain every chunk hash (no bounded fingerprint set)",
+                "recall_sensitivity": design_a_recall_text,
+                "memory_8mib": {"unique_chunks": full_8mib_base_unique.len(), "estimated_hash_set_bytes": design_a_8mib_mem_estimate, "scales_with": "chunk count / file size (O(bytes))"},
+                "throughput": "same single CDC pass + hash per chunk",
+                "determinism": "deterministic for identical bytes and section order",
+                "insertion_shift_resistance": "CDCs resynchronize locally; most chunks shared",
+                "large_file_behavior": "coverage FULL but memory grows linearly with file size; for 64 MiB worst case ~65k chunks (~2.6 MB per file at 40 B/hash, more in JSON hex strings)",
             },
-            "selection_rationale": "Design C is the only tested design that combines full-byte coverage (no distributed blind spots), bounded memory independent of file size for chunk fingerprints, determinism and an explicit byte-difference guard for sampled 1.0 scores. Runtime binary parsing remains bounded by max_file_size; content processing itself is a 64 KiB block stream with O(max_content_chunks) retained state.",
-            "tail_edit_offset_1200kib_task": {
-                "design_a_detected": design_a_8mib_score.is_some(),
-                "design_b_detected": design_b_tail_detected,
-                "design_c_detected_with_full_api": partial_tail["comparison_coverage_status"] != "FULL"
-                    || full_tail_after_1mib["content_score"].as_f64().is_some_and(|v| v < 1.0),
+            "B_deterministic_distributed_sampling": {
+                "description": "start/middle/end 64 KiB deterministic windows hashed from full section",
+                "windows_tested": 3,
+                "window_bytes": 65536,
+                "tail_edit_at_1200kib_in_1.5mib_detected": design_b_tail_detected,
+                "near_end_edit_detected": design_b_end_detected,
+                "memory_bytes": 3 * 32 + 64 * 1024,
+                "throughput": "reads only 192 KiB of 1.5 MiB (~12.5%)",
+                "determinism": "deterministic",
+                "insertion_shift_resistance": "only sampled windows resynchronize; edits between windows are invisible",
+                "large_file_behavior": "constant memory but deterministic blind spots; a 1200 KiB edit in 1.5 MiB is missed by all three windows",
+                "verdict": "rejected: sensitivity blind spots reproduce the false-completeness problem",
             },
-            "insertion_deletion_resync_scores": {
-                "insert_512_mid_content_score": cases[6]["content_score"],
-                "delete_256_mid_content_score": cases[7]["content_score"],
-                "edit_first_1kib_content_score": cases[0]["content_score"],
+            "C_hybrid_streaming_bounded_fingerprints": {
+                "chosen": true,
+                "description": "stream all valid section bytes in 64 KiB blocks through Gear CDC; retain deterministic bottom-k 4096 chunk hashes + per-section examined-byte digest + explicit coverage status/unexamined ranges",
+                "streaming_block_bytes": 64 * 1024,
+                "chunk_hash_retained": fp_base.normalized.content_chunks.len(),
+                "cdc_matches_single_slice_reference": c_chunks_match_slice,
+                "tail_edit_at_1200kib_1_5mib_full": {
+                    "coverage_status": "FULL",
+                    "content_score": full_tail_after_1mib["content_score"],
+                },
+                "large_8mib_tail_detected": design_c_8mib_detected,
+                "memory_8mib": {"retained_chunks": large_fp.normalized.content_chunks.len(), "estimated_working_bytes": design_c_8mib_mem_estimate, "scales_with": "max_content_chunks (bounded), not total bytes; parser buffer still holds the file up to max_file_size"},
+                "throughput": {"8mib_fingerprint_ms": large_fp_ms, "mib_per_s": (large_pe.len() as f64 / (1024.0 * 1024.0)) / (large_fp_ms / 1000.0)},
+                "determinism": "repeat fingerprint equal; cursor/snapshot deterministic",
+                "insertion_shift_resistance": "Gear CDC resynchronizes; insertion/deletion cases below keep partial chunk overlap",
+                "large_file_behavior": "all bytes examined up to explicit max_content_bytes_per_file; chunk set SAMPLED above 4096 unique hashes; byte-digest mismatch flag prevents 1.0 from being read as full identity",
+                "verdict": "chosen: simplest design that keeps full-byte coverage, bounded chunk memory and no false 1.0 completeness",
             },
-        });
+        },
+        "selection_rationale": "Design C is the only tested design that combines full-byte coverage (no distributed blind spots), bounded memory independent of file size for chunk fingerprints, determinism and an explicit byte-difference guard for sampled 1.0 scores. Runtime binary parsing remains bounded by max_file_size; content processing itself is a 64 KiB block stream with O(max_content_chunks) retained state.",
+        "tail_edit_offset_1200kib_task": {
+            "design_a_detected": design_a_8mib_score.is_some(),
+            "design_b_detected": design_b_tail_detected,
+            "design_c_detected_with_full_api": partial_tail["comparison_coverage_status"] != "FULL"
+                || full_tail_after_1mib["content_score"].as_f64().is_some_and(|v| v < 1.0),
+        },
+        "insertion_deletion_resync_scores": {
+            "insert_512_mid_content_score": cases[6]["content_score"],
+            "delete_256_mid_content_score": cases[7]["content_score"],
+            "edit_first_1kib_content_score": cases[0]["content_score"],
+        },
+    });
     write_json(
         &artifacts.join("content-coverage/streaming-tests/design-comparison.json"),
         &design_comparison,

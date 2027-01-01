@@ -28,7 +28,10 @@ fn build_corpus_directory(root: &Path, reverse_creation: bool) {
         ("f-macho.macho", macho_baseline(3)),
         ("x-random.bin", random_bytes()),
         ("y-corrupt.exe", corrupt_pe_truncated()),
-        ("z-notes.txt", b"plain text note, not an executable".to_vec()),
+        (
+            "z-notes.txt",
+            b"plain text note, not an executable".to_vec(),
+        ),
     ];
     let mut order: Vec<usize> = (0..files.len()).collect();
     if reverse_creation {
@@ -65,25 +68,38 @@ fn corpus_search_indexes_filters_ranks_and_explains() {
     assert_eq!(result.entries.len(), 6);
     assert_eq!(result.skipped_count, 3);
     assert_eq!(result.skipped_sample.len(), 3);
-    assert!(result
-        .skipped_sample
+    assert!(
+        result
+            .skipped_sample
+            .iter()
+            .any(|entry| entry.path == "x-random.bin" && entry.reason == "UNSUPPORTED_FORMAT")
+    );
+    assert!(
+        result
+            .skipped_sample
+            .iter()
+            .any(|entry| entry.path == "y-corrupt.exe" && entry.reason == "MALFORMED_BINARY")
+    );
+    assert!(
+        result
+            .skipped_sample
+            .iter()
+            .any(|entry| entry.path == "z-notes.txt" && entry.reason == "UNSUPPORTED_FORMAT")
+    );
+    let entry_paths: Vec<&str> = result
+        .entries
         .iter()
-        .any(|entry| entry.path == "x-random.bin" && entry.reason == "UNSUPPORTED_FORMAT"));
-    assert!(result
-        .skipped_sample
-        .iter()
-        .any(|entry| entry.path == "y-corrupt.exe" && entry.reason == "MALFORMED_BINARY"));
-    assert!(result
-        .skipped_sample
-        .iter()
-        .any(|entry| entry.path == "z-notes.txt" && entry.reason == "UNSUPPORTED_FORMAT"));
-    let entry_paths: Vec<&str> = result.entries.iter().map(|entry| entry.path.as_str()).collect();
+        .map(|entry| entry.path.as_str())
+        .collect();
     let mut sorted_paths = entry_paths.clone();
     sorted_paths.sort();
     assert_eq!(entry_paths, sorted_paths);
-    assert!(result.entries.iter().all(|entry| entry.format == "PE"
-        || entry.format == "ELF"
-        || entry.format == "MACH_O"));
+    assert!(
+        result
+            .entries
+            .iter()
+            .all(|entry| entry.format == "PE" || entry.format == "ELF" || entry.format == "MACH_O")
+    );
     assert!(!result.pairs_truncated);
     assert_eq!(result.pairs_evaluated, result.candidate_pairs);
     assert!(result.candidate_pairs >= 1);
@@ -99,15 +115,21 @@ fn corpus_search_indexes_filters_ranks_and_explains() {
     assert_eq!(top.artifact_b.path, "b-metadata.exe");
     assert!(!top.exact_identity.identical);
     assert_eq!(top.overall_score, Some(1.0));
-    assert!(top
-        .raw_field_differences
-        .iter()
-        .any(|field| field == "raw.file_metadata.pe_timestamp"));
-    assert_eq!(result.matches[1].comparison.overall_score, result.matches[2].comparison.overall_score);
-    assert!(result
-        .matches
-        .iter()
-        .all(|matched| matched.comparison.overall_score.unwrap_or(0.0) >= result.min_score));
+    assert!(
+        top.raw_field_differences
+            .iter()
+            .any(|field| field == "raw.file_metadata.pe_timestamp")
+    );
+    assert_eq!(
+        result.matches[1].comparison.overall_score,
+        result.matches[2].comparison.overall_score
+    );
+    assert!(
+        result
+            .matches
+            .iter()
+            .all(|matched| matched.comparison.overall_score.unwrap_or(0.0) >= result.min_score)
+    );
 
     // Threshold and result limit.
     let strict = search_corpus(&corpus, &limits(), 0.999, Some(10)).expect("strict search");
@@ -164,10 +186,16 @@ fn corpus_is_order_independent_and_deterministic() {
     let third = search_corpus(&first_dir, &limits(), 0.5, Some(10)).expect("repeat");
     assert_eq!(first, third);
 
-    let first_graph = build_corpus_graph(&first, &layertrace_investigation_graph::GraphLimits::default())
-        .expect("first graph");
-    let second_graph = build_corpus_graph(&second, &layertrace_investigation_graph::GraphLimits::default())
-        .expect("second graph");
+    let first_graph = build_corpus_graph(
+        &first,
+        &layertrace_investigation_graph::GraphLimits::default(),
+    )
+    .expect("first graph");
+    let second_graph = build_corpus_graph(
+        &second,
+        &layertrace_investigation_graph::GraphLimits::default(),
+    )
+    .expect("second graph");
     assert_eq!(first_graph, second_graph);
     assert_eq!(first_graph.graph_id, second_graph.graph_id);
 }
@@ -184,8 +212,8 @@ fn corpus_respects_file_total_pair_result_and_timeout_limits() {
 
     let mut max_files = SimilarityLimits::default();
     max_files.max_files = 2;
-    let error = search_corpus(&corpus, &max_files, 0.0, Some(10))
-        .expect_err("max_files must be enforced");
+    let error =
+        search_corpus(&corpus, &max_files, 0.0, Some(10)).expect_err("max_files must be enforced");
     assert!(matches!(error, SimilarityError::LimitExceeded { .. }));
     assert_eq!(error.code(), "LIMIT_EXCEEDED");
 
@@ -214,9 +242,12 @@ fn corpus_respects_file_total_pair_result_and_timeout_limits() {
 
     let mut tiny_timeout = SimilarityLimits::default();
     tiny_timeout.timeout_ms = 1;
-    let error = search_corpus(&corpus, &tiny_timeout, 0.0, Some(10))
-        .expect_err("timeout must be enforced");
-    assert!(matches!(error, SimilarityError::Timeout { .. }), "{error:?}");
+    let error =
+        search_corpus(&corpus, &tiny_timeout, 0.0, Some(10)).expect_err("timeout must be enforced");
+    assert!(
+        matches!(error, SimilarityError::Timeout { .. }),
+        "{error:?}"
+    );
     assert_eq!(error.code(), "TIMEOUT");
 }
 
@@ -230,15 +261,15 @@ fn corpus_rejects_invalid_inputs_cleanly() {
     let missing = workspace.path().join("missing");
     let error = search_corpus(&missing, &limits(), 0.5, Some(10)).expect_err("missing dir");
     assert!(matches!(error, SimilarityError::Io { .. }));
-    let error = search_corpus(workspace.path(), &limits(), f64::NAN, Some(10))
-        .expect_err("nan threshold");
+    let error =
+        search_corpus(workspace.path(), &limits(), f64::NAN, Some(10)).expect_err("nan threshold");
     assert!(matches!(error, SimilarityError::InvalidResult(_)));
 
     // Empty directory returns an empty, valid result.
     let empty = workspace.path().join("empty");
     fs::create_dir_all(&empty).expect("empty dir");
-    let result: CorpusSearchResult = search_corpus(&empty, &limits(), 0.5, Some(10))
-        .expect("empty corpus");
+    let result: CorpusSearchResult =
+        search_corpus(&empty, &limits(), 0.5, Some(10)).expect("empty corpus");
     validate_corpus_result(&result).expect("empty valid");
     assert!(result.entries.is_empty());
     assert!(result.matches.is_empty());
@@ -257,10 +288,12 @@ fn corpus_skips_oversized_files_and_walk_depth_errors() {
     let result = search_corpus(&corpus, &limits, 0.0, Some(10)).expect("search with skip");
     assert_eq!(result.entries.len(), 1);
     assert_eq!(result.skipped_count, 1);
-    assert!(result
-        .skipped_sample
-        .iter()
-        .any(|entry| entry.path == "large.exe" && entry.reason == "FILE_TOO_LARGE"));
+    assert!(
+        result
+            .skipped_sample
+            .iter()
+            .any(|entry| entry.path == "large.exe" && entry.reason == "FILE_TOO_LARGE")
+    );
 
     let nested = workspace.path().join("nested");
     fs::create_dir_all(nested.join("a/b/c")).expect("nested dirs");

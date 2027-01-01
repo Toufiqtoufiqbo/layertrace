@@ -11,8 +11,8 @@
 use std::collections::BTreeSet;
 use std::fs;
 
-use layertrace_similarity::synthetic::{SyntheticPeSpec, build_pe};
 use layertrace_similarity::similarity::feature_tokens;
+use layertrace_similarity::synthetic::{SyntheticPeSpec, build_pe};
 use layertrace_similarity::{
     SimilarityLimits, compare_fingerprints, fingerprint_bytes, search_corpus,
     select_candidate_pairs, validate_comparison, validate_corpus_result,
@@ -36,8 +36,14 @@ fn zero_section_pe_pair_has_fallback_candidate_tokens_and_is_found() {
     let right = fingerprint_bytes(&right_bytes, "zero-b.exe", &limits).expect("right fp");
     let left_tokens = feature_tokens(&left.normalized).candidate_tokens();
     let right_tokens = feature_tokens(&right.normalized).candidate_tokens();
-    assert!(!left_tokens.is_empty(), "empty-surface fallback must add tokens");
-    assert!(!right_tokens.is_empty(), "empty-surface fallback must add tokens");
+    assert!(
+        !left_tokens.is_empty(),
+        "empty-surface fallback must add tokens"
+    );
+    assert!(
+        !right_tokens.is_empty(),
+        "empty-surface fallback must add tokens"
+    );
     assert!(
         left_tokens.intersection(&right_tokens).next().is_some(),
         "two zero-section binaries must share at least one candidate token"
@@ -54,7 +60,10 @@ fn zero_section_pe_pair_has_fallback_candidate_tokens_and_is_found() {
     let result = search_corpus(workspace.path(), &limits, 0.5, Some(10)).expect("search");
     validate_corpus_result(&result).expect("result validates");
     assert_eq!(result.entries.len(), 2);
-    assert_eq!(result.candidate_pairs, 1, "zero-section pair must be a candidate");
+    assert_eq!(
+        result.candidate_pairs, 1,
+        "zero-section pair must be a candidate"
+    );
     assert_eq!(result.pairs_evaluated, 1);
     assert_eq!(result.total_matches, 1);
     assert_eq!(result.matches.len(), 1);
@@ -87,7 +96,10 @@ fn select_candidate_pairs_is_same_format_deterministic_and_bounded() {
     // sharing .text are excluded.
     let expected: Vec<(usize, usize)> = vec![(0, 1), (0, 4), (2, 3)];
     assert_eq!(full, expected);
-    assert!(full.iter().all(|(i, j)| i < j && formats[*i] == formats[*j]));
+    assert!(
+        full.iter()
+            .all(|(i, j)| i < j && formats[*i] == formats[*j])
+    );
 
     let repeat = select_candidate_pairs(&formats, &tokens, 100);
     assert_eq!(repeat, (full.clone(), false));

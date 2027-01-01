@@ -5,7 +5,7 @@
 //! normalized forms can be compared and the reason for every change is
 //! reconstructible.
 
-use crate::fingerprint::{NormalizedFingerprint, NormalizationRecord};
+use crate::fingerprint::{NormalizationRecord, NormalizedFingerprint};
 
 /// Version of the documented normalization rules. Bump this whenever any
 /// `normalize_*` rule changes so snapshot/query bindings cannot silently reuse
@@ -203,7 +203,10 @@ pub fn normalization_records() -> Vec<NormalizationRecord> {
 /// and raw-only metadata are not part of the normalized form.
 pub fn normalized_digest(normalized: &NormalizedFingerprint) -> Result<String, serde_json::Error> {
     let bytes = serde_json::to_vec(normalized)?;
-    Ok(domain_digest("layertrace.similarity.fingerprint.normalized.v1", &bytes))
+    Ok(domain_digest(
+        "layertrace.similarity.fingerprint.normalized.v1",
+        &bytes,
+    ))
 }
 
 /// SHA-256 over a domain tag plus bytes, lowercase hex.

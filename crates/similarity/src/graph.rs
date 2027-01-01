@@ -177,11 +177,11 @@ fn fingerprint_finding_fact(
         "architecture".to_string(),
         bounded(&identity.architecture, 128),
     );
-    metadata.insert("machine_type".to_string(), identity.machine_type.to_string());
     metadata.insert(
-        "endianness".to_string(),
-        bounded(&identity.endianness, 32),
+        "machine_type".to_string(),
+        identity.machine_type.to_string(),
     );
+    metadata.insert("endianness".to_string(), bounded(&identity.endianness, 32));
     metadata.insert("bits".to_string(), identity.bits.to_string());
     metadata.insert("size_bytes".to_string(), identity.size_bytes.to_string());
     metadata.insert(
@@ -196,7 +196,10 @@ fn fingerprint_finding_fact(
         "imported_function_count".to_string(),
         identity.imported_function_count.to_string(),
     );
-    metadata.insert("export_count".to_string(), identity.export_count.to_string());
+    metadata.insert(
+        "export_count".to_string(),
+        identity.export_count.to_string(),
+    );
     metadata.insert(
         "content_chunk_count".to_string(),
         identity.content_chunk_count.to_string(),
@@ -208,10 +211,7 @@ fn fingerprint_finding_fact(
             .unwrap_or_else(|| "LEGACY_V1_UNSPECIFIED".to_string()),
     );
     if let Some(coverage) = coverage {
-        metadata.insert(
-            "content_coverage_scope".to_string(),
-            coverage.scope.clone(),
-        );
+        metadata.insert("content_coverage_scope".to_string(), coverage.scope.clone());
         metadata.insert(
             "content_bytes_available".to_string(),
             coverage.bytes_available.to_string(),
@@ -233,7 +233,10 @@ fn fingerprint_finding_fact(
             coverage.fully_examined().to_string(),
         );
     } else {
-        metadata.insert("content_fully_examined".to_string(), "legacy_v1_unspecified".to_string());
+        metadata.insert(
+            "content_fully_examined".to_string(),
+            "legacy_v1_unspecified".to_string(),
+        );
     }
     SimilarityFindingFact {
         artifact_sha256: identity.sha256.clone(),
@@ -254,7 +257,10 @@ fn comparison_finding_fact(
     corpus: Option<&CorpusSearchEnvelope>,
 ) -> SimilarityFindingFact {
     let mut metadata = BTreeMap::new();
-    metadata.insert("comparison_id".to_string(), comparison.comparison_id.clone());
+    metadata.insert(
+        "comparison_id".to_string(),
+        comparison.comparison_id.clone(),
+    );
     metadata.insert("role".to_string(), role.to_string());
     metadata.insert(
         "artifact_primary_sha256".to_string(),
@@ -344,12 +350,12 @@ fn comparison_finding_fact(
         );
     }
     if let Some(search) = corpus {
-        metadata.insert(
-            "corpus_snapshot_id".to_string(),
-            search.snapshot_id.clone(),
-        );
+        metadata.insert("corpus_snapshot_id".to_string(), search.snapshot_id.clone());
         metadata.insert("corpus_query_id".to_string(), search.query_id.clone());
-        metadata.insert("corpus_search_mode".to_string(), search.mode.as_str().to_string());
+        metadata.insert(
+            "corpus_search_mode".to_string(),
+            search.mode.as_str().to_string(),
+        );
         metadata.insert(
             "corpus_search_status".to_string(),
             search.search_status.clone(),
@@ -396,12 +402,14 @@ fn coverage_for_identity<'a>(
     let coverage = comparison.content_coverage.as_ref()?;
     if comparison.artifact_a.sha256 == identity.sha256
         && comparison.artifact_a.path == identity.path
-        && comparison.artifact_a.normalized_fingerprint_sha256 == identity.normalized_fingerprint_sha256
+        && comparison.artifact_a.normalized_fingerprint_sha256
+            == identity.normalized_fingerprint_sha256
     {
         coverage.a.as_ref()
     } else if comparison.artifact_b.sha256 == identity.sha256
         && comparison.artifact_b.path == identity.path
-        && comparison.artifact_b.normalized_fingerprint_sha256 == identity.normalized_fingerprint_sha256
+        && comparison.artifact_b.normalized_fingerprint_sha256
+            == identity.normalized_fingerprint_sha256
     {
         coverage.b.as_ref()
     } else {

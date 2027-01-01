@@ -9,15 +9,13 @@ use serde::{Deserialize, Deserializer, Serialize};
 
 use crate::condition::{Condition, ExpectedValue, Predicate, PredicateOperator};
 use crate::dto::{
-    deserialize_bounded_string, BoundedString, BoundedVec, MAX_DTO_COLLECTION_ITEMS,
-    MAX_DTO_RULE_ID_BYTES, MAX_DTO_STRING_BYTES,
+    BoundedString, BoundedVec, MAX_DTO_COLLECTION_ITEMS, MAX_DTO_RULE_ID_BYTES,
+    MAX_DTO_STRING_BYTES, deserialize_bounded_string,
 };
-use crate::error::{
-    DetectionError, RuleValidationCode, RuleValidationIssue, RuleValidationReport,
-};
+use crate::error::{DetectionError, RuleValidationCode, RuleValidationIssue, RuleValidationReport};
 use crate::feature::{
-    is_supported_feature_model_version, FeatureCatalog, FeatureKey, FeatureSpec, FeatureValue,
-    FeatureValueType,
+    FeatureCatalog, FeatureKey, FeatureSpec, FeatureValue, FeatureValueType,
+    is_supported_feature_model_version,
 };
 use crate::limits::DetectionLimits;
 use crate::{
@@ -41,10 +39,9 @@ impl<'de> Deserialize<'de> for RuleId {
     where
         D: Deserializer<'de>,
     {
-        Ok(Self(deserialize_bounded_string::<
-            D,
-            MAX_DTO_RULE_ID_BYTES,
-        >(deserializer)?))
+        Ok(Self(
+            deserialize_bounded_string::<D, MAX_DTO_RULE_ID_BYTES>(deserializer)?,
+        ))
     }
 }
 
@@ -303,10 +300,7 @@ impl RuleCompatibility {
     }
 
     pub fn current() -> Self {
-        Self::new(
-            DETECTION_ENGINE_VERSION,
-            DETECTION_FEATURE_MODEL_VERSION,
-        )
+        Self::new(DETECTION_ENGINE_VERSION, DETECTION_FEATURE_MODEL_VERSION)
     }
 
     pub fn min_engine_version(&self) -> &str {
@@ -541,13 +535,7 @@ impl RuleRegistry {
             effective_limits.max_diagnostics(),
             effective_limits.max_diagnostic_bytes(),
         );
-        validate_rule_set_internal(
-            &rules,
-            &catalog,
-            &effective_limits,
-            &mut collector,
-            false,
-        );
+        validate_rule_set_internal(&rules, &catalog, &effective_limits, &mut collector, false);
         let report = collector.finish();
         if !report.is_valid() {
             return Err(DetectionError::RuleValidation(report));
@@ -561,7 +549,11 @@ impl RuleRegistry {
                     .to_string(),
             ));
         }
-        if rules.iter().map(|rule| rule.rule_id().as_str()).ne(APPROVED_RULE_IDS) {
+        if rules
+            .iter()
+            .map(|rule| rule.rule_id().as_str())
+            .ne(APPROVED_RULE_IDS)
+        {
             return Err(DetectionError::OfficialRuleSetIntegrity(
                 "built-in rule IDs do not match frozen APPROVED_RULE_IDS".to_string(),
             ));
@@ -597,13 +589,7 @@ impl RuleRegistry {
             effective_limits.max_diagnostics(),
             effective_limits.max_diagnostic_bytes(),
         );
-        validate_rule_set_internal(
-            &rules,
-            catalog,
-            &effective_limits,
-            &mut collector,
-            true,
-        );
+        validate_rule_set_internal(&rules, catalog, &effective_limits, &mut collector, true);
         let report = collector.finish();
         if !report.is_valid() {
             return Err(DetectionError::RuleValidation(report));
@@ -678,7 +664,8 @@ pub(crate) fn rule_id_has_valid_syntax(rule_id: &str) -> bool {
 /// True when `rule_id` has valid syntax and its category token matches
 /// `category`.
 pub(crate) fn rule_id_matches_category(rule_id: &str, category: RuleCategory) -> bool {
-    parse_rule_id(rule_id).is_some_and(|(token, _)| RuleCategory::from_token(token) == Some(category))
+    parse_rule_id(rule_id)
+        .is_some_and(|(token, _)| RuleCategory::from_token(token) == Some(category))
 }
 
 /// True when provenance/version pair identifies a valid rule-set identity:
@@ -758,7 +745,9 @@ impl ValidationCollector {
         let field_path = truncate_utf8(field_path, MAX_DIAGNOSTIC_FIELD_BYTES);
         let message = truncate_utf8(&message, MAX_DIAGNOSTIC_MESSAGE_BYTES);
         let rule_id = rule_id.map(|id| truncate_utf8(id, MAX_DIAGNOSTIC_FIELD_BYTES));
-        let cost = rule_id.as_ref().map_or(0, String::len)
+        let cost = rule_id
+            .as_ref()
+            .map_or(0, String::len)
             .saturating_add(field_path.len())
             .saturating_add(message.len())
             .saturating_add(32);
@@ -882,13 +871,7 @@ fn validate_rule_set_internal(
                 }
             }
         }
-        validate_rule_spec_internal(
-            &rules[index],
-            catalog,
-            limits,
-            collector,
-            custom_context,
-        );
+        validate_rule_spec_internal(&rules[index], catalog, limits, collector, custom_context);
         if collector.truncated {
             return;
         }
@@ -1092,7 +1075,10 @@ fn validate_rule_spec_internal(
                 rule,
                 RuleValidationCode::UnknownFeature,
                 &format!("required_features[{index}]"),
-                format!("feature '{}' is not in the frozen MVP catalog", key.as_str()),
+                format!(
+                    "feature '{}' is not in the frozen MVP catalog",
+                    key.as_str()
+                ),
             ),
             Some(spec) => {
                 for (format_index, format) in rule.supported_formats().iter().enumerate() {
@@ -1116,8 +1102,7 @@ fn validate_rule_spec_internal(
         }
     }
 
-    let condition_within_limits =
-        check_condition_limits(rule.condition(), rule, limits, collector);
+    let condition_within_limits = check_condition_limits(rule.condition(), rule, limits, collector);
     if condition_within_limits && !collector.truncated {
         if validate_condition_structure_bounded(rule, catalog, limits, collector) {
             detect_direct_contradictions(rule, collector);
@@ -1170,9 +1155,7 @@ fn validate_rule_spec_internal(
         );
     }
     if rule.compatibility().min_feature_model_version() != DETECTION_FEATURE_MODEL_VERSION
-        || !is_supported_feature_model_version(
-            rule.compatibility().min_feature_model_version(),
-        )
+        || !is_supported_feature_model_version(rule.compatibility().min_feature_model_version())
     {
         collector.add_rule(
             rule,
@@ -1210,12 +1193,7 @@ fn validate_text_field(
     max_bytes: usize,
 ) {
     if value.trim().is_empty() {
-        collector.add_rule(
-            rule,
-            empty_code,
-            field,
-            empty_message.to_string(),
-        );
+        collector.add_rule(rule, empty_code, field, empty_message.to_string());
     } else if value.len() > max_bytes {
         collector.add_rule(
             rule,
@@ -1421,8 +1399,7 @@ fn validate_condition_structure_bounded(
                             collector.mark_truncated();
                             return false;
                         };
-                        total_payload_bytes =
-                            total_payload_bytes.saturating_add(operand_bytes);
+                        total_payload_bytes = total_payload_bytes.saturating_add(operand_bytes);
                         if total_payload_bytes > limits.max_payload_bytes() {
                             collector.add_rule(
                                 rule,
@@ -1636,12 +1613,8 @@ fn validate_predicate_typed(
     validate_predicate(predicate, spec, path, &mut issue);
 }
 
-fn validate_predicate<F>(
-    predicate: &Predicate,
-    spec: &FeatureSpec,
-    path: &str,
-    issue: &mut F,
-) where
+fn validate_predicate<F>(predicate: &Predicate, spec: &FeatureSpec, path: &str, issue: &mut F)
+where
     F: FnMut(RuleValidationCode, &str, String),
 {
     let operator = predicate.operator();
@@ -1666,7 +1639,9 @@ fn validate_predicate<F>(
         }
         PredicateOperator::Eq => match expected {
             ExpectedValue::Scalar(value) => {
-                if value.value_type() != spec.value_type() || spec.value_type() == FeatureValueType::StringSet {
+                if value.value_type() != spec.value_type()
+                    || spec.value_type() == FeatureValueType::StringSet
+                {
                     type_mismatch(
                         issue,
                         format!(
@@ -1680,7 +1655,10 @@ fn validate_predicate<F>(
                     issue(
                         RuleValidationCode::InvalidExpectedValue,
                         &format!("{path}.expected"),
-                        format!("enum value is not allowed for feature '{}'", spec.key().as_str()),
+                        format!(
+                            "enum value is not allowed for feature '{}'",
+                            spec.key().as_str()
+                        ),
                     );
                 }
             }
@@ -1695,7 +1673,10 @@ fn validate_predicate<F>(
         | PredicateOperator::Gt
         | PredicateOperator::Ge => match expected {
             ExpectedValue::Scalar(value)
-                if matches!(spec.value_type(), FeatureValueType::UInt | FeatureValueType::Int) =>
+                if matches!(
+                    spec.value_type(),
+                    FeatureValueType::UInt | FeatureValueType::Int
+                ) =>
             {
                 if value.value_type() != spec.value_type() {
                     type_mismatch(
@@ -1718,7 +1699,10 @@ fn validate_predicate<F>(
         },
         PredicateOperator::BetweenInclusive => match expected {
             ExpectedValue::Range { min, max }
-                if matches!(spec.value_type(), FeatureValueType::UInt | FeatureValueType::Int) =>
+                if matches!(
+                    spec.value_type(),
+                    FeatureValueType::UInt | FeatureValueType::Int
+                ) =>
             {
                 if min.value_type() != spec.value_type() || max.value_type() != spec.value_type() {
                     type_mismatch(
@@ -1773,7 +1757,10 @@ fn validate_predicate<F>(
                         issue(
                             RuleValidationCode::InvalidExpectedValue,
                             &format!("{path}.expected"),
-                            format!("enum value is not allowed for feature '{}'", spec.key().as_str()),
+                            format!(
+                                "enum value is not allowed for feature '{}'",
+                                spec.key().as_str()
+                            ),
                         );
                     }
                     if values[..index].contains(value) {
@@ -2035,9 +2022,7 @@ fn rule_integrity_0001() -> RuleSpec {
             Condition::predicate(predicate(
                 "binary.parser_diagnostic_codes",
                 PredicateOperator::SetContains,
-                ExpectedValue::scalar(FeatureValue::String(
-                    "PE_SECTION_OUT_OF_BOUNDS".to_string(),
-                )),
+                ExpectedValue::scalar(FeatureValue::String("PE_SECTION_OUT_OF_BOUNDS".to_string())),
             )),
         ]),
         Condition::all(vec![
@@ -2062,7 +2047,10 @@ fn rule_integrity_0001() -> RuleSpec {
         "Existing PE/ELF parser emitted a stable out-of-bounds diagnostic for a declared section raw range. This is a structural observation of malformed/truncated/inconsistent declared range; it is not a malware verdict.",
         RuleCategory::FormatIntegrity,
         vec![BinaryFormat::Pe, BinaryFormat::Elf],
-        vec![key("artifact.format"), key("binary.parser_diagnostic_codes")],
+        vec![
+            key("artifact.format"),
+            key("binary.parser_diagnostic_codes"),
+        ],
         condition,
         Severity::Info,
         FindingClass::StructuralObservation,

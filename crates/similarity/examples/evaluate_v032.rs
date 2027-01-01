@@ -11,17 +11,17 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-#[path = "evaluate_v032/core_eval.rs"]
-mod core_eval;
-#[path = "evaluate_v032/content_eval.rs"]
-mod content_eval;
 #[path = "evaluate_v032/aux_eval.rs"]
 mod aux_eval;
+#[path = "evaluate_v032/content_eval.rs"]
+mod content_eval;
+#[path = "evaluate_v032/core_eval.rs"]
+mod core_eval;
 
+use layertrace_similarity::similarity::feature_tokens;
 use layertrace_similarity::synthetic::{
     SyntheticPeSection, SyntheticPeSpec, build_pe, pseudo_random_bytes,
 };
-use layertrace_similarity::similarity::feature_tokens;
 use layertrace_similarity::{
     Fingerprint, PairwiseComparison, SimilarityLimits, compare_fingerprints, fingerprint_bytes,
     fingerprint_file, search_corpus, select_candidate_pairs, validate_comparison,
@@ -209,13 +209,18 @@ fn comparison_brief(comparison: &PairwiseComparison) -> Value {
 fn baseline_fixture(artifacts_v030: &Path, output: &Path) {
     let limits = SimilarityLimits::default();
     let fixtures_dir = artifacts_v030.join("fingerprint-fixtures");
-    let manifest_text = fs::read_to_string(artifacts_v030.join("corpus-manifests/fixture-manifest.json"))
-        .expect("read fixture manifest");
+    let manifest_text =
+        fs::read_to_string(artifacts_v030.join("corpus-manifests/fixture-manifest.json"))
+            .expect("read fixture manifest");
     let manifest_value: Value = serde_json::from_str(manifest_text.trim_start_matches('\u{feff}'))
         .expect("parse fixture manifest");
     let names: Vec<String> = manifest_value
         .as_array()
-        .map(|arr| arr.iter().filter_map(|e| e["name"].as_str().map(str::to_string)).collect())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|e| e["name"].as_str().map(str::to_string))
+                .collect()
+        })
         .unwrap_or_default();
     let mut supported: Vec<(String, Fingerprint)> = Vec::new();
     let mut excluded: Vec<(String, String)> = Vec::new();
@@ -226,7 +231,10 @@ fn baseline_fixture(artifacts_v030: &Path, output: &Path) {
         }
     }
     supported.sort_by(|a, b| a.0.cmp(&b.0));
-    let formats: Vec<String> = supported.iter().map(|(_, fp)| fp.parser.format.clone()).collect();
+    let formats: Vec<String> = supported
+        .iter()
+        .map(|(_, fp)| fp.parser.format.clone())
+        .collect();
     let tokens: Vec<BTreeSet<String>> = supported
         .iter()
         .map(|(_, fp)| feature_tokens(&fp.normalized).candidate_tokens())
@@ -360,19 +368,35 @@ fn baseline_real(manifest: &Path, corpus_root: &Path, output: &Path) {
         a.sample
             .storage_relative_path
             .trim_start_matches("samples/")
-            .cmp(b.sample.storage_relative_path.trim_start_matches("samples/"))
+            .cmp(
+                b.sample
+                    .storage_relative_path
+                    .trim_start_matches("samples/"),
+            )
     });
     let rel_paths: Vec<String> = ordered
         .iter()
-        .map(|d| d.sample.storage_relative_path.trim_start_matches("samples/").to_string())
+        .map(|d| {
+            d.sample
+                .storage_relative_path
+                .trim_start_matches("samples/")
+                .to_string()
+        })
         .collect();
-    let formats: Vec<String> = ordered.iter().map(|d| d.fingerprint.parser.format.clone()).collect();
+    let formats: Vec<String> = ordered
+        .iter()
+        .map(|d| d.fingerprint.parser.format.clone())
+        .collect();
     let tokens: Vec<BTreeSet<String>> = ordered
         .iter()
         .map(|d| feature_tokens(&d.fingerprint.normalized).candidate_tokens())
         .collect();
     let comparable: usize = (0..ordered.len())
-        .map(|i| (i + 1..ordered.len()).filter(|j| formats[i] == formats[*j]).count())
+        .map(|i| {
+            (i + 1..ordered.len())
+                .filter(|j| formats[i] == formats[*j])
+                .count()
+        })
         .sum();
     let total_files = ordered.len();
     let all_unordered = total_files * total_files.saturating_sub(1) / 2;
@@ -407,7 +431,8 @@ fn baseline_real(manifest: &Path, corpus_root: &Path, output: &Path) {
             if formats[i] != formats[j] {
                 continue;
             }
-            let cmp = compare_fingerprints(&ordered[i].fingerprint, &ordered[j].fingerprint, &limits);
+            let cmp =
+                compare_fingerprints(&ordered[i].fingerprint, &ordered[j].fingerprint, &limits);
             validate_comparison(&cmp).expect("exhaustive comparison valid");
             exhaustive.insert((i, j), cmp);
         }
@@ -502,7 +527,11 @@ fn baseline_real(manifest: &Path, corpus_root: &Path, output: &Path) {
     write_json(&output.join("B-real-search-min0-limit1000.json"), &full);
     println!(
         "baseline B: files={} comparable={} candidates={} reduction={:.4} skipped={}",
-        total_files, comparable, candidate_pairs, report_b["candidate_reduction_vs_exhaustive"], skipped_any
+        total_files,
+        comparable,
+        candidate_pairs,
+        report_b["candidate_reduction_vs_exhaustive"],
+        skipped_any
     );
 
     // ------------------------------------------------ C: candidate cap = 50
@@ -511,8 +540,7 @@ fn baseline_real(manifest: &Path, corpus_root: &Path, output: &Path) {
     capped_limits.max_candidate_pairs = cap;
     let capped = search_corpus(&samples_dir, &capped_limits, 0.0, Some(5)).expect("capped search");
     validate_corpus_result(&capped).expect("capped valid");
-    let (capped_candidate_pairs, capped_truncated) =
-        select_candidate_pairs(&formats, &tokens, cap);
+    let (capped_candidate_pairs, capped_truncated) = select_candidate_pairs(&formats, &tokens, cap);
     assert!(capped_truncated);
     assert_eq!(capped_candidate_pairs.len(), capped.candidate_pairs);
     let evaluated_capped_keys: BTreeSet<(String, String)> = capped_candidate_pairs
@@ -685,12 +713,7 @@ fn run_baseline(manifest: &Path, corpus_root: &Path, artifacts_v030: &Path, outp
     baseline_content(output);
 }
 
-fn run_evaluation(
-    manifest: &Path,
-    corpus_root: &Path,
-    artifacts_v030: &Path,
-    artifacts: &Path,
-) {
+fn run_evaluation(manifest: &Path, corpus_root: &Path, artifacts_v030: &Path, artifacts: &Path) {
     let started = Instant::now();
     let data = load_sample_data(manifest, corpus_root);
     let load_ms = started.elapsed().as_secs_f64() * 1000.0;
@@ -720,7 +743,9 @@ fn main() {
     match args[1].as_str() {
         "baseline" => {
             if args.len() != 6 {
-                eprintln!("usage: evaluate_v032 baseline <dataset-manifest.json> <corpus-root-D:> <v0.3.0-artifacts-dir> <v0.3.2-artifacts-dir>");
+                eprintln!(
+                    "usage: evaluate_v032 baseline <dataset-manifest.json> <corpus-root-D:> <v0.3.0-artifacts-dir> <v0.3.2-artifacts-dir>"
+                );
                 std::process::exit(2);
             }
             run_baseline(
@@ -732,7 +757,9 @@ fn main() {
         }
         "evaluate" => {
             if args.len() != 6 {
-                eprintln!("usage: evaluate_v032 evaluate <dataset-manifest.json> <corpus-root-D:> <v0.3.0-artifacts-dir> <v0.3.2-artifacts-dir>");
+                eprintln!(
+                    "usage: evaluate_v032 evaluate <dataset-manifest.json> <corpus-root-D:> <v0.3.0-artifacts-dir> <v0.3.2-artifacts-dir>"
+                );
                 std::process::exit(2);
             }
             run_evaluation(

@@ -3,9 +3,7 @@
 use serde::{Deserialize, Deserializer, Serialize};
 use thiserror::Error;
 
-use crate::dto::{
-    BoundedString, BoundedVec, MAX_DTO_STRING_BYTES, MAX_DTO_VALIDATION_ISSUES,
-};
+use crate::dto::{BoundedString, BoundedVec, MAX_DTO_STRING_BYTES, MAX_DTO_VALIDATION_ISSUES};
 
 /// Stable validation issue codes produced by rule validation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]

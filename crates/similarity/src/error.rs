@@ -28,11 +28,7 @@ pub enum SimilarityError {
 
     /// A single file exceeds the configured size limit.
     #[error("input '{path}' is {size} bytes, over the {limit} byte limit")]
-    InputTooLarge {
-        path: String,
-        size: u64,
-        limit: u64,
-    },
+    InputTooLarge { path: String, size: u64, limit: u64 },
 
     /// A configured resource limit would be exceeded.
     #[error("similarity limit exceeded: {what} ({actual} > {limit})")]

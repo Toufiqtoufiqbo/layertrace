@@ -155,9 +155,7 @@ pub fn serialized_size_bytes<T: Serialize + ?Sized>(value: &T) -> u64 {
 pub fn token_set_estimate_bytes(tokens: &BTreeSet<String>) -> u64 {
     let mut total = 64u64;
     for token in tokens {
-        total = total
-            .saturating_add(token.len() as u64)
-            .saturating_add(64);
+        total = total.saturating_add(token.len() as u64).saturating_add(64);
     }
     total
 }
@@ -180,7 +178,11 @@ mod tests {
                 ..
             }
         ));
-        assert_eq!(budget.used_bytes(), 40, "rejected charge must not alter usage");
+        assert_eq!(
+            budget.used_bytes(),
+            40,
+            "rejected charge must not alter usage"
+        );
         assert_eq!(budget.peak_bytes(), 40);
         assert_eq!(budget.rejected_charges(), 1);
         budget.release(40);
