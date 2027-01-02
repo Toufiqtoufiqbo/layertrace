@@ -1,0 +1,117 @@
+{
+  "schema_version": "layertrace.v040.phase2.feature-extraction.integrity-report.v1",
+  "phase": "V0.4.0 Phase 2 - Deterministic Feature Extraction",
+  "date": "2026-12-31",
+  "repository": "D:\\layertrace",
+  "evidence_directory": "artifacts/v0.4.0-phase2-feature-extraction/",
+  "evidence_directory_preexisted": false,
+  "git": {
+    "branch": "feature/v0.4.0-phase2-feature-extraction",
+    "baseline_commit": "1967321bd27c06badebca0007683fd3208c5f452",
+    "main_at_baseline": "1967321bd27c06badebca0007683fd3208c5f452",
+    "origin_main_at_baseline": "1967321bd27c06badebca0007683fd3208c5f452",
+    "precommit_status_entry_count": 5,
+    "precommit_tracked_modified_count": 1,
+    "precommit_tracked_modified_paths": ["crates/detection/src/lib.rs"],
+    "precommit_new_paths": [
+      "crates/detection/src/extract.rs",
+      "crates/detection/tests/phase2_feature_extraction.rs",
+      "docs/V0.4.0_PHASE2_FEATURE_EXTRACTION.md",
+      "artifacts/v0.4.0-phase2-feature-extraction/"
+    ],
+    "commit_push_pr_pending_at_report_generation": true
+  },
+  "invariants": {
+    "rule_rs_unchanged": true,
+    "frozen_official_ruleset_intact": true,
+    "cargo_manifest_or_lock_modified": false,
+    "fuzz_targets_or_seeds_modified": false,
+    "dependencies_added": false,
+    "parser_modified": false,
+    "rule_definitions_or_statuses_changed": false,
+    "official_rule_activation_performed": false,
+    "similarity_or_evidence_graph_report_schema_changed": false,
+    "phase3_integration_started": false,
+    "historical_evidence_or_manifests_overwritten": false,
+    "network_used": false,
+    "cargo_clean_used": false,
+    "offline_mode": true,
+    "target_dir": "D:\\layertrace-residual-cargo-target (existing cache, not cleaned)"
+  },
+  "official_rules_baseline": {
+    "rule_count": 5,
+    "active_rule_count": 0,
+    "statuses": "ALL APPROVED_PENDING_PHASE2_TESTS_AND_BENIGN_REVIEW",
+    "rule_set_version": "layertrace.ruleset.v040.1",
+    "provenance": "OfficialBuiltIn",
+    "outcome_status": "FAILED",
+    "outcome_stop_reason": "NO_VALID_RULES",
+    "verified_by": [
+      "phase2_feature_extraction::extraction_is_deterministic_and_official_registry_unchanged",
+      "git diff HEAD -- crates/detection/src/rule.rs (empty)"
+    ]
+  },
+  "implementation": {
+    "new_module": "crates/detection/src/extract.rs",
+    "public_api": "layertrace_detection::extract_feature_context(&BinaryAnalysis) -> Result<FeatureContext, DetectionError>",
+    "lib_wiring": "crates/detection/src/lib.rs (+2 lines: `mod extract;`, `pub use extract::extract_feature_context;`)",
+    "features_extracted": [
+      "artifact.format",
+      "artifact.sha256",
+      "binary.parser_diagnostic_codes",
+      "binary.sections.parse_complete",
+      "binary.sections.rwx_descriptors",
+      "pe.section_alignment",
+      "pe.file_alignment",
+      "pe.alignment_relation_inconsistent",
+      "pe.entry_point_rva",
+      "pe.sections.parsed_complete",
+      "pe.entry_point_in_parsed_sections",
+      "macho.load_commands_complete",
+      "macho.encrypted"
+    ],
+    "availability_reason_mapping": {
+      "FORMAT_HEADER_UNPARSED/MACHO_BAD_MAGIC": "HeaderUnparsed",
+      "PARSER_LIMIT_REACHED/MACHO_LOAD_COMMAND_LIMIT": "ParserLimitReached",
+      "PARSER_TRUNCATED/SECTION_DATA_INCOMPLETE/MACHO_LOAD_COMMANDS_INCOMPLETE/MACHO_BAD_LOAD_COMMAND": "ParserTruncated",
+      "PE_ALIGNMENT_ZERO_OR_DEFAULT/MACHO_FAT_SLICE_SCOPE": "SilentPartialCap",
+      "non-applicable-format": "UnsupportedFormat"
+    },
+    "conservative_guarantees": [
+      "Missing/truncated/limited/zero-defaulted/fat-slice-ambiguous data yields UNKNOWN, never a definite FALSE.",
+      "BoolProof completeness features are never PRESENT(false).",
+      "A positive observation is confirmed even if a later scan was truncated; a negative observation requires a complete scan.",
+      "No parser version is fabricated (parser_version = None, NotIndependentlyVersioned)."
+    ]
+  },
+  "tests": {
+    "toolchain": "rustc 1.100.1 (20ddd0171 2026-11-25); cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "platform": "Windows x86-64 GNU",
+    "network": "offline (CARGO_NET_OFFLINE=true)",
+    "commands": [
+      {"command": "cargo test -p layertrace-detection --locked", "exit": 0, "duration_s": 5.737, "passed": 129, "failed": 0, "ignored": 0, "log": "detection-tests.log"},
+      {"command": "cargo test --workspace --locked", "exit": 0, "duration_s": 211.812, "suites": 63, "passed": 552, "failed": 0, "ignored": 3, "log": "workspace-tests.log"}
+    ],
+    "new_test_target": "crates/detection/tests/phase2_feature_extraction.rs (13 tests)",
+    "activation_test_note": "Official rule IDs are reserved in custom registries (OfficialRuleIdReserved); activation tests use mirror rules with identical conditions/features/categories/severity under test-only IDs. The official registry is asserted unchanged inside the suite.",
+    "notes": "The 3 ignored workspace tests are pre-existing/unrelated. No existing tests were removed, weakened, or skipped."
+  },
+  "lint": {
+    "command": "cargo clippy -p layertrace-detection --all-targets --locked",
+    "exit": 0,
+    "duration_s": 1.238,
+    "log": "clippy.log",
+    "notes": "exit 0; no warnings originate from extract.rs or phase2_feature_extraction.rs; pre-existing style warnings unchanged."
+  },
+  "evidence_manifest": {
+    "file": "manifest.sha256",
+    "entries": 10,
+    "note": "Covers all 10 files in this evidence directory except manifest.sha256 itself, including integrity-report.json and final-source-hashes.txt; docs/V0.4.0_PHASE2_FEATURE_EXTRACTION.md is byte-identical to V040_PHASE2_FEATURE_EXTRACTION.md."
+  },
+  "phase2_authorized": true,
+  "rule_activation_authorized": false,
+  "phase3_started": false,
+  "next_gate": "benign FP review + independent rule review before any rule.rs activation; Phase 3 evidence/graph integration is a separate stage",
+  "final_git_state_file": "final-git-state.txt",
+  "final_source_hashes_file": "final-source-hashes.txt"
+}

@@ -1,0 +1,212 @@
+COMMAND: cargo test -p layertrace-detection --locked
+EXIT: 0
+DURATION_S: 5.737
+---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running unittests src\lib.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/1d09df74113184b7\out\layertrace_detection-1d09df74113184b7.exe)
+
+running 16 tests
+test feature::tests::context_is_ordered_and_rejects_duplicates_empty_keys_and_invalid_sha ... ok
+test feature::tests::mvp_catalog_contains_all_frozen_mvp_features_and_roles ... ok
+test limits::tests::memory_account_rejection_is_unchanged_and_release_is_bounded ... ok
+test limits::tests::monotonic_deadline_enforces_zero_and_future_deadlines_without_wall_clock ... ok
+test limits::tests::provisional_default_values_match_frozen_limits ... ok
+test limits::tests::provisional_defaults_clamp_to_hard_ceilings ... ok
+test limits::tests::work_account_uses_checked_arithmetic_and_never_overshoots ... ok
+test feature::tests::feature_value_and_context_payload_bounds_are_enforced ... ok
+test logic::tests::and_truth_table_all_rows ... ok
+test logic::tests::nary_all_and_any_fold_strong_kleene ... ok
+test logic::tests::not_truth_table_all_rows ... ok
+test logic::tests::or_truth_table_all_rows ... ok
+test feature::tests::provenance_validates_invariants_and_serializes_null_parser_version ... ok
+test logic::tests::unknown_never_becomes_false_under_not_or_unknown_combinations ... ok
+test feature::tests::context_deserialization_rejects_invalid_sha_version_provenance_and_mismatch ... ok
+test rule::tests::official_ruleset_digest_matches_frozen_constant ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\determinism_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/9f451b1ec2089b54\out\determinism_tests-9f451b1ec2089b54.exe)
+
+running 8 tests
+test not_evaluated_sample_is_bounded_sorted_and_deterministic ... ok
+test registry_sorts_rules_and_outputs_deterministically_regardless_of_input_order ... ok
+test finding_id_is_deterministic_sha256_and_changes_with_version_or_artifact ... ok
+test repeated_runs_are_structurally_and_byte_identical ... ok
+test context_insertion_order_does_not_change_result ... ok
+test status_ranks_are_stable_when_serialized ... ok
+test serialized_unknown_reason_and_not_applicable_are_explicit ... ok
+test outcome_and_findings_roundtrip_and_contain_no_floats_or_forbidden_fields ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\feature_availability_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/2fff84c37e2008db\out\feature_availability_tests-2fff84c37e2008db.exe)
+
+running 7 tests
+test missing_feature_is_unknown_never_absent_confirmed ... ok
+test context_rejects_duplicate_observation_and_preserves_provenance ... ok
+test format_availability_scope_and_unavailability_are_explicit_and_truth_preserving ... ok
+test every_unknown_reason_is_preserved ... ok
+test partial_feature_is_unknown_and_never_used_as_complete_value_or_absence ... ok
+test unsupported_format_is_not_applicable_not_no_match ... ok
+test present_absent_unknown_truth_preservation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests\initial_rule_registry.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/fb1cc91d2a416cc7\out\initial_rule_registry-fb1cc91d2a416cc7.exe)
+
+running 7 tests
+test approved_rule_set_metadata_is_frozen_and_valid ... ok
+test approved_registry_has_zero_active_rules_and_emits_no_findings ... ok
+test rule2_condition_semantics_when_active_for_test ... ok
+test rule3_condition_semantics_when_active_for_test ... ok
+test rule1_condition_semantics_when_active_for_test ... ok
+test rule4_condition_semantics_when_active_for_test ... ok
+test rule5_condition_semantics_when_active_for_test ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\operator_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/19d8488e5349b497\out\operator_tests-19d8488e5349b497.exe)
+
+running 9 tests
+test eq_bool_and_not_eq_matrix ... ok
+test eq_enum_string_and_in_set ... ok
+test count_operators_boundaries_and_unknown_matrix ... ok
+test feature_present_and_absent_availability_matrix ... ok
+test numeric_operators_int_and_between_inclusive_boundaries ... ok
+test every_operator_returns_unknown_for_unknown_absent_and_partial_inputs ... ok
+test type_mismatch_context_value_is_evaluation_failed_not_no_match ... ok
+test numeric_operators_uint_boundaries ... ok
+test set_contains_and_set_contains_any_matrix ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\phase1_2_regression.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/4fcbea4530fe60cb\out\phase1_2_regression-4fcbea4530fe60cb.exe)
+
+running 13 tests
+test direct_presence_contradictions_are_rejected_and_scope_is_explicit ... ok
+test empty_inactive_and_all_evaluation_states_obey_invariants ... ok
+test feature_roles_reject_identity_and_metadata_only_predicates ... ok
+test artifact_sha_and_feature_model_version_are_strictly_validated ... ok
+test custom_registry_cannot_impersonate_official_ruleset_or_activate_official_id ... ok
+test monotonic_deadline_and_strict_registry_semantics_are_explicit ... ok
+test official_registry_is_authoritative_pending_and_fails_no_valid_rules ... ok
+test finding_deserialization_rejects_tampered_or_malformed_identity ... ok
+test operand_literals_and_feature_context_payloads_are_bounded_and_work_scales ... ok
+test partial_collections_remain_unknown_across_collection_operators ... ok
+test rule_id_category_tokens_and_mismatches_are_validated ... ok
+test provenance_invariants_are_enforced_and_parser_version_stays_null ... ok
+test work_memory_accounting_and_diagnostic_limits_are_complete_and_bounded ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests\phase1_3_remediation.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/c8756fa0cd018dfb\out\phase1_3_remediation-c8756fa0cd018dfb.exe)
+
+running 8 tests
+test p13_02_official_result_and_finding_dtos_are_rejected ... ok
+test p13_01_completed_outcome_rejects_partial_nested_result ... ok
+test p13_03_contradictory_result_and_finding_states_are_rejected ... ok
+test p13_04_outcome_result_finding_artifact_format_must_agree ... ok
+test p13_05_duplicate_and_forged_rule_identities_are_rejected ... ok
+test p13_06_monotonic_deadline_from_limits_is_clamped ... ok
+test p13_rereview_condition_result_semantic_consistency ... ok
+test valid_outcomes_findings_and_official_registry_are_intact ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\phase2_feature_extraction.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/7ecbbf7891345205\out\phase2_feature_extraction-7ecbbf7891345205.exe)
+
+running 13 tests
+test extraction_is_deterministic_and_official_registry_unchanged ... ok
+test artifact_format_present_for_each_supported_format ... ok
+test end_to_end_minimal_pe_extracts_and_evaluates ... ok
+test rule1_parser_diagnostic_codes_present_and_unknown ... ok
+test rule2_alignment_relation_truth_table ... ok
+test rule1_matches_only_on_observed_oob_diagnostic ... ok
+test rule3_entry_point_status_enum ... ok
+test rule2_match_and_indeterminate ... ok
+test rule4_rwx_descriptors_complete_and_unknown ... ok
+test rule5_macho_encrypted_truth_table ... ok
+test rule3_match_on_outside_with_complete_sections ... ok
+test rule4_match_on_rwx_and_elf ... ok
+test rule5_match_on_encrypted_macho ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests\resource_limit_tests.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/8c6d9ebc8dabd0de\out\resource_limit_tests-8c6d9ebc8dabd0de.exe)
+
+running 17 tests
+test deadline_expired_at_start_produces_no_findings_and_not_evaluated ... ok
+test deadline_expired_after_applicability_produces_partial_with_not_evaluated_conditions ... ok
+test deadline_between_rules_preserves_completed_prefix_and_stops_next_rule ... ok
+test check_interval_forces_cooperative_deadline_checks_and_zero_interval_is_bounded ... ok
+test deadline_expired_before_rule_boundary_lists_rule_not_evaluated ... ok
+test deadline_expired_before_finalization_keeps_evaluated_condition_but_marks_partial ... ok
+test limits_are_clamped_to_hard_ceilings_and_recorded_in_outcome ... ok
+test max_findings_zero_and_one_stop_with_explicit_disclosure ... ok
+test registry_rule_count_limit_is_enforced ... ok
+test memory_budget_zero_rejects_condition_result_and_lists_rule_not_evaluated ... ok
+test memory_budget_rejected_at_finding_stage_releases_rule_memory_and_never_matches ... ok
+test work_budget_exhausted_at_materialization_produces_partial_never_match ... ok
+test work_budget_exhausted_at_finalization_turns_would_be_match_into_partial ... ok
+test work_budget_stops_before_rule_when_zero ... ok
+test work_budget_exact_is_enough_and_second_rule_is_not_evaluated ... ok
+test work_units_exact_charges_for_applicability_materialization_leaf_and_finalization ... ok
+test work_units_never_exceed_budget_for_every_budget ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\rule_model_validation.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/67569150f35c28d4\out\rule_model_validation-67569150f35c28d4.exe)
+
+running 17 tests
+test duplicate_rule_ids_are_rejected ... ok
+test contradictory_definitions_are_rejected ... ok
+test approved_five_rules_are_defined_validated_and_not_active ... ok
+test inactive_rules_are_skipped_while_active_synthetic_rule_runs ... ok
+test invalid_operator_types_are_rejected ... ok
+test invalid_rule_ids_are_rejected ... ok
+test invalid_version_missing_name_and_description_are_rejected ... ok
+test provenance_compatibility_and_rule_count_limits_are_validated ... ok
+test empty_conditions_and_empty_all_any_are_rejected ... ok
+test condition_count_and_depth_limits_are_enforced ... ok
+test unknown_and_empty_required_features_are_rejected ... ok
+test unsupported_and_missing_formats_are_rejected ... ok
+test unknown_feature_value_does_not_crash_and_catalog_unknown_is_explicit ... ok
+test valid_rule_passes_validation_and_registry ... ok
+test validation_diagnostics_are_sorted_unique_and_reproducible ... ok
+test historical_rule_versions_are_allowed_but_only_one_active_per_rule_id ... ok
+test rule_status_serialization_and_inactive_statuses_are_explicit ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests\stage1_residual_hardening.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/1b222f06b154e875\out\stage1_residual_hardening-1b222f06b154e875.exe)
+
+running 6 tests
+test feature_value_expected_operand_key_and_provenance_bounds_during_parse ... ok
+test memory_accounting_boundaries_overflow_and_partial_stop_are_deterministic ... ok
+test finding_result_and_outcome_deserialization_bounds_are_enforced_during_parse ... ok
+test condition_drop_is_iterative_for_deep_programmatic_trees ... ok
+test condition_deserialization_enforces_depth_nodes_and_bounded_cleanup ... ok
+test rule_spec_and_feature_context_parsing_are_bounded_and_valid_roundtrips_hold ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests\three_valued_logic.rs (D:\layertrace-residual-cargo-target\debug\build\layertrace-detection/13300e0f83ce80b9\out\three_valued_logic-13300e0f83ce80b9.exe)
+
+running 8 tests
+test and_truth_table_every_row ... ok
+test nested_condition_paths_and_declaration_order_are_deterministic ... ok
+test evaluator_not_preserves_unknown_and_uses_root_not_path ... ok
+test not_truth_table_every_row ... ok
+test or_truth_table_every_row ... ok
+test truth_value_ordering_and_boolean_mapping_are_stable ... ok
+test evaluator_all_matches_all_nine_strong_kleene_rows_and_never_short_circuits ... ok
+test evaluator_any_matches_all_nine_strong_kleene_rows_and_never_short_circuits ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests layertrace_detection
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
